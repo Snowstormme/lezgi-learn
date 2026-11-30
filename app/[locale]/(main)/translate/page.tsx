@@ -1,12 +1,10 @@
-import { getModerationSuggestions } from '@/features/community/actions';
-import { getCurrentUserSession } from '@/features/profile/queries';
 import { TranslatorWorkspace } from '@/features/translation/components/translator-workspace';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'Лезгинский переводчик онлайн — с русского на лезгинский',
   description:
-    'Переводчик с русского на лезгинский и с лезгинского на русский по базе фраз, проверенных носителями языка.',
+    'Переводчик с русского на лезгинский и с лезгинского на русский строго по нашему словарю и базе проверенных фраз.',
   path: '/translate',
   keywords: [
     'лезгинский переводчик',
@@ -16,12 +14,7 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-export default async function TranslatePage() {
-  const [suggestions, session] = await Promise.all([
-    getModerationSuggestions(),
-    getCurrentUserSession(),
-  ]);
-
+export default function TranslatePage() {
   return (
     <div className="space-y-4">
       <div className="space-y-1">
@@ -33,11 +26,7 @@ export default async function TranslatePage() {
         </p>
       </div>
 
-      <TranslatorWorkspace
-        initialSuggestions={suggestions}
-        userRole={session.role}
-        isAuthenticated={session.isAuthenticated}
-      />
+      <TranslatorWorkspace />
     </div>
   );
 }

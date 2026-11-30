@@ -4,26 +4,15 @@ import { useState, useTransition } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
-  CheckCircle2,
-  MessageSquarePlus,
   Search,
   ShieldCheck,
   Sparkles,
-  XCircle,
 } from 'lucide-react';
-import {
-  translateTextAction,
-} from '@/features/translation/actions';
+import { translateTextAction } from '@/features/translation/actions';
 import type {
   TranslationDirection,
   TranslationResult,
 } from '@/features/translation/engine';
-import {
-  moderateSuggestionAction,
-  submitTranslationSuggestionAction,
-  type ContentSuggestionItem,
-} from '@/features/community/actions';
-import type { UserRole } from '@/features/shared/types';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -42,39 +31,18 @@ const QUICK_EXAMPLES_LEZ = [
   'Ша, илифа чи кӀвализ!',
 ];
 
-interface TranslatorWorkspaceProps {
-  initialSuggestions: ContentSuggestionItem[];
-  userRole: UserRole;
-  isAuthenticated: boolean;
-}
-
-export function TranslatorWorkspace({
-  initialSuggestions,
-  userRole,
-  isAuthenticated,
-}: TranslatorWorkspaceProps) {
+export function TranslatorWorkspace() {
   const [direction, setDirection] = useState<TranslationDirection>('ru_to_lez');
   const [queryText, setQueryText] = useState('');
   const [result, setResult] = useState<TranslationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // Suggestion form state
-  const [showSuggestionForm, setShowSuggestionForm] = useState(false);
-  const [suggestSourceRu, setSuggestSourceRu] = useState('');
-  const [suggestTargetLez, setSuggestTargetLez] = useState('');
-  const [suggestComment, setSuggestComment] = useState('');
-  const [suggestStatus, setSuggestStatus] = useState<string | null>(null);
-  const [suggestError, setSuggestError] = useState<string | null>(null);
-
-  const isReviewerOrAdmin = userRole === 'reviewer' || userRole === 'admin';
-
   function handleTranslate(textToTranslate?: string) {
     const q = (textToTranslate ?? queryText).trim();
     if (!q) return;
     if (textToTranslate) setQueryText(textToTranslate);
     setError(null);
-    setSuggestStatus(null);
 
     startTransition(async () => {
       const res = await translateTextAction({
@@ -88,21 +56,6 @@ export function TranslatorWorkspace({
       }
 
       setResult(res.data);
-      setShowSuggestionForm(false);
-      setSuggestSourceRu(
-        direction === 'ru_to_lez'
-          ? res.data.queryText
-          : res.data.isVerified
-            ? res.data.translatedText
-            : ''
-      );
-      setSuggestTargetLez(
-        direction === 'ru_to_lez'
-          ? res.data.isVerified
-            ? res.data.translatedText
-            : ''
-          : res.data.queryText
-      );
     });
   }
 
@@ -110,43 +63,6 @@ export function TranslatorWorkspace({
     setDirection((d) => (d === 'ru_to_lez' ? 'lez_to_ru' : 'ru_to_lez'));
     setResult(null);
     setQueryText('');
-  }
-
-  function handleSubmitSuggestion(e: React.FormEvent) {
-    e.preventDefault();
-    setSuggestError(null);
-    setSuggestStatus(null);
-
-    startTransition(async () => {
-      const res = await submitTranslationSuggestionAction({
-        requestId: result?.requestId ?? null,
-        sourceRu: suggestSourceRu,
-        suggestedLez: suggestTargetLez,
-        comment: suggestComment,
-      });
-
-      if (!res.ok) {
-        setSuggestError(res.error);
-        return;
-      }
-
-      setSuggestStatus(
-        'Отправлено в очередь модерации (status = pending_review)! После проверки носителем фраза пополнит верифицированную базу.'
-      );
-      setSuggestComment('');
-    });
-  }
-
-  function handleModerate(
-    suggestionId: string,
-    decision: 'published' | 'rejected'
-  ) {
-    startTransition(async () => {
-      await moderateSuggestionAction({
-        suggestionId,
-        decision,
-      });
-    });
   }
 
   const quickExamples =
@@ -316,7 +232,7 @@ export function TranslatorWorkspace({
             {/* Related verified phrases */}
             {result.relatedPhrases.length > 0 && (
               <div className="space-y-1.5 rounded-xl border border-border/80 bg-background/60 p-3">
-                <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-500 dark:text-emerald-300">
                   <Sparkles className="h-3 w-3" />
                   <span>Похожие проверенные фразы из базы</span>
                 </p>
@@ -335,171 +251,9 @@ export function TranslatorWorkspace({
                 </div>
               </div>
             )}
-
-            {/* Step 3: Feedback & Moderation Trigger */}
-            <div className="border-t border-border/60 pt-2">
-              {!showSuggestionForm ? (
-                <Button
-                  type="button"
-                  variant="cloud"
-                  size="default"
-                  className="w-full"
-                  onClick={() => setShowSuggestionForm(true)}
-                >
-                  <MessageSquarePlus className="h-4 w-4 shrink-0" />
-                  <span>
-                    {result.isVerified
-                      ? 'Предложить свой вариант'
-                      : 'Предложить точный перевод'}
-                  </span>
-                </Button>
-              ) : (
-                <form
-                  onSubmit={handleSubmitSuggestion}
-                  className="space-y-2.5 rounded-xl border border-border bg-background/80 p-3"
-                >
-                  <p className="text-xs font-semibold text-foreground">
-                    Предложить перевод в очередь модерации (status =
-                    pending_review)
-                  </p>
-                  <Input
-                    value={suggestSourceRu}
-                    onChange={(e) => setSuggestSourceRu(e.target.value)}
-                    placeholder="Фраза на русском..."
-                    required
-                    className="h-9 text-xs"
-                  />
-                  <Input
-                    value={suggestTargetLez}
-                    onChange={(e) => setSuggestTargetLez(e.target.value)}
-                    placeholder="Перевод на лезгинском (1/I заменится на Ӏ)..."
-                    required
-                    className="h-9 text-xs"
-                  />
-                  <Input
-                    value={suggestComment}
-                    onChange={(e) => setSuggestComment(e.target.value)}
-                    placeholder="Комментарий или диалект (необязательно)..."
-                    className="h-9 text-xs"
-                  />
-                  {suggestError && (
-                    <p className="text-[11px] text-destructive">
-                      {suggestError}
-                    </p>
-                  )}
-                  {suggestStatus && (
-                    <p className="text-[11px] text-emerald-300">
-                      {suggestStatus}
-                    </p>
-                  )}
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowSuggestionForm(false)}
-                    >
-                      Отмена
-                    </Button>
-                    <Button type="submit" size="sm" disabled={isPending}>
-                      Отправить на проверку
-                    </Button>
-                  </div>
-                </form>
-              )}
-            </div>
           </CardContent>
         </Card>
       )}
-
-      {/* Moderation Queue Section */}
-      <Card className="border-border">
-        <CardHeader className="pb-2.5">
-          <CardTitle className="text-sm font-extrabold text-foreground">
-            Очередь модерации переводов
-          </CardTitle>
-          <p className="text-xs font-bold text-[#CBD5E1]">
-            Предложенные пользователями переводы проходят проверку носителями языка перед публикацией.
-          </p>
-        </CardHeader>
-
-        <CardContent className="space-y-3 text-xs">
-          {!isAuthenticated ? (
-            <p className="text-[#CBD5E1]">
-              Войдите в аккаунт, чтобы предлагать переводы и отслеживать статус
-              модерации.
-            </p>
-          ) : initialSuggestions.length === 0 ? (
-            <p className="text-[#CBD5E1]">
-              Пока нет отправленных предложений.
-            </p>
-          ) : (
-            initialSuggestions.map((item) => (
-              <div
-                key={item.id}
-                className="space-y-2 rounded-xl border border-border bg-background/70 p-3.5"
-              >
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span
-                    className={
-                      item.status === 'published'
-                        ? 'text-emerald-300'
-                        : item.status === 'rejected'
-                          ? 'text-primary'
-                          : 'text-[#CBD5E1]'
-                    }
-                  >
-                    {item.status === 'published'
-                      ? 'Одобрено'
-                      : item.status === 'rejected'
-                        ? 'Отклонено'
-                        : 'На проверке'}
-                  </span>
-                  <span className="text-[#CBD5E1]">
-                    {new Date(item.created_at).toLocaleDateString('ru-RU')}
-                  </span>
-                </div>
-
-                <div>
-                  <p className="font-bold text-primary">{item.suggested_lez}</p>
-                  <p className="text-foreground">{item.source_ru}</p>
-                  {item.comment && (
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
-                      Примечание: {item.comment}
-                    </p>
-                  )}
-                </div>
-
-                {isReviewerOrAdmin && item.status === 'pending_review' && (
-                  <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <Button
-                      type="button"
-                      size="sm"
-                      className="w-full"
-                      disabled={isPending}
-                      onClick={() => handleModerate(item.id, 'published')}
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                      <span>Одобрить</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="secondary"
-                      className="w-full"
-                      disabled={isPending}
-                      onClick={() => handleModerate(item.id, 'rejected')}
-                    >
-                      <XCircle className="h-3.5 w-3.5 shrink-0" />
-                      <span>Отклонить</span>
-                    </Button>
-                  </div>
-                )}
-              </div>
-            ))
-          )}
-        </CardContent>
-      </Card>
     </div>
   );
 }
