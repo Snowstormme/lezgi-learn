@@ -124,10 +124,10 @@ export function runVerifiedFirstTranslation(
       }
     }
 
-    // Tier 2: Unverified draft (composes token matches from verified dictionary + clearly flags as unverified)
+    // Tier 2: Strict dictionary-only fallback — never invent or glue fake translations
     const tokens = normQueryRu.split(' ').filter(Boolean);
     const breakdown: WordBreakdownItem[] = [];
-    const draftTokens: string[] = [];
+    const seenSlugs = new Set<string>();
 
     for (const token of tokens) {
       const matched = words.find((w) => {
@@ -141,31 +141,26 @@ export function runVerifiedFirstTranslation(
         );
       });
 
-      if (matched) {
+      if (matched && !seenSlugs.has(matched.slug)) {
+        seenSlugs.add(matched.slug);
         breakdown.push({
           sourceToken: token,
           matchedLez: matched.lemma_lez,
           matchedRu: matched.translation_ru,
           transcriptionRu: matched.transcription_ru,
         });
-        draftTokens.push(matched.lemma_lez);
-      } else {
-        draftTokens.push(`[${token}?]`);
       }
     }
-
-    const draftText =
-      breakdown.length > 0
-        ? draftTokens.join(' ')
-        : `Черновой перевод для «${trimmed}» (точное совпадение отсутствует в проверенной базе)`;
 
     return {
       queryText: trimmed,
       direction,
-      translatedText: draftText,
+      translatedText: 'Точного перевода пока нет в нашем словаре',
       transcriptionRu: null,
       contextNoteRu:
-        'Собрано автоматически по отдельным корням словаря. Порядок слов в лезгинском предложении (SOV: Подлежащее — Дополнение — Сказуемое) и падежные окончания требуют проверки носителем.',
+        breakdown.length > 0
+          ? 'Переводчик не придумывает фразы сам — ниже показаны только слова, которые уже есть в нашем словаре.'
+          : 'Этого слова или фразы пока нет в нашем словаре. Как только слово появится в словаре, переводчик сразу начнёт его переводить.',
       isVerified: false,
       matchTier: 'unverified_draft',
       matchedSlug: null,
@@ -246,40 +241,35 @@ export function runVerifiedFirstTranslation(
     }
   }
 
-  // Tier 2: Unverified word-by-word draft (Lezgi -> Russian)
+  // Tier 2: Strict dictionary-only fallback (Lezgi -> Russian) — never invent translations
   const lezTokens = normQueryLez.split(' ').filter(Boolean);
   const breakdown: WordBreakdownItem[] = [];
-  const draftRuTokens: string[] = [];
+  const seenLezSlugs = new Set<string>();
 
   for (const token of lezTokens) {
     const matched = words.find(
       (w) => normalizeLezgiInputForComparison(w.lemma_lez) === token
     );
-    if (matched) {
+    if (matched && !seenLezSlugs.has(matched.slug)) {
+      seenLezSlugs.add(matched.slug);
       breakdown.push({
         sourceToken: token,
         matchedLez: matched.lemma_lez,
         matchedRu: matched.translation_ru,
         transcriptionRu: matched.transcription_ru,
       });
-      draftRuTokens.push(matched.translation_ru.split('/')[0].trim());
-    } else {
-      draftRuTokens.push(`[${token}?]`);
     }
   }
-
-  const draftRuText =
-    breakdown.length > 0
-      ? draftRuTokens.join(' ')
-      : `Черновой перевод для «${normalizeLezgiOrthography(trimmed)}» (требуется проверка носителем)`;
 
   return {
     queryText: normalizeLezgiOrthography(trimmed),
     direction,
-    translatedText: draftRuText,
+    translatedText: 'Точного перевода пока нет в нашем словаре',
     transcriptionRu: null,
     contextNoteRu:
-      'Пословный черновик. Не является проверенным переводом и ожидает модерации носителем.',
+      breakdown.length > 0
+        ? 'Переводчик не придумывает фразы сам — ниже показаны только слова, которые уже есть в нашем словаре.'
+        : 'Этого слова или фразы пока нет в нашем словаре. Как только слово появится в словаре, переводчик сразу начнёт его переводить.',
     isVerified: false,
     matchTier: 'unverified_draft',
     matchedSlug: null,

@@ -32,8 +32,8 @@ import { Input } from '@/components/ui/input';
 const QUICK_EXAMPLES_RU = [
   'Я учу лезгинский язык.',
   'Здравствуй, брат! Как твои дела?',
-  'Заходи, добро пожаловать в наш дом!',
-  'Привет, дорогой товарищ',
+  'сильный',
+  'красивый',
 ];
 
 const QUICK_EXAMPLES_LEZ = [
@@ -90,10 +90,18 @@ export function TranslatorWorkspace({
       setResult(res.data);
       setShowSuggestionForm(false);
       setSuggestSourceRu(
-        direction === 'ru_to_lez' ? res.data.queryText : res.data.translatedText
+        direction === 'ru_to_lez'
+          ? res.data.queryText
+          : res.data.isVerified
+            ? res.data.translatedText
+            : ''
       );
       setSuggestTargetLez(
-        direction === 'ru_to_lez' ? res.data.translatedText : res.data.queryText
+        direction === 'ru_to_lez'
+          ? res.data.isVerified
+            ? res.data.translatedText
+            : ''
+          : res.data.queryText
       );
     });
   }
@@ -198,7 +206,7 @@ export function TranslatorWorkspace({
           {/* Quick test chips */}
           <div className="space-y-1.5">
             <p className="text-[11px] text-muted-foreground">
-              Попробуйте проверенные фразы или составной запрос:
+              Попробуйте слова из словаря или проверенные фразы:
             </p>
             <div className="flex flex-wrap gap-1.5">
               {quickExamples.map((sample) => (
@@ -234,32 +242,40 @@ export function TranslatorWorkspace({
           <CardHeader className="space-y-2 pb-3">
             <div className="flex items-center justify-between gap-2">
               {result.isVerified ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-500 dark:text-emerald-300">
                   <ShieldCheck className="h-4 w-4" />
-                  <span>Проверено носителем</span>
+                  <span>Из проверенной базы</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">
                   <AlertTriangle className="h-4 w-4" />
-                  <span>Черновик · требует проверки</span>
+                  <span>Нет в словаре</span>
                 </span>
               )}
 
-              <AudioPlayerButton
-                textLez={
-                  result.direction === 'ru_to_lez'
-                    ? result.translatedText
-                    : result.queryText
-                }
-                transcriptionRu={result.transcriptionRu}
-              />
+              {result.isVerified && (
+                <AudioPlayerButton
+                  textLez={
+                    result.direction === 'ru_to_lez'
+                      ? result.translatedText
+                      : result.queryText
+                  }
+                  transcriptionRu={result.transcriptionRu}
+                />
+              )}
             </div>
 
             <div className="pt-1">
               <p className="text-xs text-muted-foreground">
                 {result.queryText}
               </p>
-              <CardTitle className="mt-1 text-xl font-extrabold text-primary">
+              <CardTitle
+                className={
+                  result.isVerified
+                    ? 'mt-1 text-xl font-extrabold text-primary'
+                    : 'mt-1 text-base font-bold text-foreground'
+                }
+              >
                 {result.translatedText}
               </CardTitle>
               {result.transcriptionRu && (
@@ -271,20 +287,6 @@ export function TranslatorWorkspace({
           </CardHeader>
 
           <CardContent className="space-y-3 text-xs">
-            {/* Strict unverified draft warning banner */}
-            {!result.isVerified && (
-              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-amber-200">
-                <p className="font-semibold">
-                  ⚠️ Требует проверки носителем языка
-                </p>
-                <p className="mt-0.5 text-[11px] opacity-90">
-                  Точного совпадения в проверенной базе фраз не найдено. Этот
-                  черновик собран автоматически по словарным основам и не
-                  является эталоном.
-                </p>
-              </div>
-            )}
-
             {result.contextNoteRu && (
               <p className="text-muted-foreground">{result.contextNoteRu}</p>
             )}
