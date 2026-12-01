@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Brain,
-  Check,
   Flame,
   GraduationCap,
   Languages,
@@ -15,10 +14,10 @@ import { Link, usePathname, useRouter } from '@/lib/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
 import { ThemeToggleButton } from '@/components/theme/theme-provider';
+import { ProgressStatDialogs } from '@/components/progress/ProgressExperience';
+import { buildRealLearningProgress } from '@/components/progress/progress';
 import { cn } from '@/lib/utils';
 
-const WEEK_DAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
-const DAILY_XP_GOAL = 50;
 const TAB_ORDER = ['/learn', '/review', '/dictionary', '/translate'] as const;
 
 function getTabIndex(path: string): number {
@@ -33,6 +32,7 @@ interface MobileShellProps {
   displayName: string | null;
   xp?: number;
   streakDays?: number;
+  lastActiveDate?: string | null;
 }
 
 export function MobileShell({
@@ -41,6 +41,7 @@ export function MobileShell({
   displayName,
   xp = 0,
   streakDays = 0,
+  lastActiveDate = null,
 }: MobileShellProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -84,8 +85,11 @@ export function MobileShell({
   // Hide shell chrome inside active lesson runner for distraction-free focus
   const isInsideLessonRunner =
     pathname.startsWith('/lesson/') && !pathname.endsWith('/result');
-  const isFullWidthProfile =
-    pathname === '/profile' || pathname.startsWith('/profile/');
+  const isFullWidthStandalone =
+    pathname === '/profile' ||
+    pathname.startsWith('/profile/') ||
+    pathname === '/progress' ||
+    pathname.startsWith('/progress/');
 
   const navItems = [
     { href: '/learn', label: tNav('learn'), icon: GraduationCap, prefetch: true },
@@ -94,7 +98,7 @@ export function MobileShell({
     { href: '/translate', label: tNav('translate'), icon: Languages, prefetch: true },
   ];
 
-  if (isFullWidthProfile) {
+  if (isFullWidthStandalone) {
     return <>{children}</>;
   }
 
@@ -110,7 +114,11 @@ export function MobileShell({
   const activeTabIdx = getTabIndex(activePath);
   const isPendingNavigation =
     optimisticHref !== null && optimisticHref !== pathname;
-  const dailyXpRatio = Math.min(100, Math.round((xp / DAILY_XP_GOAL) * 100));
+  const realProgress = buildRealLearningProgress({
+    xp,
+    streakDays,
+    lastActiveDate,
+  });
   const enterAnimClass =
     transitionDir === 'right'
       ? 'animate-tab-enter-right'
@@ -209,84 +217,13 @@ export function MobileShell({
           </span>
         </Link>
 
-        {/* Animated Header Stat Popovers (Streak & Daily XP Goal) */}
-        {activeHeaderCard === 'streak' && (
-          <div className="animate-duo-popover absolute inset-x-4 top-[68px] z-40 rounded-2xl border-2 border-b-[6px] border-[#B92B1C] bg-primary p-4 text-[#F8FAFC] shadow-2xl">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#F8FAFC]/85">
-                  Ударный режим
-                </p>
-                <h3 className="text-lg font-black">
-                  {streakDays > 0
-                    ? `${streakDays} дн. подряд!`
-                    : 'Начните серию сегодня!'}
-                </h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#CBD5E1] bg-[#F8FAFC] text-primary">
-                <Flame className="h-7 w-7 fill-primary text-primary" />
-              </div>
-            </div>
-
-            <p className="mt-2 text-xs font-bold leading-snug text-[#F8FAFC]/90">
-              Завершайте хотя бы 1 урок каждый день, чтобы огонь ударного режима не погас.
-            </p>
-
-            <div className="mt-3 grid grid-cols-7 gap-1.5 rounded-xl bg-[#0B132B]/35 p-2.5 text-center">
-              {WEEK_DAYS.map((day, idx) => {
-                const isLit = idx < Math.min(7, streakDays);
-                return (
-                  <div key={day} className="space-y-1">
-                    <span className="block text-[10px] font-extrabold text-[#F8FAFC]/80">
-                      {day}
-                    </span>
-                    <div
-                      className={cn(
-                        'mx-auto flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-black',
-                        isLit
-                          ? 'border-[#CBD5E1] bg-[#F8FAFC] text-primary'
-                          : 'border-[#F8FAFC]/25 bg-transparent text-[#F8FAFC]/40'
-                      )}
-                    >
-                      {isLit ? <Check className="h-3.5 w-3.5 stroke-[3.5]" /> : '·'}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {activeHeaderCard === 'xp' && (
-          <div className="animate-duo-popover absolute inset-x-4 top-[68px] z-40 rounded-2xl border-2 border-b-[6px] border-border bg-card p-4 text-foreground shadow-2xl">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#FFC800]">
-                  Дневная цель опыта
-                </p>
-                <h3 className="text-lg font-black">
-                  {xp} / {DAILY_XP_GOAL} XP
-                </h3>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#FFC800] bg-secondary text-amber-500 dark:bg-[#0B132B] dark:text-[#FFC800]">
-                <Zap className="h-7 w-7 fill-[#FFC800] text-[#FFC800]" />
-              </div>
-            </div>
-
-            <div className="mt-3 h-4 w-full overflow-hidden rounded-full border border-border bg-secondary dark:bg-[#0B132B]">
-              <div
-                className="relative h-full rounded-full bg-[#FFC800] transition-all duration-300"
-                style={{ width: `${Math.max(8, dailyXpRatio)}%` }}
-              >
-                <div className="mx-2 mt-0.5 h-1 rounded-full bg-white/45" />
-              </div>
-            </div>
-
-            <p className="mt-2.5 text-xs font-bold leading-snug text-muted-foreground">
-              +15 XP за каждый пройденный урок · +25 XP за сундук этапа и экзамен раздела.
-            </p>
-          </div>
-        )}
+        {/* New Dark XP & Living Flame Streak Modal Windows */}
+        <ProgressStatDialogs
+          openWindow={activeHeaderCard}
+          onClose={() => setActiveHeaderCard(null)}
+          progress={realProgress}
+          progressHref="/progress"
+        />
 
         {isPendingNavigation && (
           <div

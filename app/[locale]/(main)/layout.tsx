@@ -14,6 +14,7 @@ export default async function MainAppLayout({
       displayName={session.displayName}
       xp={session.xp}
       streakDays={session.streakDays}
+      lastActiveDate={session.lastActiveDate}
     >
       {children}
     </MobileShell>
