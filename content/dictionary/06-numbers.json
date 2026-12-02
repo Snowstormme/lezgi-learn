@@ -178,5 +178,25 @@
       }
     ],
     "verified": true
+  },
+  {
+    "slug": "zur",
+    "lemma_lez": "зур",
+    "translation_ru": "сила / мощь",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Зур йис — полгода.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "pay",
+    "lemma_lez": "пай",
+    "translation_ru": "часть / доля",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: паяр.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
   }
 ]

@@ -512,5 +512,75 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "azar",
+    "lemma_lez": "азар",
+    "translation_ru": "болезнь",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: азарар.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "bizar",
+    "lemma_lez": "бизар",
+    "translation_ru": "надоевший; скука",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Бизар хьун — надоесть, наскучить; бизар авун — надоедать кому-то.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "xel",
+    "lemma_lez": "хъел",
+    "translation_ru": "гнев / обида",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Хъел атун — рассердиться, обидеться.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "shadval",
+    "lemma_lez": "шадвал",
+    "translation_ru": "радость",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Образовано от «шад» (радостный) с суффиксом -вал.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "rik",
+    "lemma_lez": "рикӀ",
+    "translation_ru": "сердце",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: рикӀер. Входит во множество выражений о чувствах.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tal",
+    "lemma_lez": "тӀал",
+    "translation_ru": "боль / недуг",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: тӀалар.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "gham",
+    "lemma_lez": "гъам",
+    "translation_ru": "горе / печаль",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гъамар.",
+    "status": "pending_review",
+    "verified": false,
+    "examples": []
   }
 ]
