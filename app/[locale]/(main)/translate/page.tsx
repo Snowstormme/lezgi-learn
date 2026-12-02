@@ -15,18 +15,5 @@ export const metadata = buildPageMetadata({
 });
 
 export default function TranslatePage() {
-  return (
-    <div className="space-y-4">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-black tracking-tight">
-          Переводчик
-        </h1>
-        <p className="text-sm font-bold text-muted-foreground">
-          Переводит строго по нашему словарю и базе проверенных фраз — ничего не придумывает от себя. Все новые слова, добавленные в словарь, сразу доступны здесь.
-        </p>
-      </div>
-
-      <TranslatorWorkspace />
-    </div>
-  );
+  return <TranslatorWorkspace />;
 }
