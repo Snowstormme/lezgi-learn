@@ -289,7 +289,7 @@ export function TranslatorWorkspace({
     <div className="space-y-4">
       {/* Symmetrical Language Switcher Bar */}
       <div className="grid h-11 grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-border bg-card px-2">
-        <span className="text-center text-xs font-bold tracking-wide text-foreground">
+        <span className="text-center text-xs font-bold tracking-wide text-primary">
           {sourceLabel}
         </span>
 
@@ -313,7 +313,7 @@ export function TranslatorWorkspace({
         {/* Source Input Zone */}
         <div className="p-4">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-muted-foreground">
+            <span className="text-[11px] font-semibold text-primary">
               {sourceLabel}
             </span>
             {queryText.length > 0 && (
