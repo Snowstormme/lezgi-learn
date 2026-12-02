@@ -1,3 +1,5 @@
+import { getPublishedDictionaryWords } from '@/features/dictionary/queries';
+import { getPublishedPhrases } from '@/features/phrasebook/queries';
 import { TranslatorWorkspace } from '@/features/translation/components/translator-workspace';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -14,6 +16,11 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-export default function TranslatePage() {
-  return <TranslatorWorkspace />;
+export default async function TranslatePage() {
+  const [words, phrases] = await Promise.all([
+    getPublishedDictionaryWords(),
+    getPublishedPhrases(),
+  ]);
+
+  return <TranslatorWorkspace words={words} phrases={phrases} />;
 }
