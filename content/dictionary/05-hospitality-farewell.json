@@ -31,7 +31,8 @@
         "translation_ru": "Гости зашли в наш дом.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "atsuqa",
@@ -48,7 +49,8 @@
         "translation_ru": "Пожалуйста, садитесь за стол!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xizan",
@@ -65,7 +67,8 @@
         "translation_ru": "Как твоя семья?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "buba",
@@ -82,7 +85,8 @@
         "translation_ru": "Мой отец дома.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "dide",
@@ -99,7 +103,8 @@
         "translation_ru": "Дорогая мама, большое тебе спасибо!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xva",
@@ -116,7 +121,8 @@
         "translation_ru": "Он мой старший сын.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "rush",
@@ -133,7 +139,8 @@
         "translation_ru": "Эта девочка (девушка) хорошо учится.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gada",
@@ -150,7 +157,8 @@
         "translation_ru": "Молодой парень пошёл в горы.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chexi-buba",
@@ -201,7 +209,8 @@
         "translation_ru": "Давай выпьем горячего чаю!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "fu",
@@ -218,7 +227,8 @@
         "translation_ru": "На столе (скатерти) лежит горячий хлеб.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yad",
@@ -235,7 +245,8 @@
         "translation_ru": "Дай мне холодной воды, пожалуйста.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "sufra",
@@ -252,7 +263,8 @@
         "translation_ru": "Накрой стол для гостя.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "sagh-xhuxh",
@@ -303,7 +315,8 @@
         "translation_ru": "Мы часто встречаемся.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "axpa",
@@ -371,7 +384,8 @@
         "translation_ru": "Доброго (надёжного) пути!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kvez-xiyir-xhuy",
@@ -508,7 +522,8 @@
         "translation_ru": "Я желаю тебе большого счастья.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "saghrai-draft",
@@ -574,7 +589,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Косвенная основа: якӀ-. Гьерен як — баранина; къушран як — мясо птицы.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -584,7 +599,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Косвенная основа: некӀе-.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -594,7 +609,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Таза ниси — свежий сыр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -603,7 +618,7 @@
     "translation_ru": "соль",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -613,7 +628,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Из молока или растений.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -622,7 +637,7 @@
     "translation_ru": "мёд",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -632,7 +647,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: ичер.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -642,7 +657,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: чуьхверар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -652,7 +667,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: хинкӀар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -662,7 +677,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: хуьрекар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "xurek-ex-1",
@@ -679,7 +694,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "ТӀямлу — вкусный.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -689,7 +704,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: къапар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -699,7 +714,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Истикандиз чай цун — налить чай в стакан.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -709,7 +724,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: тӀурар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -718,7 +733,7 @@
     "translation_ru": "чайник",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -727,7 +742,7 @@
     "translation_ru": "кофе",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -736,7 +751,7 @@
     "translation_ru": "свадьба",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -746,7 +761,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: межлисар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -756,7 +771,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Синоним: мугьман.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "qunagh-ex-1",
@@ -773,7 +788,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "От «мугьман» (гость).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -782,7 +797,7 @@
     "translation_ru": "пить",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [],
     "grammar_notes_ru": "Наст. вр.: хъвазва."
   },
@@ -792,7 +807,7 @@
     "translation_ru": "давать",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -801,7 +816,7 @@
     "translation_ru": "брать; получить",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   }
 ]

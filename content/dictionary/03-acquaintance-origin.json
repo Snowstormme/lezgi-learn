@@ -31,7 +31,8 @@
         "translation_ru": "Моё имя — Али (Меня зовут Али).",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "zi-tvar-ya",
@@ -99,7 +100,8 @@
         "translation_ru": "Давай познакомимся!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "zun-gzaf-shad-ya",
@@ -150,7 +152,8 @@
         "translation_ru": "Какой твой род (сихил)?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yash",
@@ -167,7 +170,8 @@
         "translation_ru": "Уважай старших.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vaz-shumud-yis-ya",
@@ -218,7 +222,8 @@
         "translation_ru": "Мне двадцать лет.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "zhehil",
@@ -322,7 +327,8 @@
         "translation_ru": "Я очень люблю свою родину.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xur",
@@ -339,7 +345,8 @@
         "translation_ru": "Я из села.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "sheher",
@@ -356,7 +363,8 @@
         "translation_ru": "Он находится в большом городе.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kval",
@@ -373,7 +381,8 @@
         "translation_ru": "Это наш дом.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kuche",
@@ -390,7 +399,8 @@
         "translation_ru": "Наша улица широкая.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "dagh",
@@ -407,7 +417,8 @@
         "translation_ru": "Наше село находится в высоких горах.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vats",
@@ -424,7 +435,8 @@
         "translation_ru": "Самур — большая река.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chil",
@@ -441,7 +453,8 @@
         "translation_ru": "Это земля наших предков (отцов).",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "muqva",
@@ -468,7 +481,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Родственники, ведущие происхождение от общих предков. Близко к «сихил».",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -478,7 +491,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: халкьар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -488,7 +501,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: миллетар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -498,7 +511,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: агьалияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -508,7 +521,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: уьлквеяр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -518,7 +531,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: булахар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -528,7 +541,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: тамар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -538,7 +551,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гьуьлер.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -548,7 +561,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гьаятар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -558,7 +571,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Рак ахъаюн — открыть дверь; рак акьалун — закрыть дверь.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -568,7 +581,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: дакӀарар. Синоним: пенжер.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -578,7 +591,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "КӀвалин къав — крыша дома.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -588,7 +601,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Синоним: школа (из русского).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -598,7 +611,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: туьквенар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -608,7 +621,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: базарар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -618,7 +631,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: мискӀинар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -628,7 +641,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: яйлахар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -638,7 +651,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: ватандашар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -648,7 +661,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: кеспияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -658,7 +671,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Вариант: духтир. Мн. ч.: духтурар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -668,7 +681,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: чубанар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -678,7 +691,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: мукьвабур.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -688,7 +701,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: дагъвияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   }
 ]

@@ -65,7 +65,8 @@
         "translation_ru": "У меня хорошее настроение.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xiz",
@@ -151,7 +152,8 @@
         "translation_ru": "Как твоё здоровье?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "saghlam",
@@ -186,7 +188,8 @@
         "translation_ru": "Я иду на работу.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kvalaxar",
@@ -203,7 +206,8 @@
         "translation_ru": "Как твои дела?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "umur",
@@ -220,7 +224,8 @@
         "translation_ru": "Как идёт жизнь?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "shad",
@@ -520,7 +525,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: азарар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -530,7 +535,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Бизар хьун — надоесть, наскучить; бизар авун — надоедать кому-то.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -540,7 +545,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Хъел атун — рассердиться, обидеться.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -550,7 +555,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Образовано от «шад» (радостный) с суффиксом -вал.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -560,7 +565,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: рикӀер. Входит во множество выражений о чувствах.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -570,7 +575,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: тӀалар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -580,7 +585,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гъамар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   }
 ]

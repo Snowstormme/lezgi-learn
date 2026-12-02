@@ -65,7 +65,8 @@
         "translation_ru": "Это мой брат.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vax",
@@ -82,7 +83,8 @@
         "translation_ru": "Здравствуй, моя дорогая сестра!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "dust",
@@ -99,7 +101,8 @@
         "translation_ru": "Ты мой хороший друг.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "aziz",
@@ -152,7 +155,8 @@
         "translation_ru": "В наш дом пришёл гость.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "qunshi",
@@ -169,7 +173,8 @@
         "translation_ru": "Он наш сосед.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "insan",
@@ -186,7 +191,8 @@
         "translation_ru": "Он очень хороший человек.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xalu",
@@ -203,7 +209,8 @@
         "translation_ru": "Здравствуйте, дядя!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xala",
@@ -220,7 +227,8 @@
         "translation_ru": "Тётя, как у тебя дела?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ami",
@@ -237,7 +245,8 @@
         "translation_ru": "Мой дядя (по отцу) живёт в селе.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "eme",
@@ -254,7 +263,8 @@
         "translation_ru": "Это моя тётя (по отцу).",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "pakaman-xiyirar",
@@ -407,7 +417,8 @@
         "translation_ru": "Ночь спокойная.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yugh",
@@ -424,7 +435,8 @@
         "translation_ru": "Сегодня хороший день.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "qe",
@@ -492,7 +504,8 @@
         "translation_ru": "У меня есть время.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "syat",
@@ -509,7 +522,8 @@
         "translation_ru": "Который час?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "itim",
@@ -518,7 +532,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: итимар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -528,7 +542,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: дишегьлияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -538,7 +552,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Паб-гъуьл — супруги (жена и муж).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -548,7 +562,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гъуьлер. Гъуьлуьз фин — выйти замуж.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -558,7 +572,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: аялар (дети).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -568,7 +582,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: хтулар. В словаре также: ребёнок брата или сестры (племянник).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -578,7 +592,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мать отца или матери. Синоним: чӀехи диде.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -588,7 +602,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Девушка, которую берут в жёны сыну. Мн. ч.: усар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "svas-ex-1",
@@ -605,7 +619,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: езнеяр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -615,7 +629,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: къарияр. Къари-къужа — старик со старухой.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -625,7 +639,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: къужаяр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -635,7 +649,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: ксар. Употребляется при счёте людей: са кас — один человек.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "kas-ex-1",
@@ -652,7 +666,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Вариант: жемият. Мн. ч.: жемятар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -662,7 +676,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: етимар. Етим аял — ребёнок-сирота.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -672,7 +686,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: юлдашар. Уьмуьрдин юлдаш — спутник жизни (супруг, супруга).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -682,7 +696,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: суварар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -692,7 +706,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гатфарар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -702,7 +716,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Косвенная основа: гат-. Гатун — летний (гатун рагъ — летнее солнце).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -712,7 +726,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: зулар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -722,7 +736,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Косвенная основа: хъуьтӀуь-. ХъуьтӀуьз — зимой; хъуьтӀуьн йифер — зимние ночи.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -732,7 +746,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гьафтеяр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -742,7 +756,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Устар. вариант: иснейи.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -751,7 +765,7 @@
     "translation_ru": "вторник",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -760,7 +774,7 @@
     "translation_ru": "среда",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "arbe-ex-1",
@@ -776,7 +790,7 @@
     "translation_ru": "четверг",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -785,7 +799,7 @@
     "translation_ru": "пятница",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "zhumya-ex-1",
@@ -802,7 +816,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Киш югъ — суббота (субботний день).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -811,7 +825,7 @@
     "translation_ru": "воскресенье",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -821,7 +835,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: варцар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -830,7 +844,7 @@
     "translation_ru": "видеть",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [],
     "grammar_notes_ru": "Основа: ва-/вад-. Ахьтин глагол — см. словарь: «акун»."
   },
@@ -840,7 +854,7 @@
     "translation_ru": "спать",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -849,7 +863,7 @@
     "translation_ru": "сидеть",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -858,7 +872,7 @@
     "translation_ru": "приходить",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [],
     "grammar_notes_ru": "Буд. вр.: къведа; прош.: атана; повелит.: ша."
   }

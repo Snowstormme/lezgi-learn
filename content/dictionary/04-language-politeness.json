@@ -14,7 +14,8 @@
         "translation_ru": "Я учу лезгинский язык.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "lezgi",
@@ -31,7 +32,8 @@
         "translation_ru": "Я лезгин (лезгинка).",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "lezgi-chal",
@@ -116,7 +118,8 @@
         "translation_ru": "Говори по-лезгински!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chir-xhun",
@@ -133,7 +136,8 @@
         "translation_ru": "Я узнал новые слова.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chirzava",
@@ -150,7 +154,8 @@
         "translation_ru": "Я каждый день учу лезгинские слова.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chida",
@@ -167,7 +172,8 @@
         "translation_ru": "Я немного знаю лезгинский язык.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chidach",
@@ -184,7 +190,8 @@
         "translation_ru": "Извини, я не знаю.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ghavurda-hatun",
@@ -201,7 +208,8 @@
         "translation_ru": "Ты меня понял?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "tars",
@@ -218,7 +226,8 @@
         "translation_ru": "Это наш первый урок.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ktab",
@@ -235,7 +244,8 @@
         "translation_ru": "Эта книга очень интересная.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gaf",
@@ -252,7 +262,8 @@
         "translation_ru": "Сегодня я выучил десять новых слов.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chuxsaghul",
@@ -428,7 +439,8 @@
         "translation_ru": "Нужна твоя помощь.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kumek-tse",
@@ -525,7 +537,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гафарганар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -535,7 +547,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: мисалар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -545,7 +557,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: махар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -555,7 +567,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: суалар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -565,7 +577,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: жавабар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -575,7 +587,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гьарфар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "harf-ex-1",
@@ -591,7 +603,7 @@
     "translation_ru": "алфавит",
     "part_of_speech": "noun",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -601,7 +613,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Ван хьун — слышать. Заз ван хьанач — я не услышал.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -611,7 +623,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: япар. Яб гун — слушать.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -621,7 +633,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: чирвилер (знания).",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -631,7 +643,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: муаллимар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -641,7 +653,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Заимствование из русского.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -651,7 +663,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: чарар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -661,7 +673,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Таржума авун — переводить.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -671,7 +683,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: таржумачияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -681,7 +693,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: гъалатӀар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "ghalat-ex-1",
@@ -698,7 +710,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: суьгьбетар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -708,7 +720,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: ихтилатар.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -718,7 +730,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Синоним: ихтияр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -727,7 +739,7 @@
     "translation_ru": "говорить",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [],
     "grammar_notes_ru": "Повелит.: рахух."
   },
@@ -737,7 +749,7 @@
     "translation_ru": "писать",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": [
       {
         "slug": "v-khin-ex-1",
@@ -754,7 +766,7 @@
     "translation_ru": "читать",
     "part_of_speech": "verb",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   }
 ]

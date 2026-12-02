@@ -186,7 +186,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Зур йис — полгода.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   },
   {
@@ -196,7 +196,7 @@
     "part_of_speech": "noun",
     "grammar_notes_ru": "Мн. ч.: паяр.",
     "status": "published",
-    "verified": false,
+    "verified": true,
     "examples": []
   }
 ]
