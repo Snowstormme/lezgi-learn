@@ -1,6 +1,8 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import { ProgressExperience } from "@/components/progress/ProgressExperience";
+import { buildRealLearningProgress } from "@/components/progress/progress";
+import { getCurrentUserSession } from "@/features/profile/queries";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -11,7 +13,17 @@ export const metadata = buildPageMetadata({
   noIndex: true,
 });
 
-export default function ProgressPage() {
+export default async function ProgressPage() {
+  const session = await getCurrentUserSession();
+  const realProgress = buildRealLearningProgress({
+    xp: session.xp,
+    todayXp: session.todayXp,
+    streakDays: session.streakDays,
+    lastActiveDate: session.lastActiveDate,
+    todayDateStr: session.todayDateStr,
+    activeDates: session.activeDates,
+  });
+
   return (
     <main className="progress-page">
       <nav className="progress-page-nav" aria-label="Основная навигация">
@@ -28,7 +40,7 @@ export default function ProgressPage() {
         <span className="section-kicker">ЛЕЗГИ · ТВОЙ ПУТЬ</span>
         <h1>Шаг за шагом.</h1>
         <p className="progress-page-subtitle">Каждый урок имеет значение.</p>
-        <ProgressExperience showLesson />
+        <ProgressExperience showLesson initialProgress={realProgress} />
       </div>
     </main>
   );
