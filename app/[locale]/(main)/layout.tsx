@@ -13,8 +13,11 @@ export default async function MainAppLayout({
       isAuthenticated={session.isAuthenticated}
       displayName={session.displayName}
       xp={session.xp}
+      todayXp={session.todayXp}
       streakDays={session.streakDays}
       lastActiveDate={session.lastActiveDate}
+      todayDateStr={session.todayDateStr}
+      activeDates={session.activeDates}
     >
       {children}
     </MobileShell>

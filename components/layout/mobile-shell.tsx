@@ -16,6 +16,7 @@ import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
 import { ThemeToggleButton } from '@/components/theme/theme-provider';
 import { ProgressStatDialogs } from '@/components/progress/ProgressExperience';
 import { buildRealLearningProgress } from '@/components/progress/progress';
+import { TZ_OFFSET_COOKIE } from '@/lib/daily-activity';
 import { cn } from '@/lib/utils';
 
 const TAB_ORDER = ['/learn', '/review', '/dictionary', '/translate'] as const;
@@ -31,8 +32,11 @@ interface MobileShellProps {
   isAuthenticated: boolean;
   displayName: string | null;
   xp?: number;
+  todayXp?: number;
   streakDays?: number;
   lastActiveDate?: string | null;
+  todayDateStr?: string;
+  activeDates?: string[];
 }
 
 export function MobileShell({
@@ -40,8 +44,11 @@ export function MobileShell({
   isAuthenticated,
   displayName,
   xp = 0,
+  todayXp,
   streakDays = 0,
   lastActiveDate = null,
+  todayDateStr,
+  activeDates,
 }: MobileShellProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -67,6 +74,16 @@ export function MobileShell({
     setOptimisticHref(null);
     setActiveHeaderCard(null);
   }, [pathname]);
+
+  // Sync browser local timezone offset cookie so server-side streak & weekday dates match user's local midnight
+  useEffect(() => {
+    try {
+      const offset = new Date().getTimezoneOffset();
+      document.cookie = `${TZ_OFFSET_COOKIE}=${offset}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
+    } catch {
+      // Ignore cookie write errors
+    }
+  }, []);
 
   // Pre-warm all main tabs and profile route right after mount for instant switching
   useEffect(() => {
@@ -116,8 +133,11 @@ export function MobileShell({
     optimisticHref !== null && optimisticHref !== pathname;
   const realProgress = buildRealLearningProgress({
     xp,
+    todayXp,
     streakDays,
     lastActiveDate,
+    todayDateStr,
+    activeDates,
   });
   const enterAnimClass =
     transitionDir === 'right'

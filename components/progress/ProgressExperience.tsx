@@ -5,6 +5,10 @@ import { createPortal } from "react-dom";
 import { ArrowRight, Check, Flame, RotateCcw, Target, Trophy, X, Zap } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import {
+  buildCurrentWeekDays,
+  getLocalDateString,
+} from "@/lib/daily-activity";
+import {
   completeSampleLesson,
   SAMPLE_PROGRESS,
   type LearningProgress,
@@ -145,8 +149,6 @@ export function ProgressDialog({
   );
 }
 
-const WEEK_LABELS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] as const;
-
 export function XpGoalBlock({ progress }: { progress: LearningProgress }) {
   const clamped = Math.min(progress.todayXp, progress.goal);
   return (
@@ -170,42 +172,52 @@ export function XpGoalBlock({ progress }: { progress: LearningProgress }) {
 export function StreakWeekRow({
   streak,
   practicedToday,
-  todayIndex = 5,
+  todayDateStr,
+  activeDates = [],
 }: {
   streak: number;
   practicedToday: boolean;
-  todayIndex?: number;
+  todayDateStr?: string;
+  activeDates?: string[];
 }) {
-  const pastStreakDays = Math.max(0, practicedToday ? streak - 1 : streak);
+  const resolvedToday =
+    todayDateStr ??
+    getLocalDateString(new Date(), new Date().getTimezoneOffset());
+  const days = buildCurrentWeekDays({
+    todayStr: resolvedToday,
+    activeDates,
+    streak,
+    practicedToday,
+  });
+
   return (
     <div className="progress-week" aria-label="Неделя занятий">
-      {WEEK_LABELS.map((day, index) => {
-        const isToday = index === todayIndex;
-        const isPastDone =
-          index < todayIndex && todayIndex - index <= pastStreakDays;
-        const statusLabel =
-          isPastDone || (isToday && practicedToday)
-            ? "урок пройден"
-            : isToday
-              ? "сегодня, урок впереди"
-              : "впереди";
+      {days.map((day) => {
+        const statusLabel = day.isDone
+          ? "урок пройден"
+          : day.isToday
+            ? "сегодня, урок впереди"
+            : day.isFuture
+              ? "впереди"
+              : "пропущен";
+
         return (
           <div
-            key={day}
-            className={`week-day ${isPastDone ? "week-done" : ""} ${isToday ? `week-today ${practicedToday ? "week-lit" : ""}` : ""}`}
-            aria-label={`${day}: ${statusLabel}`}
+            key={day.dateStr}
+            className={`week-day ${!day.isToday && day.isDone ? "week-done" : ""} ${day.isToday ? `week-today ${day.isDone ? "week-lit" : ""}` : ""}`}
+            aria-label={`${day.label}: ${statusLabel}`}
           >
-            <span>{day}</span>
+            <span>{day.label}</span>
             <span className="week-mark">
-              {isPastDone ? (
+              {!day.isToday && day.isDone ? (
                 <Check />
-              ) : isToday ? (
+              ) : day.isToday ? (
                 <Flame />
               ) : (
                 <span>·</span>
               )}
             </span>
-            <b>{isToday ? "сегодня" : "\u00a0"}</b>
+            <b>{day.isToday ? "сегодня" : "\u00a0"}</b>
           </div>
         );
       })}
@@ -229,10 +241,6 @@ export function ProgressStatDialogs({
   progressHref?: string;
 }) {
   if (!openWindow) return null;
-
-  // Map JS getDay() (0=Sun..6=Sat) to Monday-first index (0=Пн..6=Вс)
-  const jsDay = new Date().getDay();
-  const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
 
   return (
     <ProgressDialog
@@ -281,7 +289,8 @@ export function ProgressStatDialogs({
           <StreakWeekRow
             streak={progress.streak}
             practicedToday={progress.practicedToday}
-            todayIndex={todayIdx}
+            todayDateStr={progress.todayDateStr}
+            activeDates={progress.activeDates}
           />
           <p>Несколько уроков в один день — всё ещё один день серии.</p>
           <div className="progress-window-footer">
@@ -488,7 +497,8 @@ export function ProgressExperience({
               <StreakWeekRow
                 streak={progress.streak}
                 practicedToday={progress.practicedToday}
-                todayIndex={5}
+                todayDateStr={progress.todayDateStr}
+                activeDates={progress.activeDates}
               />
               <p>Несколько уроков в один день — всё ещё один день серии.</p>
             </>

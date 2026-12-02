@@ -12,10 +12,54 @@ import {
   mergeGuestProgress,
   parseGuestProgressCookie,
 } from './progression';
+import {
+  ACTIVITY_LOG_COOKIE,
+  computeNextStreak,
+  getLocalDateString,
+  parseActivityLogCookie,
+  parseTzOffsetCookie,
+  recordActivityXp,
+  TZ_OFFSET_COOKIE,
+} from '@/lib/daily-activity';
+
+async function getRequestLocalDateString(): Promise<string> {
+  try {
+    const cookieStore = await cookies();
+    const tzOffset = parseTzOffsetCookie(
+      cookieStore.get(TZ_OFFSET_COOKIE)?.value
+    );
+    return getLocalDateString(new Date(), tzOffset);
+  } catch {
+    return getLocalDateString();
+  }
+}
+
+async function recordDailyActivityCookie(
+  todayStr: string,
+  xpDelta: number
+): Promise<void> {
+  try {
+    const cookieStore = await cookies();
+    const current = parseActivityLogCookie(
+      cookieStore.get(ACTIVITY_LOG_COOKIE)?.value
+    );
+    const updated = recordActivityXp(current, todayStr, xpDelta);
+    cookieStore.set(ACTIVITY_LOG_COOKIE, JSON.stringify(updated), {
+      httpOnly: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  } catch {
+    // Ignore cookie write failure outside request context
+  }
+}
 
 async function saveGuestLessonCompletion(
   lessonSlug: string,
-  score: number
+  score: number,
+  xpEarned: number,
+  todayStr: string
 ): Promise<number> {
   const cookieStore = await cookies();
   const current = parseGuestProgressCookie(
@@ -30,6 +74,9 @@ async function saveGuestLessonCompletion(
     maxAge: 60 * 60 * 24 * 30,
   });
 
+  await recordDailyActivityCookie(todayStr, xpEarned);
+
+  revalidatePath('/', 'layout');
   revalidatePath('/learn');
   revalidatePath('/[locale]/(main)/learn', 'page');
 
@@ -60,11 +107,14 @@ export async function completeLessonAction(
   }
 
   const xpEarned = Math.max(5, Math.round(parsed.data.score * 0.15));
+  const todayStr = await getRequestLocalDateString();
 
   if (!isSupabaseConfigured()) {
     const bestScore = await saveGuestLessonCompletion(
       parsed.data.lessonSlug,
-      parsed.data.score
+      parsed.data.score,
+      xpEarned,
+      todayStr
     );
     return {
       ok: true,
@@ -84,7 +134,9 @@ export async function completeLessonAction(
   if (!user) {
     const bestScore = await saveGuestLessonCompletion(
       parsed.data.lessonSlug,
-      parsed.data.score
+      parsed.data.score,
+      xpEarned,
+      todayStr
     );
     return {
       ok: true,
@@ -180,15 +232,16 @@ export async function completeLessonAction(
 
   const profileUpdatePromise = profile
     ? (() => {
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const isNewActiveDay = profile.last_active_date !== todayStr;
+        const nextStreak = computeNextStreak(
+          profile.streak_days,
+          profile.last_active_date,
+          todayStr
+        );
         return supabase
           .from('profiles')
           .update({
             xp: profile.xp + xpEarned,
-            streak_days: isNewActiveDay
-              ? Math.max(1, profile.streak_days + 1)
-              : Math.max(1, profile.streak_days),
+            streak_days: nextStreak,
             last_active_date: todayStr,
           })
           .eq('id', user.id);
@@ -199,6 +252,7 @@ export async function completeLessonAction(
     progressUpsertPromise,
     cardsUpsertPromise,
     profileUpdatePromise,
+    recordDailyActivityCookie(todayStr, xpEarned),
   ]);
 
   if (progressResult.error) {
@@ -209,6 +263,7 @@ export async function completeLessonAction(
     };
   }
 
+  revalidatePath('/', 'layout');
   revalidatePath('/learn');
   revalidatePath('/[locale]/(main)/learn', 'page');
   revalidatePath('/profile');
@@ -239,6 +294,7 @@ export async function claimMilestoneChestAction(
     };
   }
 
+  const todayStr = await getRequestLocalDateString();
   const cookieStore = await cookies();
   const currentGuest = parseGuestProgressCookie(
     cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
@@ -257,6 +313,7 @@ export async function claimMilestoneChestAction(
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
     });
+    await recordDailyActivityCookie(todayStr, 25);
   }
 
   if (isSupabaseConfigured()) {
@@ -269,14 +326,23 @@ export async function claimMilestoneChestAction(
       if (user && !alreadyInCookie) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('xp')
+          .select('xp, streak_days, last_active_date')
           .eq('id', user.id)
           .single();
 
         if (profile) {
+          const nextStreak = computeNextStreak(
+            profile.streak_days,
+            profile.last_active_date,
+            todayStr
+          );
           await supabase
             .from('profiles')
-            .update({ xp: profile.xp + 25 })
+            .update({
+              xp: profile.xp + 25,
+              streak_days: nextStreak,
+              last_active_date: todayStr,
+            })
             .eq('id', user.id);
         }
       }
@@ -285,6 +351,7 @@ export async function claimMilestoneChestAction(
     }
   }
 
+  revalidatePath('/', 'layout');
   revalidatePath('/learn');
   revalidatePath('/[locale]/(main)/learn', 'page');
 

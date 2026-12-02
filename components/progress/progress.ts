@@ -1,9 +1,16 @@
+import {
+  computeEffectiveStreak,
+  getLocalDateString,
+} from '@/lib/daily-activity';
+
 export interface LearningProgress {
   xp: number;
   todayXp: number;
   goal: number;
   streak: number;
   practicedToday: boolean;
+  todayDateStr?: string;
+  activeDates?: string[];
 }
 
 export const SAMPLE_PROGRESS: LearningProgress = {
@@ -45,22 +52,41 @@ export function completeSampleLesson(
 
 export function buildRealLearningProgress(input: {
   xp: number;
+  todayXp?: number;
   streakDays: number;
   lastActiveDate?: string | null;
+  todayDateStr?: string;
+  activeDates?: string[];
   goal?: number;
 }): LearningProgress {
   const goal = input.goal ?? 50;
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayStr = input.todayDateStr ?? getLocalDateString();
+  const normalizedLast = input.lastActiveDate?.slice(0, 10) ?? null;
+  const activeDates = input.activeDates ?? [];
+
   const practicedToday =
-    input.lastActiveDate != null
-      ? input.lastActiveDate.slice(0, 10) === todayIso
-      : input.streakDays > 0 && input.xp > 0;
+    normalizedLast === todayStr ||
+    activeDates.includes(todayStr) ||
+    (input.todayXp ?? 0) > 0;
+
+  const effectiveStreak = practicedToday
+    ? Math.max(1, input.streakDays)
+    : computeEffectiveStreak(input.streakDays, normalizedLast, todayStr);
+
+  const todayXp =
+    input.todayXp !== undefined
+      ? Math.max(0, input.todayXp)
+      : practicedToday
+        ? Math.min(goal, Math.max(0, input.xp))
+        : 0;
 
   return {
     xp: Math.max(0, input.xp),
-    todayXp: practicedToday ? Math.min(goal, Math.max(0, input.xp)) : 0,
+    todayXp,
     goal,
-    streak: Math.max(0, input.streakDays),
+    streak: effectiveStreak,
     practicedToday,
+    todayDateStr: todayStr,
+    activeDates,
   };
 }
