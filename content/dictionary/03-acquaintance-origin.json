@@ -359,57 +359,6 @@
     ]
   },
   {
-    "slug": "daghustan",
-    "lemma_lez": "Дагъустан",
-    "translation_ru": "Дагестан",
-    "transcription_ru": "Дагъуста́н",
-    "part_of_speech": "noun",
-    "grammar_notes_ru": "Из Дагестана: Дагъустандай; в Дагестане: Дагъустанда.",
-    "status": "published",
-    "examples": [
-      {
-        "slug": "daghustan-ex-1",
-        "sentence_lez": "Зун Дагъустандай я.",
-        "translation_ru": "Я из Дагестана.",
-        "status": "published"
-      }
-    ]
-  },
-  {
-    "slug": "lezgistan",
-    "lemma_lez": "Лезгистан",
-    "translation_ru": "Лезгистан (историческая родина лезгин)",
-    "transcription_ru": "Лезгиста́н",
-    "part_of_speech": "noun",
-    "grammar_notes_ru": "Земли расселения лезгин по обе стороны Самура.",
-    "status": "published",
-    "examples": [
-      {
-        "slug": "lezgistan-ex-1",
-        "sentence_lez": "Лезгистан дагъларин уьлкве я.",
-        "translation_ru": "Лезгистан — горный край.",
-        "status": "published"
-      }
-    ]
-  },
-  {
-    "slug": "urusat",
-    "lemma_lez": "Урусат",
-    "translation_ru": "Россия",
-    "transcription_ru": "Уруса́т",
-    "part_of_speech": "noun",
-    "grammar_notes_ru": "В России: Урусатда.",
-    "status": "published",
-    "examples": [
-      {
-        "slug": "urusat-ex-1",
-        "sentence_lez": "Зун Урусатда яшамиш жезва.",
-        "translation_ru": "Я живу в России.",
-        "status": "published"
-      }
-    ]
-  },
-  {
     "slug": "kval",
     "lemma_lez": "кӀвал",
     "translation_ru": "дом / комната",
