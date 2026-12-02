@@ -517,5 +517,244 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "gafargan",
+    "lemma_lez": "гафарган",
+    "translation_ru": "словарь",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гафарганар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "misal",
+    "lemma_lez": "мисал",
+    "translation_ru": "пример / пословица",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: мисалар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "max",
+    "lemma_lez": "мах",
+    "translation_ru": "сказка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: махар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "sual",
+    "lemma_lez": "суал",
+    "translation_ru": "вопрос",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: суалар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "zhavab",
+    "lemma_lez": "жаваб",
+    "translation_ru": "ответ",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: жавабар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "harf",
+    "lemma_lez": "гьарф",
+    "translation_ru": "буква",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гьарфар.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "harf-ex-1",
+        "sentence_lez": "Гьарфба-гьарф кӀела кван.",
+        "translation_ru": "Прочитай-ка по буквам.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "alfavit",
+    "lemma_lez": "алфавит",
+    "translation_ru": "алфавит",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "van",
+    "lemma_lez": "ван",
+    "translation_ru": "голос / звук / шум / звон",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Ван хьун — слышать. Заз ван хьанач — я не услышал.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "yab",
+    "lemma_lez": "яб",
+    "translation_ru": "ухо",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: япар. Яб гун — слушать.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "chirval",
+    "lemma_lez": "чирвал",
+    "translation_ru": "знание",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: чирвилер (знания).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "muallim",
+    "lemma_lez": "муаллим",
+    "translation_ru": "учитель",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: муаллимар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tetrad",
+    "lemma_lez": "тетрадь",
+    "translation_ru": "тетрадь",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Заимствование из русского.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "char",
+    "lemma_lez": "чар",
+    "translation_ru": "бумага / письмо",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: чарар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tarzhuma",
+    "lemma_lez": "таржума",
+    "translation_ru": "перевод",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Таржума авун — переводить.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tarzhumachi",
+    "lemma_lez": "таржумачи",
+    "translation_ru": "переводчик",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: таржумачияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ghalat",
+    "lemma_lez": "гъалатӀ",
+    "translation_ru": "ошибка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гъалатӀар.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "ghalat-ex-1",
+        "sentence_lez": "Ада гзаф гъалатӀар ахъайзава.",
+        "translation_ru": "Он делает много ошибок.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "suhbet",
+    "lemma_lez": "суьгьбет",
+    "translation_ru": "беседа / рассказ",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: суьгьбетар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ixtilat",
+    "lemma_lez": "ихтилат",
+    "translation_ru": "разговор",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: ихтилатар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "izin",
+    "lemma_lez": "изин",
+    "translation_ru": "разрешение",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Синоним: ихтияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-rahun",
+    "lemma_lez": "рахун",
+    "translation_ru": "говорить",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": [],
+    "grammar_notes_ru": "Повелит.: рахух."
+  },
+  {
+    "slug": "v-khin",
+    "lemma_lez": "кхьин",
+    "translation_ru": "писать",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "v-khin-ex-1",
+        "sentence_lez": "За газетдиз кхьида.",
+        "translation_ru": "Я напишу в газету.",
+        "status": "pending_review"
+      }
+    ],
+    "grammar_notes_ru": "Буд. вр.: кхьида."
+  },
+  {
+    "slug": "v-kelun",
+    "lemma_lez": "кӀелун",
+    "translation_ru": "читать",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": []
   }
 ]

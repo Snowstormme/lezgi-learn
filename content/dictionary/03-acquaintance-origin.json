@@ -511,5 +511,235 @@
       }
     ],
     "verified": true
+  },
+  {
+    "slug": "tuxum",
+    "lemma_lez": "тухум",
+    "translation_ru": "род",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Родственники, ведущие происхождение от общих предков. Близко к «сихил».",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "xalq",
+    "lemma_lez": "халкь",
+    "translation_ru": "народ",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: халкьар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "millet",
+    "lemma_lez": "миллет",
+    "translation_ru": "нация / народность",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: миллетар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ahali",
+    "lemma_lez": "агьали",
+    "translation_ru": "житель",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: агьалияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ulkve",
+    "lemma_lez": "уьлкве",
+    "translation_ru": "страна",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: уьлквеяр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "bulax",
+    "lemma_lez": "булах",
+    "translation_ru": "родник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: булахар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tam",
+    "lemma_lez": "там",
+    "translation_ru": "лес",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: тамар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "hul",
+    "lemma_lez": "гьуьл",
+    "translation_ru": "море",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гьуьлер.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "hayat",
+    "lemma_lez": "гьаят",
+    "translation_ru": "двор",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гьаятар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "rak",
+    "lemma_lez": "рак",
+    "translation_ru": "дверь",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Рак ахъаюн — открыть дверь; рак акьалун — закрыть дверь.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "dakar",
+    "lemma_lez": "дакӀар",
+    "translation_ru": "окно",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: дакӀарар. Синоним: пенжер.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qav",
+    "lemma_lez": "къав",
+    "translation_ru": "крыша",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "КӀвалин къав — крыша дома.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "mekteb",
+    "lemma_lez": "мектеб",
+    "translation_ru": "школа",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Синоним: школа (из русского).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tukven",
+    "lemma_lez": "туьквен",
+    "translation_ru": "магазин / лавка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: туьквенар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "bazar",
+    "lemma_lez": "базар",
+    "translation_ru": "рынок / базар",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: базарар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "miskin",
+    "lemma_lez": "мискӀин",
+    "translation_ru": "мечеть",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: мискӀинар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "yaylax",
+    "lemma_lez": "яйлах",
+    "translation_ru": "горное пастбище",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: яйлахар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "vatandash",
+    "lemma_lez": "ватандаш",
+    "translation_ru": "гражданин / соотечественник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: ватандашар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "kespi",
+    "lemma_lez": "кеспи",
+    "translation_ru": "профессия / ремесло",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: кеспияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "duxtur",
+    "lemma_lez": "духтур",
+    "translation_ru": "доктор / врач",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Вариант: духтир. Мн. ч.: духтурар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "chuban",
+    "lemma_lez": "чубан",
+    "translation_ru": "пастух (овец и коз)",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: чубанар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "muqvadi",
+    "lemma_lez": "мукьвади",
+    "translation_ru": "родственник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: мукьвабур.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "daghvi",
+    "lemma_lez": "дагъви",
+    "translation_ru": "горец",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: дагъвияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
   }
 ]

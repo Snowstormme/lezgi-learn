@@ -566,5 +566,242 @@
     "grammar_notes_ru": "Заменено на литературную норму «хъсан».",
     "status": "archived",
     "examples": []
+  },
+  {
+    "slug": "yak",
+    "lemma_lez": "як",
+    "translation_ru": "мясо",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Косвенная основа: якӀ-. Гьерен як — баранина; къушран як — мясо птицы.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "nek",
+    "lemma_lez": "нек",
+    "translation_ru": "молоко",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Косвенная основа: некӀе-.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "nisi",
+    "lemma_lez": "ниси",
+    "translation_ru": "сыр (домашний, из овечьего молока)",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Таза ниси — свежий сыр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qel",
+    "lemma_lez": "кьел",
+    "translation_ru": "соль",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "chem",
+    "lemma_lez": "чӀем",
+    "translation_ru": "масло / жир",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Из молока или растений.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "virt",
+    "lemma_lez": "вирт",
+    "translation_ru": "мёд",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ich",
+    "lemma_lez": "ич",
+    "translation_ru": "яблоко",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: ичер.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "chuxver",
+    "lemma_lez": "чуьхвер",
+    "translation_ru": "груша",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: чуьхверар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "xink",
+    "lemma_lez": "хинкӀ",
+    "translation_ru": "хинкал",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: хинкӀар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "xurek",
+    "lemma_lez": "хуьрек",
+    "translation_ru": "еда / блюдо",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: хуьрекар.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "xurek-ex-1",
+        "sentence_lez": "Къе хуьрек гудай югъ тушни?",
+        "translation_ru": "Разве сегодня не тот день, когда дают обед?",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "tyam",
+    "lemma_lez": "тӀям",
+    "translation_ru": "вкус / привкус / дад",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "ТӀямлу — вкусный.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qab",
+    "lemma_lez": "къаб",
+    "translation_ru": "сосуд / емкость",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: къапар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "istikan",
+    "lemma_lez": "истикан",
+    "translation_ru": "стакан",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Истикандиз чай цун — налить чай в стакан.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "tur",
+    "lemma_lez": "тӀур",
+    "translation_ru": "ложка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: тӀурар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "chaydan",
+    "lemma_lez": "чайдан",
+    "translation_ru": "чайник",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qahve",
+    "lemma_lez": "къагьве",
+    "translation_ru": "кофе",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "mexer",
+    "lemma_lez": "мехъер",
+    "translation_ru": "свадьба",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "mezhlis",
+    "lemma_lez": "межлис",
+    "translation_ru": "собрание / застолье",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: межлисар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qunagh",
+    "lemma_lez": "къунагъ",
+    "translation_ru": "гость",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Синоним: мугьман.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "qunagh-ex-1",
+        "sentence_lez": "Садра чаз ирид къунагъар авай.",
+        "translation_ru": "Однажды у нас было семь гостей.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "muhmanval",
+    "lemma_lez": "мугьманпересвал",
+    "translation_ru": "гостеприимство",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "От «мугьман» (гость).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-xun",
+    "lemma_lez": "хъун",
+    "translation_ru": "пить",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": [],
+    "grammar_notes_ru": "Наст. вр.: хъвазва."
+  },
+  {
+    "slug": "v-gun",
+    "lemma_lez": "гун",
+    "translation_ru": "давать",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-kachun",
+    "lemma_lez": "къачун",
+    "translation_ru": "брать; получить",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": []
   }
 ]

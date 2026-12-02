@@ -510,5 +510,356 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "itim",
+    "lemma_lez": "итим",
+    "translation_ru": "мужчина / муж",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: итимар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "dishegli",
+    "lemma_lez": "дишегьли",
+    "translation_ru": "женщина",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: дишегьлияр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "pab",
+    "lemma_lez": "паб",
+    "translation_ru": "женщина",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Паб-гъуьл — супруги (жена и муж).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ghul",
+    "lemma_lez": "гъуьл",
+    "translation_ru": "муж",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гъуьлер. Гъуьлуьз фин — выйти замуж.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "ayal",
+    "lemma_lez": "аял",
+    "translation_ru": "ребёнок / малыш",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: аялар (дети).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "xtul",
+    "lemma_lez": "хтул",
+    "translation_ru": "внук / внучка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: хтулар. В словаре также: ребёнок брата или сестры (племянник).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "bade",
+    "lemma_lez": "баде",
+    "translation_ru": "бабушка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мать отца или матери. Синоним: чӀехи диде.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "svas",
+    "lemma_lez": "свас",
+    "translation_ru": "невеста / невестка",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Девушка, которую берут в жёны сыну. Мн. ч.: усар.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "svas-ex-1",
+        "sentence_lez": "Бубади гададиз свас гъана.",
+        "translation_ru": "Отец привёл сыну невесту.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "yezne",
+    "lemma_lez": "езне",
+    "translation_ru": "зять (муж дочери или сестры)",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: езнеяр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qari",
+    "lemma_lez": "къари",
+    "translation_ru": "старушка / пожилая женщина",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: къарияр. Къари-къужа — старик со старухой.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "quzha",
+    "lemma_lez": "къужа",
+    "translation_ru": "старик",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: къужаяр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "kas",
+    "lemma_lez": "кас",
+    "translation_ru": "человек / личность",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: ксар. Употребляется при счёте людей: са кас — один человек.",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "kas-ex-1",
+        "sentence_lez": "Жергеяр цӀусад-цӀусад кас аваз физвай.",
+        "translation_ru": "Шли рядами по одиннадцать человек.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "zhemyat",
+    "lemma_lez": "жемят",
+    "translation_ru": "общество / народ / община (жители одного определённого населённого пункта)",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Вариант: жемият. Мн. ч.: жемятар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "yetim",
+    "lemma_lez": "етим",
+    "translation_ru": "сирота",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: етимар. Етим аял — ребёнок-сирота.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "yuldash",
+    "lemma_lez": "юлдаш",
+    "translation_ru": "товарищ / спутник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: юлдашар. Уьмуьрдин юлдаш — спутник жизни (супруг, супруга).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "suvar",
+    "lemma_lez": "сувар",
+    "translation_ru": "праздник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: суварар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "gatfar",
+    "lemma_lez": "гатфар",
+    "translation_ru": "весна",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гатфарар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "gad",
+    "lemma_lez": "гад",
+    "translation_ru": "лето",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Косвенная основа: гат-. Гатун — летний (гатун рагъ — летнее солнце).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "zul",
+    "lemma_lez": "зул",
+    "translation_ru": "осень",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: зулар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "qud",
+    "lemma_lez": "кьуьд",
+    "translation_ru": "зима",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Косвенная основа: хъуьтӀуь-. ХъуьтӀуьз — зимой; хъуьтӀуьн йифер — зимние ночи.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "hafte",
+    "lemma_lez": "гьафте",
+    "translation_ru": "неделя",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гьафтеяр.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "islen",
+    "lemma_lez": "ислен",
+    "translation_ru": "понедельник",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Устар. вариант: иснейи.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "salasa",
+    "lemma_lez": "саласа",
+    "translation_ru": "вторник",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "arbe",
+    "lemma_lez": "арбе",
+    "translation_ru": "среда",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "arbe-ex-1",
+        "sentence_lez": "Къведай арбедиз зун хуьруьз хъфида.",
+        "translation_ru": "В следующую среду я поеду домой в село.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "xemis",
+    "lemma_lez": "хемис",
+    "translation_ru": "четверг",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "zhumya",
+    "lemma_lez": "жуьмя",
+    "translation_ru": "пятница",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": [
+      {
+        "slug": "zhumya-ex-1",
+        "sentence_lez": "И жуьмядиз чаз мугьманар къведа.",
+        "translation_ru": "В эту пятницу к нам придут гости.",
+        "status": "pending_review"
+      }
+    ]
+  },
+  {
+    "slug": "kish",
+    "lemma_lez": "киш",
+    "translation_ru": "суббота",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Киш югъ — суббота (субботний день).",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "gyad",
+    "lemma_lez": "гьяд",
+    "translation_ru": "воскресенье",
+    "part_of_speech": "noun",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "varz",
+    "lemma_lez": "варз",
+    "translation_ru": "месяц / луна",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: варцар.",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-akun",
+    "lemma_lez": "акун",
+    "translation_ru": "видеть",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": [],
+    "grammar_notes_ru": "Основа: ва-/вад-. Ахьтин глагол — см. словарь: «акун»."
+  },
+  {
+    "slug": "v-ksun",
+    "lemma_lez": "ксун",
+    "translation_ru": "спать",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-acukhun",
+    "lemma_lez": "ацукьун",
+    "translation_ru": "сидеть",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": []
+  },
+  {
+    "slug": "v-atun",
+    "lemma_lez": "атун",
+    "translation_ru": "приходить",
+    "part_of_speech": "verb",
+    "status": "published",
+    "verified": false,
+    "examples": [],
+    "grammar_notes_ru": "Буд. вр.: къведа; прош.: атана; повелит.: ша."
   }
 ]
