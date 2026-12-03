@@ -768,5 +768,41 @@
     "status": "published",
     "verified": true,
     "examples": []
+  },
+  {
+    "slug": "v-lugun",
+    "lemma_lez": "лугьун",
+    "translation_ru": "говорить / сказать",
+    "transcription_ru": "лугьу́н",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: лугьузва; буд.: лугьуда; прош.: лагьана; повелит.: лагь. Переходный глагол (подлежащее в эргативе: За дуьз лугьузва).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-lugun-ex-1",
+        "sentence_lez": "На дуьз лугьузва.",
+        "translation_ru": "Ты правильно говоришь.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "v-avun",
+    "lemma_lez": "авун",
+    "translation_ru": "делать / совершать",
+    "transcription_ru": "аву́н",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: ийизва; буд.: ийида; прош.: авуна; повелит.: ая. Образует составные глаголы (кӀвалах авун — работать, куьмек авун — помогать).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-avun-ex-1",
+        "sentence_lez": "За кӀвалах ийизва.",
+        "translation_ru": "Я работаю (делаю работу).",
+        "status": "published"
+      }
+    ]
   }
 ]

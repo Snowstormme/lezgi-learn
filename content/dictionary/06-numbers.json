@@ -180,6 +180,114 @@
     "verified": true
   },
   {
+    "slug": "num-20-qad",
+    "lemma_lez": "къад",
+    "translation_ru": "20 — двадцать",
+    "transcription_ru": "къа́д",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Количественное числительное 20 — опорное число двадцатеричной системы счёта в лезгинском языке.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-20-qad-ex-1",
+        "sentence_lez": "Къад йис.",
+        "translation_ru": "Двадцать лет.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-30-qanni-tsud",
+    "lemma_lez": "къанни цӀуд",
+    "translation_ru": "30 — тридцать",
+    "transcription_ru": "къанни́ цӀу́д",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Количественное числительное 30: буквально «двадцать и десять» (къан + ни + цӀуд).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-30-qanni-tsud-ex-1",
+        "sentence_lez": "Къанни цӀуд югъ.",
+        "translation_ru": "Тридцать дней.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-40-yaxtsur",
+    "lemma_lez": "яхцӀур",
+    "translation_ru": "40 — сорок",
+    "transcription_ru": "яхцӀу́р",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Количественное числительное 40.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-40-yaxtsur-ex-1",
+        "sentence_lez": "ЯхцӀур гаф.",
+        "translation_ru": "Сорок слов.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-50-yaxtsurni-tsud",
+    "lemma_lez": "яхцӀурни цӀуд",
+    "translation_ru": "50 — пятьдесят",
+    "transcription_ru": "яхцӀурни́ цӀу́д",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Литературное числительное 50: буквально «сорок и десять» (яхцӀур + ни + цӀуд).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-50-yaxtsurni-tsud-ex-1",
+        "sentence_lez": "ЯхцӀурни цӀуд йис.",
+        "translation_ru": "Пятьдесят лет.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-100-vish",
+    "lemma_lez": "виш",
+    "translation_ru": "100 — сто",
+    "transcription_ru": "ви́ш",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Количественное числительное 100 (в старинном счёте двадцатками 100 также передавалось как «вадкъад» — пять двадцаток).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-100-vish-ex-1",
+        "sentence_lez": "Виш йис.",
+        "translation_ru": "Сто лет.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-1000-aghzur",
+    "lemma_lez": "агъзур",
+    "translation_ru": "1000 — тысяча",
+    "transcription_ru": "агъзу́р",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Количественное числительное 1000.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-1000-aghzur-ex-1",
+        "sentence_lez": "Агъзур чухсагъул!",
+        "translation_ru": "Тысяча благодарностей!",
+        "status": "published"
+      }
+    ]
+  },
+  {
     "slug": "zur",
     "lemma_lez": "зур",
     "translation_ru": "сила / мощь",

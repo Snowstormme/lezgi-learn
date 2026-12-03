@@ -74,7 +74,7 @@ export function runVerifiedFirstTranslation(
     // Tier 1B: Exact match in published dictionary words or usage examples
     const exactWord = words.find((w) => {
       const variants = w.translation_ru
-        .split(/[/,;()]/)
+        .split(/[/,;()—]/)
         .map((v) => normalizeRussianForLookup(v))
         .filter(Boolean);
       return (
@@ -132,7 +132,7 @@ export function runVerifiedFirstTranslation(
     for (const token of tokens) {
       const matched = words.find((w) => {
         const variants = w.translation_ru
-          .split(/[/,;()]/)
+          .split(/[/,;()—]/)
           .map((v) => normalizeRussianForLookup(v))
           .filter(Boolean);
         return (

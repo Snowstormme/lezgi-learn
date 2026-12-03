@@ -587,5 +587,131 @@
     "status": "published",
     "verified": true,
     "examples": []
+  },
+  {
+    "slug": "v-kan-xhun",
+    "lemma_lez": "кӀан хьун",
+    "translation_ru": "хотеть / любить",
+    "transcription_ru": "кӀа́н хьун",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Тот, кто хочет или любит, ставится в дательном падеже (заз, ваз). Наст. вр.: кӀанзава (Заз чай кӀанзава — Я хочу чай).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-kan-xhun-ex-1",
+        "sentence_lez": "Заз чими чай кӀанзава.",
+        "translation_ru": "Я хочу тёплый чай.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "ava",
+    "lemma_lez": "ава",
+    "translation_ru": "есть / имеется / находится",
+    "transcription_ru": "ава́",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Глагол-связка наличия и местонахождения (КӀвале мугьман ава — Дома есть гость; Захъ ктаб ава — У меня есть книга). Отрицание: авач.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "ava-ex-1",
+        "sentence_lez": "Ина чими чай ава.",
+        "translation_ru": "Здесь есть тёплый чай.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "avach",
+    "lemma_lez": "авач",
+    "translation_ru": "нет / отсутствует / не имеется",
+    "transcription_ru": "ава́ч",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Отрицательная форма глагола наличия «ава».",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "avach-ex-1",
+        "sentence_lez": "Къе марф авач.",
+        "translation_ru": "Сегодня дождя нет.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "qil",
+    "lemma_lez": "кьил",
+    "translation_ru": "голова",
+    "transcription_ru": "кьи́л",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: кьилер. Также означает «глава, начало, вершина».",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "qil-ex-1",
+        "sentence_lez": "Къужадин кьил рехи я.",
+        "translation_ru": "Голова старика седая.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "vil",
+    "lemma_lez": "вил",
+    "translation_ru": "глаз",
+    "transcription_ru": "ви́л",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: вилер.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "vil-ex-1",
+        "sentence_lez": "ЧӀулав вилер.",
+        "translation_ru": "Чёрные глаза.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "ghil",
+    "lemma_lez": "гъил",
+    "translation_ru": "рука",
+    "transcription_ru": "гъи́л",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: гъилер. ЭрчӀи гъил — правая рука, чапла гъил — левая рука.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "ghil-ex-1",
+        "sentence_lez": "ЭрчӀи гъил.",
+        "translation_ru": "Правая рука.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "kvach",
+    "lemma_lez": "кӀвач",
+    "translation_ru": "нога",
+    "transcription_ru": "кӀва́ч",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: кӀвачер. Звук «кӀ» — абруптивный (с палочкой Ӏ).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "kvach-ex-1",
+        "sentence_lez": "Чапла кӀвач.",
+        "translation_ru": "Левая нога.",
+        "status": "published"
+      }
+    ]
   }
 ]

@@ -358,5 +358,113 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "adj-ghvechi",
+    "lemma_lez": "гъвечӀи",
+    "translation_ru": "маленький / младший",
+    "transcription_ru": "гъвечӀи́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «чӀехи» (большой / старший): гъвечӀи стха — младший брат, гъвечӀи кӀвал — маленький дом.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-ghvechi-ex-1",
+        "sentence_lez": "Им зи гъвечӀи стха я.",
+        "translation_ru": "Это мой младший брат.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-chimi",
+    "lemma_lez": "чими",
+    "translation_ru": "тёплый / горячий",
+    "transcription_ru": "чими́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «къайи» и «мекьи» (холодный): чими чай — тёплый чай, чими югъ — тёплый день.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-chimi-ex-1",
+        "sentence_lez": "Буюр, чими чай хъухъ.",
+        "translation_ru": "Пожалуйста, выпей тёплого чаю.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-tsiyi",
+    "lemma_lez": "цӀийи",
+    "translation_ru": "новый",
+    "transcription_ru": "цӀийи́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «куьгьне» (старый): цӀийи ктаб — новая книга, цӀийи йис — новый год.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-tsiyi-ex-1",
+        "sentence_lez": "Им цӀийи ктаб я.",
+        "translation_ru": "Это новая книга.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-yarghi",
+    "lemma_lez": "яргъи",
+    "translation_ru": "длинный / долгий",
+    "transcription_ru": "яргъи́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «куьруь» (короткий): яргъи рехъ — длинная дорога, яргъи уьмуьр — долгая жизнь.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-yarghi-ex-1",
+        "sentence_lez": "Яргъи рехъ.",
+        "translation_ru": "Длинная дорога.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-gyarqu",
+    "lemma_lez": "гьяркьуь",
+    "translation_ru": "широкий",
+    "transcription_ru": "гьяркьуь́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «гуьтӀуь» (узкий): гьяркьуь куьче — широкая улица.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-gyarqu-ex-1",
+        "sentence_lez": "Гьяркьуь куьче.",
+        "translation_ru": "Широкая улица.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-zayif",
+    "lemma_lez": "зайиф",
+    "translation_ru": "слабый",
+    "transcription_ru": "зайи́ф",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Антоним к «къуватлу» (сильный).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-zayif-ex-1",
+        "sentence_lez": "Зайиф ван.",
+        "translation_ru": "Слабый голос.",
+        "status": "published"
+      }
+    ]
   }
 ]

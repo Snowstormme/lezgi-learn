@@ -703,5 +703,95 @@
     "status": "published",
     "verified": true,
     "examples": []
+  },
+  {
+    "slug": "v-yashamish-xhun",
+    "lemma_lez": "яшамиш хьун",
+    "translation_ru": "жить / проживать",
+    "transcription_ru": "яшами́ш хьун",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: яшамиш жезва (Зун хуьре яшамиш жезва — Я живу в селе).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-yashamish-xhun-ex-1",
+        "sentence_lez": "Зун шегьерда яшамиш жезва.",
+        "translation_ru": "Я живу в городе.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "ragh",
+    "lemma_lez": "рагъ",
+    "translation_ru": "солнце",
+    "transcription_ru": "ра́гъ",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Косвенная основа: ракъи- (эргатив: ракъини, родит.: ракъинин).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "ragh-ex-1",
+        "sentence_lez": "Къе чими рагъ ава.",
+        "translation_ru": "Сегодня тёплое солнце.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "tsav",
+    "lemma_lez": "цав",
+    "translation_ru": "небо",
+    "transcription_ru": "ца́в",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: цавар (небеса).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "tsav-ex-1",
+        "sentence_lez": "Къе цав гуьрчег я.",
+        "translation_ru": "Сегодня небо красивое.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "marf",
+    "lemma_lez": "марф",
+    "translation_ru": "дождь",
+    "transcription_ru": "ма́рф",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: марфар. Марф къвазва — идёт дождь.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "marf-ex-1",
+        "sentence_lez": "Къе къайи марф ава.",
+        "translation_ru": "Сегодня холодный дождь.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "zhiv",
+    "lemma_lez": "жив",
+    "translation_ru": "снег",
+    "transcription_ru": "жи́в",
+    "part_of_speech": "noun",
+    "grammar_notes_ru": "Мн. ч.: живер. Жив къвазва — идёт снег.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "zhiv-ex-1",
+        "sentence_lez": "Дагълара лацу жив ава.",
+        "translation_ru": "В горах лежит белый снег.",
+        "status": "published"
+      }
+    ]
   }
 ]

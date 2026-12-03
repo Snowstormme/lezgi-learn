@@ -818,5 +818,23 @@
     "status": "published",
     "verified": true,
     "examples": []
+  },
+  {
+    "slug": "v-tun",
+    "lemma_lez": "тӀуьн",
+    "translation_ru": "есть / кушать",
+    "transcription_ru": "тӀуь́н",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: незва (супплетивная основа не-); буд.: неда; прош.: тӀуьна; повелит.: неъ. Переходный глагол: За фу незва — Я ем хлеб.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-tun-ex-1",
+        "sentence_lez": "За чими фу незва.",
+        "translation_ru": "Я ем тёплый хлеб.",
+        "status": "published"
+      }
+    ]
   }
 ]

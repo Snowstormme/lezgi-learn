@@ -875,5 +875,41 @@
     "verified": true,
     "examples": [],
     "grammar_notes_ru": "Буд. вр.: къведа; прош.: атана; повелит.: ша."
+  },
+  {
+    "slug": "v-fin",
+    "lemma_lez": "фин",
+    "translation_ru": "идти / ехать / уходить",
+    "transcription_ru": "фи́н",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: физва; буд.: фида; прош.: фена; повелит.: алад.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-fin-ex-1",
+        "sentence_lez": "Зун кӀвализ физва.",
+        "translation_ru": "Я иду домой.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "v-kiligun",
+    "lemma_lez": "килигун",
+    "translation_ru": "смотреть / взглянуть",
+    "transcription_ru": "килигу́н",
+    "part_of_speech": "verb",
+    "grammar_notes_ru": "Наст. вр.: килигзава; повелит.: килиг. Предмет, на который смотрят, ставится в направительном падеже (-диз / -из).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "v-kiligun-ex-1",
+        "sentence_lez": "ДакӀардиз килиг.",
+        "translation_ru": "Посмотри в окно.",
+        "status": "published"
+      }
+    ]
   }
 ]
