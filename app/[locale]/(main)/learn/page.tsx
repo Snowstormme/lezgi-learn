@@ -35,7 +35,7 @@ export default async function UnitMapPage() {
 
   return (
     <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] overflow-hidden px-4 pt-6 pb-28">
-      <LearnTwilightBackdrop />
+      <LearnTwilightBackdrop unitCount={units.length} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
