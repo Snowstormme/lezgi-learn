@@ -3,8 +3,14 @@ import { loadAndValidateContentBundle } from '@/content/loader';
 
 describe('Duolingo-style pedagogical progression across all lessons', () => {
   const bundle = loadAndValidateContentBundle();
+  const unitOrderBySlug = new Map(
+    bundle.units.map((u) => [u.slug, u.order_index])
+  );
   const orderedLessons = [...bundle.lessons].sort(
-    (a, b) => a.order_index - b.order_index
+    (a, b) =>
+      (unitOrderBySlug.get(a.unit_slug) ?? 0) -
+        (unitOrderBySlug.get(b.unit_slug) ?? 0) ||
+      a.order_index - b.order_index
   );
 
   it('starts every regular lesson wave with explicit teach_words cards and keeps the final unit exam free of intro cheat cards', () => {

@@ -1,0 +1,221 @@
+{
+  "slug": "u3-l4-age-hours",
+  "unit_slug": "unit-03-numbers",
+  "order_index": 4,
+  "title_ru": "Возраст и часы: сколько лет и который час",
+  "grammar_tip_ru": "О возрасте спрашивают «Ваз шумуд йис я?» (Сколько тебе лет?), а отвечают с местоимением «заз» (мне): «Заз къад йис я» (Мне двадцать лет). Слово «йис» остаётся в единственном числе!",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u3-l4-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "vaz-shumud-yis-ya",
+      "prompt_ru": "Что означает по-лезгински «ваз шумуд йис я?»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Сколько, год и возраст",
+        "teach_note_ru": "«Шумуд» — вопросительное слово «сколько?»: «шумуд йис?» (сколько лет?), «сят шумуд я?» (который час?).",
+        "teach_words": [
+          {
+            "lez": "шумуд",
+            "ru": "сколько",
+            "transcription_ru": "шуму́д",
+            "example_lez": "Ина шумуд ктаб ава?",
+            "example_ru": "Сколько здесь книг?"
+          },
+          {
+            "lez": "йис",
+            "ru": "год",
+            "transcription_ru": "йис",
+            "example_lez": "Заз къад йис я.",
+            "example_ru": "Мне двадцать лет."
+          },
+          {
+            "lez": "яш",
+            "ru": "возраст",
+            "transcription_ru": "яш",
+            "example_lez": "ЧӀехибуруз гьуьрмет ая.",
+            "example_ru": "Уважай старших."
+          },
+          {
+            "lez": "ваз шумуд йис я?",
+            "ru": "сколько тебе лет?",
+            "transcription_ru": "ваз шуму́д йис я",
+            "example_lez": "Стха, ваз шумуд йис я?",
+            "example_ru": "Брат, сколько тебе лет?"
+          }
+        ],
+        "word_hints": {
+          "ваз шумуд йис я?": "сколько тебе лет?"
+        },
+        "question": "ваз шумуд йис я?",
+        "options": [
+          "час / часы",
+          "сколько тебе лет?",
+          "рано / быстро",
+          "поздно"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u3-l4-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "шумуд",
+            "right": "сколько"
+          },
+          {
+            "left": "йис",
+            "right": "год"
+          },
+          {
+            "left": "яш",
+            "right": "возраст"
+          },
+          {
+            "left": "ваз шумуд йис я?",
+            "right": "сколько тебе лет?"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l4-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "vaz-shumud-yis-ya",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Сколько тебе лет?",
+        "word_hints": {
+          "Сколько": "шумуд",
+          "лет": "йис"
+        },
+        "word_bank": [
+          "Ваз",
+          "шумуд",
+          "йис",
+          "я",
+          "яш"
+        ],
+        "accepted_answers": [
+          "Ваз шумуд йис я",
+          "Ваз шумуд йис я?"
+        ]
+      }
+    },
+    {
+      "slug": "u3-l4-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "syat",
+      "prompt_ru": "Что означает по-лезгински «сят»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Час, рано, поздно и снова",
+        "teach_note_ru": "Слово «сят» означает и «час», и «часы»: «ругуд сят» (шесть часов).",
+        "teach_words": [
+          {
+            "lez": "сят",
+            "ru": "час / часы",
+            "transcription_ru": "сят",
+            "example_lez": "Сят шумуд я?",
+            "example_ru": "Который час?"
+          },
+          {
+            "lez": "фад",
+            "ru": "рано / быстро",
+            "transcription_ru": "фад",
+            "example_lez": "Фад хъша!",
+            "example_ru": "Возвращайся скорее!"
+          },
+          {
+            "lez": "геж",
+            "ru": "поздно",
+            "transcription_ru": "геж",
+            "example_lez": "Гила геж я, кӀвализ хъфин.",
+            "example_ru": "Сейчас уже поздно, пойдём домой."
+          },
+          {
+            "lez": "мад",
+            "ru": "ещё / снова",
+            "transcription_ru": "мад",
+            "example_lez": "Мад са сеферда тикрар ая.",
+            "example_ru": "Повтори ещё один раз."
+          }
+        ],
+        "word_hints": {
+          "сят": "час / часы"
+        },
+        "question": "сят",
+        "options": [
+          "сколько",
+          "год",
+          "час / часы",
+          "возраст"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u3-l4-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "сят",
+            "right": "час / часы"
+          },
+          {
+            "left": "фад",
+            "right": "рано / быстро"
+          },
+          {
+            "left": "геж",
+            "right": "поздно"
+          },
+          {
+            "left": "мад",
+            "right": "ещё / снова"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l4-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "yis",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "двадцать лет",
+        "word_hints": {
+          "двадцать": "къад",
+          "лет": "йис"
+        },
+        "word_bank": [
+          "къад",
+          "йис",
+          "сят",
+          "геж"
+        ],
+        "accepted_answers": [
+          "къад йис",
+          "Къад йис"
+        ]
+      }
+    }
+  ]
+}

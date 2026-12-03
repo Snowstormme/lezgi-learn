@@ -1,0 +1,213 @@
+{
+  "slug": "u2-l1-pronouns",
+  "unit_slug": "unit-02-family",
+  "order_index": 1,
+  "title_ru": "Кто я и кто ты: личные местоимения",
+  "grammar_tip_ru": "В лезгинском языке нет мужского, женского и среднего рода! Слово «ам» означает и «он», и «она», и «оно», а связка «я» (есть) всегда ставится в самый конец фразы: «Зун дуст я» (Я друг).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u2-l1-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "am",
+      "prompt_ru": "Что означает по-лезгински «ам»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Я, ты, он/она и это",
+        "teach_note_ru": "Указывая на предмет или человека рядом, говорят «им» (это / этот / эта), а чуть дальше — «ам» (он / она / тот).",
+        "teach_words": [
+          {
+            "lez": "зун",
+            "ru": "я (абсолютный падеж)",
+            "transcription_ru": "зун",
+            "example_lez": "Зун лезги я.",
+            "example_ru": "Я лезгин / лезгинка."
+          },
+          {
+            "lez": "вун",
+            "ru": "ты (абсолютный падеж)",
+            "transcription_ru": "вун",
+            "example_lez": "Вун гьинай я?",
+            "example_ru": "Ты откуда?"
+          },
+          {
+            "lez": "ам",
+            "ru": "он / она",
+            "transcription_ru": "ам",
+            "example_lez": "Ам зи дуст я.",
+            "example_ru": "Он (или она) — мой друг."
+          },
+          {
+            "lez": "им",
+            "ru": "это / этот",
+            "transcription_ru": "им",
+            "example_lez": "Им вуч я?",
+            "example_ru": "Что это?"
+          }
+        ],
+        "word_hints": {
+          "ам": "он / она"
+        },
+        "question": "ам",
+        "options": [
+          "мы",
+          "вы",
+          "они",
+          "он / она"
+        ],
+        "correct_index": 3
+      }
+    },
+    {
+      "slug": "u2-l1-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "зун",
+            "right": "я (абсолютный падеж)"
+          },
+          {
+            "left": "вун",
+            "right": "ты (абсолютный падеж)"
+          },
+          {
+            "left": "ам",
+            "right": "он / она"
+          },
+          {
+            "left": "им",
+            "right": "это / этот"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u2-l1-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "im",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Это гость",
+        "word_hints": {
+          "Это": "им",
+          "гость": "мугьман",
+          "есть": "я"
+        },
+        "word_bank": [
+          "Им",
+          "мугьман",
+          "я",
+          "зун",
+          "вун"
+        ],
+        "accepted_answers": [
+          "Им мугьман я",
+          "Им мугьман я."
+        ]
+      }
+    },
+    {
+      "slug": "u2-l1-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "chun",
+      "prompt_ru": "Что означает по-лезгински «чун»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Мы, вы и они",
+        "teach_note_ru": "Во множественном числе местоимения тоже не делятся по родам: «чун» (мы), «куьн» (вы), «абур» (они).",
+        "teach_words": [
+          {
+            "lez": "чун",
+            "ru": "мы",
+            "transcription_ru": "чун",
+            "example_lez": "Чун стхаяр я.",
+            "example_ru": "Мы братья."
+          },
+          {
+            "lez": "куьн",
+            "ru": "вы",
+            "transcription_ru": "куьн",
+            "example_lez": "Куьн гьинай я?",
+            "example_ru": "Откуда вы?"
+          },
+          {
+            "lez": "абур",
+            "ru": "они",
+            "transcription_ru": "абу́р",
+            "example_lez": "Абур чи мугьманар я.",
+            "example_ru": "Они — наши гости."
+          }
+        ],
+        "word_hints": {
+          "чун": "мы"
+        },
+        "question": "чун",
+        "options": [
+          "мы",
+          "я (абсолютный падеж)",
+          "ты (абсолютный падеж)",
+          "он / она"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u2-l1-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "чун",
+            "right": "мы"
+          },
+          {
+            "left": "куьн",
+            "right": "вы"
+          },
+          {
+            "left": "абур",
+            "right": "они"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u2-l1-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "zun",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Я человек",
+        "word_hints": {
+          "Я": "зун",
+          "человек": "инсан",
+          "есть": "я"
+        },
+        "word_bank": [
+          "Зун",
+          "инсан",
+          "я",
+          "абур",
+          "куьн"
+        ],
+        "accepted_answers": [
+          "Зун инсан я",
+          "Зун инсан я."
+        ]
+      }
+    }
+  ]
+}

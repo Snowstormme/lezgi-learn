@@ -1,0 +1,208 @@
+{
+  "slug": "u6-l7-feast-phrases",
+  "unit_slug": "unit-06-hospitality",
+  "order_index": 7,
+  "title_ru": "За суфрой: частица «ша» и диалог угощения",
+  "grammar_tip_ru": "Частица «ша» означает дружеское побуждение «давай / иди сюда!»: отсюда и «Ша, илифа!» (Заходи в гости!), и побуждение вместе пойти или сесть за стол.",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u6-l7-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "particle-sha",
+      "prompt_ru": "Что означает по-лезгински «ша»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Побудительная частица «ша» и стол",
+        "teach_note_ru": "Закрепляем связку гостеприимства: «ша» (давай / иди сюда), «суфра» (накрытый стол) и «мугьман» (гость).",
+        "teach_words": [
+          {
+            "lez": "ша",
+            "ru": "давай / давай-ка",
+            "transcription_ru": "ша́",
+            "example_lez": "Ша чун аниз фин.",
+            "example_ru": "Давай мы туда пойдём."
+          },
+          {
+            "lez": "суфра",
+            "ru": "скатерть / накрытый стол",
+            "transcription_ru": "суфра́",
+            "example_lez": "Мугьман патал суфра ахъая.",
+            "example_ru": "Накрой стол для гостя."
+          },
+          {
+            "lez": "мугьман",
+            "ru": "гость",
+            "transcription_ru": "мугьма́н",
+            "example_lez": "Чи кӀвализ мугьман атана.",
+            "example_ru": "В наш дом пришёл гость."
+          }
+        ],
+        "word_hints": {
+          "ша": "давай / давай-ка"
+        },
+        "question": "ша",
+        "options": [
+          "есть / имеется",
+          "давай / давай-ка",
+          "нет / отсутствует",
+          "чай"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u6-l7-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "ша",
+            "right": "давай / давай-ка"
+          },
+          {
+            "left": "суфра",
+            "right": "скатерть / накрытый стол"
+          },
+          {
+            "left": "мугьман",
+            "right": "гость"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u6-l7-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "particle-sha",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Заходи, будь гостем!",
+        "word_hints": {
+          "Заходи": "ша",
+          "будь гостем": "илифа"
+        },
+        "word_bank": [
+          "Ша",
+          "илифа",
+          "суфра",
+          "авач"
+        ],
+        "accepted_answers": [
+          "Ша илифа",
+          "Ша, илифа!"
+        ]
+      }
+    },
+    {
+      "slug": "u6-l7-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "avach",
+      "prompt_ru": "Что означает по-лезгински «авач»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Проверка наличия угощения на столе",
+        "teach_note_ru": "Тренируемся мгновенно различать «ава» (есть на столе) и «авач» (нет).",
+        "teach_words": [
+          {
+            "lez": "ава",
+            "ru": "есть / имеется",
+            "transcription_ru": "ава́",
+            "example_lez": "Ина чими чай ава.",
+            "example_ru": "Здесь есть тёплый чай."
+          },
+          {
+            "lez": "авач",
+            "ru": "нет / отсутствует",
+            "transcription_ru": "ава́ч",
+            "example_lez": "Къе марф авач.",
+            "example_ru": "Сегодня дождя нет."
+          },
+          {
+            "lez": "чай",
+            "ru": "чай",
+            "transcription_ru": "чай",
+            "example_lez": "Ша чна чими чай хъван!",
+            "example_ru": "Давай выпьем горячего чаю!"
+          },
+          {
+            "lez": "вирт",
+            "ru": "мёд",
+            "example_lez": "Ширин вирт.",
+            "example_ru": "Сладкий мёд."
+          }
+        ],
+        "word_hints": {
+          "авач": "нет / отсутствует"
+        },
+        "question": "авач",
+        "options": [
+          "давай / давай-ка",
+          "скатерть / накрытый стол",
+          "нет / отсутствует",
+          "гость"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u6-l7-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "ава",
+            "right": "есть / имеется"
+          },
+          {
+            "left": "авач",
+            "right": "нет / отсутствует"
+          },
+          {
+            "left": "чай",
+            "right": "чай"
+          },
+          {
+            "left": "вирт",
+            "right": "мёд"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u6-l7-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "ava",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Мёд есть",
+        "word_hints": {
+          "Мёд": "вирт",
+          "есть": "ава"
+        },
+        "word_bank": [
+          "Вирт",
+          "ава",
+          "авач",
+          "кьел"
+        ],
+        "accepted_answers": [
+          "Вирт ава",
+          "Вирт ава."
+        ]
+      }
+    }
+  ]
+}

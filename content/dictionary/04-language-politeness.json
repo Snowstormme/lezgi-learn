@@ -50,7 +50,8 @@
         "translation_ru": "Лезгинский язык — наш родной язык.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "urus-chal",
@@ -67,7 +68,8 @@
         "translation_ru": "Я хорошо знаю русский язык.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "lezgidaldi",
@@ -84,7 +86,8 @@
         "translation_ru": "Мы дома говорим по-лезгински.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "urusdaldi",
@@ -101,7 +104,8 @@
         "translation_ru": "Как будет это слово по-русски?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "raxun",
@@ -286,7 +290,8 @@
         "translation_ru": "Спасибо тебе!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "saghray",
@@ -303,7 +308,8 @@
         "translation_ru": "Спасибо тебе (будь здоров), мой друг!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "para-chuxsaghul",
@@ -320,7 +326,8 @@
         "translation_ru": "Большое спасибо за помощь!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "para",
@@ -337,7 +344,8 @@
         "translation_ru": "Он очень хороший человек.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "barkalla",
@@ -354,7 +362,8 @@
         "translation_ru": "Молодец, отличная работа!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "halal-xhuy",
@@ -371,7 +380,8 @@
         "translation_ru": "— Большое спасибо! — На здоровье (пожалуйста)!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "baghishlamisha",
@@ -388,7 +398,8 @@
         "translation_ru": "Извините, я опоздал.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "buyur",
@@ -405,7 +416,8 @@
         "translation_ru": "Пожалуйста, присаживайтесь!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "minet-ya",
@@ -422,7 +434,8 @@
         "translation_ru": "Пожалуйста, помоги мне.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kumek",
@@ -457,7 +470,8 @@
         "translation_ru": "Брат, помоги мне немного.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "un",
@@ -528,7 +542,8 @@
         "translation_ru": "Твой ответ правильный!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gafargan",

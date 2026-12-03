@@ -1,0 +1,176 @@
+{
+  "slug": "u5-l7-sky-weather",
+  "unit_slug": "unit-05-homeland",
+  "order_index": 7,
+  "title_ru": "Небо и погода: солнце, дождь и снег",
+  "grammar_tip_ru": "Завершаем картину природы словами неба и погоды: «цав» (небо), «рагъ» (солнце), «марф» (дождь) и «жив» (снег).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u5-l7-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "ragh",
+      "prompt_ru": "Что означает по-лезгински «рагъ»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Небо и солнце",
+        "teach_note_ru": "«Чими рагъ» — тёплое солнце; «гуьрчег цав» — красивое небо.",
+        "teach_words": [
+          {
+            "lez": "цав",
+            "ru": "небо",
+            "transcription_ru": "ца́в",
+            "example_lez": "Къе цав гуьрчег я.",
+            "example_ru": "Сегодня небо красивое."
+          },
+          {
+            "lez": "рагъ",
+            "ru": "солнце",
+            "transcription_ru": "ра́гъ",
+            "example_lez": "Къе чими рагъ ава.",
+            "example_ru": "Сегодня тёплое солнце."
+          }
+        ],
+        "word_hints": {
+          "рагъ": "солнце"
+        },
+        "question": "рагъ",
+        "options": [
+          "дождь",
+          "снег",
+          "солнце",
+          "небо"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u5-l7-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "цав",
+            "right": "небо"
+          },
+          {
+            "left": "рагъ",
+            "right": "солнце"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l7-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "ragh",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "тёплое солнце",
+        "word_hints": {
+          "тёплое": "чими",
+          "солнце": "рагъ"
+        },
+        "word_bank": [
+          "чими",
+          "рагъ",
+          "цав",
+          "мекьи"
+        ],
+        "accepted_answers": [
+          "чими рагъ",
+          "Чими рагъ"
+        ]
+      }
+    },
+    {
+      "slug": "u5-l7-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "zhiv",
+      "prompt_ru": "Что означает по-лезгински «жив»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Дождь и снег",
+        "teach_note_ru": "Белый снег в горах — «лацу жив», а холодный дождь — «къайи марф».",
+        "teach_words": [
+          {
+            "lez": "марф",
+            "ru": "дождь",
+            "transcription_ru": "ма́рф",
+            "example_lez": "Къе къайи марф ава.",
+            "example_ru": "Сегодня холодный дождь."
+          },
+          {
+            "lez": "жив",
+            "ru": "снег",
+            "transcription_ru": "жи́в",
+            "example_lez": "Дагълара лацу жив ава.",
+            "example_ru": "В горах лежит белый снег."
+          }
+        ],
+        "word_hints": {
+          "жив": "снег"
+        },
+        "question": "жив",
+        "options": [
+          "небо",
+          "солнце",
+          "дождь",
+          "снег"
+        ],
+        "correct_index": 3
+      }
+    },
+    {
+      "slug": "u5-l7-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "марф",
+            "right": "дождь"
+          },
+          {
+            "left": "жив",
+            "right": "снег"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l7-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "zhiv",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "белый снег",
+        "word_hints": {
+          "белый": "лацу",
+          "снег": "жив"
+        },
+        "word_bank": [
+          "лацу",
+          "жив",
+          "марф",
+          "чӀулав"
+        ],
+        "accepted_answers": [
+          "лацу жив",
+          "Лацу жив"
+        ]
+      }
+    }
+  ]
+}

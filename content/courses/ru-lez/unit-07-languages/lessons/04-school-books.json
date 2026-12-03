@@ -1,0 +1,208 @@
+{
+  "slug": "u7-l4-school-books",
+  "unit_slug": "unit-07-languages",
+  "order_index": 4,
+  "title_ru": "Урок и книги: учитель, словарь, тетрадь и письмо",
+  "grammar_tip_ru": "От слова «гаф» (слово, мн. ч. «гафар» — слова) образуется красивое исконное слово «гафарган» — словарь (буквально «сокровищница слов»!).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u7-l4-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "gafargan",
+      "prompt_ru": "Что означает по-лезгински «гафарган»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Урок, учитель, слово и словарь",
+        "teach_note_ru": "Сравните: «гаф» (слово) → «гафарган» (словарь).",
+        "teach_words": [
+          {
+            "lez": "тарс",
+            "ru": "урок",
+            "transcription_ru": "тарс",
+            "example_lez": "Им чи сифте тарс я.",
+            "example_ru": "Это наш первый урок."
+          },
+          {
+            "lez": "муаллим",
+            "ru": "учитель",
+            "example_lez": "Чи муаллим.",
+            "example_ru": "Наш учитель."
+          },
+          {
+            "lez": "гаф",
+            "ru": "слово",
+            "transcription_ru": "гаф",
+            "example_lez": "Къе за цӀуд цӀийи гаф чирна.",
+            "example_ru": "Сегодня я выучил десять новых слов."
+          },
+          {
+            "lez": "гафарган",
+            "ru": "словарь",
+            "example_lez": "ЦӀийи гафарган.",
+            "example_ru": "Новый словарь."
+          }
+        ],
+        "word_hints": {
+          "гафарган": "словарь"
+        },
+        "question": "гафарган",
+        "options": [
+          "книга",
+          "словарь",
+          "тетрадь",
+          "бумага / письмо"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u7-l4-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "тарс",
+            "right": "урок"
+          },
+          {
+            "left": "муаллим",
+            "right": "учитель"
+          },
+          {
+            "left": "гаф",
+            "right": "слово"
+          },
+          {
+            "left": "гафарган",
+            "right": "словарь"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u7-l4-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "gaf",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "десять новых слов",
+        "word_hints": {
+          "десять": "цӀуд",
+          "новых": "цӀийи",
+          "слов": "гаф"
+        },
+        "word_bank": [
+          "цӀуд",
+          "цӀийи",
+          "гаф",
+          "тарс"
+        ],
+        "accepted_answers": [
+          "цӀуд цӀийи гаф",
+          "ЦӀуд цӀийи гаф"
+        ]
+      }
+    },
+    {
+      "slug": "u7-l4-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "ktab",
+      "prompt_ru": "Что означает по-лезгински «ктаб»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Книга, тетрадь и письмо",
+        "teach_note_ru": "Слово «чар» означает и «бумагу», и «письмо»: «лацу чар» — белая бумага.",
+        "teach_words": [
+          {
+            "lez": "ктаб",
+            "ru": "книга",
+            "transcription_ru": "ктаб",
+            "example_lez": "И ктаб гзаф итижлу я.",
+            "example_ru": "Эта книга очень интересная."
+          },
+          {
+            "lez": "тетрадь",
+            "ru": "тетрадь",
+            "example_lez": "ЦӀийи тетрадь.",
+            "example_ru": "Новая тетрадь."
+          },
+          {
+            "lez": "чар",
+            "ru": "бумага / письмо",
+            "example_lez": "Лацу чар.",
+            "example_ru": "Белая бумага (письмо)."
+          }
+        ],
+        "word_hints": {
+          "ктаб": "книга"
+        },
+        "question": "ктаб",
+        "options": [
+          "урок",
+          "учитель",
+          "книга",
+          "слово"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u7-l4-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "ктаб",
+            "right": "книга"
+          },
+          {
+            "left": "тетрадь",
+            "right": "тетрадь"
+          },
+          {
+            "left": "чар",
+            "right": "бумага / письмо"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u7-l4-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "ktab",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Это новая книга",
+        "word_hints": {
+          "Это": "им",
+          "новая": "цӀийи",
+          "книга": "ктаб"
+        },
+        "word_bank": [
+          "Им",
+          "цӀийи",
+          "ктаб",
+          "я",
+          "чар"
+        ],
+        "accepted_answers": [
+          "Им цӀийи ктаб я",
+          "Им цӀийи ктаб я."
+        ]
+      }
+    }
+  ]
+}

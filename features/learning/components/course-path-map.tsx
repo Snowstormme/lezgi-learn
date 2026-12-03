@@ -109,9 +109,13 @@ function ChestIcon({
 
 interface CoursePathMapProps {
   lessons: LessonSummary[];
+  unitOrderIndex?: number;
 }
 
-export function CoursePathMap({ lessons }: CoursePathMapProps) {
+export function CoursePathMap({
+  lessons,
+  unitOrderIndex = 1,
+}: CoursePathMapProps) {
   const router = useRouter();
   const [isClaimingChest, startChestTransition] = useTransition();
 
@@ -624,7 +628,7 @@ export function CoursePathMap({ lessons }: CoursePathMapProps) {
                         )}
                       >
                         {isExam
-                          ? 'Итоговое испытание · Модуль 1'
+                          ? `Итоговое испытание · Модуль ${unitOrderIndex}`
                           : `Урок ${lesson.order_index} из ${lessons.length - 1}`}
                       </p>
                       <h3
@@ -638,7 +642,7 @@ export function CoursePathMap({ lessons }: CoursePathMapProps) {
                       {isLocked && (
                         <p className="pt-0.5 text-xs font-bold leading-snug text-muted-foreground">
                           {isExam
-                            ? 'Завершите все 10 уроков модуля, чтобы открыть экзамен раздела.'
+                            ? `Завершите все ${lessons.length - 1} уроков модуля, чтобы открыть экзамен раздела.`
                             : 'Сначала пройдите предыдущий урок, чтобы открыть этот.'}
                         </p>
                       )}
@@ -679,7 +683,11 @@ export function CoursePathMap({ lessons }: CoursePathMapProps) {
         }
 
         if (item.kind === 'chest') {
-          const isClaimed = claimedChests.includes(item.key);
+          const chestClaimKey =
+            unitOrderIndex > 1
+              ? `chest-u${unitOrderIndex}-${item.key}`
+              : item.key;
+          const isClaimed = claimedChests.includes(chestClaimKey);
 
           return (
             <Fragment key={item.key}>
@@ -691,7 +699,7 @@ export function CoursePathMap({ lessons }: CoursePathMapProps) {
                 )}
                 onClick={(e) => e.stopPropagation()}
               >
-                {burstChestKey === item.key && <ConfettiBurst />}
+                {burstChestKey === chestClaimKey && <ConfettiBurst />}
                 <button
                   type="button"
                   aria-expanded={isSelected}
@@ -809,7 +817,7 @@ export function CoursePathMap({ lessons }: CoursePathMapProps) {
                       <button
                         type="button"
                         disabled={isClaimingChest}
-                        onClick={() => handleClaimChest(item.key)}
+                        onClick={() => handleClaimChest(chestClaimKey)}
                         className="duo-node-3d duo-node-completed flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-[#FFC800] pt-[1px] text-xs font-extrabold uppercase tracking-wider text-[#0B132B]"
                       >
                         <Zap className="h-4 w-4 fill-[#0B132B] text-[#0B132B]" />

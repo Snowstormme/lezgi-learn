@@ -1,0 +1,142 @@
+{
+  "slug": "u4-l8-unit-exam",
+  "unit_slug": "unit-04-adjectives",
+  "order_index": 8,
+  "title_ru": "Экзамен раздела: цвета и признаки",
+  "grammar_tip_ru": "Итоговый экзамен Модуля 4 проверяет цвета, парные антонимы размера, тепла и пространства, а также указательные частицы.",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u4-exam-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "adj-ghvechi",
+      "prompt_ru": "Экзамен · Какое прилагательное является антонимом к «чӀехи» (большой / старший)?",
+      "status": "published",
+      "payload": {
+        "question": "маленький / младший",
+        "options": [
+          "гъвечӀи",
+          "яргъи",
+          "лацу",
+          "туькьуьл"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u4-exam-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Экзамен · Сопоставьте слова модуля",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "лацу",
+            "right": "белый"
+          },
+          {
+            "left": "чӀулав",
+            "right": "чёрный"
+          },
+          {
+            "left": "яру",
+            "right": "красный"
+          },
+          {
+            "left": "къацу",
+            "right": "зелёный"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u4-exam-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "adj-ghvechi",
+      "prompt_ru": "Экзамен · Соберите фразу по-лезгински",
+      "status": "published",
+      "payload": {
+        "question_ru": "мой младший брат",
+        "word_bank": [
+          "зи",
+          "гъвечӀи",
+          "стха",
+          "куьгьне"
+        ],
+        "accepted_answers": [
+          "зи гъвечӀи стха",
+          "Зи гъвечӀи стха"
+        ]
+      }
+    },
+    {
+      "slug": "u4-exam-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "adj-chimi",
+      "prompt_ru": "Экзамен · Как по-лезгински сказать «тёплый / горячий»?",
+      "status": "published",
+      "payload": {
+        "question": "тёплый / горячий",
+        "options": [
+          "мекьи",
+          "гуьтӀуь",
+          "чими",
+          "зайиф"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u4-exam-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Экзамен · Сопоставьте изученные выражения",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "цӀийи",
+            "right": "новый"
+          },
+          {
+            "left": "куьгьне",
+            "right": "старый / древний"
+          },
+          {
+            "left": "эрчӀи",
+            "right": "правый"
+          },
+          {
+            "left": "чапла",
+            "right": "левый"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u4-exam-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "adj-kuvatlu",
+      "prompt_ru": "Экзамен · Соберите финальную фразу модуля",
+      "status": "published",
+      "payload": {
+        "question_ru": "сильный человек",
+        "word_bank": [
+          "къуватлу",
+          "инсан",
+          "зайиф",
+          "чапла"
+        ],
+        "accepted_answers": [
+          "къуватлу инсан",
+          "Къуватлу инсан"
+        ]
+      }
+    }
+  ]
+}

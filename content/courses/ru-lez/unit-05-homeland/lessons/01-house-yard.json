@@ -1,0 +1,185 @@
+{
+  "slug": "u5-l1-house-yard",
+  "unit_slug": "unit-05-homeland",
+  "order_index": 1,
+  "title_ru": "Мой дом и двор: дверь, окно и крыша",
+  "grammar_tip_ru": "В слове «кӀвал» (дом / комната) и «дакӀар» (окно) звучит абруптивный «кӀ» с палочкой. Соединяйте их с уже изученными прилагательными: «чӀехи кӀвал», «цӀийи къав».",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u5-l1-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "kval",
+      "prompt_ru": "Что означает по-лезгински «кӀвал»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Дом, двор и дверь",
+        "teach_note_ru": "У каждого горского дома («кӀвал») есть уютный двор («гьаят») и гостеприимная дверь («рак»).",
+        "teach_words": [
+          {
+            "lez": "кӀвал",
+            "ru": "дом / комната",
+            "transcription_ru": "кӀвал",
+            "example_lez": "Им чи кӀвал я.",
+            "example_ru": "Это наш дом."
+          },
+          {
+            "lez": "гьаят",
+            "ru": "двор",
+            "example_lez": "ЧӀехи гьаят.",
+            "example_ru": "Большой двор."
+          },
+          {
+            "lez": "рак",
+            "ru": "дверь",
+            "example_lez": "КӀвалин рак.",
+            "example_ru": "Дверь дома."
+          }
+        ],
+        "word_hints": {
+          "кӀвал": "дом / комната"
+        },
+        "question": "кӀвал",
+        "options": [
+          "дом / комната",
+          "окно",
+          "крыша",
+          "двор"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u5-l1-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "кӀвал",
+            "right": "дом / комната"
+          },
+          {
+            "left": "гьаят",
+            "right": "двор"
+          },
+          {
+            "left": "рак",
+            "right": "дверь"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l1-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "kval",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Это наш дом",
+        "word_hints": {
+          "Это": "им",
+          "наш": "чи",
+          "дом": "кӀвал"
+        },
+        "word_bank": [
+          "Им",
+          "чи",
+          "кӀвал",
+          "я",
+          "рак"
+        ],
+        "accepted_answers": [
+          "Им чи кӀвал я",
+          "Им чи кӀвал я."
+        ]
+      }
+    },
+    {
+      "slug": "u5-l1-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "dakar",
+      "prompt_ru": "Что означает по-лезгински «дакӀар»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Окно и крыша",
+        "teach_note_ru": "«ЧӀехи дакӀар» — большое окно; «цӀийи къав» — новая крыша.",
+        "teach_words": [
+          {
+            "lez": "дакӀар",
+            "ru": "окно",
+            "example_lez": "ЧӀехи дакӀар.",
+            "example_ru": "Большое окно."
+          },
+          {
+            "lez": "къав",
+            "ru": "крыша",
+            "example_lez": "ЦӀийи къав.",
+            "example_ru": "Новая крыша."
+          }
+        ],
+        "word_hints": {
+          "дакӀар": "окно"
+        },
+        "question": "дакӀар",
+        "options": [
+          "дом / комната",
+          "окно",
+          "двор",
+          "дверь"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u5-l1-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "дакӀар",
+            "right": "окно"
+          },
+          {
+            "left": "къав",
+            "right": "крыша"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l1-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "qav",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "новая крыша",
+        "word_hints": {
+          "новая": "цӀийи",
+          "крыша": "къав"
+        },
+        "word_bank": [
+          "цӀийи",
+          "къав",
+          "дакӀар",
+          "гьаят"
+        ],
+        "accepted_answers": [
+          "цӀийи къав",
+          "ЦӀийи къав"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "u10-l6-speech-particles",
+  "unit_slug": "unit-10-wellbeing",
+  "order_index": 6,
+  "title_ru": "Частицы живой речи: только, почти, совсем и даже",
+  "grammar_tip_ru": "Короткие усилительные частицы делают вашу лезгинскую речь по-настоящему естественной: «анжах» (только), «саки» (почти), «лап» (совсем / очень / самый), «гьич» (вовсе / нисколько), «гьатта» (даже).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u10-l6-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "particle-lap",
+      "prompt_ru": "Что означает по-лезгински «лап»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Только («анжах»), почти («саки») и очень («лап»)",
+        "teach_note_ru": "«Лап хъсан!» — Совсем хорошо / отлично! «Анжах вун» — Только ты.",
+        "teach_words": [
+          {
+            "lez": "анжах",
+            "ru": "только / лишь",
+            "transcription_ru": "анжа́х",
+            "example_lez": "Анжах вун галаз фида зун шегьердиз.",
+            "example_ru": "Только с тобой пойду я в город."
+          },
+          {
+            "lez": "саки",
+            "ru": "почти",
+            "transcription_ru": "саки́",
+            "example_lez": "КӀвалах саки куьтягь хьана.",
+            "example_ru": "Работа почти закончилась."
+          },
+          {
+            "lez": "лап",
+            "ru": "совсем / очень",
+            "transcription_ru": "ла́п",
+            "example_lez": "Им лап гьа Магьамед тир.",
+            "example_ru": "Это был именно Магомед."
+          }
+        ],
+        "word_hints": {
+          "лап": "совсем / очень"
+        },
+        "question": "лап",
+        "options": [
+          "совсем / очень",
+          "совсем / вообще",
+          "даже / вплоть до",
+          "только / лишь"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u10-l6-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "анжах",
+            "right": "только / лишь"
+          },
+          {
+            "left": "саки",
+            "right": "почти"
+          },
+          {
+            "left": "лап",
+            "right": "совсем / очень"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u10-l6-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "particle-lap",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "отлично (совсем хорошо)!",
+        "word_hints": {
+          "совсем / очень": "лап",
+          "хорошо": "хъсан"
+        },
+        "word_bank": [
+          "лап",
+          "хъсан",
+          "саки",
+          "анжах"
+        ],
+        "accepted_answers": [
+          "лап хъсан",
+          "Лап хъсан!"
+        ]
+      }
+    },
+    {
+      "slug": "u10-l6-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "particle-gatta",
+      "prompt_ru": "Что означает по-лезгински «гьатта»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Вовсе («гьич») и даже («гьатта»)",
+        "teach_note_ru": "Частица «гьич» усиливает отрицание («гьич чидач» — совсем не знаю), а «гьатта» выделяет неожиданное («даже»).",
+        "teach_words": [
+          {
+            "lez": "гьич",
+            "ru": "совсем / вообще",
+            "transcription_ru": "гьи́ч",
+            "example_lez": "Гьич садни фидач.",
+            "example_ru": "Никто не пойдёт."
+          },
+          {
+            "lez": "гьатта",
+            "ru": "даже / вплоть до",
+            "transcription_ru": "гьатта́",
+            "example_lez": "Гьатта аяларни рази хьана.",
+            "example_ru": "Даже дети согласились."
+          }
+        ],
+        "word_hints": {
+          "гьатта": "даже / вплоть до"
+        },
+        "question": "гьатта",
+        "options": [
+          "только / лишь",
+          "даже / вплоть до",
+          "почти",
+          "совсем / очень"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u10-l6-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "гьич",
+            "right": "совсем / вообще"
+          },
+          {
+            "left": "гьатта",
+            "right": "даже / вплоть до"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u10-l6-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "particle-gich",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "совсем не знаю",
+        "word_hints": {
+          "совсем": "гьич",
+          "не знаю": "чидач"
+        },
+        "word_bank": [
+          "гьич",
+          "чидач",
+          "гьатта",
+          "чида"
+        ],
+        "accepted_answers": [
+          "гьич чидач",
+          "Заз гьич чидач"
+        ]
+      }
+    }
+  ]
+}

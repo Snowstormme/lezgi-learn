@@ -1,0 +1,196 @@
+{
+  "slug": "u10-l2-body-parts",
+  "unit_slug": "unit-10-wellbeing",
+  "order_index": 2,
+  "title_ru": "Тело человека: голова, глаза, руки, ноги и сердце",
+  "grammar_tip_ru": "Базовые названия частей тела в лезгинском — короткие односложные исконные слова: «кьил» (голова), «вил» (глаз), «гъил» (рука), «кӀвач» (нога), «яб» (ухо), «рикӀ» (сердце).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u10-l2-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "qil",
+      "prompt_ru": "Что означает по-лезгински «кьил»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Голова, глаз и ухо",
+        "teach_note_ru": "Слово «кьил» означает не только голову, но и вершину горы или начало дела.",
+        "teach_words": [
+          {
+            "lez": "кьил",
+            "ru": "голова",
+            "transcription_ru": "кьи́л",
+            "example_lez": "Къужадин кьил рехи я.",
+            "example_ru": "Голова старика седая."
+          },
+          {
+            "lez": "вил",
+            "ru": "глаз",
+            "transcription_ru": "ви́л",
+            "example_lez": "ЧӀулав вилер.",
+            "example_ru": "Чёрные глаза."
+          },
+          {
+            "lez": "яб",
+            "ru": "ухо",
+            "example_lez": "Яб це.",
+            "example_ru": "Послушай."
+          }
+        ],
+        "word_hints": {
+          "кьил": "голова"
+        },
+        "question": "кьил",
+        "options": [
+          "голова",
+          "рука",
+          "нога",
+          "сердце"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u10-l2-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "кьил",
+            "right": "голова"
+          },
+          {
+            "left": "вил",
+            "right": "глаз"
+          },
+          {
+            "left": "яб",
+            "right": "ухо"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u10-l2-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "vil",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "чёрные глаза",
+        "word_hints": {
+          "чёрный": "чӀулав",
+          "глаз": "вил"
+        },
+        "word_bank": [
+          "чӀулав",
+          "вил",
+          "кьил",
+          "яб"
+        ],
+        "accepted_answers": [
+          "чӀулав вилер",
+          "чӀулав вил"
+        ]
+      }
+    },
+    {
+      "slug": "u10-l2-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "rik",
+      "prompt_ru": "Что означает по-лезгински «рикӀ»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Рука, нога и сердце",
+        "teach_note_ru": "В словах «кӀвач» (нога) и «рикӀ» (сердце) звучит чёткий абруптивный «кӀ» с палочкой.",
+        "teach_words": [
+          {
+            "lez": "гъил",
+            "ru": "рука",
+            "transcription_ru": "гъи́л",
+            "example_lez": "ЭрчӀи гъил.",
+            "example_ru": "Правая рука."
+          },
+          {
+            "lez": "кӀвач",
+            "ru": "нога",
+            "transcription_ru": "кӀва́ч",
+            "example_lez": "Чапла кӀвач.",
+            "example_ru": "Левая нога."
+          },
+          {
+            "lez": "рикӀ",
+            "ru": "сердце",
+            "example_lez": "Хъсан рикӀ.",
+            "example_ru": "Доброе сердце."
+          }
+        ],
+        "word_hints": {
+          "рикӀ": "сердце"
+        },
+        "question": "рикӀ",
+        "options": [
+          "голова",
+          "сердце",
+          "глаз",
+          "ухо"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u10-l2-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "гъил",
+            "right": "рука"
+          },
+          {
+            "left": "кӀвач",
+            "right": "нога"
+          },
+          {
+            "left": "рикӀ",
+            "right": "сердце"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u10-l2-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "ghil",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "правая рука",
+        "word_hints": {
+          "правая": "эрчӀи",
+          "рука": "гъил"
+        },
+        "word_bank": [
+          "эрчӀи",
+          "гъил",
+          "кӀвач",
+          "рикӀ"
+        ],
+        "accepted_answers": [
+          "эрчӀи гъил",
+          "ЭрчӀи гъил"
+        ]
+      }
+    }
+  ]
+}

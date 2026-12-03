@@ -81,9 +81,17 @@ export function collectLearnedWordSlugs(
     bundle.words.filter((w) => w.status === 'published').map((w) => w.slug)
   );
 
+  const unitOrderBySlug = new Map(
+    bundle.units.map((u) => [u.slug, u.order_index])
+  );
   const orderedCompletedLessons = bundle.lessons
     .filter((l) => l.status === 'published' && completedSet.has(l.slug))
-    .sort((a, b) => a.order_index - b.order_index);
+    .sort(
+      (a, b) =>
+        (unitOrderBySlug.get(a.unit_slug) ?? 0) -
+          (unitOrderBySlug.get(b.unit_slug) ?? 0) ||
+        a.order_index - b.order_index
+    );
 
   const seen = new Set<string>();
   const result: string[] = [];

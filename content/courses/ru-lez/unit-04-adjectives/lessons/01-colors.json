@@ -1,0 +1,198 @@
+{
+  "slug": "u4-l1-colors",
+  "unit_slug": "unit-04-adjectives",
+  "order_index": 1,
+  "title_ru": "Палитра цветов: от белого до серого",
+  "grammar_tip_ru": "Прилагательное в лезгинском языке всегда стоит перед существительным и никогда не меняет окончаний ни по родам, ни по числам: «лацу варз» (белая луна), «чӀулав вилер» (чёрные глаза).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u4-l1-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "adj-yaru",
+      "prompt_ru": "Что означает по-лезгински «яру»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Белый, чёрный и красный",
+        "teach_note_ru": "Обратите внимание на абруптивный «чӀ» в слове «чӀулав» (чёрный).",
+        "teach_words": [
+          {
+            "lez": "лацу",
+            "ru": "белый",
+            "transcription_ru": "лацу́",
+            "example_lez": "Лацу жив.",
+            "example_ru": "Белый снег."
+          },
+          {
+            "lez": "чӀулав",
+            "ru": "чёрный",
+            "transcription_ru": "чӀула́в",
+            "example_lez": "ЧӀулав чай.",
+            "example_ru": "Чёрный чай."
+          },
+          {
+            "lez": "яру",
+            "ru": "красный",
+            "transcription_ru": "яру́",
+            "example_lez": "Яру ич.",
+            "example_ru": "Красное яблоко."
+          }
+        ],
+        "word_hints": {
+          "яру": "красный"
+        },
+        "question": "яру",
+        "options": [
+          "зелёный",
+          "красный",
+          "жёлтый",
+          "серый / седой"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u4-l1-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "лацу",
+            "right": "белый"
+          },
+          {
+            "left": "чӀулав",
+            "right": "чёрный"
+          },
+          {
+            "left": "яру",
+            "right": "красный"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u4-l1-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "adj-latsu",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "белый день",
+        "word_hints": {
+          "белый": "лацу",
+          "день": "югъ"
+        },
+        "word_bank": [
+          "лацу",
+          "югъ",
+          "чӀулав",
+          "яру"
+        ],
+        "accepted_answers": [
+          "лацу югъ",
+          "Лацу югъ"
+        ]
+      }
+    },
+    {
+      "slug": "u4-l1-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "adj-katsu",
+      "prompt_ru": "Что означает по-лезгински «къацу»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Зелёный, жёлтый и серый",
+        "teach_note_ru": "Слово «рехи» означает «серый», а когда речь идёт о волосах или голове старшего — «седой».",
+        "teach_words": [
+          {
+            "lez": "къацу",
+            "ru": "зелёный",
+            "transcription_ru": "къацу́",
+            "example_lez": "Къацу векь.",
+            "example_ru": "Зелёная трава."
+          },
+          {
+            "lez": "хъипи",
+            "ru": "жёлтый",
+            "transcription_ru": "хъипи́",
+            "example_lez": "Хъипи цуьк.",
+            "example_ru": "Жёлтый цветок."
+          },
+          {
+            "lez": "рехи",
+            "ru": "серый / седой",
+            "transcription_ru": "рехи́",
+            "example_lez": "Рехи цифер.",
+            "example_ru": "Серые облака."
+          }
+        ],
+        "word_hints": {
+          "къацу": "зелёный"
+        },
+        "question": "къацу",
+        "options": [
+          "белый",
+          "чёрный",
+          "зелёный",
+          "красный"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u4-l1-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "къацу",
+            "right": "зелёный"
+          },
+          {
+            "left": "хъипи",
+            "right": "жёлтый"
+          },
+          {
+            "left": "рехи",
+            "right": "серый / седой"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u4-l1-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "adj-katsu",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "зелёная весна",
+        "word_hints": {
+          "зелёная": "къацу",
+          "весна": "гатфар"
+        },
+        "word_bank": [
+          "къацу",
+          "гатфар",
+          "хъипи",
+          "рехи"
+        ],
+        "accepted_answers": [
+          "къацу гатфар",
+          "Къацу гатфар"
+        ]
+      }
+    }
+  ]
+}

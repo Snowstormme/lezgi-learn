@@ -14,7 +14,8 @@
         "translation_ru": "Заходи, будь гостем в нашем доме!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ilifun",
@@ -175,7 +176,8 @@
         "translation_ru": "Дедушка живёт в селе.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chexi-dide",
@@ -192,7 +194,8 @@
         "translation_ru": "Бабушка печёт вкусный хлеб.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chay",
@@ -281,7 +284,8 @@
         "translation_ru": "Будь здоров (до свидания), до завтра!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "axpa-gurushmish-zheda",
@@ -298,7 +302,8 @@
         "translation_ru": "Пока, друг, потом увидимся!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gurushmish-xhun",
@@ -333,7 +338,8 @@
         "translation_ru": "Потом я тебе позвоню.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "salamatdiz",
@@ -350,7 +356,8 @@
         "translation_ru": "Благополучно возвращайся!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ughur-xhuy",
@@ -367,7 +374,8 @@
         "translation_ru": "Удачи в твоём деле!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "rex",
@@ -402,7 +410,8 @@
         "translation_ru": "До свидания, всего вам доброго!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gezh",
@@ -419,7 +428,8 @@
         "translation_ru": "Сейчас уже поздно, пойдём домой.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "fad",
@@ -436,7 +446,8 @@
         "translation_ru": "Возвращайся скорее!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "mad",
@@ -453,7 +464,8 @@
         "translation_ru": "Повтори ещё один раз.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "viri",
@@ -470,7 +482,8 @@
         "translation_ru": "Всем привет!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "viri-xsan-ya",
@@ -487,7 +500,8 @@
         "translation_ru": "Спасибо, у нас всё хорошо.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "baxtlu",

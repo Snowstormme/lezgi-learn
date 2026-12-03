@@ -21,85 +21,262 @@ interface GuidebookPhrase {
   note?: string;
 }
 
-const UNIT_1_GUIDEBOOK_PHRASES: readonly GuidebookPhrase[] = [
-  {
-    lez: 'Салам алейкум, стха!',
-    ru: 'Здравствуй, брат!',
-    transcription: 'сала́м але́йкум, стха',
-    note: 'Традиционное уважительное приветствие (ответ: «Алейкум салам!»).',
-  },
-  {
-    lez: 'Пакаман хийирар!',
-    ru: 'Доброе утро!',
-    transcription: 'пакама́н хийира́р',
-    note: 'Днём говорят «Нисинин хийирар», вечером — «Нянин хийирар».',
-  },
-  {
-    lez: 'Ви кӀвалахар гьикӀ я? — Чухсагъул, хъсан я!',
-    ru: 'Как твои дела? — Спасибо, хорошо!',
-    transcription: 'ви кӀвалаха́р гьикӀ я? — чухсагъу́л, хъсан я',
-  },
-  {
-    lez: 'Ви тӀвар вуж я? — Зи тӀвар Али я.',
-    ru: 'Как тебя зовут? — Меня зовут Али.',
-    transcription: 'ви тӀвар вуж я? — зи тӀвар Али́ я',
-    note: 'Зун — я, вун — ты; зи — мой, ви — твой.',
-  },
-  {
-    lez: 'Вун гьинай я? — Зун Дагъустандай я.',
-    ru: 'Откуда ты? — Я из Дагестана.',
-    transcription: 'вун гьина́й я? — зун Дагъустанда́й я',
-  },
-  {
-    lez: 'Зун лезги чӀалал рахазва.',
-    ru: 'Я говорю на лезгинском языке.',
-    transcription: 'зун лезги́ чӀала́л рахазва́',
-  },
-  {
-    lez: 'Мугьмандиз шад я! Буюр, чай хъухъ.',
-    ru: 'Гостю рады! Пожалуйста, выпей чаю.',
-    transcription: 'мугьманди́з шад я! бую́р, чай хъухъ',
-  },
-  {
-    lez: 'Сагъ хьухь! Геже хийир!',
-    ru: 'До свидания (будь здоров)! Спокойной ночи!',
-    transcription: 'сагъ хьухь! геже́ хийи́р',
-  },
-] as const;
-
-interface UpcomingModulePreview {
-  orderIndex: number;
-  title: string;
-  description: string;
-  lessonsPlanned: number;
-}
-
-const UPCOMING_MODULES: readonly UpcomingModulePreview[] = [
-  {
-    orderIndex: 2,
-    title: 'Семья, родня и дом',
-    description: 'Диде, буба, хизан, кӀвал — рассказ о близких и родном ауле.',
-    lessonsPlanned: 10,
-  },
-  {
-    orderIndex: 3,
-    title: 'Числа, счёт и время',
-    description: 'Числительные от 1 до 100, возраст, дни недели и время суток.',
-    lessonsPlanned: 10,
-  },
-  {
-    orderIndex: 4,
-    title: 'Гостеприимство и трапеза',
-    description: 'Чай, чуду, хинкал, угощение гостей и застольный этикет.',
-    lessonsPlanned: 10,
-  },
-  {
-    orderIndex: 5,
-    title: 'Признаки и природа гор',
-    description: 'Прилагательные, цвета, погода, реки и горные вершины.',
-    lessonsPlanned: 11,
-  },
-] as const;
+const GUIDEBOOK_PHRASES_BY_UNIT: Record<number, readonly GuidebookPhrase[]> = {
+  1: [
+    {
+      lez: 'Салам алейкум, стха! — Алейкум салам!',
+      ru: 'Здравствуй, брат! — И тебе мир!',
+      transcription: 'сала́м але́йкум, стха — але́йкум сала́м',
+      note: 'Традиционное уважительное приветствие и ответ на него.',
+    },
+    {
+      lez: 'Пакаман хийирар! — Хийирар хьуй!',
+      ru: 'Доброе утро! — Пусть будут блага!',
+      transcription: 'пакама́н хийира́р — хийира́р хьуй',
+      note: 'Днём говорят «Нисинин хийирар», вечером — «Нянин хийирар».',
+    },
+    {
+      lez: 'Пара чухсагъул! — Гьалал хьуй!',
+      ru: 'Большое спасибо! — На здоровье (пожалуйста)!',
+      transcription: 'пара́ чухсагъу́л — гьала́л хьуй',
+    },
+    {
+      lez: 'Ун, гьелбетда! / Ваъ, багъишламиша.',
+      ru: 'Да, конечно! / Нет, извините.',
+      transcription: 'ун, гьелбе́тда / ваъ, багъишлами́ша',
+    },
+    {
+      lez: 'Сагъ хьухь! Угъур хьуй!',
+      ru: 'До свидания (будь здоров)! Удачи!',
+      transcription: 'сагъ хьухь! угъу́р хьуй',
+    },
+  ],
+  2: [
+    {
+      lez: 'Ви тӀвар вуж я? — Зи тӀвар Али я.',
+      ru: 'Как тебя зовут? — Меня зовут Али.',
+      transcription: 'ви тӀвар вуж я? — зи тӀвар Али́ я',
+      note: 'В лезгинском нет рода: «зи» — и мой, и моя; «ам» — и он, и она.',
+    },
+    {
+      lez: 'Зун гзаф шад я!',
+      ru: 'Я очень рад (приятно познакомиться)!',
+      transcription: 'зун гзаф шад я',
+    },
+    {
+      lez: 'Им чи хизан я: зи диде ва зи буба.',
+      ru: 'Это наша семья: моя мама и мой папа.',
+      transcription: 'им чи хиза́н я: зи диде́ ва зи буба́',
+    },
+    {
+      lez: 'Им зи чӀехи буба я.',
+      ru: 'Это мой дедушка.',
+      transcription: 'им зи чӀехи́ буба́ я',
+    },
+    {
+      lez: 'Зи буба духтур я.',
+      ru: 'Мой отец — врач.',
+      transcription: 'зи буба́ духту́р я',
+      note: 'Глагол-связка «я» всегда ставится в самый конец предложения.',
+    },
+  ],
+  3: [
+    {
+      lez: 'Сад, кьвед, пуд, кьуд, вад.',
+      ru: 'Один, два, три, четыре, пять.',
+      transcription: 'са́д, кьве́д, пу́д, кьу́д, ва́д',
+      note: 'После числительных существительное всегда стоит в ед. числе: «пуд югъ» (три дня).',
+    },
+    {
+      lez: 'Къад (20) · Къанни цӀуд (30) · ЯхцӀур (40) · ЯхцӀурни цӀуд (50).',
+      ru: 'Двадцать · Тридцать · Сорок · Пятьдесят.',
+      transcription: 'къа́д · къанни́ цӀу́д · яхцӀу́р · яхцӀурни́ цӀу́д',
+      note: 'Двадцатеричный счёт: 30 = 20 + 10, а 50 = 40 + 10.',
+    },
+    {
+      lez: 'Ваз шумуд йис я? — Заз къад йис я.',
+      ru: 'Сколько тебе лет? — Мне двадцать лет.',
+      transcription: 'ваз шуму́д йис я? — заз къа́д йис я',
+    },
+    {
+      lez: 'Къе жуьмя я. Пака киш я.',
+      ru: 'Сегодня пятница. Завтра суббота.',
+      transcription: 'къе жуьмя́ я. пака́ киш я',
+    },
+    {
+      lez: 'Гатфар, гад, зул, кьуьд.',
+      ru: 'Весна, лето, осень, зима.',
+      transcription: 'гатфа́р, гад, зул, кьуьд',
+    },
+  ],
+  4: [
+    {
+      lez: 'Лацу · ЧӀулав · Яру · Къацу · Хъипи · Рехи.',
+      ru: 'Белый · Чёрный · Красный · Зелёный · Жёлтый · Серый.',
+      transcription: 'лацу́ · чӀула́в · яру́ · къацу́ · хъипи́ · рехи́',
+      note: 'Прилагательное перед существительным никогда не меняет окончаний.',
+    },
+    {
+      lez: 'ЧӀехи стха ва гъвечӀи стха.',
+      ru: 'Старший брат и младший брат.',
+      transcription: 'чӀехи́ стха ва гъвечӀи́ стха',
+    },
+    {
+      lez: 'Чими гад ва мекьи кьуьд.',
+      ru: 'Тёплое лето и холодная зима.',
+      transcription: 'чими́ гад ва мекьи́ кьуьд',
+      note: 'О погоде говорят «мекьи», а о холодной воде и предметах — «къайи».',
+    },
+    {
+      lez: 'ЦӀийи йис · Яргъи югъ · Къуватлу инсан.',
+      ru: 'Новый год · Длинный день · Сильный человек.',
+      transcription: 'цӀийи́ йис · яргъи́ югъ · къуватлу́ инса́н',
+    },
+    {
+      lez: 'Ингье зи дуст!',
+      ru: 'Вот (рядом) мой друг!',
+      transcription: 'ингье́ зи дуст',
+    },
+  ],
+  5: [
+    {
+      lez: 'Им чи кӀвал я. Гьяркьуь куьче.',
+      ru: 'Это наш дом. Широкая улица.',
+      transcription: 'им чи кӀвал я. гьяркьуь́ куьче́',
+    },
+    {
+      lez: 'Вун гьинай я? — Зун хуьряй я.',
+      ru: 'Ты откуда? — Я из села.',
+      transcription: 'вун гьина́й я? — зун хуьря́й я',
+      note: '«Гьина?» — где?, а «гьинай?» — откуда?.',
+    },
+    {
+      lez: 'Къайи булах · Дерин гьуьл · Гуьрчег дагъ.',
+      ru: 'Холодный родник · Глубокое море · Красивая гора.',
+      transcription: 'къайи́ була́х · дери́н гьуьл · гуьрче́г дагъ',
+    },
+    {
+      lez: 'Къе цав гуьрчег я. Лацу жив.',
+      ru: 'Сегодня небо красивое. Белый снег.',
+      transcription: 'къе цав гуьрче́г я. лацу́ жив',
+    },
+  ],
+  6: [
+    {
+      lez: 'Ша, илифа! Буюр, ацукьа!',
+      ru: 'Заходи, будь гостем! Пожалуйста, присаживайся!',
+      transcription: 'ша, или́фа! бую́р, ацу́кьа',
+    },
+    {
+      lez: 'Ина чими чай ава. Кьел авач.',
+      ru: 'Здесь есть тёплый чай. Соли нет.',
+      transcription: 'ина́ чими́ чай ава́. кьел ава́ч',
+      note: '«Ава» означает наличие предмета в месте, а «авач» — отсутствие.',
+    },
+    {
+      lez: 'Чими фу · Лацу нек · Ширин вирт · Яру ич.',
+      ru: 'Тёплый хлеб · Белое молоко · Сладкий мёд · Красное яблоко.',
+      transcription: 'чими́ фу · лацу́ нек · шири́н вирт · яру́ ич',
+    },
+    {
+      lez: 'Са истикан яд ва гъвечӀи тӀур.',
+      ru: 'Один стакан воды и маленькая ложка.',
+      transcription: 'са истика́н яд ва гъвечӀи́ тӀур',
+    },
+  ],
+  7: [
+    {
+      lez: 'Заз чими чай кӀанзава.',
+      ru: 'Я хочу тёплый чай.',
+      transcription: 'заз чими́ чай кӀанзава́',
+      note: 'С глаголами желания, любви и знания субъект ставится в дательный падеж: «заз» (мне), «ваз» (тебе).',
+    },
+    {
+      lez: 'Заз лезги чӀал чида. — Багъишламиша, заз чидач.',
+      ru: 'Я знаю лезгинский язык. — Извините, я не знаю.',
+      transcription: 'заз лезги́ чӀал чида́ — багъишлами́ша, заз чида́ч',
+    },
+    {
+      lez: 'Им цӀийи гафарган я. Ви жаваб дуьз я!',
+      ru: 'Это новый словарь. Твой ответ правильный!',
+      transcription: 'им цӀийи́ гафарга́н я. ви жава́б дуьз я',
+    },
+    {
+      lez: 'Минет я, заз куьмек це!',
+      ru: 'Пожалуйста, помоги мне!',
+      transcription: 'мине́т я, заз куьме́к це',
+    },
+  ],
+  8: [
+    {
+      lez: 'Зун кӀвализ физва.',
+      ru: 'Я иду домой.',
+      transcription: 'зун кӀвали́з физва́',
+      note: 'С глаголами движения подлежащее стоит в обычной форме «зун / вун», а суффикс «-зва» образует настоящее время для всех лиц.',
+    },
+    {
+      lez: 'Зун шегьерда яшамиш жезва.',
+      ru: 'Я живу в городе.',
+      transcription: 'зун шегьерда́ яшами́ш жезва́',
+    },
+    {
+      lez: 'ДакӀардиз килиг! Аял ксузва.',
+      ru: 'Посмотри в окно! Ребёнок спит.',
+      transcription: 'дакӀарди́з кили́г! ая́л ксузва́',
+    },
+    {
+      lez: 'Чун лезгидалди хъсандиз рахазва.',
+      ru: 'Мы хорошо говорим по-лезгински.',
+      transcription: 'чун лезгида́лди хъса́ндиз рахазва́',
+    },
+  ],
+  9: [
+    {
+      lez: 'За чими фу незва. На чай хъвазва.',
+      ru: 'Я ем тёплый хлеб. Ты пьёшь чай.',
+      transcription: 'за чими́ фу незва́. на чай хъвазва́',
+      note: 'Эргатив: когда действие переходит на предмет, вместо «зун / вун» ставится «за / на», а сам предмет остаётся без окончаний!',
+    },
+    {
+      lez: 'За ктаб кӀелзава. На чар кхьизва.',
+      ru: 'Я читаю книгу. Ты пишешь письмо.',
+      transcription: 'за ктаб кӀелзава́. на чар кхьизва́',
+    },
+    {
+      lez: 'На дуьз лугьузва! За кӀвалах ийизва.',
+      ru: 'Ты правильно говоришь! Я работаю.',
+      transcription: 'на дуьз лугьузва́! за кӀвала́х ийизва́',
+    },
+    {
+      lez: 'Зун физва · Заз кӀанзава · За ийизва.',
+      ru: 'Я иду · Я хочу · Я делаю (три модели субъекта).',
+      transcription: 'зун физва́ · заз кӀанзава́ · за ийизва́',
+    },
+  ],
+  10: [
+    {
+      lez: 'Вун гьикӀ ава? — Чухсагъул, вири хъсан я!',
+      ru: 'Как поживаешь? — Спасибо, всё хорошо!',
+      transcription: 'вун гьикӀ ава́? — чухсагъу́л, вири́ хъсан я',
+    },
+    {
+      lez: 'Кьил · Вил · Яб · Гъил · КӀвач · РикӀ.',
+      ru: 'Голова · Глаз · Ухо · Рука · Нога · Сердце.',
+      transcription: 'кьил · вил · яб · гъил · кӀвач · рикӀ',
+    },
+    {
+      lez: 'Бахтлу уьмуьр ва чӀехи шадвал!',
+      ru: 'Счастливой жизни и большой радости!',
+      transcription: 'бахтлу́ уьмуь́р ва чӀехи́ шадва́л',
+    },
+    {
+      lez: 'Вун хьтин дуст мад авач!',
+      ru: 'Такого друга, как ты, больше нет!',
+      transcription: 'вун хьти́н дуст мад ава́ч',
+      note: 'Частицы «хьиз» (словно) и «хьтин» (такой как) ставятся после слова сравнения.',
+    },
+  ],
+};
 
 interface UnitHeaderBannerProps {
   unit: UnitWithLessons;
@@ -136,6 +313,20 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
   const lessonsWithTips = unit.lessons.filter(
     (l) => Boolean(l.grammar_tip_ru) && !l.slug.includes('exam')
   );
+  const guidebookPhrases =
+    GUIDEBOOK_PHRASES_BY_UNIT[unit.order_index] ?? GUIDEBOOK_PHRASES_BY_UNIT[1]!;
+
+  const activeUnitSlug =
+    allUnits.find((u) => u.lessons.some((l) => l.is_unlocked && !l.is_completed))
+      ?.slug ?? allUnits[0]?.slug;
+
+  function scrollToUnit(orderIndex: number) {
+    setOpenModal(null);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`unit-${orderIndex}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   return (
     <>
@@ -149,16 +340,14 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
           aria-label="Открыть разделы и модули курса"
         >
           <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#F8FAFC]/85">
-            <span>
-              Раздел 1, Модуль {unit.order_index}
-            </span>
+            <span>Раздел 1, Модуль {unit.order_index}</span>
             <span className="rounded-md bg-black/20 px-1.5 py-0.5 text-[10px] tabular-nums text-[#F8FAFC]">
               {unit.completed_count}/{unit.lessons.length}
             </span>
           </span>
-          <h1 className="text-balance text-[15px] font-black leading-snug text-[#F8FAFC] sm:text-base">
+          <h2 className="text-balance text-[15px] font-black leading-snug text-[#F8FAFC] sm:text-base">
             {cleanUnitTitle}
-          </h1>
+          </h2>
         </button>
 
         {/* Duolingo vertical divider + compact right-side Guidebook icon button */}
@@ -175,7 +364,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
         </div>
       </div>
 
-      {/* Modal 1: Course Sections & Modules Roadmap (rendered via Portal on document.body) */}
+      {/* Modal 1: Course Section 1 & All 10 Modules Roadmap */}
       {mounted &&
         openModal === 'sections' &&
         createPortal(
@@ -193,7 +382,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
               <div className="flex items-center justify-between border-b-2 border-border bg-card px-5 py-4">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-widest text-primary">
-                    Раздел 1 · Основы (A1)
+                    Раздел 1 · Основы (A1) · 10 модулей
                   </p>
                   <h2
                     id="course-sections-title"
@@ -220,17 +409,45 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                     Math.round((u.completed_count / total) * 100)
                   );
                   const isDone = u.completed_count >= u.lessons.length;
+                  const isCurrentUnit = u.slug === activeUnitSlug;
+                  const isUnlockedUnit = u.lessons.some((l) => l.is_unlocked);
 
                   return (
                     <div
                       key={u.slug}
-                      className="rounded-2xl border-2 border-b-4 border-primary bg-card p-4 shadow-sm"
+                      className={cn(
+                        'rounded-2xl border-2 border-b-4 bg-card p-4 shadow-sm',
+                        isCurrentUnit || isDone ? 'border-primary' : 'border-border'
+                      )}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary">
-                            <Sparkles className="h-3 w-3" />
-                            {isDone ? 'Модуль пройден' : 'Текущий модуль'}
+                          <span
+                            className={cn(
+                              'inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider',
+                              isDone
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : isCurrentUnit
+                                  ? 'bg-primary/15 text-primary'
+                                  : 'bg-secondary text-muted-foreground'
+                            )}
+                          >
+                            {isDone ? (
+                              <>
+                                <Check className="h-3 w-3 stroke-[3]" />
+                                Модуль пройден
+                              </>
+                            ) : isCurrentUnit ? (
+                              <>
+                                <Sparkles className="h-3 w-3" />
+                                Текущий модуль
+                              </>
+                            ) : (
+                              <>
+                                <Lock className="h-3 w-3" />
+                                Раздел 1 · Модуль {u.order_index}
+                              </>
+                            )}
                           </span>
                           <h3 className="mt-1.5 text-base font-black leading-snug">
                             Модуль {u.order_index}.{' '}
@@ -248,7 +465,38 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                         </p>
                       )}
 
-                      <div className="mt-3 h-3 w-full overflow-hidden rounded-full border border-border bg-secondary">
+                      <ol className="mt-2.5 space-y-1 rounded-xl border border-border/70 bg-secondary/45 px-3 py-2">
+                        {u.lessons.map((lesson) => {
+                          const shortTitle = lesson.slug.includes('exam')
+                            ? 'Экзамен раздела'
+                            : lesson.title_ru.split(':')[0];
+                          return (
+                            <li
+                              key={lesson.slug}
+                              className="flex items-center justify-between gap-2 text-[11px] font-bold leading-snug"
+                            >
+                              <span
+                                className={cn(
+                                  'truncate',
+                                  lesson.is_completed
+                                    ? 'text-foreground'
+                                    : 'text-muted-foreground'
+                                )}
+                              >
+                                <span className="mr-1.5 tabular-nums text-primary">
+                                  {String(lesson.order_index).padStart(2, '0')}.
+                                </span>
+                                {shortTitle}
+                              </span>
+                              {lesson.is_completed && (
+                                <Check className="h-3 w-3 shrink-0 stroke-[3] text-emerald-500" />
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ol>
+
+                      <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full border border-border bg-secondary">
                         <div
                           className="h-full rounded-full bg-primary transition-all duration-300"
                           style={{
@@ -259,52 +507,30 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
 
                       <button
                         type="button"
-                        onClick={() => setOpenModal(null)}
-                        className="duo-card-3d mt-3.5 flex h-10 w-full items-center justify-center rounded-xl border-2 border-b-4 border-[#B92B1C] bg-primary text-xs font-extrabold uppercase tracking-wider text-[#F8FAFC]"
+                        onClick={() => scrollToUnit(u.order_index)}
+                        className={cn(
+                          'duo-card-3d mt-3.5 flex h-10 w-full items-center justify-center rounded-xl border-2 border-b-4 text-xs font-extrabold uppercase tracking-wider',
+                          isUnlockedUnit
+                            ? 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
+                            : 'border-border bg-secondary text-foreground'
+                        )}
                       >
-                        {isDone ? 'Повторить модуль' : 'Продолжить обучение'}
+                        {isDone
+                          ? 'Повторить модуль'
+                          : isCurrentUnit
+                            ? 'Продолжить обучение'
+                            : 'Посмотреть уроки на карте'}
                       </button>
                     </div>
                   );
                 })}
-
-                <div className="pt-1">
-                  <p className="mb-2 px-1 text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                    Следующие модули в программе
-                  </p>
-                  <div className="space-y-2.5">
-                    {UPCOMING_MODULES.map((mod) => (
-                      <div
-                        key={mod.orderIndex}
-                        className="flex items-start gap-3 rounded-2xl border-2 border-border bg-card/65 p-3.5 opacity-80"
-                      >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-border bg-secondary text-muted-foreground">
-                          <Lock className="h-4 w-4 stroke-[2.3]" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="truncate text-sm font-extrabold">
-                              Модуль {mod.orderIndex}. {mod.title}
-                            </h4>
-                            <span className="shrink-0 rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
-                              Скоро
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                            {mod.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
           </div>,
           document.body
         )}
 
-      {/* Modal 2: Duolingo-style Unit Guidebook (rendered via Portal on document.body) */}
+      {/* Modal 2: Duolingo-style Unit Guidebook */}
       {mounted &&
         openModal === 'guidebook' &&
         createPortal(
@@ -359,7 +585,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                   </div>
 
                   <div className="space-y-2">
-                    {UNIT_1_GUIDEBOOK_PHRASES.map((phrase) => (
+                    {guidebookPhrases.map((phrase) => (
                       <div
                         key={phrase.lez}
                         className="rounded-2xl border-2 border-border bg-card p-3.5"

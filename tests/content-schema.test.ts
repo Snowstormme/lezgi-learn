@@ -6,12 +6,12 @@ import {
 } from '@/content/schema';
 
 describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
-  it('loads and validates all 332 words, 11 lessons (10 lessons + 1 unit exam), and 66 exercises in Unit 1 without errors', () => {
+  it('loads and validates all 332 words, 10 units, 80 lessons, and 480 exercises in Section 1 without errors', () => {
     const bundle = loadAndValidateContentBundle();
 
     expect(bundle.words.length).toBe(332);
-    expect(bundle.units.length).toBe(1);
-    expect(bundle.lessons.length).toBe(11);
+    expect(bundle.units.length).toBe(10);
+    expect(bundle.lessons.length).toBe(80);
     expect(bundle.phrases.length).toBe(40);
 
     const publishedWords = bundle.words.filter((w) => w.status === 'published');
@@ -20,10 +20,11 @@ describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
     );
 
     expect(publishedWords.length).toBe(327);
+    expect(publishedWords.every((w) => w.verified === true)).toBe(true);
     expect(nonPublishedWords.length).toBe(5);
 
     const allExercises = bundle.lessons.flatMap((l) => l.exercises);
-    expect(allExercises.length).toBe(66);
+    expect(allExercises.length).toBe(480);
 
     const mcCount = allExercises.filter(
       (e) => e.type === 'multiple_choice'
@@ -35,9 +36,9 @@ describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
       (e) => e.type === 'word_input'
     ).length;
 
-    expect(mcCount).toBe(22);
-    expect(matchingCount).toBe(22);
-    expect(inputCount).toBe(22);
+    expect(mcCount).toBe(160);
+    expect(matchingCount).toBe(160);
+    expect(inputCount).toBe(160);
   });
 
   it('normalizes palochka automatically when parsing a word via wordSeedSchema', () => {

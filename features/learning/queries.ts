@@ -211,18 +211,19 @@ export async function getPublishedLessonDetail(
     const unitBySlug = new Map(bundle.units.map((u) => [u.slug, u]));
 
     const map = new Map<string, LessonDetail>();
-    const publishedLessons = bundle.lessons.filter(
-      (l) => l.status === 'published'
-    );
+    const publishedLessons = [...bundle.lessons]
+      .filter((l) => l.status === 'published')
+      .sort(
+        (a, b) =>
+          (unitBySlug.get(a.unit_slug)?.order_index ?? 0) -
+            (unitBySlug.get(b.unit_slug)?.order_index ?? 0) ||
+          a.order_index - b.order_index
+      );
 
-    for (const lesson of publishedLessons) {
+    for (let idx = 0; idx < publishedLessons.length; idx++) {
+      const lesson = publishedLessons[idx]!;
       const unit = unitBySlug.get(lesson.unit_slug);
-      const unitLessons = publishedLessons
-        .filter((l) => l.unit_slug === lesson.unit_slug)
-        .sort((a, b) => a.order_index - b.order_index);
-
-      const nextLesson =
-        unitLessons.find((l) => l.order_index > lesson.order_index) ?? null;
+      const nextLesson = publishedLessons[idx + 1] ?? null;
 
       const publishedExercises = lesson.exercises.filter(
         (ex) => ex.status === 'published'

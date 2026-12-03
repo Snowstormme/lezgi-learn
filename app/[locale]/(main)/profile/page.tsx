@@ -45,11 +45,12 @@ const INSTRUMENTAL_MONTHS = [
 ] as const;
 
 const CULTURE_THEME_SLUGS = new Set([
-  "u1-l6-origin",
-  "u1-l7-languages",
   "u1-l8-politeness",
-  "u1-l9-hospitality",
   "u1-l10-farewell",
+  "u2-l7-clan-professions",
+  "u5-l4-origin-homeland",
+  "u6-l1-welcome-guest",
+  "u7-l3-languages",
 ]);
 
 function formatStreakDays(days: number): string {
@@ -98,11 +99,12 @@ export default async function ProfilePage() {
   );
 
   const hospitalityCompleted = completedLessons.some(
-    (l) => l.slug === "u1-l9-hospitality",
+    (l) => l.slug === "u6-l1-welcome-guest" || l.slug === "u1-l9-hospitality",
   );
-  const cultureThemesCompleted = completedLessons.filter((l) =>
-    CULTURE_THEME_SLUGS.has(l.slug),
-  ).length;
+  const cultureThemesCompleted = Math.min(
+    5,
+    completedLessons.filter((l) => CULTURE_THEME_SLUGS.has(l.slug)).length,
+  );
   const perfectExamCount = completedLessons.filter(
     (l) => l.slug.includes("exam") && (l.best_score ?? 0) >= 100,
   ).length;

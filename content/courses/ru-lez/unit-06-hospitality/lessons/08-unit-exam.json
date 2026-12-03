@@ -1,0 +1,144 @@
+{
+  "slug": "u6-l8-unit-exam",
+  "unit_slug": "unit-06-hospitality",
+  "order_index": 8,
+  "title_ru": "Экзамен раздела: гостеприимство и трапеза",
+  "grammar_tip_ru": "Итоговый экзамен Модуля 6 проверяет этикет встречи гостя, глаголы «ава / авач», блюда, напитки и посуду.",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u6-exam-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "sha-ilifa",
+      "prompt_ru": "Экзамен · Как хозяева радушно встречают гостя у порога?",
+      "status": "published",
+      "payload": {
+        "question": "заходи, будь гостем! (добро пожаловать!)",
+        "options": [
+          "кьел авач",
+          "зун гишин я",
+          "ша, илифа!",
+          "гъвечӀи тӀур"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u6-exam-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Экзамен · Сопоставьте слова модуля",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "фу",
+            "right": "хлеб"
+          },
+          {
+            "left": "як",
+            "right": "мясо"
+          },
+          {
+            "left": "нек",
+            "right": "молоко"
+          },
+          {
+            "left": "вирт",
+            "right": "мёд"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u6-exam-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "ava",
+      "prompt_ru": "Экзамен · Соберите фразу по-лезгински",
+      "status": "published",
+      "payload": {
+        "question_ru": "Есть тёплый чай",
+        "word_bank": [
+          "чими",
+          "чай",
+          "ава",
+          "авач",
+          "ич"
+        ],
+        "accepted_answers": [
+          "чими чай ава",
+          "Чими чай ава"
+        ]
+      }
+    },
+    {
+      "slug": "u6-exam-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "avach",
+      "prompt_ru": "Экзамен · Какое слово означает «нет / отсутствует / не имеется»?",
+      "status": "published",
+      "payload": {
+        "question": "нет / отсутствует / не имеется",
+        "options": [
+          "авач",
+          "ава",
+          "буюр",
+          "суфра"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u6-exam-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Экзамен · Сопоставьте изученные выражения",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "ич",
+            "right": "яблоко"
+          },
+          {
+            "left": "чуьхвер",
+            "right": "груша"
+          },
+          {
+            "left": "истикан",
+            "right": "стакан"
+          },
+          {
+            "left": "тӀур",
+            "right": "ложка"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u6-exam-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "adj-gishin",
+      "prompt_ru": "Экзамен · Соберите финальную фразу модуля",
+      "status": "published",
+      "payload": {
+        "question_ru": "Я голоден",
+        "word_bank": [
+          "Зун",
+          "гишин",
+          "я",
+          "чайдан",
+          "ниси"
+        ],
+        "accepted_answers": [
+          "Зун гишин я",
+          "Зун гишин я."
+        ]
+      }
+    }
+  ]
+}

@@ -14,7 +14,8 @@
         "translation_ru": "Как ты? (Как у тебя дела?)",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "hik-ava",
@@ -31,7 +32,8 @@
         "translation_ru": "Как поживаешь, друг?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kefiyar-hik-ya",
@@ -48,7 +50,8 @@
         "translation_ru": "Как твоё настроение (самочувствие)?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kefi",
@@ -83,7 +86,8 @@
         "translation_ru": "Хорошо, спасибо!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xsandiz",
@@ -100,7 +104,8 @@
         "translation_ru": "Он хорошо говорит по-лезгински.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "pis",
@@ -135,7 +140,8 @@
         "translation_ru": "Потихоньку учу лезгинский язык.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "saghlamval",
@@ -278,7 +284,8 @@
         "translation_ru": "Я лезгин / лезгинка.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "za",
@@ -295,7 +302,8 @@
         "translation_ru": "Я читаю книгу.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "zi",
@@ -312,7 +320,8 @@
         "translation_ru": "Это мой дом.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "zaz",
@@ -329,7 +338,8 @@
         "translation_ru": "Я люблю лезгинский язык (мне нравится).",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vun",
@@ -346,7 +356,8 @@
         "translation_ru": "Ты откуда?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "na",
@@ -363,7 +374,8 @@
         "translation_ru": "Ты сказал хорошее слово.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vi",
@@ -380,7 +392,8 @@
         "translation_ru": "Как тебя зовут (кто твоё имя)?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vaz",
@@ -397,7 +410,8 @@
         "translation_ru": "Ты знаешь лезгинский язык?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "am",
@@ -414,7 +428,8 @@
         "translation_ru": "Он (или она) — мой друг.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "im",
@@ -431,7 +446,8 @@
         "translation_ru": "Что это?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chun",
@@ -448,7 +464,8 @@
         "translation_ru": "Мы братья.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "chi",
@@ -465,7 +482,8 @@
         "translation_ru": "Наше село находится в горах.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "kun",
@@ -482,7 +500,8 @@
         "translation_ru": "Откуда вы?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "ku",
@@ -499,7 +518,8 @@
         "translation_ru": "Где находится ваш дом?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "abur",
@@ -516,7 +536,8 @@
         "translation_ru": "Они — наши гости.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "azar",

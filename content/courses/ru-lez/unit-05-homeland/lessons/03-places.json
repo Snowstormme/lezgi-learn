@@ -1,0 +1,173 @@
+{
+  "slug": "u5-l3-places",
+  "unit_slug": "unit-05-homeland",
+  "order_index": 3,
+  "title_ru": "Важные места: школа, магазин, базар и мечеть",
+  "grammar_tip_ru": "Знакомьтесь с главными ориентирами в городе и селе: «мектеб» (школа), «туьквен» (магазин / лавка), «базар» (рынок) и «мискӀин» (мечеть).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u5-l3-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "mekteb",
+      "prompt_ru": "Что означает по-лезгински «мектеб»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Школа и магазин",
+        "teach_note_ru": "В слове «туьквен» мягкий слог «туь-» читается слитно.",
+        "teach_words": [
+          {
+            "lez": "мектеб",
+            "ru": "школа",
+            "example_lez": "Чи мектеб.",
+            "example_ru": "Наша школа."
+          },
+          {
+            "lez": "туьквен",
+            "ru": "магазин / лавка",
+            "example_lez": "ГъвечӀи туьквен.",
+            "example_ru": "Маленький магазин."
+          }
+        ],
+        "word_hints": {
+          "мектеб": "школа"
+        },
+        "question": "мектеб",
+        "options": [
+          "рынок / базар",
+          "мечеть",
+          "школа",
+          "магазин / лавка"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u5-l3-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "мектеб",
+            "right": "школа"
+          },
+          {
+            "left": "туьквен",
+            "right": "магазин / лавка"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l3-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "mekteb",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "наша новая школа",
+        "word_hints": {
+          "наша": "чи",
+          "новая": "цӀийи",
+          "школа": "мектеб"
+        },
+        "word_bank": [
+          "чи",
+          "цӀийи",
+          "мектеб",
+          "туьквен"
+        ],
+        "accepted_answers": [
+          "чи цӀийи мектеб",
+          "цӀийи мектеб"
+        ]
+      }
+    },
+    {
+      "slug": "u5-l3-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "miskin",
+      "prompt_ru": "Что означает по-лезгински «мискӀин»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Базар и мечеть",
+        "teach_note_ru": "Обратите внимание на палочку в слове «мискӀин» (мечеть).",
+        "teach_words": [
+          {
+            "lez": "базар",
+            "ru": "рынок / базар",
+            "example_lez": "Шегьердин базар.",
+            "example_ru": "Городской базар."
+          },
+          {
+            "lez": "мискӀин",
+            "ru": "мечеть",
+            "example_lez": "Куьгьне мискӀин.",
+            "example_ru": "Старинная мечеть."
+          }
+        ],
+        "word_hints": {
+          "мискӀин": "мечеть"
+        },
+        "question": "мискӀин",
+        "options": [
+          "школа",
+          "магазин / лавка",
+          "рынок / базар",
+          "мечеть"
+        ],
+        "correct_index": 3
+      }
+    },
+    {
+      "slug": "u5-l3-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "базар",
+            "right": "рынок / базар"
+          },
+          {
+            "left": "мискӀин",
+            "right": "мечеть"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l3-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "miskin",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "старинная мечеть",
+        "word_hints": {
+          "старинная": "куьгьне",
+          "мечеть": "мискӀин"
+        },
+        "word_bank": [
+          "куьгьне",
+          "мискӀин",
+          "базар",
+          "туьквен"
+        ],
+        "accepted_answers": [
+          "куьгьне мискӀин",
+          "Куьгьне мискӀин"
+        ]
+      }
+    }
+  ]
+}

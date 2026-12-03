@@ -40,13 +40,20 @@ export default async function UnitMapPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
-      <div className="relative z-10 space-y-8">
+      <div className="relative z-10 space-y-10">
         {units.map((unit) => (
-          <div key={unit.slug} className="space-y-6">
+          <section
+            id={`unit-${unit.order_index}`}
+            key={unit.slug}
+            className="scroll-mt-20 space-y-6"
+          >
             <UnitHeaderBanner unit={unit} allUnits={units} />
 
-            <CoursePathMap lessons={unit.lessons} />
-          </div>
+            <CoursePathMap
+              lessons={unit.lessons}
+              unitOrderIndex={unit.order_index}
+            />
+          </section>
         ))}
       </div>
     </div>

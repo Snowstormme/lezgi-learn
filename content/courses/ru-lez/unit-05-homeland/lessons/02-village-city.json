@@ -1,0 +1,176 @@
+{
+  "slug": "u5-l2-village-city",
+  "unit_slug": "unit-05-homeland",
+  "order_index": 2,
+  "title_ru": "Село и город: улица и дорога",
+  "grammar_tip_ru": "Родное село (аул) по-лезгински — «хуьр» (с мягким «уь»), а город — «шегьер». Теперь мы можем описывать их качествами из 4-го модуля: «куьгьне хуьр», «гьяркьуь куьче», «яргъи рехъ»!",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u5-l2-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "xur",
+      "prompt_ru": "Что означает по-лезгински «хуьр»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Село и город",
+        "teach_note_ru": "Сравните: «гъвечӀи хуьр» (маленькое село) и «чӀехи шегьер» (большой город).",
+        "teach_words": [
+          {
+            "lez": "хуьр",
+            "ru": "село / аул",
+            "transcription_ru": "хуьр",
+            "example_lez": "Зун хуьряй я.",
+            "example_ru": "Я из села."
+          },
+          {
+            "lez": "шегьер",
+            "ru": "город",
+            "transcription_ru": "шегье́р",
+            "example_lez": "Ам чӀехи шегьерда ава.",
+            "example_ru": "Он находится в большом городе."
+          }
+        ],
+        "word_hints": {
+          "хуьр": "село / аул"
+        },
+        "question": "хуьр",
+        "options": [
+          "улица",
+          "село / аул",
+          "дорога / путь",
+          "город"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u5-l2-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "хуьр",
+            "right": "село / аул"
+          },
+          {
+            "left": "шегьер",
+            "right": "город"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l2-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "sheher",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "большой город",
+        "word_hints": {
+          "большой": "чӀехи",
+          "город": "шегьер"
+        },
+        "word_bank": [
+          "чӀехи",
+          "шегьер",
+          "хуьр",
+          "къав"
+        ],
+        "accepted_answers": [
+          "чӀехи шегьер",
+          "ЧӀехи шегьер"
+        ]
+      }
+    },
+    {
+      "slug": "u5-l2-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "rex",
+      "prompt_ru": "Что означает по-лезгински «рехъ»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Улица и дорога",
+        "teach_note_ru": "В слове «рехъ» (дорога / путь) на конце звучит увулярный «хъ».",
+        "teach_words": [
+          {
+            "lez": "куьче",
+            "ru": "улица",
+            "transcription_ru": "куьче́",
+            "example_lez": "Чи куьче гегьенш я.",
+            "example_ru": "Наша улица широкая."
+          },
+          {
+            "lez": "рехъ",
+            "ru": "дорога / путь",
+            "transcription_ru": "рехъ",
+            "example_lez": "Мягькем рехъ хьуй!",
+            "example_ru": "Доброго (надёжного) пути!"
+          }
+        ],
+        "word_hints": {
+          "рехъ": "дорога / путь"
+        },
+        "question": "рехъ",
+        "options": [
+          "село / аул",
+          "город",
+          "дорога / путь",
+          "улица"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u5-l2-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "куьче",
+            "right": "улица"
+          },
+          {
+            "left": "рехъ",
+            "right": "дорога / путь"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u5-l2-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "kuche",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "широкая улица",
+        "word_hints": {
+          "широкая": "гьяркьуь",
+          "улица": "куьче"
+        },
+        "word_bank": [
+          "гьяркьуь",
+          "куьче",
+          "рехъ",
+          "гуьтӀуь"
+        ],
+        "accepted_answers": [
+          "гьяркьуь куьче",
+          "Гьяркьуь куьче"
+        ]
+      }
+    }
+  ]
+}

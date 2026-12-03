@@ -14,7 +14,8 @@
         "translation_ru": "Привет, брат!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "salam-aleikum",
@@ -31,7 +32,8 @@
         "translation_ru": "Здравствуйте, дорогой гость!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "aleikum-salam",
@@ -48,7 +50,8 @@
         "translation_ru": "Здравствуй (и тебе мир), сосед!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "stxa",
@@ -281,7 +284,8 @@
         "translation_ru": "Доброе утро, мама!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "nisinin-xiyirar",
@@ -298,7 +302,8 @@
         "translation_ru": "Добрый день, друзья!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "nyanin-xiyirar",
@@ -315,7 +320,8 @@
         "translation_ru": "Добрый вечер, брат!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yifen-xiyirar",
@@ -332,7 +338,8 @@
         "translation_ru": "Спокойной ночи, дорогая сестра!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "xiyirar-xhuy",
@@ -349,7 +356,8 @@
         "translation_ru": "— Доброе утро! — Доброе утро (пусть будут блага)!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "pakama",
@@ -366,7 +374,8 @@
         "translation_ru": "Утром я рано встал.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "nisini",
@@ -383,7 +392,8 @@
         "translation_ru": "Днём (в полдень) мы будем дома.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "nyani",
@@ -400,7 +410,8 @@
         "translation_ru": "Вечером придут гости.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yif",
@@ -453,7 +464,8 @@
         "translation_ru": "Сегодня у нас есть урок.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "paka",
@@ -470,7 +482,8 @@
         "translation_ru": "Завтра мы увидимся.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "naq",
@@ -487,7 +500,8 @@
         "translation_ru": "Вчера я был в селе.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vaxt",

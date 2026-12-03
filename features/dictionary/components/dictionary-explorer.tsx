@@ -111,11 +111,12 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
         {filterChips.map((chip) => {
           const isActive = posFilter === chip.key;
           const isVerifiedCategory =
-            chip.key !== 'all' &&
-            words.some((w) => w.part_of_speech === chip.key) &&
-            words
-              .filter((w) => w.part_of_speech === chip.key)
-              .every((w) => w.verified);
+            chip.key === 'all'
+              ? words.length > 0 && words.every((w) => w.verified)
+              : words.some((w) => w.part_of_speech === chip.key) &&
+                words
+                  .filter((w) => w.part_of_speech === chip.key)
+                  .every((w) => w.verified);
           return (
             <button
               key={chip.key}

@@ -1,0 +1,172 @@
+{
+  "slug": "u3-l6-weekdays-2",
+  "unit_slug": "unit-03-numbers",
+  "order_index": 6,
+  "title_ru": "Пятница, выходные и праздник",
+  "grammar_tip_ru": "Завершаем дни недели: «жуьмя» (пятница), «киш» (суббота), «гьяд» (воскресенье). А праздничный день называется «сувар»!",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u3-l6-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "zhumya",
+      "prompt_ru": "Что означает по-лезгински «жуьмя»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Пятница и суббота",
+        "teach_note_ru": "В слове «жуьмя» мягкий гласный «уь» произносится близко к немецкому ü.",
+        "teach_words": [
+          {
+            "lez": "жуьмя",
+            "ru": "пятница",
+            "example_lez": "И жуьмядиз чаз мугьманар къведа.",
+            "example_ru": "В эту пятницу к нам придут гости."
+          },
+          {
+            "lez": "киш",
+            "ru": "суббота",
+            "example_lez": "Пака киш я.",
+            "example_ru": "Завтра суббота."
+          }
+        ],
+        "word_hints": {
+          "жуьмя": "пятница"
+        },
+        "question": "жуьмя",
+        "options": [
+          "воскресенье",
+          "праздник",
+          "суббота",
+          "пятница"
+        ],
+        "correct_index": 3
+      }
+    },
+    {
+      "slug": "u3-l6-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "жуьмя",
+            "right": "пятница"
+          },
+          {
+            "left": "киш",
+            "right": "суббота"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l6-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "zhumya",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Сегодня пятница",
+        "word_hints": {
+          "Сегодня": "къе",
+          "пятница": "жуьмя"
+        },
+        "word_bank": [
+          "Къе",
+          "жуьмя",
+          "я",
+          "киш"
+        ],
+        "accepted_answers": [
+          "Къе жуьмя я",
+          "Къе жуьмя я."
+        ]
+      }
+    },
+    {
+      "slug": "u3-l6-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "suvar",
+      "prompt_ru": "Что означает по-лезгински «сувар»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Воскресенье и праздник",
+        "teach_note_ru": "«Къе сувар я!» — Сегодня праздник!",
+        "teach_words": [
+          {
+            "lez": "гьяд",
+            "ru": "воскресенье",
+            "example_lez": "Къе гьяд я.",
+            "example_ru": "Сегодня воскресенье."
+          },
+          {
+            "lez": "сувар",
+            "ru": "праздник",
+            "example_lez": "ЧӀехи сувар.",
+            "example_ru": "Большой праздник."
+          }
+        ],
+        "word_hints": {
+          "сувар": "праздник"
+        },
+        "question": "сувар",
+        "options": [
+          "праздник",
+          "пятница",
+          "суббота",
+          "воскресенье"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u3-l6-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "гьяд",
+            "right": "воскресенье"
+          },
+          {
+            "left": "сувар",
+            "right": "праздник"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l6-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "suvar",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Сегодня праздник",
+        "word_hints": {
+          "Сегодня": "къе",
+          "праздник": "сувар"
+        },
+        "word_bank": [
+          "Къе",
+          "сувар",
+          "я",
+          "гьяд"
+        ],
+        "accepted_answers": [
+          "Къе сувар я",
+          "Къе сувар я!"
+        ]
+      }
+    }
+  ]
+}

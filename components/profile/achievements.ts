@@ -61,7 +61,7 @@ export function buildLearnerAchievements(
   const rootsCurrent = Math.min(5, input.cultureThemesCompleted);
   const libraryCurrent = Math.min(500, input.wordsLearned);
   const journeyCurrent = Math.min(100, input.streakDays);
-  const summitCurrent = Math.min(11, input.completedUnitsCount);
+  const summitCurrent = Math.min(10, input.completedUnitsCount);
 
   return [
     {
@@ -226,11 +226,11 @@ export function buildLearnerAchievements(
       kind: "mountain",
       tone: "jade",
       current: summitCurrent,
-      target: 11,
+      target: 10,
       unit: "модулей",
-      earned: summitCurrent >= 11,
-      description: "Завершить все одиннадцать модулей курса.",
-      date: summitCurrent >= 11 ? date : undefined,
+      earned: summitCurrent >= 10,
+      description: "Завершить все десять модулей Раздела 1.",
+      date: summitCurrent >= 10 ? date : undefined,
     },
   ];
 }

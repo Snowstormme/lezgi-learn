@@ -14,7 +14,8 @@
         "translation_ru": "Привет! Как тебя зовут?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "tvar",
@@ -49,7 +50,8 @@
         "translation_ru": "Меня зовут Саида.",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vuzh",
@@ -66,7 +68,8 @@
         "translation_ru": "Кто он (она)?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vuch",
@@ -83,7 +86,8 @@
         "translation_ru": "Что это?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "tanish-xhun",
@@ -118,7 +122,8 @@
         "translation_ru": "Очень рад познакомиться!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "gzaf",
@@ -135,7 +140,8 @@
         "translation_ru": "Большое спасибо!",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "sixil",
@@ -188,7 +194,8 @@
         "translation_ru": "Брат, сколько тебе лет?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "shumud",
@@ -205,7 +212,8 @@
         "translation_ru": "Сколько здесь книг?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "yis",
@@ -276,7 +284,8 @@
         "translation_ru": "Друг, ты откуда?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "hinay",
@@ -293,7 +302,8 @@
         "translation_ru": "Откуда ты приехал (пришёл)?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "hina",
@@ -310,7 +320,8 @@
         "translation_ru": "Где ты живёшь?",
         "status": "published"
       }
-    ]
+    ],
+    "verified": true
   },
   {
     "slug": "vatan",

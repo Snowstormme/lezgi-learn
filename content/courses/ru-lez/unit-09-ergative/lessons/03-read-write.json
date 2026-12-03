@@ -1,0 +1,186 @@
+{
+  "slug": "u9-l3-read-write",
+  "unit_slug": "unit-09-ergative",
+  "order_index": 3,
+  "title_ru": "Читать и писать: «кӀелун» и «кхьин»",
+  "grammar_tip_ru": "Глагол «кӀелун» означает и «читать», и «учиться» (наст. вр. «кӀелзава»), а «кхьин» — «писать» (наст. вр. «кхьизва»): «За ктаб кӀелзава», «На чар кхьизва».",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u9-l3-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "v-kelun",
+      "prompt_ru": "Что означает по-лезгински «кӀелун»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Читать («кӀелун») и писать («кхьин»)",
+        "teach_note_ru": "Обратите внимание на абруптивный «кӀ» в начале «кӀелун» и сочетание «кхь-» в начале «кхьин».",
+        "teach_words": [
+          {
+            "lez": "кӀелун",
+            "ru": "читать",
+            "example_lez": "За ктаб кӀелзава.",
+            "example_ru": "Я читаю книгу."
+          },
+          {
+            "lez": "кхьин",
+            "ru": "писать",
+            "example_lez": "За газетдиз кхьида.",
+            "example_ru": "Я напишу в газету."
+          }
+        ],
+        "word_hints": {
+          "кӀелун": "читать"
+        },
+        "question": "кӀелун",
+        "options": [
+          "бумага / письмо",
+          "тетрадь",
+          "читать",
+          "словарь"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u9-l3-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "кӀелун",
+            "right": "читать"
+          },
+          {
+            "left": "кхьин",
+            "right": "писать"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u9-l3-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "v-kelun",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Я читаю книгу",
+        "word_hints": {
+          "Я": "за",
+          "книгу": "ктаб",
+          "читаю": "кӀелзава"
+        },
+        "word_bank": [
+          "За",
+          "ктаб",
+          "кӀелзава",
+          "зун",
+          "кхьизва"
+        ],
+        "accepted_answers": [
+          "За ктаб кӀелзава",
+          "За ктаб кӀелзава."
+        ]
+      }
+    },
+    {
+      "slug": "u9-l3-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "v-khin",
+      "prompt_ru": "Что означает по-лезгински «кхьин»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Письмо, тетрадь и словарь в работе",
+        "teach_note_ru": "«На чар кхьизва» — Ты пишешь письмо.",
+        "teach_words": [
+          {
+            "lez": "чар",
+            "ru": "бумага / письмо",
+            "example_lez": "Лацу чар.",
+            "example_ru": "Белая бумага (письмо)."
+          },
+          {
+            "lez": "тетрадь",
+            "ru": "тетрадь",
+            "example_lez": "ЦӀийи тетрадь.",
+            "example_ru": "Новая тетрадь."
+          },
+          {
+            "lez": "гафарган",
+            "ru": "словарь",
+            "example_lez": "ЦӀийи гафарган.",
+            "example_ru": "Новый словарь."
+          }
+        ],
+        "word_hints": {
+          "кхьин": "писать"
+        },
+        "question": "кхьин",
+        "options": [
+          "читать",
+          "бумага / письмо",
+          "тетрадь",
+          "писать"
+        ],
+        "correct_index": 3
+      }
+    },
+    {
+      "slug": "u9-l3-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "чар",
+            "right": "бумага / письмо"
+          },
+          {
+            "left": "тетрадь",
+            "right": "тетрадь"
+          },
+          {
+            "left": "гафарган",
+            "right": "словарь"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u9-l3-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "v-khin",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Ты пишешь письмо",
+        "word_hints": {
+          "Ты": "на",
+          "письмо": "чар",
+          "пишешь": "кхьизва"
+        },
+        "word_bank": [
+          "На",
+          "чар",
+          "кхьизва",
+          "вун",
+          "кӀелзава"
+        ],
+        "accepted_answers": [
+          "На чар кхьизва",
+          "На чар кхьизва."
+        ]
+      }
+    }
+  ]
+}

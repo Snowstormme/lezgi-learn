@@ -1,0 +1,181 @@
+{
+  "slug": "u3-l7-seasons-months",
+  "unit_slug": "unit-03-numbers",
+  "order_index": 7,
+  "title_ru": "Месяц и времена года: весна, лето, осень, зима",
+  "grammar_tip_ru": "Слово «варз» в лезгинском языке означает одновременно и «месяц» календаря, и «луну» на небе! Не путайте «кьуд» (4) и «кьуьд» (зима — с мягким «уь»).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u3-l7-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "gatfar",
+      "prompt_ru": "Что означает по-лезгински «гатфар»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Месяц, весна и лето",
+        "teach_note_ru": "В году двенадцать месяцев, а тёплая пора начинается с «гатфар» (весна) и «гад» (лето).",
+        "teach_words": [
+          {
+            "lez": "варз",
+            "ru": "месяц / луна",
+            "example_lez": "ЦӀийи варз.",
+            "example_ru": "Новый месяц."
+          },
+          {
+            "lez": "гатфар",
+            "ru": "весна",
+            "example_lez": "Чими гатфар.",
+            "example_ru": "Тёплая весна."
+          },
+          {
+            "lez": "гад",
+            "ru": "лето",
+            "example_lez": "Чими гад.",
+            "example_ru": "Тёплое лето."
+          }
+        ],
+        "word_hints": {
+          "гатфар": "весна"
+        },
+        "question": "гатфар",
+        "options": [
+          "весна",
+          "осень",
+          "зима",
+          "месяц / луна"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u3-l7-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "варз",
+            "right": "месяц / луна"
+          },
+          {
+            "left": "гатфар",
+            "right": "весна"
+          },
+          {
+            "left": "гад",
+            "right": "лето"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l7-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "varz",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "три месяца",
+        "word_hints": {
+          "три": "пуд",
+          "месяца": "варз"
+        },
+        "word_bank": [
+          "пуд",
+          "варз",
+          "гад",
+          "гатфар"
+        ],
+        "accepted_answers": [
+          "пуд варз",
+          "Пуд варз"
+        ]
+      }
+    },
+    {
+      "slug": "u3-l7-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "qud",
+      "prompt_ru": "Что означает по-лезгински «кьуьд»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Осень и зима",
+        "teach_note_ru": "Золотая осень — «зул», а снежная зима в горах — «кьуьд».",
+        "teach_words": [
+          {
+            "lez": "зул",
+            "ru": "осень",
+            "example_lez": "Гуьрчег зул.",
+            "example_ru": "Красивая осень."
+          },
+          {
+            "lez": "кьуьд",
+            "ru": "зима",
+            "example_lez": "Мекьи кьуьд.",
+            "example_ru": "Холодная зима."
+          }
+        ],
+        "word_hints": {
+          "кьуьд": "зима"
+        },
+        "question": "кьуьд",
+        "options": [
+          "месяц / луна",
+          "зима",
+          "весна",
+          "лето"
+        ],
+        "correct_index": 1
+      }
+    },
+    {
+      "slug": "u3-l7-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "зул",
+            "right": "осень"
+          },
+          {
+            "left": "кьуьд",
+            "right": "зима"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u3-l7-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "gatfar",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "четыре времени: весна и лето",
+        "word_hints": {
+          "весна": "гатфар"
+        },
+        "word_bank": [
+          "гатфар",
+          "зул",
+          "кьуьд",
+          "варз"
+        ],
+        "accepted_answers": [
+          "гатфар",
+          "гад"
+        ]
+      }
+    }
+  ]
+}
