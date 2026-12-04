@@ -14,6 +14,12 @@ import {
   type GuestProgressMap,
 } from './progression';
 
+export interface LessonGuideWord {
+  lez: string;
+  ru: string;
+  transcription_ru: string | null;
+}
+
 export interface LessonSummary {
   id?: string;
   slug: string;
@@ -24,6 +30,7 @@ export interface LessonSummary {
   is_completed: boolean;
   is_unlocked: boolean;
   best_score: number | null;
+  words?: LessonGuideWord[];
 }
 
 export interface LessonAccessStatus {
@@ -125,6 +132,20 @@ export const getPublishedUnitsWithLessons = cache(
 
     const guestProgress = user ? {} : await readGuestProgressSafe();
 
+    const publishedWordBySlug = new Map(
+      bundle.words
+        .filter((w) => w.status === 'published')
+        .map((w) => [w.slug, w])
+    );
+    const publishedWordByLemma = new Map(
+      bundle.words
+        .filter((w) => w.status === 'published')
+        .map((w) => [
+          w.lemma_lez.toLowerCase().replace(/[!?.,]/g, '').trim(),
+          w,
+        ])
+    );
+
     const publishedUnits = [...bundle.units]
       .filter((u) => u.status === 'published')
       .sort((a, b) => a.order_index - b.order_index);
@@ -138,15 +159,59 @@ export const getPublishedUnitsWithLessons = cache(
           const guestScore = user ? undefined : guestProgress[l.slug];
           const isCompleted =
             prog?.status === 'completed' || guestScore !== undefined;
+          const publishedExercises = l.exercises.filter(
+            (e) => e.status === 'published'
+          );
+
+          const words: LessonGuideWord[] = [];
+          if (!l.slug.includes('exam')) {
+            const seenWordKeys = new Set<string>();
+            for (const ex of publishedExercises) {
+              for (const tw of ex.payload.teach_words ?? []) {
+                const normKey = tw.lez
+                  .toLowerCase()
+                  .replace(/[!?.,]/g, '')
+                  .trim();
+                if (!normKey || seenWordKeys.has(normKey)) continue;
+                seenWordKeys.add(normKey);
+                const fallbackDict = publishedWordByLemma.get(normKey);
+                words.push({
+                  lez: tw.lez,
+                  ru: tw.ru,
+                  transcription_ru:
+                    tw.transcription_ru ??
+                    fallbackDict?.transcription_ru ??
+                    null,
+                });
+              }
+            }
+            for (const ex of publishedExercises) {
+              if (!ex.word_slug) continue;
+              const dictWord = publishedWordBySlug.get(ex.word_slug);
+              if (!dictWord) continue;
+              const normKey = dictWord.lemma_lez
+                .toLowerCase()
+                .replace(/[!?.,]/g, '')
+                .trim();
+              if (!normKey || seenWordKeys.has(normKey)) continue;
+              seenWordKeys.add(normKey);
+              words.push({
+                lez: dictWord.lemma_lez,
+                ru: dictWord.translation_ru,
+                transcription_ru: dictWord.transcription_ru ?? null,
+              });
+            }
+          }
+
           return {
             slug: l.slug,
             order_index: l.order_index,
             title_ru: l.title_ru,
             grammar_tip_ru: l.grammar_tip_ru ?? null,
-            exercises_count: l.exercises.filter((e) => e.status === 'published')
-              .length,
+            exercises_count: publishedExercises.length,
             is_completed: isCompleted,
             best_score: prog?.score ?? guestScore ?? null,
+            words,
           };
         });
 
