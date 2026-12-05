@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Check, Target } from 'lucide-react';
 
 interface AnimatedResultStatsProps {
-  xpEarned?: number;
   score: number;
   correct: number;
   total: number;

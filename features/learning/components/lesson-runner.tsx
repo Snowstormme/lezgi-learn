@@ -3,7 +3,6 @@
 import { useMemo, useState, useTransition } from 'react';
 import {
   Check,
-  Flame,
   Keyboard,
   LayoutGrid,
   RotateCcw,
@@ -70,7 +69,6 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
 
   const [showGrammarTip, setShowGrammarTip] = useState(false);
   const [firstPassCorrectCount, setFirstPassCorrectCount] = useState(0);
-  const [comboStreak, setComboStreak] = useState(0);
 
   // Per-exercise state
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -211,18 +209,15 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
         const isCleanRun = !hadMatchingMistake;
         setCheckResult('correct');
         if (isCleanRun) {
-          setComboStreak((s) => s + 1);
           if (!isMistakeReviewPass) {
             setFirstPassCorrectCount((c) => c + 1);
           }
         } else {
-          setComboStreak(0);
           setExerciseQueue((q) => [...q, currentExerciseIndex]);
         }
       }
     } else {
       setHadMatchingMistake(true);
-      setComboStreak(0);
       setMismatchRight(rightValue);
       setTimeout(() => {
         setMismatchRight(null);
@@ -239,12 +234,10 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
         selectedOption === currentExercise.payload.correct_index;
       setCheckResult(isRight ? 'correct' : 'wrong');
       if (isRight) {
-        setComboStreak((s) => s + 1);
         if (!isMistakeReviewPass) {
           setFirstPassCorrectCount((c) => c + 1);
         }
       } else {
-        setComboStreak(0);
         setExerciseQueue((q) => [...q, currentExerciseIndex]);
       }
       return;
@@ -258,12 +251,10 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
       );
       setCheckResult(isRight ? 'correct' : 'wrong');
       if (isRight) {
-        setComboStreak((s) => s + 1);
         if (!isMistakeReviewPass) {
           setFirstPassCorrectCount((c) => c + 1);
         }
       } else {
-        setComboStreak(0);
         setExerciseQueue((q) => [...q, currentExerciseIndex]);
       }
     }
@@ -389,16 +380,6 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             total={exerciseQueue.length}
             className="flex-1"
           />
-
-          {comboStreak >= 2 && (
-            <span
-              key={`combo-${comboStreak}`}
-              className="animate-duo-pop inline-flex shrink-0 items-center gap-1 rounded-xl border-2 border-[#B92B1C] bg-primary px-2.5 py-1 text-xs font-black uppercase text-[#F8FAFC]"
-            >
-              <Flame className="h-3.5 w-3.5 fill-[#F8FAFC] text-[#F8FAFC]" />
-              <span>{comboStreak} ПОДРЯД!</span>
-            </span>
-          )}
 
           <span className="shrink-0 rounded-xl border-2 border-border bg-card px-2.5 py-1 text-xs font-black tabular-nums text-foreground">
             {Math.min(queueCursor + 1, exerciseQueue.length)} /{' '}
@@ -836,7 +817,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             className="w-full"
             onClick={handleDismissTeachCard}
           >
-            ПОНЯТНО, К ПРАКТИКЕ
+            К практике
           </Button>
         ) : checkResult === null ? (
           currentExercise.type !== 'matching' && (
@@ -912,7 +893,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
               onClick={handleNextOrFinish}
             >
               {isPending
-                ? 'СОХРАНЕНИЕ...'
+                ? 'Сохранение...'
                 : queueCursor + 1 < exerciseQueue.length
                   ? t('nextExercise')
                   : t('finishLesson')}

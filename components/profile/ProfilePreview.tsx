@@ -283,10 +283,7 @@ export function ProfilePreview({
         <section className="collection-section">
           <div className="collection-heading">
             <div>
-              <span className="section-kicker">ТВОЯ КОЛЛЕКЦИЯ</span>
-              <h2>
-                Каждый шаг — достижение<span className="title-dot">.</span>
-              </h2>
+              <h2>Достижения</h2>
             </div>
             <div className="collection-count">
               <span>{earned.length}</span> / {items.length}
@@ -383,19 +380,13 @@ export function ProfilePreview({
           {filtered.length === 0 && (
             <div className="collection-empty">
               <LockKeyhole aria-hidden="true" />
-              <h3>Эти открытия ещё впереди</h3>
+              <h3>Открытых наград пока нет</h3>
               <button type="button" className="btn outline-button" onClick={() => setEarnedOnly(false)}>
-                Показать будущие награды
+                Показать все награды
               </button>
             </div>
           )}
         </section>
-
-        <footer className="profile-footer">
-          <span>Не скорость, а твой собственный путь.</span>
-          <span className="footer-symbol" aria-hidden="true">✧</span>
-          <span>ЛЕЗГИ · РАСТИ С КАЖДЫМ СЛОВОМ</span>
-        </footer>
       </main>
 
       {avatarDialogOpen && (
@@ -420,7 +411,6 @@ export function ProfilePreview({
             >
               <X aria-hidden="true" />
             </button>
-            <span className="section-kicker">ОБЛИК УЧЕНИКА</span>
             <div className="avatar-preview-hero">
               <ProfileAvatarGraphic
                 avatarId={avatarId}

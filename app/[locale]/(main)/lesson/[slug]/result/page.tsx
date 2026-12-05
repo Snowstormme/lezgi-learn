@@ -27,7 +27,6 @@ export default async function LessonResultScreenPage({
     score?: string;
     correct?: string;
     total?: string;
-    xp?: string;
     saved?: string;
   }>;
 }) {
@@ -46,7 +45,6 @@ export default async function LessonResultScreenPage({
     100,
     Math.max(0, Number(sp.score) ?? Math.round((correct / total) * 100))
   );
-  const xpEarned = Math.max(5, Number(sp.xp) || Math.round(score * 0.15));
   const savedToAccount = sp.saved === '1';
 
   return (
@@ -68,9 +66,8 @@ export default async function LessonResultScreenPage({
         </p>
       </div>
 
-      {/* 3 Tactile Animated Stat Boxes (Vermillion / Cloud White / Navy) */}
+      {/* Animated Stat Boxes */}
       <AnimatedResultStats
-        xpEarned={xpEarned}
         score={score}
         correct={correct}
         total={total}
@@ -129,25 +126,25 @@ export default async function LessonResultScreenPage({
               ? `/lesson/${lesson.next_lesson_slug}`
               : '/learn'
           }
-          className="flex min-h-[56px] w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#B92B1C] bg-primary px-6 py-3.5 text-base font-black uppercase tracking-wider text-[#F8FAFC] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2"
+          className="flex min-h-[56px] w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#B92B1C] bg-primary px-6 py-3.5 text-base font-bold text-[#F8FAFC] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2"
         >
-          ПРОДОЛЖИТЬ
+          Продолжить
         </Link>
 
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/learn"
-            className="flex min-h-[48px] items-center justify-center rounded-2xl border-2 border-b-4 border-border bg-card px-4 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-foreground transition-all hover:bg-secondary active:translate-y-[2px] active:border-b-2"
+            className="flex min-h-[48px] items-center justify-center rounded-2xl border-2 border-b-4 border-border bg-card px-4 py-2.5 text-center text-xs font-bold text-foreground transition-all hover:bg-secondary active:translate-y-[2px] active:border-b-2"
           >
-            К КАРТЕ КУРСА
+            К курсу
           </Link>
 
           <Link
             href={`/lesson/${lesson.slug}`}
-            className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-center text-xs font-black uppercase tracking-wider text-[#0B132B] transition-all hover:bg-white active:translate-y-[2px] active:border-b-2"
+            className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-center text-xs font-bold text-[#0B132B] transition-all hover:bg-white active:translate-y-[2px] active:border-b-2"
           >
             <RotateCcw className="h-4 w-4" />
-            <span>ПОВТОРИТЬ</span>
+            <span>Повторить</span>
           </Link>
         </div>
       </div>

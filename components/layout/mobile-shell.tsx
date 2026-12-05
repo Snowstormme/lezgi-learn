@@ -8,7 +8,6 @@ import {
   GraduationCap,
   Languages,
   User,
-  Zap,
 } from 'lucide-react';
 import { Link, usePathname, useRouter } from '@/lib/i18n/routing';
 import { useTranslations } from 'next-intl';
@@ -104,9 +103,7 @@ export function MobileShell({
     pathname.startsWith('/lesson/') && !pathname.endsWith('/result');
   const isFullWidthStandalone =
     pathname === '/profile' ||
-    pathname.startsWith('/profile/') ||
-    pathname === '/progress' ||
-    pathname.startsWith('/progress/');
+    pathname.startsWith('/profile/');
 
   const navItems = [
     { href: '/learn', label: tNav('learn'), icon: GraduationCap, prefetch: true },
@@ -220,12 +217,11 @@ export function MobileShell({
           </span>
         </Link>
 
-        {/* New Dark XP & Living Flame Streak Modal Windows */}
+        {/* Living Flame Streak Modal Window */}
         <ProgressStatDialogs
           openWindow={activeHeaderCard}
           onClose={() => setActiveHeaderCard(null)}
           progress={realProgress}
-          progressHref="/progress"
         />
 
         {isPendingNavigation && (
