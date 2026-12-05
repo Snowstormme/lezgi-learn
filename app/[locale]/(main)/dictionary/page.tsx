@@ -7,12 +7,7 @@ export const metadata = buildPageMetadata({
   description:
     'Лезгинско-русский и русско-лезгинский словарь: 327 слов с поиском, транскрипцией, грамматическими пометами и примерами предложений.',
   path: '/dictionary',
-  keywords: [
-    'лезгинско-русский словарь',
-    'русско-лезгинский словарь',
-    'лезгинские слова с переводом',
-    'произношение лезгинских слов',
-  ],
+  noIndex: true,
 });
 
 export default async function DictionaryScreenPage() {

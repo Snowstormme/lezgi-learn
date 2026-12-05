@@ -7,11 +7,7 @@ export const metadata = buildPageMetadata({
   description:
     'Ежедневная очередь интервального повторения только из тех лезгинских слов, которые вы уже прошли в уроках.',
   path: '/review',
-  keywords: [
-    'повторение лезгинских слов',
-    'интервальное повторение лезгинский язык',
-    'карточки лезгинский язык',
-  ],
+  noIndex: true,
 });
 
 export default async function SrsReviewPage() {

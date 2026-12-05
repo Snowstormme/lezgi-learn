@@ -10,23 +10,24 @@ describe('Google indexing & SEO configuration', () => {
 
     expect(result.sitemap).toBe(`${getSiteUrl()}/sitemap.xml`);
     expect(rules?.allow).toEqual(
-      expect.arrayContaining(['/', '/learn', '/dictionary', '/translate', '/review', '/lesson/'])
+      expect.arrayContaining(['/', '/learn', '/translate'])
     );
     expect(rules?.disallow).toEqual(
-      expect.arrayContaining(['/api/', '/profile', '/login', '/lesson/*/result'])
+      expect.arrayContaining(['/api/', '/dictionary', '/review', '/lesson/', '/profile', '/login'])
     );
   });
 
-  it('includes all public indexable sections in sitemap.xml with valid priorities', () => {
+  it('includes only the 3 public indexable pages in sitemap.xml with valid priorities', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    expect(urls).toContain(getAbsoluteUrl('/'));
-    expect(urls).toContain(getAbsoluteUrl('/learn'));
-    expect(urls).toContain(getAbsoluteUrl('/dictionary'));
-    expect(urls).toContain(getAbsoluteUrl('/translate'));
-    expect(urls).toContain(getAbsoluteUrl('/review'));
-    expect(urls).toContain(getAbsoluteUrl('/lesson/u1-l1-greetings'));
+    expect(urls).toEqual([
+      getAbsoluteUrl('/'),
+      getAbsoluteUrl('/learn'),
+      getAbsoluteUrl('/translate'),
+    ]);
+    expect(urls).not.toContain(getAbsoluteUrl('/dictionary'));
+    expect(urls).not.toContain(getAbsoluteUrl('/review'));
     expect(urls).not.toContain(getAbsoluteUrl('/profile'));
     expect(urls).not.toContain(getAbsoluteUrl('/login'));
 

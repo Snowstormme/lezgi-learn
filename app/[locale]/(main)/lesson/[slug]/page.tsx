@@ -15,10 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const [lesson, access] = await Promise.all([
-    getPublishedLessonDetail(slug),
-    getLessonAccessStatus(slug),
-  ]);
+  const lesson = await getPublishedLessonDetail(slug);
 
   if (!lesson) {
     return buildPageMetadata({
@@ -33,7 +30,7 @@ export async function generateMetadata({
     title: `Урок ${lesson.order_index}: ${lesson.title_ru}`,
     description: `Интерактивный урок лезгинского языка «${lesson.title_ru}» (${lesson.unit_title_ru}) на Lezgi Learn.`,
     path: `/lesson/${slug}`,
-    noIndex: !access.isUnlocked,
+    noIndex: true,
   });
 }
 
