@@ -7,7 +7,6 @@ import {
   Lock,
   Star,
   Trophy,
-  Zap,
 } from 'lucide-react';
 import {
   buildCoursePathItems,
@@ -660,8 +659,8 @@ export function CoursePathMap({
                         {isCompleted
                           ? `Повторить · ★ ${lesson.best_score ?? 100}%`
                           : isExam
-                            ? 'Начать экзамен · +25 XP'
-                            : 'Начать · +15 XP'}
+                            ? 'Начать экзамен'
+                            : 'Начать урок'}
                       </Link>
                     )}
                   </div>
@@ -754,9 +753,9 @@ export function CoursePathMap({
                 </p>
                 <p className="mt-0.5 text-[11px] font-bold text-[#94A3B8]">
                   {isClaimed
-                    ? 'Награда получена!'
+                    ? 'Сундук открыт!'
                     : item.reached
-                      ? 'Открыть · +25 XP'
+                      ? 'Открыть сундук'
                       : 'Пройдите 5 уроков'}
                 </p>
               </button>
@@ -792,24 +791,24 @@ export function CoursePathMap({
                   >
                     <div className="space-y-1">
                       <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#FFC800]">
-                        Бонус за 5 уроков · +25 XP
+                        Этап · 5 уроков
                       </p>
                       <h3 className="text-balance text-sm font-extrabold leading-snug text-foreground">
                         Сундук этапа · Модуль {unitOrderIndex}
                       </h3>
                       <p className="pt-0.5 text-xs font-bold leading-snug text-muted-foreground">
                         {isClaimed
-                          ? 'Вы уже открыли этот сундук и получили +25 очков опыта!'
+                          ? 'Вы уже открыли этот сундук этапа.'
                           : item.reached
-                            ? 'Отличная работа! Первые 5 уроков пройдены — заберите заслуженный бонус опыта.'
-                            : 'Завершите первые 5 уроков модуля, чтобы разблокировать сундук с бонусным опытом.'}
+                            ? 'Первые 5 уроков модуля пройдены — можно открыть сундук.'
+                            : 'Завершите первые 5 уроков модуля, чтобы открыть этот сундук.'}
                       </p>
                     </div>
 
                     {isClaimed ? (
                       <div className="animate-duo-pop flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#FFC800] bg-[#FFC800]/15 text-xs font-extrabold uppercase tracking-wider text-[#FFC800]">
                         <Check className="h-4 w-4 stroke-[3]" />
-                        <span>+25 XP получено</span>
+                        <span>Сундук открыт</span>
                       </div>
                     ) : item.reached ? (
                       <button
@@ -818,11 +817,10 @@ export function CoursePathMap({
                         onClick={() => handleClaimChest(chestClaimKey)}
                         className="duo-node-3d duo-node-completed flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-[#FFC800] pt-[1px] text-xs font-extrabold uppercase tracking-wider text-[#0B132B]"
                       >
-                        <Zap className="h-4 w-4 fill-[#0B132B] text-[#0B132B]" />
                         <span>
                           {isClaimingChest
                             ? 'Открываем...'
-                            : 'Открыть сундук · +25 XP'}
+                            : 'Открыть сундук'}
                         </span>
                       </button>
                     ) : (

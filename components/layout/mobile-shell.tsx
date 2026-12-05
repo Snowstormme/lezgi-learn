@@ -58,9 +58,9 @@ export function MobileShell({
     'fade'
   );
   const prevTabIdxRef = useRef<number>(getTabIndex(pathname));
-  const [activeHeaderCard, setActiveHeaderCard] = useState<
-    'streak' | 'xp' | null
-  >(null);
+  const [activeHeaderCard, setActiveHeaderCard] = useState<'streak' | null>(
+    null
+  );
 
   useEffect(() => {
     const nextIdx = getTabIndex(pathname);
@@ -199,23 +199,6 @@ export function MobileShell({
               )}
             />
             <span className="tabular-nums">{streakDays}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setActiveHeaderCard((prev) => (prev === 'xp' ? null : 'xp'))
-            }
-            className={cn(
-              'duo-card-3d flex h-9 items-center gap-1 rounded-xl border-2 border-b-[3px] px-2 text-sm font-extrabold transition-colors',
-              activeHeaderCard === 'xp'
-                ? 'border-[#CBD5E1] bg-foreground text-background'
-                : 'border-border bg-card text-foreground hover:border-[#FFC800]/60'
-            )}
-            title="Очки опыта (XP)"
-          >
-            <Zap className="h-[16px] w-[16px] -translate-y-[0.5px] fill-[#FFC800] text-[#FFC800]" />
-            <span className="tabular-nums">{xp}</span>
           </button>
 
           <ThemeToggleButton />

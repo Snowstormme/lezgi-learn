@@ -6,7 +6,7 @@ import { getCurrentUserSession } from "@/features/profile/queries";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Опыт, серия занятий и результат урока",
+  title: "Серия занятий и прогресс",
   description:
     "Прогресс дня, живой огонь серии занятий и награда за завершённый урок в Lezgi Learn.",
   path: "/progress",

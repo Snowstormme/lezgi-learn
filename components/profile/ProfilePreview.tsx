@@ -7,7 +7,6 @@ import {
   Camera,
   Check,
   Flame,
-  Gem,
   ImagePlus,
   LockKeyhole,
   Pin,
@@ -50,6 +49,7 @@ interface ProfilePreviewProps {
   streakLabel?: string;
   joinedLabel?: string;
   wordsLearned?: number;
+  completedLessonsCount?: number;
   xp?: number;
 }
 
@@ -66,7 +66,7 @@ export function ProfilePreview({
   streakLabel = "0 дней подряд",
   joinedLabel = "В пути с ноября 2026",
   wordsLearned = 0,
-  xp = 0,
+  completedLessonsCount = 0,
 }: ProfilePreviewProps) {
   const earned = items.filter((item) => item.earned);
   const resolvedInitialShowcase =
@@ -266,9 +266,9 @@ export function ProfilePreview({
             <span>слов выучено</span>
           </div>
           <div>
-            <Gem aria-hidden="true" />
-            <strong>{xp.toLocaleString("ru-RU")}</strong>
-            <span>очков опыта</span>
+            <Check aria-hidden="true" />
+            <strong>{completedLessonsCount.toLocaleString("ru-RU")}</strong>
+            <span>уроков пройдено</span>
           </div>
           <div>
             <Trophy aria-hidden="true" />

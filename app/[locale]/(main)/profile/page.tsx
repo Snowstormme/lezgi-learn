@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Профиль и достижения ученика",
-  description: "Коллекция наград, опыт, серия занятий и личный прогресс в Lezgi Learn.",
+  description: "Коллекция наград, серия занятий и личный прогресс в Lezgi Learn.",
   path: "/profile",
   noIndex: true,
 });
@@ -121,7 +121,7 @@ export default async function ProfilePage() {
     earnedDateLabel: formatEarnedDateLabel(session.lastActiveDate ?? session.createdAt),
   });
 
-  const level = Math.max(1, Math.floor(session.xp / 50) + 1);
+  const level = Math.max(1, Math.floor(completedLessons.length / 8) + 1);
   const learnerName = session.isAuthenticated
     ? (session.displayName ?? "Ученик")
     : "Гость";
@@ -138,7 +138,7 @@ export default async function ProfilePage() {
       streakLabel={formatStreakDays(session.streakDays)}
       joinedLabel={formatJoinedLabel(session.createdAt)}
       wordsLearned={srs.totalLearnedWords}
-      xp={session.xp}
+      completedLessonsCount={completedLessons.length}
     />
   );
 }

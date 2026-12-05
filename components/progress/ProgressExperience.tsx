@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Check, Flame, X, Zap } from "lucide-react";
+import { ArrowRight, Check, Flame, X } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import {
   buildCurrentWeekDays,
@@ -234,7 +234,7 @@ export function ProgressStatDialogs({
   progress,
   progressHref = "/progress",
 }: {
-  openWindow: "xp" | "streak" | null;
+  openWindow: "streak" | null;
   onClose: () => void;
   progress: LearningProgress;
   progressHref?: string;
@@ -242,63 +242,33 @@ export function ProgressStatDialogs({
   if (!openWindow) return null;
 
   return (
-    <ProgressDialog
-      title={openWindow === "xp" ? "Твой опыт" : "Твой огонь"}
-      onClose={onClose}
-    >
-      {openWindow === "xp" && (
-        <>
-          <div className="xp-emblem">
-            <Zap />
-          </div>
-          <h2>Опыт</h2>
-          <div className="progress-number">
-            <AnimatedNumber value={progress.xp} />
-            <small>очков опыта всего</small>
-          </div>
-          <XpGoalBlock progress={progress} />
-          <div className="progress-window-footer">
-            <Link
-              className="progress-link"
-              href={progressHref}
-              onClick={onClose}
-            >
-              Статистика <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </>
-      )}
-
-      {openWindow === "streak" && (
-        <>
-          <LivingFlame />
-          <div className="progress-number">
-            <AnimatedNumber value={progress.streak} />
-            <small>дней подряд</small>
-          </div>
-          <h2>Серия дней</h2>
-          <p>
-            {progress.practicedToday
-              ? "Сегодня занятие засчитано."
-              : "Пройдите один урок сегодня, чтобы продолжить серию."}
-          </p>
-          <StreakWeekRow
-            streak={progress.streak}
-            practicedToday={progress.practicedToday}
-            todayDateStr={progress.todayDateStr}
-            activeDates={progress.activeDates}
-          />
-          <div className="progress-window-footer">
-            <Link
-              className="progress-link"
-              href={progressHref}
-              onClick={onClose}
-            >
-              Статистика <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </>
-      )}
+    <ProgressDialog title="Серия дней" onClose={onClose}>
+      <LivingFlame />
+      <div className="progress-number">
+        <AnimatedNumber value={progress.streak} />
+        <small>дней подряд</small>
+      </div>
+      <h2>Серия дней</h2>
+      <p>
+        {progress.practicedToday
+          ? "Сегодня занятие засчитано."
+          : "Пройдите один урок сегодня, чтобы продолжить серию."}
+      </p>
+      <StreakWeekRow
+        streak={progress.streak}
+        practicedToday={progress.practicedToday}
+        todayDateStr={progress.todayDateStr}
+        activeDates={progress.activeDates}
+      />
+      <div className="progress-window-footer">
+        <Link
+          className="progress-link"
+          href={progressHref}
+          onClick={onClose}
+        >
+          Статистика <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
     </ProgressDialog>
   );
 }
@@ -312,23 +282,13 @@ export function ProgressExperience({
   progressHref?: string;
   initialProgress?: LearningProgress;
 }) {
-  const [windowName, setWindowName] = useState<"xp" | "streak" | null>(null);
+  const [windowName, setWindowName] = useState<"streak" | null>(null);
   const onCloseRef = useRef(() => setWindowName(null));
   const progress = initialProgress;
 
   return (
-    <section className="progress-experience" aria-label="Опыт и серия занятий">
+    <section className="progress-experience" aria-label="Серия занятий">
       <div className="progress-toolbar">
-        <button
-          className="btn progress-chip"
-          onClick={() => setWindowName("xp")}
-          type="button"
-          aria-label={`Опыт: ${progress.xp} XP`}
-        >
-          <Zap />
-          <AnimatedNumber value={progress.xp} />
-          <small>XP</small>
-        </button>
         <button
           className="btn progress-chip streak-chip"
           onClick={() => setWindowName("streak")}
@@ -348,8 +308,13 @@ export function ProgressExperience({
 
       {showLesson && (
         <div className="lesson-preview">
-          <h2>Дневной прогресс</h2>
-          <XpGoalBlock progress={progress} />
+          <LivingFlame />
+          <h2>Серия дней</h2>
+          <p>
+            {progress.practicedToday
+              ? "Сегодня занятие засчитано."
+              : "Пройдите один урок сегодня, чтобы продолжить серию."}
+          </p>
           <StreakWeekRow
             streak={progress.streak}
             practicedToday={progress.practicedToday}
@@ -363,45 +328,24 @@ export function ProgressExperience({
       )}
 
       {windowName && (
-        <ProgressDialog
-          title={windowName === "xp" ? "Опыт" : "Серия дней"}
-          onClose={onCloseRef.current}
-        >
-          {windowName === "xp" && (
-            <>
-              <div className="xp-emblem">
-                <Zap />
-              </div>
-              <h2>Опыт</h2>
-              <div className="progress-number">
-                <AnimatedNumber value={progress.xp} />
-                <small>очков опыта всего</small>
-              </div>
-              <XpGoalBlock progress={progress} />
-            </>
-          )}
-
-          {windowName === "streak" && (
-            <>
-              <LivingFlame />
-              <div className="progress-number">
-                <AnimatedNumber value={progress.streak} />
-                <small>дней подряд</small>
-              </div>
-              <h2>Серия дней</h2>
-              <p>
-                {progress.practicedToday
-                  ? "Сегодня занятие засчитано."
-                  : "Пройдите один урок сегодня, чтобы продолжить серию."}
-              </p>
-              <StreakWeekRow
-                streak={progress.streak}
-                practicedToday={progress.practicedToday}
-                todayDateStr={progress.todayDateStr}
-                activeDates={progress.activeDates}
-              />
-            </>
-          )}
+        <ProgressDialog title="Серия дней" onClose={onCloseRef.current}>
+          <LivingFlame />
+          <div className="progress-number">
+            <AnimatedNumber value={progress.streak} />
+            <small>дней подряд</small>
+          </div>
+          <h2>Серия дней</h2>
+          <p>
+            {progress.practicedToday
+              ? "Сегодня занятие засчитано."
+              : "Пройдите один урок сегодня, чтобы продолжить серию."}
+          </p>
+          <StreakWeekRow
+            streak={progress.streak}
+            practicedToday={progress.practicedToday}
+            todayDateStr={progress.todayDateStr}
+            activeDates={progress.activeDates}
+          />
         </ProgressDialog>
       )}
     </section>

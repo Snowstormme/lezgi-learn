@@ -80,7 +80,7 @@ export default async function LessonResultScreenPage({
       {!savedToAccount && (
         <div className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-border bg-card p-4">
           <p className="text-xs font-bold text-muted-foreground">
-            Создайте профиль, чтобы сохранить ударный режим и опыт!
+            Создайте профиль, чтобы сохранить прогресс и серию занятий!
           </p>
           <Link
             href="/login"
