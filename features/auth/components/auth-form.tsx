@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from 'react';
 import {
-  requestPasswordResetAction,
   signInWithPasswordAction,
   signUpWithPasswordAction,
 } from '@/features/auth/actions';
@@ -10,13 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-export function AuthForm({ resetError = false }: { resetError?: boolean }) {
-  const [mode, setMode] = useState<'signin' | 'signup' | 'forgot'>('signin');
-  const [error, setError] = useState<string | null>(
-    resetError
-      ? 'Ссылка для сброса пароля устарела или недействительна. Запросите новое письмо.'
-      : null
-  );
+export function AuthForm() {
+  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -28,18 +23,6 @@ export function AuthForm({ resetError = false }: { resetError?: boolean }) {
     const formData = new FormData(event.currentTarget);
 
     startTransition(async () => {
-      if (mode === 'forgot') {
-        const result = await requestPasswordResetAction(formData);
-        if (!result.ok) {
-          setError(result.error);
-          return;
-        }
-        setMessage(
-          `Ссылка для сброса пароля отправлена на ${result.data.email}. Проверьте почту (включая «Спам»).`
-        );
-        return;
-      }
-
       const result =
         mode === 'signin'
           ? await signInWithPasswordAction(formData)
@@ -60,42 +43,34 @@ export function AuthForm({ resetError = false }: { resetError?: boolean }) {
   return (
     <Card className="w-full max-w-md border-border/80 bg-card/90">
       <CardHeader className="space-y-1">
-        {mode !== 'forgot' && (
-          <div className="grid grid-cols-2 gap-2.5 pb-2">
-            <Button
-              type="button"
-              variant={mode === 'signin' ? 'cloud' : 'secondary'}
-              size="sm"
-              className="w-full"
-              onClick={() => {
-                setMode('signin');
-                setError(null);
-                setMessage(null);
-              }}
-            >
-              Вход
-            </Button>
-            <Button
-              type="button"
-              variant={mode === 'signup' ? 'cloud' : 'secondary'}
-              size="sm"
-              className="w-full"
-              onClick={() => {
-                setMode('signup');
-                setError(null);
-                setMessage(null);
-              }}
-            >
-              Регистрация
-            </Button>
-          </div>
-        )}
+        <div className="grid grid-cols-2 gap-2.5 pb-2">
+          <Button
+            type="button"
+            variant={mode === 'signin' ? 'cloud' : 'secondary'}
+            size="sm"
+            className="w-full"
+            onClick={() => {
+              setMode('signin');
+              setError(null);
+            }}
+          >
+            Вход
+          </Button>
+          <Button
+            type="button"
+            variant={mode === 'signup' ? 'cloud' : 'secondary'}
+            size="sm"
+            className="w-full"
+            onClick={() => {
+              setMode('signup');
+              setError(null);
+            }}
+          >
+            Регистрация
+          </Button>
+        </div>
         <CardTitle className="text-lg">
-          {mode === 'signin'
-            ? 'Вход по Email и паролю'
-            : mode === 'signup'
-              ? 'Создание аккаунта'
-              : 'Восстановление пароля'}
+          {mode === 'signin' ? 'Вход по Email и паролю' : 'Создание аккаунта'}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -136,42 +111,25 @@ export function AuthForm({ resetError = false }: { resetError?: boolean }) {
             />
           </div>
 
-          {mode !== 'forgot' && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="password"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  Пароль (от 8 символов)
-                </label>
-                {mode === 'signin' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMode('forgot');
-                      setError(null);
-                      setMessage(null);
-                    }}
-                    className="text-xs font-semibold text-primary hover:underline"
-                  >
-                    Забыли пароль?
-                  </button>
-                )}
-              </div>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="••••••••"
-                required
-                minLength={8}
-                autoComplete={
-                  mode === 'signin' ? 'current-password' : 'new-password'
-                }
-              />
-            </div>
-          )}
+          <div className="space-y-1.5">
+            <label
+              htmlFor="password"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Пароль (от 8 символов)
+            </label>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="••••••••"
+              required
+              minLength={8}
+              autoComplete={
+                mode === 'signin' ? 'current-password' : 'new-password'
+              }
+            />
+          </div>
 
           {error && (
             <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
@@ -180,7 +138,7 @@ export function AuthForm({ resetError = false }: { resetError?: boolean }) {
           )}
 
           {message && (
-            <div className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+            <div className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
               {message}
             </div>
           )}
@@ -195,24 +153,8 @@ export function AuthForm({ resetError = false }: { resetError?: boolean }) {
               ? 'Подождите...'
               : mode === 'signin'
                 ? 'Войти'
-                : mode === 'signup'
-                  ? 'Зарегистрироваться'
-                  : 'Отправить ссылку для сброса'}
+                : 'Зарегистрироваться'}
           </Button>
-
-          {mode === 'forgot' && (
-            <button
-              type="button"
-              onClick={() => {
-                setMode('signin');
-                setError(null);
-                setMessage(null);
-              }}
-              className="block w-full text-center text-xs font-semibold text-muted-foreground hover:text-foreground"
-            >
-              Вернуться ко входу
-            </button>
-          )}
         </form>
       </CardContent>
     </Card>

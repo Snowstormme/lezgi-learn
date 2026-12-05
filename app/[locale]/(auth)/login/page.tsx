@@ -11,15 +11,8 @@ export const metadata = buildPageMetadata({
   noIndex: true,
 });
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ reset_error?: string }>;
-}) {
-  const [tAuth, sp] = await Promise.all([
-    getTranslations('auth'),
-    searchParams,
-  ]);
+export default async function LoginPage() {
+  const tAuth = await getTranslations('auth');
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center border-x-2 border-border bg-background px-5 py-10">
@@ -33,7 +26,7 @@ export default async function LoginPage({
         </p>
       </div>
 
-      <AuthForm resetError={sp.reset_error === '1'} />
+      <AuthForm />
 
       <div className="mt-5">
         <Link
