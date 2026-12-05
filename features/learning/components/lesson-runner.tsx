@@ -2,12 +2,10 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import {
-  BookOpen,
   Check,
   Flame,
   Keyboard,
   LayoutGrid,
-  Lightbulb,
   RotateCcw,
   Trophy,
   X,
@@ -411,15 +409,10 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
         {/* TEACHING STEP: Introduce new words BEFORE testing them */}
         {isShowingTeachCard ? (
           <div className="space-y-5 pt-2">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#B92B1C] bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#F8FAFC]">
-                <BookOpen className="h-3.5 w-3.5 stroke-[2.5]" />
-                <span>Новые слова перед практикой</span>
-              </div>
-
-              <h1 className="text-balance text-2xl font-black leading-tight text-foreground">
+            <div className="space-y-1.5">
+              <h1 className="text-balance text-xl font-bold leading-tight text-foreground">
                 {currentExercise.payload.teach_title_ru ??
-                  'Изучите слова для следующих заданий'}
+                  'Слова для следующих заданий'}
               </h1>
 
               {currentExercise.payload.teach_note_ru && (
@@ -501,16 +494,15 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                     <button
                       type="button"
                       onClick={() => setShowGrammarTip((v) => !v)}
-                      title="Показать шпаргалку к уроку"
+                      title="Показать подсказку к уроку"
                       className={cn(
-                        'duo-card-3d flex h-10 shrink-0 items-center gap-1.5 rounded-xl border-2 border-b-4 px-3 text-xs font-black uppercase tracking-wider',
+                        'flex h-9 shrink-0 items-center rounded-lg border px-3 text-xs font-semibold transition-colors',
                         showGrammarTip
-                          ? 'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]'
-                          : 'border-border bg-card text-foreground hover:border-primary'
+                          ? 'border-foreground bg-foreground text-background'
+                          : 'border-border bg-card text-muted-foreground hover:text-foreground'
                       )}
                     >
-                      <Lightbulb className="h-4 w-4 stroke-[2.5] text-primary" />
-                      <span>Шпаргалка</span>
+                      Подсказка
                     </button>
                   )}
               </div>
@@ -554,9 +546,6 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                         />
                       </div>
                     </div>
-                    <p className="pl-[68px] text-[11px] font-bold text-[#94A3B8]">
-                      Нажмите на подчёркнутое слово, чтобы подсмотреть перевод
-                    </p>
                   </div>
 
                   {/* 3D Option Cards with hover-sink and wrong-answer shake */}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BadgeCheck, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
 import { normalizeLezgiInputForComparison } from '@/lib/lezgi-utils';
@@ -110,33 +110,19 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
       <div className="flex flex-wrap items-center gap-1.5">
         {filterChips.map((chip) => {
           const isActive = posFilter === chip.key;
-          const isVerifiedCategory =
-            chip.key === 'all'
-              ? words.length > 0 && words.every((w) => w.verified)
-              : words.some((w) => w.part_of_speech === chip.key) &&
-                words
-                  .filter((w) => w.part_of_speech === chip.key)
-                  .every((w) => w.verified);
           return (
             <button
               key={chip.key}
               type="button"
               onClick={() => setPosFilter(chip.key)}
-              title={isVerifiedCategory ? 'Раздел точно проверен' : undefined}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide transition-all active:translate-y-[1px] active:border-b-2',
+                'inline-flex h-8 items-center rounded-lg border px-3 text-xs font-semibold transition-colors',
                 isActive
-                  ? 'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]'
+                  ? 'border-foreground bg-foreground text-background'
                   : 'border-border bg-card text-muted-foreground hover:text-foreground'
               )}
             >
               <span>{chip.label}</span>
-              {isVerifiedCategory && (
-                <BadgeCheck
-                  aria-label="Проверено"
-                  className="h-3.5 w-3.5 shrink-0 stroke-[2.5] text-emerald-500"
-                />
-              )}
             </button>
           );
         })}
@@ -171,17 +157,8 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
                         </span>
                       )}
                       {word.part_of_speech && (
-                        <span className="text-xs font-bold text-muted-foreground">
+                        <span className="text-xs font-medium text-muted-foreground">
                           · {POS_LABELS[word.part_of_speech] ?? word.part_of_speech}
-                        </span>
-                      )}
-                      {word.verified && (
-                        <span
-                          title="Точно проверено"
-                          className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400"
-                        >
-                          <BadgeCheck className="h-3.5 w-3.5 stroke-[2.5]" />
-                          <span>Проверено</span>
                         </span>
                       )}
                     </div>

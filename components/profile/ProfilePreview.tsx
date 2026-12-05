@@ -62,7 +62,7 @@ export function ProfilePreview({
   initialAvatarId,
   learnerName = "Ученик",
   level = 1,
-  subtitle = "Исследователь лезгинского языка",
+  subtitle = "",
   streakLabel = "0 дней подряд",
   joinedLabel = "В пути с ноября 2026",
   wordsLearned = 0,
@@ -199,16 +199,17 @@ export function ProfilePreview({
           title="Вернуться на главную"
         >
           <ArrowLeft className="brand-back-icon" aria-hidden="true" />
-          <span className="brand-seal" aria-hidden="true">❖</span> ЛЕЗГИ<span className="brand-divider">/</span>
+          ЛЕЗГИ<span className="brand-divider">/</span>
           <span className="brand-section">ПРОФИЛЬ</span>
         </Link>
       </nav>
 
       <main className="profile-content">
-        <div className="profile-heading">
-          <span className="section-kicker">ЛИЧНЫЙ ПУТЬ</span>
-          {sampleLabel && <span className="sample-label">{sampleLabel}</span>}
-        </div>
+        {sampleLabel && (
+          <div className="profile-heading">
+            <span className="sample-label">{sampleLabel}</span>
+          </div>
+        )}
 
         <section className="learner-section" aria-label="Профиль ученика">
           <div className="learner-info">
@@ -235,7 +236,7 @@ export function ProfilePreview({
                 <h1>{learnerName}</h1>
                 <span className="level-chip">УРОВЕНЬ {level}</span>
               </div>
-              <p className="learner-subtitle">{subtitle}</p>
+              {subtitle && <p className="learner-subtitle">{subtitle}</p>}
               <div className="learner-meta">
                 <span>
                   <Flame aria-hidden="true" />
@@ -250,7 +251,6 @@ export function ProfilePreview({
             <div className="profile-showcase">
               <AchievementBadge achievement={featured} />
               <div>
-                <span className="section-kicker">ЗНАК В ПРОФИЛЕ</span>
                 <strong>{featured.name}</strong>
                 <span className="showcase-caption">{featured.subtitle}</span>
               </div>

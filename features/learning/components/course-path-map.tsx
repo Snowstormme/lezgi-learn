@@ -5,7 +5,6 @@ import {
   Check,
   Flag,
   Lock,
-  Sparkles,
   Star,
   Trophy,
   Zap,
@@ -792,12 +791,11 @@ export function CoursePathMap({
                     )}
                   >
                     <div className="space-y-1">
-                      <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#FFC800]">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        <span>Бонус за 5 уроков · +25 XP</span>
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#FFC800]">
+                        Бонус за 5 уроков · +25 XP
                       </p>
                       <h3 className="text-balance text-sm font-extrabold leading-snug text-foreground">
-                        Сундук первого этапа
+                        Сундук этапа · Модуль {unitOrderIndex}
                       </h3>
                       <p className="pt-0.5 text-xs font-bold leading-snug text-muted-foreground">
                         {isClaimed

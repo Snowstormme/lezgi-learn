@@ -1,12 +1,11 @@
-import { getTranslations } from 'next-intl/server';
 import { getPublishedDictionaryWords } from '@/features/dictionary/queries';
 import { DictionaryExplorer } from '@/features/dictionary/components/dictionary-explorer';
 import { buildPageMetadata, getAbsoluteUrl } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Лезгинско-русский словарь с озвучкой',
+  title: 'Лезгинско-русский словарь',
   description:
-    'Проверенный носителями лезгинско-русский и русско-лезгинский словарь: поиск по словам, транскрипция, примеры предложений и произношение.',
+    'Лезгинско-русский и русско-лезгинский словарь: 327 слов с поиском, транскрипцией, грамматическими пометами и примерами предложений.',
   path: '/dictionary',
   keywords: [
     'лезгинско-русский словарь',
@@ -17,7 +16,6 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function DictionaryScreenPage() {
-  const tDict = await getTranslations('dictionary');
   const words = await getPublishedDictionaryWords();
   const dictionaryJsonLd = {
     '@context': 'https://schema.org',
@@ -35,11 +33,6 @@ export default async function DictionaryScreenPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(dictionaryJsonLd) }}
       />
-      <div className="space-y-1">
-        <h1 className="text-xl font-bold tracking-tight">{tDict('title')}</h1>
-        <p className="text-xs text-muted-foreground">{tDict('subtitle')}</p>
-      </div>
-
       <DictionaryExplorer words={words} />
     </div>
   );

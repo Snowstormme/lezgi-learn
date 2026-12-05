@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Check, Flame, RotateCcw, Target, Trophy, X, Zap } from "lucide-react";
+import { ArrowRight, Check, Flame, X, Zap } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import {
   buildCurrentWeekDays,
   getLocalDateString,
 } from "@/lib/daily-activity";
 import {
-  completeSampleLesson,
   SAMPLE_PROGRESS,
   type LearningProgress,
 } from "./progress";
@@ -162,8 +161,8 @@ export function XpGoalBlock({ progress }: { progress: LearningProgress }) {
       <progress aria-label="Опыт за сегодня" max={progress.goal} value={clamped} />
       <p>
         {progress.todayXp >= progress.goal
-          ? "Готово! Сегодня ты сделал ещё один шаг."
-          : `Ещё ${progress.goal - progress.todayXp} XP — и цель достигнута.`}
+          ? "Дневная цель выполнена."
+          : `Осталось ${progress.goal - progress.todayXp} XP до дневной цели.`}
       </p>
     </div>
   );
@@ -249,24 +248,22 @@ export function ProgressStatDialogs({
     >
       {openWindow === "xp" && (
         <>
-          <span className="section-kicker">КАЖДОЕ СЛОВО В СЧЁТ</span>
           <div className="xp-emblem">
             <Zap />
           </div>
-          <h2>Твой опыт</h2>
+          <h2>Опыт</h2>
           <div className="progress-number">
             <AnimatedNumber value={progress.xp} />
-            <small>очков опыта за весь путь</small>
+            <small>очков опыта всего</small>
           </div>
           <XpGoalBlock progress={progress} />
-          <p>Не обязательно быстрее. Главное — продолжать.</p>
           <div className="progress-window-footer">
             <Link
               className="progress-link"
               href={progressHref}
               onClick={onClose}
             >
-              Результат урока <span aria-hidden="true">↗</span>
+              Статистика <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </>
@@ -274,17 +271,16 @@ export function ProgressStatDialogs({
 
       {openWindow === "streak" && (
         <>
-          <span className="section-kicker">МАЛЕНЬКИЙ ШАГ. КАЖДЫЙ ДЕНЬ.</span>
           <LivingFlame />
           <div className="progress-number">
             <AnimatedNumber value={progress.streak} />
             <small>дней подряд</small>
           </div>
-          <h2>Твой огонь</h2>
+          <h2>Серия дней</h2>
           <p>
             {progress.practicedToday
-              ? "Сегодня огонь уже зажжён. Отличная работа!"
-              : "Один урок сегодня — и огонь продолжит жить."}
+              ? "Сегодня занятие засчитано."
+              : "Пройдите один урок сегодня, чтобы продолжить серию."}
           </p>
           <StreakWeekRow
             streak={progress.streak}
@@ -292,14 +288,13 @@ export function ProgressStatDialogs({
             todayDateStr={progress.todayDateStr}
             activeDates={progress.activeDates}
           />
-          <p>Несколько уроков в один день — всё ещё один день серии.</p>
           <div className="progress-window-footer">
             <Link
               className="progress-link"
               href={progressHref}
               onClick={onClose}
             >
-              Результат урока <span aria-hidden="true">↗</span>
+              Статистика <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </>
@@ -317,82 +312,15 @@ export function ProgressExperience({
   progressHref?: string;
   initialProgress?: LearningProgress;
 }) {
-  const [progress, setProgress] = useState(initialProgress);
-  const [windowName, setWindowName] = useState<"xp" | "streak" | "result" | null>(
-    null,
-  );
-  const [result, setResult] = useState<ReturnType<
-    typeof completeSampleLesson
-  > | null>(null);
-  const [flight, setFlight] = useState<CSSProperties | null>(null);
-  const [received, setReceived] = useState(false);
-  const [toast, setToast] = useState("");
-  const xpButton = useRef<HTMLButtonElement>(null);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [windowName, setWindowName] = useState<"xp" | "streak" | null>(null);
   const onCloseRef = useRef(() => setWindowName(null));
-
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
-
-  const finishLesson = () => {
-    setResult(completeSampleLesson(progress));
-    setWindowName("result");
-  };
-
-  const collectReward = () => {
-    if (!result) return;
-    const destination = xpButton.current?.getBoundingClientRect();
-    const origin = document
-      .querySelector(".result-metrics")
-      ?.getBoundingClientRect();
-    if (
-      destination &&
-      origin &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      const x = origin.left + origin.width / 4;
-      const y = origin.top + origin.height / 2;
-      setFlight({
-        left: x,
-        top: y,
-        "--flight-x": `${destination.left + destination.width / 2 - x}px`,
-        "--flight-y": `${destination.top + destination.height / 2 - y}px`,
-      } as CSSProperties);
-    }
-    setProgress(result.progress);
-    setWindowName(null);
-    setReceived(true);
-    setToast(
-      result.goalReached
-        ? "Цель дня достигнута · 50 XP"
-        : result.streakAdded
-          ? "Сегодняшний огонь зажжён"
-          : `+${result.reward} XP в твою копилку`,
-    );
-    timers.current.push(
-      setTimeout(() => {
-        setFlight(null);
-        setReceived(false);
-      }, 1000),
-    );
-    timers.current.push(setTimeout(() => setToast(""), 3500));
-  };
-
-  const reset = () => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-    setProgress(initialProgress);
-    setResult(null);
-    setToast("");
-    setFlight(null);
-    setReceived(false);
-  };
+  const progress = initialProgress;
 
   return (
     <section className="progress-experience" aria-label="Опыт и серия занятий">
       <div className="progress-toolbar">
         <button
-          ref={xpButton}
-          className={`btn progress-chip ${received ? "chip-reward" : ""}`}
+          className="btn progress-chip"
           onClick={() => setWindowName("xp")}
           type="button"
           aria-label={`Опыт: ${progress.xp} XP`}
@@ -413,86 +341,58 @@ export function ProgressExperience({
         </button>
         {!showLesson && (
           <Link className="progress-link" href={progressHref}>
-            Результат урока <span aria-hidden="true">↗</span>
+            Статистика <span aria-hidden="true">↗</span>
           </Link>
         )}
       </div>
 
       {showLesson && (
         <div className="lesson-preview">
-          <span className="section-kicker">ПРИВЕТСТВИЯ · УРОК 01</span>
-          <h2>Ещё один шаг к общению.</h2>
-          <p>Пример завершённого урока</p>
-          <div className="lesson-summary">
-            <span>
-              <Check />
-              10 ответов
-            </span>
-            <span>
-              <Target />
-              100% точность
-            </span>
-            <span>
-              <Zap />
-              20 XP
-            </span>
-          </div>
-          <button
-            type="button"
-            className="btn lesson-complete"
-            onClick={finishLesson}
-          >
-            Завершить пример урока <ArrowRight />
-          </button>
-          <button type="button" className="btn progress-reset" onClick={reset}>
-            <RotateCcw />
-            Начать пример заново
-          </button>
+          <h2>Дневной прогресс</h2>
+          <XpGoalBlock progress={progress} />
+          <StreakWeekRow
+            streak={progress.streak}
+            practicedToday={progress.practicedToday}
+            todayDateStr={progress.todayDateStr}
+            activeDates={progress.activeDates}
+          />
+          <Link href="/learn" className="btn lesson-complete">
+            Перейти к урокам <ArrowRight />
+          </Link>
         </div>
       )}
 
       {windowName && (
         <ProgressDialog
-          title={
-            windowName === "xp"
-              ? "Твой опыт"
-              : windowName === "streak"
-                ? "Твой огонь"
-                : "Урок завершён"
-          }
+          title={windowName === "xp" ? "Опыт" : "Серия дней"}
           onClose={onCloseRef.current}
         >
           {windowName === "xp" && (
             <>
-              <span className="section-kicker">КАЖДОЕ СЛОВО В СЧЁТ</span>
               <div className="xp-emblem">
                 <Zap />
               </div>
-              <h2>Твой опыт</h2>
+              <h2>Опыт</h2>
               <div className="progress-number">
                 <AnimatedNumber value={progress.xp} />
-                <small>очков опыта за весь путь</small>
+                <small>очков опыта всего</small>
               </div>
               <XpGoalBlock progress={progress} />
-              <p>Не обязательно быстрее. Главное — продолжать.</p>
             </>
           )}
 
           {windowName === "streak" && (
             <>
-              <span className="section-kicker">
-                МАЛЕНЬКИЙ ШАГ. КАЖДЫЙ ДЕНЬ.
-              </span>
               <LivingFlame />
               <div className="progress-number">
                 <AnimatedNumber value={progress.streak} />
                 <small>дней подряд</small>
               </div>
-              <h2>Твой огонь</h2>
+              <h2>Серия дней</h2>
               <p>
                 {progress.practicedToday
-                  ? "Сегодня огонь уже зажжён. Отличная работа!"
-                  : "Один урок сегодня — и огонь продолжит жить."}
+                  ? "Сегодня занятие засчитано."
+                  : "Пройдите один урок сегодня, чтобы продолжить серию."}
               </p>
               <StreakWeekRow
                 streak={progress.streak}
@@ -500,66 +400,10 @@ export function ProgressExperience({
                 todayDateStr={progress.todayDateStr}
                 activeDates={progress.activeDates}
               />
-              <p>Несколько уроков в один день — всё ещё один день серии.</p>
-            </>
-          )}
-
-          {windowName === "result" && result && (
-            <>
-              <span className="section-kicker">ПРИВЕТСТВИЯ · УРОК 01</span>
-              <div className="xp-emblem result-emblem">
-                <Check />
-              </div>
-              <h2>Слово за словом — вперёд.</h2>
-              <p>Урок завершён. Ты отлично справился!</p>
-              <div className="result-metrics">
-                <div>
-                  <strong>+{result.reward}</strong>
-                  <span>очков опыта</span>
-                </div>
-                <div>
-                  <strong>100%</strong>
-                  <span>точность</span>
-                </div>
-              </div>
-              {result.streakAdded && (
-                <div className="result-event">
-                  <Flame />
-                  <div>
-                    <strong>{result.progress.streak} дней подряд</strong>
-                    <span>Сегодняшний огонь зажжён</span>
-                  </div>
-                </div>
-              )}
-              {result.goalReached && (
-                <div className="result-event goal-event">
-                  <Trophy />
-                  <div>
-                    <strong>Цель дня достигнута</strong>
-                    <span>50 XP — маленькая победа сегодня</span>
-                  </div>
-                </div>
-              )}
-              <button
-                type="button"
-                className="btn lesson-complete"
-                onClick={collectReward}
-              >
-                Забрать {result.reward} XP <ArrowRight />
-              </button>
             </>
           )}
         </ProgressDialog>
       )}
-
-      {flight && (
-        <span className="xp-flight" style={flight} aria-hidden="true">
-          +20 XP
-        </span>
-      )}
-      <span className={toast ? "progress-toast" : ""} role="status">
-        {toast}
-      </span>
     </section>
   );
 }

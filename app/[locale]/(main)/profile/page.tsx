@@ -135,7 +135,6 @@ export default async function ProfilePage() {
       initialAvatarId={session.avatarId}
       learnerName={learnerName}
       level={level}
-      subtitle="Исследователь лезгинского языка"
       streakLabel={formatStreakDays(session.streakDays)}
       joinedLabel={formatJoinedLabel(session.createdAt)}
       wordsLearned={srs.totalLearnedWords}

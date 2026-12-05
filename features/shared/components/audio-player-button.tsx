@@ -25,39 +25,26 @@ export function AudioPlayerButton({
   const hasVerifiedNativeAudio =
     Boolean(audioPath) && audioStatus === 'published';
 
+  // Hide audio controls completely until a verified native recording exists
+  if (!hasVerifiedNativeAudio || !audioPath) {
+    return null;
+  }
+
   function handlePlay() {
-    if (isPlaying) return;
+    if (isPlaying || !audioPath) return;
 
-    if (hasVerifiedNativeAudio && audioPath) {
-      try {
-        setIsPlaying(true);
-        const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-        const fullUrl = audioPath.startsWith('http')
-          ? audioPath
-          : `${supabaseUrl}/storage/v1/object/public/audio/${audioPath}`;
-        const audio = new Audio(fullUrl);
-        audio.onended = () => setIsPlaying(false);
-        audio.onerror = () => setIsPlaying(false);
-        void audio.play();
-        return;
-      } catch {
-        setIsPlaying(false);
-      }
-    }
-
-    // Fallback: Web Speech API phonetic synthesis preview
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const spokenText = (transcriptionRu || textLez)
-        .replace(/Ӏ/g, '')
-        .replace(/\u0301/g, '');
-      const utterance = new SpeechSynthesisUtterance(spokenText);
-      utterance.lang = 'ru-RU';
-      utterance.rate = 0.85;
-      utterance.onstart = () => setIsPlaying(true);
-      utterance.onend = () => setIsPlaying(false);
-      utterance.onerror = () => setIsPlaying(false);
-      window.speechSynthesis.speak(utterance);
+    try {
+      setIsPlaying(true);
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const fullUrl = audioPath.startsWith('http')
+        ? audioPath
+        : `${supabaseUrl}/storage/v1/object/public/audio/${audioPath}`;
+      const audio = new Audio(fullUrl);
+      audio.onended = () => setIsPlaying(false);
+      audio.onerror = () => setIsPlaying(false);
+      void audio.play();
+    } catch {
+      setIsPlaying(false);
     }
   }
 
@@ -65,28 +52,19 @@ export function AudioPlayerButton({
     <button
       type="button"
       onClick={handlePlay}
-      title={
-        hasVerifiedNativeAudio
-          ? 'Прослушать запись носителя языка'
-          : 'Прослушать фонетическое демо (запись носителя в очереди)'
-      }
+      title="Прослушать запись носителя языка"
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-b-4 font-extrabold transition-all active:translate-y-[1px] active:border-b-2',
-        size === 'sm' ? 'h-9 px-2.5 text-xs' : 'h-10 px-3.5 text-xs',
-        hasVerifiedNativeAudio
-          ? 'border-[#B92B1C] bg-primary text-[#F8FAFC] hover:brightness-105'
-          : 'border-border bg-secondary text-foreground hover:border-primary',
-        isPlaying && 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
+        'inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-secondary font-semibold text-foreground transition-colors hover:bg-secondary/80',
+        size === 'sm' ? 'h-8 px-2.5 text-xs' : 'h-9 px-3 text-xs',
+        isPlaying && 'border-primary bg-primary text-[#F8FAFC]'
       )}
     >
       {isPlaying ? (
-        <VolumeX className="h-3.5 w-3.5 animate-pulse" />
+        <VolumeX className="h-3.5 w-3.5" />
       ) : (
         <Volume2 className="h-3.5 w-3.5" />
       )}
-      <span>
-        {hasVerifiedNativeAudio ? 'Носитель' : isPlaying ? 'Звучит...' : 'Озвучить'}
-      </span>
+      <span>{isPlaying ? 'Звучит...' : 'Слушать'}</span>
     </button>
   );
 }
