@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
-import { normalizeLezgiInputForComparison } from '@/lib/lezgi-utils';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ReportMistakeTrigger } from '@/features/shared/components/report-mistake-trigger';
@@ -44,7 +43,6 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
   ];
 
   const filteredWords = useMemo(() => {
-    const normalizedQuery = normalizeLezgiInputForComparison(query);
     const rawLowerQuery = query.trim().toLowerCase();
 
     const list = words.filter((word) => {
@@ -54,18 +52,14 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
       if (!rawLowerQuery) return true;
 
-      const normalizedLemma = normalizeLezgiInputForComparison(word.lemma_lez);
-      const matchesLezgi =
-        normalizedLemma.includes(normalizedQuery) ||
-        word.lemma_lez.toLowerCase().includes(rawLowerQuery);
+      const matchesLezgi = word.lemma_lez.toLowerCase().includes(rawLowerQuery);
       const matchesRussian = word.translation_ru
         .toLowerCase()
         .includes(rawLowerQuery);
       const matchesExamples = word.examples.some(
         (ex) =>
-          normalizeLezgiInputForComparison(ex.sentence_lez).includes(
-            normalizedQuery
-          ) || ex.translation_ru.toLowerCase().includes(rawLowerQuery)
+          ex.sentence_lez.toLowerCase().includes(rawLowerQuery) ||
+          ex.translation_ru.toLowerCase().includes(rawLowerQuery)
       );
 
       return matchesLezgi || matchesRussian || matchesExamples;
@@ -130,7 +124,6 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
       <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
         <span>{t('foundCount', { count: filteredWords.length })}</span>
-        <span className="text-[11px]">1 / I → Ӏ</span>
       </div>
 
       {/* Word cards */}
