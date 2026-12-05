@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s | Lezgi Learn',
   },
   description:
-    'Изучайте лезгинский язык с русского по проверенным носителями урокам, словарю с озвучкой и разговорному переводчику.',
+    'Изучайте лезгинский язык с русского бесплатно: 10 модулей, 80 уроков, словарь на 327 слов, повторение и переводчик.',
   keywords: [
     'лезгинский язык',
     'изучение лезгинского языка',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: 'Lezgi Learn',
     title: 'Lezgi Learn — Изучение лезгинского языка онлайн',
     description:
-      'Изучайте лезгинский язык с русского по проверенным носителями урокам, словарю с озвучкой и разговорному переводчику.',
+      'Изучайте лезгинский язык с русского бесплатно: 10 модулей, 80 уроков, словарь на 327 слов, повторение и переводчик.',
     images: [
       {
         url: '/og-image.png',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Lezgi Learn — Изучение лезгинского языка онлайн',
     description:
-      'Изучайте лезгинский язык с русского: интерактивные уроки, словарь и переводчик.',
+      'Изучайте лезгинский язык с русского: 10 модулей, 80 уроков, словарь и переводчик.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -78,9 +78,15 @@ export const metadata: Metadata = {
       }
     : {}),
   icons: {
-    icon: '/icon.svg?v=2',
-    shortcut: '/icon.svg?v=2',
-    apple: '/icon.svg?v=2',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48 32x32' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
