@@ -3,6 +3,10 @@ import {
   getMlModelMetadata,
   runDatabaseMlTranslation,
 } from '@/features/ai/ml-engine';
+import {
+  respondAsAiTutor,
+  startTutorDialogue,
+} from '@/features/ai/tutor-engine';
 
 describe('Database-trained Lezgi ML translation model', () => {
   it('loads trained weights exclusively derived from the 1311-word database corpus', () => {
@@ -52,5 +56,23 @@ describe('Database-trained Lezgi ML translation model', () => {
     expect(res.unknownTokens).toContain('космонавт');
     expect(res.mode).toBe('partial_unknown');
     expect(res.translatedText.toLowerCase()).toContain('салам');
+  });
+
+  it('AI Tutor explains numbers, grammar rules from lessons, and evaluates dialogues', () => {
+    const numResp = respondAsAiTutor({ message: 'Как сказать 47?' });
+    expect(numResp.lezHighlight).toBe('яхцӀурни ирид');
+
+    const grammarResp = respondAsAiTutor({ message: 'Объясни эргатив' });
+    expect(grammarResp.textRu.length).toBeGreaterThan(20);
+    expect(grammarResp.lessonLink?.slug).toBeTruthy();
+
+    const start = startTutorDialogue('greetings');
+    expect(start.lezHighlight).toContain('Салам');
+    const step2 = respondAsAiTutor({
+      message: 'Алейкум салам!',
+      activeScenarioId: 'greetings',
+      activeStepIndex: 0,
+    });
+    expect(step2.dialogue?.stepIndex).toBe(1);
   });
 });

@@ -1,16 +1,14 @@
-import { AiTranslatorWorkspace } from '@/features/ai/components/ai-translator-workspace';
-import { getMlModelMetadata } from '@/features/ai/ml-engine';
+import { AiTutorWorkspace } from '@/features/ai/components/ai-tutor-workspace';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'ML-переводчик по базе курса',
+  title: 'AI Tutor — репетитор лезгинского языка',
   description:
-    'Собственная ML-модель перевода (субсловные эмбеддинги и статистическое выравнивание), обученная исключительно на проверенной базе Lezgi Learn.',
+    'Интерактивный AI Tutor по лезгинскому языку: диалоги по темам курса, разбор фраз, чисел 1–1000 и правил грамматики.',
   path: '/ai',
   noIndex: true,
 });
 
-export default function AiTranslatorPage() {
-  const meta = getMlModelMetadata();
-  return <AiTranslatorWorkspace stats={meta.stats} />;
+export default function AiTutorPage() {
+  return <AiTutorWorkspace />;
 }

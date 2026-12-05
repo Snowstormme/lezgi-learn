@@ -4,6 +4,12 @@ import { z } from 'zod';
 import type { ActionResult } from '@/features/shared/types';
 import { runDatabaseMlTranslation } from './ml-engine';
 import type { MlTranslationOutput } from './ml-types';
+import {
+  respondAsAiTutor,
+  startTutorDialogue,
+  type TutorResponse,
+  type TutorScenarioId,
+} from './tutor-engine';
 
 const mlQuerySchema = z.object({
   queryText: z.string().trim().max(400, 'Максимум 400 символов'),
@@ -24,4 +30,47 @@ export async function translateWithMlAction(
 
   const output = runDatabaseMlTranslation(parsed.data.queryText, parsed.data.direction);
   return { ok: true, data: output };
+}
+
+const tutorMessageSchema = z.object({
+  message: z.string().trim().min(1, 'Введите сообщение').max(400, 'Максимум 400 символов'),
+  activeScenarioId: z
+    .enum(['greetings', 'hospitality', 'family', 'numbers'])
+    .nullable()
+    .optional(),
+  activeStepIndex: z.number().int().min(0).max(10).nullable().optional(),
+});
+
+export async function askAiTutorAction(
+  input: z.infer<typeof tutorMessageSchema>
+): Promise<ActionResult<TutorResponse>> {
+  const parsed = tutorMessageSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Некорректный запрос',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+
+  const response = respondAsAiTutor({
+    message: parsed.data.message,
+    activeScenarioId: parsed.data.activeScenarioId ?? null,
+    activeStepIndex: parsed.data.activeStepIndex ?? null,
+  });
+  return { ok: true, data: response };
+}
+
+const startScenarioSchema = z.object({
+  scenarioId: z.enum(['greetings', 'hospitality', 'family', 'numbers']),
+});
+
+export async function startTutorScenarioAction(
+  input: { scenarioId: TutorScenarioId }
+): Promise<ActionResult<TutorResponse>> {
+  const parsed = startScenarioSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: 'Неизвестный сценарий', code: 'VALIDATION_ERROR' };
+  }
+  return { ok: true, data: startTutorDialogue(parsed.data.scenarioId) };
 }
