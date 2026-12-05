@@ -5,21 +5,28 @@ import {
 } from '@/features/ai/ml-engine';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 412-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 1311-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(412);
+    expect(meta.stats.dictionaryWords).toBe(1311);
     expect(meta.stats.totalPairs).toBeGreaterThan(1000);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
   });
 
-  it('recognizes both numeric digits and spelled-out Russian numerals 1–100', () => {
+  it('recognizes both numeric digits and spelled-out Russian numerals 1–1000', () => {
     expect(runDatabaseMlTranslation('11', 'ru_to_lez').translatedText).toBe('ЦӀусад');
     expect(runDatabaseMlTranslation('одиннадцать', 'ru_to_lez').translatedText).toBe('ЦӀусад');
     expect(runDatabaseMlTranslation('25', 'ru_to_lez').translatedText).toBe('Къанни вад');
     expect(runDatabaseMlTranslation('двадцать пять', 'ru_to_lez').translatedText).toBe('Къанни вад');
-    expect(runDatabaseMlTranslation('99', 'ru_to_lez').translatedText).toBe('Кьудкъанни цӀекӀуьд');
-    expect(runDatabaseMlTranslation('девяносто девять', 'ru_to_lez').translatedText).toBe('Кьудкъанни цӀекӀуьд');
+    expect(runDatabaseMlTranslation('200', 'ru_to_lez').translatedText).toBe('Кьве виш');
+    expect(runDatabaseMlTranslation('двести', 'ru_to_lez').translatedText).toBe('Кьве виш');
+    expect(runDatabaseMlTranslation('457', 'ru_to_lez').translatedText).toBe('Кьуд вишни яхцӀурни цӀерид');
+    expect(runDatabaseMlTranslation('четыреста пятьдесят семь', 'ru_to_lez').translatedText).toBe('Кьуд вишни яхцӀурни цӀерид');
+    expect(runDatabaseMlTranslation('999', 'ru_to_lez').translatedText).toBe('КӀуьд вишни кьудкъанни цӀекӀуьд');
+    expect(runDatabaseMlTranslation('девятьсот девяносто девять', 'ru_to_lez').translatedText).toBe('КӀуьд вишни кьудкъанни цӀекӀуьд');
+    expect(runDatabaseMlTranslation('1000', 'ru_to_lez').translatedText).toBe('Агъзур');
+    expect(runDatabaseMlTranslation('тысяча', 'ru_to_lez').translatedText).toBe('Агъзур');
     expect(runDatabaseMlTranslation('цӀусад', 'lez_to_ru').translatedText).toBe('Одиннадцать');
+    expect(runDatabaseMlTranslation('кьуд вишни яхцӀурни цӀерид', 'lez_to_ru').translatedText).toBe('Четыреста пятьдесят семь');
   });
 
   it('translates novel compositional and inflected Russian phrases into Lezgi', () => {

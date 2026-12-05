@@ -117,17 +117,25 @@ function loadStrictDatabaseCorpus(): {
       }
 
       // Individual synonym variants for cleaner alignment & neural lexical matching
-      const glossVariants = splitRuGlossVariants(w.translation_ru);
-      for (let vIdx = 0; vIdx < glossVariants.length; vIdx++) {
-        addPair(
-          {
-            ru: glossVariants[vIdx],
-            lez: w.lemma_lez,
-            transcriptionRu: w.transcription_ru,
-            source: 'dictionary',
-          },
-          vIdx < 2
-        );
+      // For compound numerals 101..999 (non-hundreds), keep them in dictionaryCount but decode via lezgi-numerals.ts
+      // so the quantized neural matrix stays compact (~1 MB) and sharp on general vocabulary.
+      const numMatch = w.part_of_speech === 'numeral' ? w.translation_ru.match(/^(\d+)\s*—/) : null;
+      const numVal = numMatch ? Number(numMatch[1]) : null;
+      const isCompoundHundred = numVal !== null && numVal > 100 && numVal < 1000 && numVal % 100 !== 0;
+
+      if (!isCompoundHundred) {
+        const glossVariants = splitRuGlossVariants(w.translation_ru);
+        for (let vIdx = 0; vIdx < glossVariants.length; vIdx++) {
+          addPair(
+            {
+              ru: glossVariants[vIdx],
+              lez: w.lemma_lez,
+              transcriptionRu: w.transcription_ru,
+              source: 'dictionary',
+            },
+            vIdx < 2
+          );
+        }
       }
 
       for (const ex of w.examples ?? []) {

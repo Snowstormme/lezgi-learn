@@ -1,4 +1,5 @@
 import rawArtifact from '@/content/ml/lezgi-mt-model.json';
+import { lookupNumeralByQuery } from '@/features/shared/lezgi-numerals';
 import {
   extractSubwordFeatures,
   isLightRussianPreposition,
@@ -328,6 +329,33 @@ export function runDatabaseMlTranslation(
     if (nearestExamples.length >= 3) break;
   }
 
+  // Direct 1..1000 numeral resolution (supports digits, spelled-out Russian, and Lezgi vigesimal forms)
+  const directNumeral = lookupNumeralByQuery(trimmed, direction);
+  if (directNumeral) {
+    const outText =
+      direction === 'ru_to_lez'
+        ? formatSentenceCase([directNumeral.lez], trimmed)
+        : formatSentenceCase([directNumeral.ruWord], trimmed);
+    return {
+      direction,
+      queryText: trimmed,
+      translatedText: outText,
+      transcriptionRu: directNumeral.transcriptionRu,
+      confidence: 99,
+      mode: 'neural_retrieval',
+      unknownTokens: [],
+      alignments: [
+        {
+          sourceToken: normQuery,
+          targetToken: direction === 'ru_to_lez' ? directNumeral.lez : directNumeral.ruWord,
+          confidence: 99,
+          method: 'phrase',
+        },
+      ],
+      nearestExamples,
+    };
+  }
+
   // Exact or near-exact whole-sentence match via neural retrieval
   const rawQueryTokens = tokenizeMlWords(trimmed);
   const directPhrase = phraseMap.get(normQuery);
@@ -449,7 +477,15 @@ export function runDatabaseMlTranslation(
 
     const candidateMap = new Map<string, { emProb: number; neuralSim: number }>();
 
-    // Fast exact single-token dictionary lookup if present, combined with EM + neural stem candidates
+    // Fast exact single-token dictionary or 1..1000 numeral lookup if present
+    const tokenNumeral = lookupNumeralByQuery(tok, direction);
+    if (tokenNumeral) {
+      const tgtNorm = normalizeMlText(
+        direction === 'ru_to_lez' ? tokenNumeral.lez : tokenNumeral.ruWord
+      );
+      candidateMap.set(tgtNorm, { emProb: 0.96, neuralSim: 0.98 });
+    }
+
     const exactSingle = phraseMap.get(tok);
     if (exactSingle) {
       candidateMap.set(exactSingle.normTgt, { emProb: 0.92, neuralSim: 0.95 });
