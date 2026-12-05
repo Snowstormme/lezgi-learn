@@ -9,6 +9,7 @@ import { AnimatedResultStats } from '@/features/learning/components/animated-res
 import { ConfettiBurst } from '@/components/course/ConfettiBurst';
 import { Link } from '@/lib/i18n/routing';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
+import { getCurrentAuthUser } from '@/lib/supabase/server';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -34,7 +35,10 @@ export default async function LessonResultScreenPage({
   const sp = await searchParams;
   const tResult = await getTranslations('result');
 
-  const lesson = await getPublishedLessonDetail(slug);
+  const [lesson, authUser] = await Promise.all([
+    getPublishedLessonDetail(slug),
+    getCurrentAuthUser(),
+  ]);
   if (!lesson) {
     notFound();
   }
@@ -45,7 +49,7 @@ export default async function LessonResultScreenPage({
     100,
     Math.max(0, Number(sp.score) ?? Math.round((correct / total) * 100))
   );
-  const savedToAccount = sp.saved === '1';
+  const savedToAccount = sp.saved === '1' || Boolean(authUser);
 
   return (
     <div className="space-y-6 py-4">
