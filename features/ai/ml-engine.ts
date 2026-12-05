@@ -505,12 +505,18 @@ export function runDatabaseMlTranslation(
     // (b) Neural Subword Encoder stem matching against single-concept dictionary entries in DB
     const tokEmb = encodeQuery(tok, srcEnc);
     if (tokEmb) {
+      const tokStem = tok.slice(0, Math.min(3, tok.length));
       const lexicalHits: Array<{ tgtNorm: string; sim: number }> = [];
       for (const cIdx of rt.singleLexicalIndices) {
         const entry = model.corpus[cIdx];
         const entrySrc = direction === 'ru_to_lez' ? entry.ru : entry.lez;
         const entryTgt = direction === 'ru_to_lez' ? entry.lez : entry.ru;
-        if (tokenizeMlWords(entrySrc).length > 1) continue;
+        const entrySrcNorm = normalizeMlText(entrySrc);
+        if (tokenizeMlWords(entrySrcNorm).length > 1) continue;
+        // Require morphological stem overlap for unseen tokens so OOV words never hallucinate
+        if (tok.length >= 4 && !entrySrcNorm.startsWith(tokStem) && !tok.startsWith(entrySrcNorm.slice(0, Math.min(3, entrySrcNorm.length)))) {
+          continue;
+        }
 
         const crossSim = dotInt8Embedding(tokEmb, tgtCorpusEmb, cIdx, srcEnc.dim);
         const selfSim = dotInt8Embedding(tokEmb, srcCorpusEmb, cIdx, srcEnc.dim);
