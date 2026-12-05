@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
+import { getSiteUrl } from '@/lib/seo';
 import type { ActionResult } from '@/features/shared/types';
 import { revalidatePath } from 'next/cache';
 
@@ -144,6 +145,123 @@ export async function signOutAction(): Promise<ActionResult> {
 
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
+  revalidatePath('/', 'layout');
+  return { ok: true, data: undefined };
+}
+
+const resetEmailSchema = z.object({
+  email: z.string().trim().email('Введите корректный email'),
+});
+
+export async function requestPasswordResetAction(
+  formData: FormData
+): Promise<ActionResult<{ email: string }>> {
+  if (!isSupabaseConfigured()) {
+    return {
+      ok: false,
+      error: 'Supabase не подключён.',
+      code: 'SUPABASE_NOT_CONFIGURED',
+    };
+  }
+
+  const parsed = resetEmailSchema.safeParse({
+    email: formData.get('email'),
+  });
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Введите корректный email',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const redirectTo = `${getSiteUrl()}/api/auth/callback?next=/reset-password`;
+  const { error } = await supabase.auth.resetPasswordForEmail(
+    parsed.data.email,
+    { redirectTo }
+  );
+
+  if (error) {
+    const rawMsg = (error.message || '').toLowerCase();
+    if (rawMsg.includes('rate limit') || error.status === 429) {
+      return {
+        ok: false,
+        error: 'Слишком много запросов. Подождите пару минут и попробуйте снова.',
+        code: 'RATE_LIMIT',
+      };
+    }
+    return {
+      ok: false,
+      error: error.message || 'Не удалось отправить письмо для сброса пароля',
+      code: 'AUTH_ERROR',
+    };
+  }
+
+  return { ok: true, data: { email: parsed.data.email } };
+}
+
+const updatePasswordSchema = z
+  .object({
+    password: z.string().min(8, 'Пароль должен содержать минимум 8 символов'),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Пароли не совпадают',
+    path: ['confirmPassword'],
+  });
+
+export async function updatePasswordAction(
+  formData: FormData
+): Promise<ActionResult> {
+  if (!isSupabaseConfigured()) {
+    return {
+      ok: false,
+      error: 'Supabase не подключён.',
+      code: 'SUPABASE_NOT_CONFIGURED',
+    };
+  }
+
+  const parsed = updatePasswordSchema.safeParse({
+    password: formData.get('password'),
+    confirmPassword: formData.get('confirmPassword'),
+  });
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Проверьте введённый пароль',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return {
+      ok: false,
+      error:
+        'Ссылка для сброса устарела или недействительна. Запросите новое письмо на странице входа.',
+      code: 'UNAUTHORIZED',
+    };
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.password,
+  });
+
+  if (error) {
+    return {
+      ok: false,
+      error: error.message || 'Не удалось обновить пароль',
+      code: 'AUTH_ERROR',
+    };
+  }
+
   revalidatePath('/', 'layout');
   return { ok: true, data: undefined };
 }
