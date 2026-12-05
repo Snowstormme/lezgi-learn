@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useRouter } from '@/lib/i18n/routing';
 import {
   signInWithPasswordAction,
   signUpWithPasswordAction,
@@ -15,7 +14,6 @@ export function AuthForm() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const router = useRouter();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,8 +36,7 @@ export function AuthForm() {
       if (mode === 'signup') {
         setMessage('Аккаунт создан! Перенаправляем к курсу...');
       }
-      router.push('/learn');
-      router.refresh();
+      window.location.assign('/learn');
     });
   }
 

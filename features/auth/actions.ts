@@ -7,7 +7,7 @@ import type { ActionResult } from '@/features/shared/types';
 import { revalidatePath } from 'next/cache';
 
 const signInSchema = z.object({
-  email: z.string().email('Введите корректный email'),
+  email: z.string().trim().email('Введите корректный email'),
   password: z.string().min(8, 'Пароль должен содержать минимум 8 символов'),
 });
 
@@ -51,9 +51,34 @@ export async function signInWithPasswordAction(
   });
 
   if (error) {
+    const rawMsg = (error.message || '').toLowerCase();
+    const rawCode = (error.code || '').toLowerCase();
+    let friendlyError = 'Неверный email или пароль';
+
+    if (
+      rawCode === 'email_not_confirmed' ||
+      rawMsg.includes('email not confirmed')
+    ) {
+      friendlyError =
+        'Email не подтверждён. Откройте письмо подтверждения на почте (проверьте «Спам») и перейдите по ссылке.';
+    } else if (
+      rawCode === 'over_request_rate_limit' ||
+      rawMsg.includes('rate limit') ||
+      error.status === 429
+    ) {
+      friendlyError =
+        'Слишком много попыток входа. Подождите пару минут и попробуйте снова.';
+    } else if (
+      rawCode !== 'invalid_credentials' &&
+      !rawMsg.includes('invalid login credentials') &&
+      error.message
+    ) {
+      friendlyError = `Ошибка входа: ${error.message}`;
+    }
+
     return {
       ok: false,
-      error: 'Неверный email или пароль',
+      error: friendlyError,
       code: 'AUTH_ERROR',
     };
   }
