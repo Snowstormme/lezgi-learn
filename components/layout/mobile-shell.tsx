@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   Brain,
+  Cpu,
   Flame,
   GraduationCap,
   Languages,
@@ -18,7 +19,7 @@ import { buildRealLearningProgress } from '@/components/progress/progress';
 import { TZ_OFFSET_COOKIE } from '@/lib/daily-activity';
 import { cn } from '@/lib/utils';
 
-const TAB_ORDER = ['/learn', '/review', '/dictionary', '/translate'] as const;
+const TAB_ORDER = ['/learn', '/review', '/dictionary', '/translate', '/ai'] as const;
 
 function getTabIndex(path: string): number {
   return TAB_ORDER.findIndex(
@@ -110,6 +111,7 @@ export function MobileShell({
     { href: '/review', label: tNav('review'), icon: Brain, prefetch: true },
     { href: '/dictionary', label: tNav('dictionary'), icon: BookOpen, prefetch: true },
     { href: '/translate', label: tNav('translate'), icon: Languages, prefetch: true },
+    { href: '/ai', label: tNav('ai'), icon: Cpu, prefetch: true },
   ];
 
   if (isFullWidthStandalone) {
@@ -252,13 +254,13 @@ export function MobileShell({
         </div>
       </main>
 
-      {/* Bottom Tab Bar (4 equal-width tactile tabs with smooth gliding active slider) */}
-      <nav className="fixed bottom-0 left-1/2 z-20 flex h-20 w-full max-w-md -translate-x-1/2 items-center border-x-2 border-t-2 border-border bg-background/95 px-2 backdrop-blur">
-        <div className="relative grid h-14 w-full grid-cols-4 items-center">
+      {/* Bottom Tab Bar (5 equal-width tactile tabs with smooth gliding active slider) */}
+      <nav className="fixed bottom-0 left-1/2 z-20 flex h-20 w-full max-w-md -translate-x-1/2 items-center border-x-2 border-t-2 border-border bg-background/95 px-1.5 backdrop-blur">
+        <div className="relative grid h-14 w-full grid-cols-5 items-center">
           {activeTabIdx !== -1 && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/4 px-[3px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none"
+              className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none"
               style={{ transform: `translate3d(${activeTabIdx * 100}%, 0, 0)` }}
             >
               <span className="block h-full w-full rounded-2xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_6px_16px_-6px_rgba(240,78,55,0.42)]" />

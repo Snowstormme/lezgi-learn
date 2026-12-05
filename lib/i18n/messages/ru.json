@@ -3,7 +3,8 @@
     "learn": "Курс",
     "review": "Повтор",
     "dictionary": "Словарь",
-    "translate": "Перевод"
+    "translate": "Перевод",
+    "ai": "AI"
   },
   "auth": {
     "title": "Вход и регистрация",
