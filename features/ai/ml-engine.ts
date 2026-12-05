@@ -479,7 +479,7 @@ export function runDatabaseMlTranslation(
         const crossSim = dotInt8Embedding(tokEmb, tgtCorpusEmb, cIdx, srcEnc.dim);
         const selfSim = dotInt8Embedding(tokEmb, srcCorpusEmb, cIdx, srcEnc.dim);
         const sim = 0.52 * crossSim + 0.48 * selfSim;
-        if (sim >= 0.52) {
+        if (sim >= 0.62) {
           lexicalHits.push({ tgtNorm: normalizeMlText(entryTgt), sim });
         }
       }
@@ -504,7 +504,7 @@ export function runDatabaseMlTranslation(
             ? Math.min(0.92, 0.35 + 0.65 * emProb)
             : neuralSim;
 
-      if (combinedConf < 0.53) continue;
+      if (combinedConf < 0.62) continue;
 
       options.push({
         targetTokens: tgtNorm.split(' ').filter(Boolean),

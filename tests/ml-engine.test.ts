@@ -5,11 +5,21 @@ import {
 } from '@/features/ai/ml-engine';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 327-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 412-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(327);
-    expect(meta.stats.totalPairs).toBeGreaterThan(900);
+    expect(meta.stats.dictionaryWords).toBe(412);
+    expect(meta.stats.totalPairs).toBeGreaterThan(1000);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
+  });
+
+  it('recognizes both numeric digits and spelled-out Russian numerals 1–100', () => {
+    expect(runDatabaseMlTranslation('11', 'ru_to_lez').translatedText).toBe('ЦӀусад');
+    expect(runDatabaseMlTranslation('одиннадцать', 'ru_to_lez').translatedText).toBe('ЦӀусад');
+    expect(runDatabaseMlTranslation('25', 'ru_to_lez').translatedText).toBe('Къанни вад');
+    expect(runDatabaseMlTranslation('двадцать пять', 'ru_to_lez').translatedText).toBe('Къанни вад');
+    expect(runDatabaseMlTranslation('99', 'ru_to_lez').translatedText).toBe('Кьудкъанни цӀекӀуьд');
+    expect(runDatabaseMlTranslation('девяносто девять', 'ru_to_lez').translatedText).toBe('Кьудкъанни цӀекӀуьд');
+    expect(runDatabaseMlTranslation('цӀусад', 'lez_to_ru').translatedText).toBe('Одиннадцать');
   });
 
   it('translates novel compositional and inflected Russian phrases into Lezgi', () => {

@@ -35,6 +35,10 @@ function splitRuGlossVariants(rawRu: string): string[] {
     .split(/\s*(?:\/|;|,|—|–)\s*/)
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
+  if (parts.length === 2 && /^\d+$/.test(parts[0]) && !/^\d+$/.test(parts[1])) {
+    // Put spelled-out Russian numeral first so lez->ru shows "одиннадцать", while both "11" and "одиннадцать" work ru->lez
+    return [parts[1], parts[0]];
+  }
   return parts.length > 0 ? parts : [stripped || rawRu.trim()];
 }
 
