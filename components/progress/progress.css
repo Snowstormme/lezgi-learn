@@ -1,227 +1,386 @@
 .progress-overlay {
-  --profile-bg: oklch(0.15 0.035 250);
-  --profile-panel: oklch(0.2 0.04 248);
-  --profile-panel-2: oklch(0.24 0.045 245);
-  --profile-line: oklch(0.38 0.045 238 / 0.55);
-  --profile-text: oklch(0.96 0.012 85);
-  --profile-muted: oklch(0.72 0.035 225);
-  --profile-gold: oklch(0.82 0.13 78);
-  --profile-jade: oklch(0.68 0.1 172);
-  --profile-coral: oklch(0.67 0.17 34);
-  --progress-overlay: oklch(.04 .01 250 / .8);
-  --progress-shadow: oklch(.02 .01 250 / .5);
-  --progress-flame-core: oklch(.96 .09 95);
-  --progress-flame-tip: oklch(.8 .16 66);
   position: fixed;
   inset: 0;
   z-index: 95;
-  background: var(--progress-overlay);
-  backdrop-filter: blur(7px);
+  background: rgba(11, 18, 32, 0.72);
+  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: var(--profile-text);
 }
 
-.progress-overlay .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .4rem;
-  font: inherit;
-  color: var(--profile-muted);
-  background: transparent;
-  border: 0;
-  padding: .5rem .75rem;
-  border-radius: .6rem;
-  cursor: pointer;
-  text-align: center;
-}
-
-.progress-overlay .btn svg {
-  width: .95rem;
-  flex: none;
-}
-
-.progress-overlay .dialog-close {
-  position: absolute;
-  right: .75rem;
-  top: .75rem;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  z-index: 2;
-  color: var(--profile-muted);
-}
-
-.progress-overlay .dialog-close:hover {
-  color: var(--profile-text);
-  background: var(--profile-panel-2);
-}
-
-.progress-overlay button:focus-visible,
-.progress-overlay a:focus-visible {
-  outline: 2px solid var(--profile-gold);
-  outline-offset: 4px;
-}
-
-.progress-window {
+.duo-streak-modal {
   position: relative;
-  width: min(100%, 27rem);
+  width: min(100%, 25.5rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
-  background: var(--profile-panel);
-  border: 1px solid var(--profile-line);
-  border-radius: 8px;
-  padding: 2.25rem 1.6rem 1.5rem;
-  box-shadow: 0 24px 80px var(--progress-shadow);
-  animation: progress-open .3s ease both;
-  text-align: center;
-  color: var(--profile-text);
+  border-radius: 1.5rem;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  animation: duo-streak-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.progress-window h2 {
-  font-size: 1.5rem;
-  margin: .7rem 0 .5rem;
-  line-height: 1.2;
-  color: var(--profile-text);
+.duo-streak-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.duo-streak-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.duo-streak-close:active {
+  transform: scale(0.94);
+}
+
+/* Duolingo Hero Header */
+.duo-streak-hero {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.35rem;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.duo-streak-hero.is-lit {
+  background: linear-gradient(135deg, #ff9600 0%, #ff7a00 100%);
+}
+
+.duo-streak-hero.is-pending {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+}
+
+.duo-streak-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 1.5rem;
+}
+
+.duo-streak-hero-text {
+  text-align: left;
+}
+
+.duo-streak-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
   font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.88;
 }
 
-.progress-window p {
-  font-size: .8rem;
-  line-height: 1.6;
-  color: var(--profile-muted);
-}
-
-.progress-number {
-  display: block;
-  font-size: 3.5rem;
-  line-height: 1.05;
-  font-weight: 800;
+.duo-streak-count {
+  font-size: 3.75rem;
+  font-weight: 900;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--profile-text);
-  margin: .25rem 0 .5rem;
+  margin-top: 0.2rem;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
 }
 
-.progress-number small {
-  display: block;
-  font-size: .75rem;
-  font-weight: 500;
-  margin-top: .5rem;
-  color: var(--profile-muted);
+.duo-streak-unit {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.progress-flame {
-  display: block;
-  width: 7rem;
-  height: 8rem;
-  margin: 0 auto;
+/* Expressive Duolingo Flame SVG */
+.duo-streak-flame {
+  width: 5.5rem;
+  height: 6.25rem;
+  flex-shrink: 0;
   overflow: visible;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.18));
 }
 
-.progress-flame-outer {
-  fill: var(--profile-coral);
-  transform-origin: 50px 100px;
-  animation: progress-flame 2.6s ease-in-out infinite alternate;
+.duo-streak-flame.is-lit .duo-flame-outer {
+  fill: #ffc800;
+  transform-origin: 56px 112px;
+  animation: duo-flame-sway 2.2s ease-in-out infinite alternate;
 }
 
-.progress-flame-middle {
-  fill: var(--progress-flame-tip);
-  transform-origin: 50px 100px;
-  animation: progress-flame 1.8s ease-in-out infinite alternate-reverse;
+.duo-streak-flame.is-lit .duo-flame-mid {
+  fill: #ffde59;
+  transform-origin: 56px 112px;
+  animation: duo-flame-sway 1.6s ease-in-out infinite alternate-reverse;
 }
 
-.progress-flame-inner {
-  fill: var(--progress-flame-core);
+.duo-streak-flame.is-lit .duo-flame-core {
+  fill: #fff7cc;
 }
 
-.progress-ember {
-  fill: var(--profile-gold);
-  animation: progress-ember 2.5s ease-out infinite;
+.duo-streak-flame.is-lit .duo-flame-shine {
+  fill: rgba(255, 255, 255, 0.55);
 }
 
-.progress-ember.second {
-  animation-delay: 1.2s;
+.duo-streak-flame.is-dim .duo-flame-outer {
+  fill: #64748b;
 }
 
-.progress-week {
+.duo-streak-flame.is-dim .duo-flame-mid {
+  fill: #94a3b8;
+}
+
+.duo-streak-flame.is-dim .duo-flame-core {
+  fill: #cbd5e1;
+}
+
+.duo-streak-flame.is-dim .duo-flame-shine {
+  fill: rgba(255, 255, 255, 0.25);
+}
+
+/* Modal Body */
+.duo-streak-body {
+  padding: 1.25rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.duo-streak-status {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+
+/* Connected Duolingo Week Card */
+.duo-week-card {
+  border-radius: 1rem;
+  border: 2px solid var(--border);
+  background: var(--background);
+  padding: 0.9rem 0.65rem;
+}
+
+.duo-week-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: .35rem;
-  margin: 1.5rem 0 .5rem;
 }
 
-.week-day {
-  display: grid;
-  justify-items: center;
-  gap: .5rem;
-  color: var(--profile-muted);
-  font-size: .6rem;
+.duo-week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.week-mark {
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--profile-line);
-  border-radius: 50%;
+.duo-week-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.duo-week-col.is-today .duo-week-label {
+  color: #ff9600;
+}
+
+.duo-week-node-wrap {
+  position: relative;
+  width: 100%;
+  height: 2.15rem;
   display: grid;
   place-items: center;
 }
 
-.week-mark svg {
-  width: 1rem;
-  height: 1rem;
+.duo-week-connector {
+  position: absolute;
+  top: 50%;
+  height: 0.9rem;
+  width: 52%;
+  transform: translateY(-50%);
+  background: rgba(255, 150, 0, 0.28);
+  z-index: 0;
 }
 
-.week-done .week-mark {
-  background: var(--profile-jade);
-  color: var(--profile-bg);
-  border-color: var(--profile-jade);
+.duo-week-connector.left {
+  left: 0;
 }
 
-.week-today .week-mark {
-  border-color: var(--profile-coral);
-  color: var(--profile-coral);
+.duo-week-connector.right {
+  right: 0;
 }
 
-.week-lit .week-mark {
-  color: var(--profile-bg);
-  background: var(--profile-coral);
-  animation: progress-receive .7s ease;
+.duo-week-circle {
+  position: relative;
+  z-index: 1;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  background: var(--secondary);
+  color: var(--muted-foreground);
 }
 
-.week-day b {
-  font-size: .55rem;
+.duo-week-col.is-done .duo-week-circle {
+  border-color: #ff9600;
+  background: #ff9600;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #d97706;
+}
+
+.duo-week-col.is-today:not(.is-done) .duo-week-circle {
+  border: 2px dashed #ff9600;
+  background: rgba(255, 150, 0, 0.12);
+  color: #ff9600;
+}
+
+.duo-week-col.is-today.is-done .duo-week-circle {
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.35), 0 3px 0 #d97706;
+}
+
+/* Milestone Goal Card */
+.duo-milestone-card {
+  border-radius: 1rem;
+  border: 2px solid var(--border);
+  background: var(--background);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.duo-milestone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.duo-milestone-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.duo-milestone-ratio {
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ff9600;
+}
+
+.duo-milestone-track {
+  position: relative;
+  height: 0.85rem;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--secondary);
+  overflow: hidden;
+}
+
+.duo-milestone-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff9600 0%, #ffc800 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.duo-milestone-fill::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.duo-milestone-sub {
+  font-size: 0.75rem;
   font-weight: 600;
+  color: var(--muted-foreground);
 }
 
-@keyframes progress-open {
-  from { opacity: 0; translate: 0 10px; }
-  to { opacity: 1; translate: 0 0; }
+/* Duolingo 3D Tactile Button */
+.duo-streak-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3rem;
+  border-radius: 1rem;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
 }
 
-@keyframes progress-flame {
-  from { transform: scale(.97, 1.02) rotate(-2deg); }
-  to { transform: scale(1.03, .96) rotate(2deg); }
+.duo-streak-cta.is-action {
+  background: #ff9600;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #cc7800;
 }
 
-@keyframes progress-ember {
-  0% { opacity: 0; transform: translateY(0); }
-  30% { opacity: .8; }
-  100% { opacity: 0; transform: translate(5px, -22px); }
+.duo-streak-cta.is-action:hover {
+  filter: brightness(1.04);
 }
 
-@keyframes progress-receive {
-  35% { transform: scale(1.08); border-color: var(--profile-gold); }
-  100% { transform: scale(1); }
+.duo-streak-cta.is-action:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cc7800;
 }
 
-@media (max-width: 680px) {
-  .progress-window { padding: 2rem 1.1rem 1.2rem; }
-  .progress-week { gap: .2rem; }
-  .week-mark { width: 1.85rem; height: 1.85rem; }
-  .progress-number { font-size: 3rem; }
+.duo-streak-cta.is-done {
+  background: #58cc02;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #46a302;
+}
+
+.duo-streak-cta.is-done:hover {
+  filter: brightness(1.04);
+}
+
+.duo-streak-cta.is-done:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #46a302;
+}
+
+@keyframes duo-streak-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes duo-flame-sway {
+  from {
+    transform: scale(0.97, 1.02) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.03, 0.97) rotate(2deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

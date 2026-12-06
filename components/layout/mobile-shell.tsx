@@ -182,19 +182,23 @@ export function MobileShell({
               )
             }
             className={cn(
-              'duo-card-3d flex h-9 items-center gap-1 rounded-xl border-2 border-b-[3px] px-2 text-sm font-extrabold transition-colors',
+              'duo-card-3d flex h-9 items-center gap-1 rounded-xl border-2 border-b-[3px] px-2.5 text-sm font-black transition-colors',
               activeHeaderCard === 'streak'
-                ? 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
-                : 'border-border bg-card text-primary hover:border-primary/60'
+                ? 'border-[#CC7800] bg-[#FF9600] text-white'
+                : streakDays > 0
+                  ? 'border-[#FF9600]/45 bg-[#FF9600]/10 text-[#FF9600] hover:border-[#FF9600]'
+                  : 'border-border bg-card text-muted-foreground hover:border-[#FF9600]/60 hover:text-[#FF9600]'
             )}
             title="Ударный режим (дней подряд)"
           >
             <Flame
               className={cn(
-                'h-[16px] w-[16px] -translate-y-[0.5px]',
+                'h-[17px] w-[17px] -translate-y-[0.5px]',
                 activeHeaderCard === 'streak'
-                  ? 'fill-[#F8FAFC] text-[#F8FAFC]'
-                  : 'fill-primary text-primary'
+                  ? 'fill-white text-white'
+                  : streakDays > 0
+                    ? 'fill-[#FF9600] text-[#FF9600]'
+                    : 'text-muted-foreground'
               )}
             />
             <span className="tabular-nums">{streakDays}</span>

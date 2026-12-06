@@ -2,13 +2,31 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Check, Flame, X } from "lucide-react";
+import { Check, Flame, Trophy, X } from "lucide-react";
+import { Link } from "@/lib/i18n/routing";
 import {
   buildCurrentWeekDays,
   getLocalDateString,
 } from "@/lib/daily-activity";
 import { type LearningProgress } from "./progress";
 import "./progress.css";
+
+function pluralizeDays(n: number): string {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs >= 11 && abs <= 19) return "дней";
+  if (last === 1) return "день";
+  if (last >= 2 && last <= 4) return "дня";
+  return "дней";
+}
+
+function getNextStreakMilestone(streak: number): number {
+  const milestones = [3, 7, 14, 30, 50, 100, 365];
+  for (const m of milestones) {
+    if (streak < m) return m;
+  }
+  return Math.ceil((streak + 1) / 100) * 100;
+}
 
 export function AnimatedNumber({ value }: { value: number }) {
   const [display, setDisplay] = useState(value);
@@ -23,7 +41,7 @@ export function AnimatedNumber({ value }: { value: number }) {
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const fraction = Math.min((now - start) / 850, 1);
+      const fraction = Math.min((now - start) / 700, 1);
       setDisplay(
         Math.round(from + (value - from) * (1 - Math.pow(1 - fraction, 3))),
       );
@@ -35,29 +53,37 @@ export function AnimatedNumber({ value }: { value: number }) {
   return <span aria-hidden="true">{display.toLocaleString("ru-RU")}</span>;
 }
 
-export function LivingFlame() {
+export function LivingFlame({ active = true }: { active?: boolean }) {
   return (
-    <svg className="progress-flame" viewBox="0 0 100 120" aria-hidden="true">
+    <svg
+      className={`duo-streak-flame ${active ? "is-lit" : "is-dim"}`}
+      viewBox="0 0 112 128"
+      aria-hidden="true"
+    >
+      {/* Outer Duolingo silhouette */}
       <path
-        d="M22 103Q50 114 78 103"
-        stroke="var(--profile-line)"
-        strokeWidth="3"
-        fill="none"
+        className="duo-flame-outer"
+        d="M58 6C62 28 84 36 92 58C99 78 90 105 68 115C58 119 45 119 35 113C17 103 11 81 18 61C22 49 30 39 36 30C35 42 41 47 45 43C48 39 46 21 58 6Z"
       />
+      {/* Warm mid flame */}
       <path
-        className="progress-flame-outer"
-        d="M52 8C60 37 82 43 80 72C78 95 66 103 50 103C25 103 15 85 20 67C22 57 31 43 37 35C33 53 44 57 44 45C46 33 55 28 52 8Z"
+        className="duo-flame-mid"
+        d="M57 38C63 53 77 61 77 79C77 96 64 109 49 108C35 107 27 94 30 79C32 69 39 62 44 55C45 63 50 65 53 60C56 55 55 46 57 38Z"
       />
+      {/* Bright golden core */}
       <path
-        className="progress-flame-middle"
-        d="M52 39C55 57 69 61 66 79C64 96 42 105 32 87C26 73 40 66 43 55C43 66 48 68 49 59Z"
+        className="duo-flame-core"
+        d="M55 68C59 77 65 82 64 92C63 101 55 106 48 104C41 102 38 94 41 86C43 79 51 74 55 68Z"
       />
-      <path
-        className="progress-flame-inner"
-        d="M51 69C52 79 62 82 57 94C54 103 41 100 41 91C41 84 49 78 51 69Z"
+      {/* Tactile Duolingo specular shine */}
+      <ellipse
+        className="duo-flame-shine"
+        cx="38"
+        cy="72"
+        rx="4"
+        ry="9"
+        transform="rotate(-14 38 72)"
       />
-      <circle className="progress-ember" cx="30" cy="34" r="1.6" />
-      <circle className="progress-ember second" cx="70" cy="28" r="1.2" />
     </svg>
   );
 }
@@ -123,19 +149,19 @@ export function ProgressDialog({
     >
       <div
         ref={panel}
-        className="progress-window"
+        className="duo-streak-modal"
         role="dialog"
         aria-modal="true"
         aria-label={title}
       >
         <button
           ref={close}
-          className="btn dialog-close"
+          className="duo-streak-close"
           type="button"
           onClick={onClose}
           aria-label="Закрыть окно"
         >
-          <X />
+          <X className="h-5 w-5 stroke-[2.6]" />
         </button>
         {children}
       </div>
@@ -166,42 +192,52 @@ export function StreakWeekRow({
   });
 
   return (
-    <div className="progress-week" aria-label="Неделя занятий">
-      {days.map((day) => {
-        const statusLabel = day.isDone
-          ? "урок пройден"
-          : day.isToday
-            ? "сегодня, урок впереди"
-            : day.isFuture
-              ? "впереди"
-              : "пропущен";
+    <div className="duo-week-card" aria-label="Неделя занятий">
+      <div className="duo-week-grid">
+        {days.map((day, idx) => {
+          const prevDone = idx > 0 && days[idx - 1]!.isDone;
+          const nextDone = idx < days.length - 1 && days[idx + 1]!.isDone;
+          const statusLabel = day.isDone
+            ? "урок пройден"
+            : day.isToday
+              ? "сегодня, урок впереди"
+              : day.isFuture
+                ? "впереди"
+                : "пропущен";
 
-        return (
-          <div
-            key={day.dateStr}
-            className={`week-day ${!day.isToday && day.isDone ? "week-done" : ""} ${day.isToday ? `week-today ${day.isDone ? "week-lit" : ""}` : ""}`}
-            aria-label={`${day.label}: ${statusLabel}`}
-          >
-            <span>{day.label}</span>
-            <span className="week-mark">
-              {!day.isToday && day.isDone ? (
-                <Check />
-              ) : day.isToday ? (
-                <Flame />
-              ) : (
-                <span>·</span>
-              )}
-            </span>
-            <b>{day.isToday ? "сегодня" : "\u00a0"}</b>
-          </div>
-        );
-      })}
+          return (
+            <div
+              key={day.dateStr}
+              className={`duo-week-col ${day.isDone ? "is-done" : ""} ${day.isToday ? "is-today" : ""}`}
+              aria-label={`${day.label}: ${statusLabel}`}
+            >
+              <span className="duo-week-label">{day.label}</span>
+              <div className="duo-week-node-wrap">
+                {/* Connected Duolingo orange bar between consecutive completed days */}
+                {day.isDone && prevDone && (
+                  <span className="duo-week-connector left" aria-hidden="true" />
+                )}
+                {day.isDone && nextDone && (
+                  <span className="duo-week-connector right" aria-hidden="true" />
+                )}
+                <span className="duo-week-circle">
+                  {day.isDone ? (
+                    <Check className="h-4 w-4 stroke-[3.2]" />
+                  ) : day.isToday ? (
+                    <Flame className="h-4 w-4 stroke-[2.4]" />
+                  ) : null}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
 /**
- * Controlled Streak modal window used directly by the main site header chip.
+ * Controlled Duolingo-style Streak modal window used by the main site header chip.
  */
 export function ProgressStatDialogs({
   openWindow,
@@ -214,25 +250,92 @@ export function ProgressStatDialogs({
 }) {
   if (!openWindow) return null;
 
+  const isLit = progress.practicedToday && progress.streak > 0;
+  const nextMilestone = getNextStreakMilestone(progress.streak);
+  const milestonePercent = Math.min(
+    100,
+    Math.round((progress.streak / nextMilestone) * 100),
+  );
+  const daysLeft = Math.max(0, nextMilestone - progress.streak);
+
   return (
-    <ProgressDialog title="Серия дней" onClose={onClose}>
-      <LivingFlame />
-      <div className="progress-number">
-        <AnimatedNumber value={progress.streak} />
-        <small>дней подряд</small>
+    <ProgressDialog title="Ударный режим" onClose={onClose}>
+      {/* Duolingo Hero Banner */}
+      <div className={`duo-streak-hero ${isLit ? "is-lit" : "is-pending"}`}>
+        <div className="duo-streak-hero-row">
+          <div className="duo-streak-hero-text">
+            <span className="duo-streak-kicker">УДАРНЫЙ РЕЖИМ</span>
+            <div className="duo-streak-count">
+              <AnimatedNumber value={progress.streak} />
+            </div>
+            <p className="duo-streak-unit">
+              {pluralizeDays(progress.streak)} подряд
+            </p>
+          </div>
+          <LivingFlame active={isLit || progress.streak > 0} />
+        </div>
       </div>
-      <h2>Серия дней</h2>
-      <p>
-        {progress.practicedToday
-          ? "Сегодня занятие засчитано."
-          : "Пройдите один урок сегодня, чтобы продолжить серию."}
-      </p>
-      <StreakWeekRow
-        streak={progress.streak}
-        practicedToday={progress.practicedToday}
-        todayDateStr={progress.todayDateStr}
-        activeDates={progress.activeDates}
-      />
+
+      {/* Body */}
+      <div className="duo-streak-body">
+        <p className="duo-streak-status">
+          {isLit
+            ? "Отлично! Сегодняшний день уже в зачёте."
+            : progress.streak > 0
+              ? "Пройдите 1 урок сегодня, чтобы продлить ударный режим!"
+              : "Пройдите первый урок сегодня, чтобы зажечь огонёк."}
+        </p>
+
+        <StreakWeekRow
+          streak={progress.streak}
+          practicedToday={progress.practicedToday}
+          todayDateStr={progress.todayDateStr}
+          activeDates={progress.activeDates}
+        />
+
+        {/* Duolingo Next Milestone Goal Card */}
+        <div className="duo-milestone-card">
+          <div className="duo-milestone-head">
+            <span className="duo-milestone-title">
+              <Trophy className="h-4 w-4 text-[#FF9600]" />
+              Цель: {nextMilestone} {pluralizeDays(nextMilestone)}
+            </span>
+            <span className="duo-milestone-ratio">
+              {progress.streak} / {nextMilestone}
+            </span>
+          </div>
+          <div className="duo-milestone-track">
+            <div
+              className="duo-milestone-fill"
+              style={{ width: `${Math.max(milestonePercent, progress.streak > 0 ? 8 : 0)}%` }}
+            />
+          </div>
+          <p className="duo-milestone-sub">
+            {daysLeft > 0
+              ? `До следующей награды осталось ${daysLeft} ${pluralizeDays(daysLeft)}`
+              : "Цель достигнута!"}
+          </p>
+        </div>
+
+        {/* Duolingo 3D Tactile CTA */}
+        {isLit ? (
+          <button
+            type="button"
+            onClick={onClose}
+            className="duo-streak-cta is-done"
+          >
+            ПРОДОЛЖИТЬ
+          </button>
+        ) : (
+          <Link
+            href="/learn"
+            onClick={onClose}
+            className="duo-streak-cta is-action"
+          >
+            ПРОДЛИТЬ СЕРИЮ
+          </Link>
+        )}
+      </div>
     </ProgressDialog>
   );
 }
