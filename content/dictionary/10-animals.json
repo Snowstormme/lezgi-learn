@@ -5,7 +5,7 @@
     "translation_ru": "собака",
     "transcription_ru": "кицӀ",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное. Звук «цӀ» — абруптивный (с палочкой Ӏ).",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: кицӀер (собаки). Звук «цӀ» — абруптивный (с палочкой Ӏ).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -24,7 +24,7 @@
     "translation_ru": "кошка / кот",
     "transcription_ru": "ка́ц",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: кацер (кошки — исключение с суффиксом -ер).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -43,7 +43,7 @@
     "translation_ru": "лошадь / конь",
     "transcription_ru": "балкӀа́н",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: балкӀанар (лошади / кони). Звук «кӀ» — абруптивный.",
     "status": "published",
     "verified": true,
     "examples": [
@@ -62,7 +62,7 @@
     "translation_ru": "корова",
     "transcription_ru": "ка́л",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: калер (коровы — исключение с суффиксом -ер).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -81,7 +81,7 @@
     "translation_ru": "бык / вол",
     "transcription_ru": "я́ц",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: яцар (быки / волы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -100,7 +100,7 @@
     "translation_ru": "овца",
     "transcription_ru": "хе́б",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: хпер (овцы — особое чередование основы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -119,7 +119,7 @@
     "translation_ru": "ягнёнок",
     "transcription_ru": "кӀе́л",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: кӀелер (ягнята). Звук «кӀ» — абруптивный.",
     "status": "published",
     "verified": true,
     "examples": [
@@ -138,7 +138,7 @@
     "translation_ru": "коза",
     "transcription_ru": "цӀе́гь",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: цӀегьер (козы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -157,7 +157,7 @@
     "translation_ru": "осёл",
     "transcription_ru": "ла́м",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашнее животное.",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: ламар (ослы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -176,7 +176,7 @@
     "translation_ru": "курица",
     "transcription_ru": "ве́рч",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашняя птица.",
+    "grammar_notes_ru": "Домашняя птица. Мн. ч.: верчер (куры).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -195,7 +195,7 @@
     "translation_ru": "петух",
     "transcription_ru": "кӀе́к",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Домашняя птица.",
+    "grammar_notes_ru": "Домашняя птица. Мн. ч.: кӀекер (петухи).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -214,7 +214,7 @@
     "translation_ru": "волк",
     "transcription_ru": "жанаву́р",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Дикое животное.",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: жанавурар (волки).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -233,7 +233,7 @@
     "translation_ru": "лиса",
     "transcription_ru": "си́кӀ",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Дикое животное.",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: сикӀер (лисы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -252,7 +252,7 @@
     "translation_ru": "медведь",
     "transcription_ru": "се́в",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Дикое животное.",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: север (медведи).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -271,7 +271,7 @@
     "translation_ru": "заяц",
     "transcription_ru": "къуь́р",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Дикое животное.",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: къуьрер (зайцы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -290,7 +290,7 @@
     "translation_ru": "орёл",
     "transcription_ru": "ле́кь",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Хищная горная птица — символ гор.",
+    "grammar_notes_ru": "Хищная горная птица — символ гор. Мн. ч.: лекьер (орлы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -309,7 +309,7 @@
     "translation_ru": "птица",
     "transcription_ru": "къу́ш",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Общее название птицы.",
+    "grammar_notes_ru": "Общее название птицы. Мн. ч.: къушар (птицы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -328,7 +328,7 @@
     "translation_ru": "рыба",
     "transcription_ru": "балу́гъ",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Водное животное.",
+    "grammar_notes_ru": "Водное животное. Мн. ч.: балугъар (рыбы).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -347,7 +347,7 @@
     "translation_ru": "змея",
     "transcription_ru": "гъуьля́гъ",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Пресмыкающееся.",
+    "grammar_notes_ru": "Пресмыкающееся. Мн. ч.: гъуьлягъар (змеи).",
     "status": "published",
     "verified": true,
     "examples": [
@@ -366,7 +366,7 @@
     "translation_ru": "мышь",
     "transcription_ru": "кьи́ф",
     "part_of_speech": "animal",
-    "grammar_notes_ru": "Грызун.",
+    "grammar_notes_ru": "Грызун. Мн. ч.: кьифер (мыши).",
     "status": "published",
     "verified": true,
     "examples": [
