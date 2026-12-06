@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 95;
-  background: rgba(11, 18, 32, 0.72);
+  background: rgba(11, 19, 43, 0.72);
   backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
@@ -15,9 +15,9 @@
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   border-radius: 1.5rem;
-  border: 2px solid var(--border);
-  background: var(--card);
-  color: var(--foreground);
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
   animation: duo-streak-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -33,17 +33,17 @@
   height: 2rem;
   border-radius: 9999px;
   border: 0;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   color: #f8fafc;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .duo-streak-close:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* Sumakh-aligned Hero Header */
+/* Site-matched Hero Header (Vermillion #F04E37 when lit, Midnight Navy when pending) */
 .duo-streak-hero {
   position: relative;
   padding: 1.45rem 1.4rem 1.3rem;
@@ -51,11 +51,11 @@
 }
 
 .duo-streak-hero.is-lit {
-  background: linear-gradient(135deg, #d93829 0%, #b92b1c 100%);
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, #c93322 100%);
 }
 
 .duo-streak-hero.is-pending {
-  background: linear-gradient(135deg, #1e293b 0%, #131d33 100%);
+  background: linear-gradient(135deg, #1b2845 0%, #0b132b 100%);
 }
 
 .duo-streak-hero-row {
@@ -129,9 +129,10 @@
   fill: #94a3b8;
 }
 
-/* Modal Body */
+/* Solid Modal Body */
 .duo-streak-body {
   padding: 1.2rem 1.2rem 1.3rem;
+  background: hsl(var(--card));
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -142,14 +143,14 @@
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--muted-foreground);
+  color: hsl(var(--muted-foreground));
 }
 
 /* Connected Week Card in site palette */
 .duo-week-card {
   border-radius: 1rem;
-  border: 1.5px solid var(--border);
-  background: var(--background);
+  border: 1.5px solid hsl(var(--border));
+  background: hsl(var(--background));
   padding: 0.85rem 0.55rem;
 }
 
@@ -169,11 +170,11 @@
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  color: hsl(var(--muted-foreground));
 }
 
 .duo-week-col.is-today .duo-week-label {
-  color: var(--primary);
+  color: hsl(var(--primary));
 }
 
 .duo-week-node-wrap {
@@ -190,7 +191,7 @@
   height: 0.8rem;
   width: 52%;
   transform: translateY(-50%);
-  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  background: hsl(var(--primary) / 0.24);
   z-index: 0;
 }
 
@@ -210,28 +211,28 @@
   border-radius: 9999px;
   display: grid;
   place-items: center;
-  border: 2px solid var(--border);
-  background: var(--secondary);
-  color: var(--muted-foreground);
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
 }
 
 .duo-week-col.is-done .duo-week-circle {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
   color: #f8fafc;
 }
 
 .duo-week-col.is-today:not(.is-done) .duo-week-circle {
-  border: 2px dashed var(--primary);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-  color: var(--primary);
+  border: 2px dashed hsl(var(--primary));
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--primary));
 }
 
 .duo-week-col.is-today.is-done .duo-week-circle {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.3);
 }
 
-/* Primary 3D Tactile Button in site palette */
+/* Primary 3D Tactile Button in site Vermillion */
 .duo-streak-cta {
   display: flex;
   align-items: center;
@@ -240,14 +241,14 @@
   height: 2.85rem;
   border-radius: 0.95rem;
   border: 0;
-  background: var(--primary);
+  background: hsl(var(--primary));
   color: #f8fafc;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 3px 0 #9f2216;
+  box-shadow: 0 3px 0 #b92b1c;
   transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
 }
 
@@ -257,7 +258,7 @@
 
 .duo-streak-cta:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #9f2216;
+  box-shadow: 0 1px 0 #b92b1c;
 }
 
 @keyframes duo-streak-pop {
