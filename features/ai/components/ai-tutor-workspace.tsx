@@ -18,7 +18,6 @@ import { chatWithAiTutorAction } from '@/features/ai/actions';
 import type {
   HybridTutorReply,
   TutorChatTurn,
-  TutorMode,
 } from '@/features/ai/tutor-llm';
 import { cn } from '@/lib/utils';
 
@@ -27,47 +26,6 @@ const MAX_STORED_MESSAGES = 40;
 const MAX_HISTORY_SENT = 24;
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
-
-const MODE_OPTIONS: Array<{ id: TutorMode; label: string; placeholder: string }> = [
-  {
-    id: 'tutor',
-    label: 'Учитель',
-    placeholder: 'Спросите о лезгинском языке, переводе или грамматике…',
-  },
-  {
-    id: 'dialogue',
-    label: 'Диалог',
-    placeholder: 'Напишите реплику на лезгинском или русском для диалога…',
-  },
-  {
-    id: 'check',
-    label: 'Проверка',
-    placeholder: 'Вставьте вашу фразу на лезгинском для разбора ошибок…',
-  },
-];
-
-const STARTER_CHIPS: Array<{ label: string; prompt: string; mode: TutorMode }> = [
-  {
-    label: 'Диалог знакомства',
-    prompt: 'Давай потренируем диалог знакомства на лезгинском',
-    mode: 'dialogue',
-  },
-  {
-    label: 'Эргатив: зун, за, заз',
-    prompt: 'Объясни просто разницу между зун, за и заз с примерами',
-    mode: 'tutor',
-  },
-  {
-    label: 'Перевод про горы',
-    prompt: 'Как сказать по-лезгински «В горах есть большой орёл»?',
-    mode: 'tutor',
-  },
-  {
-    label: 'Проверить фразу',
-    prompt: 'Проверь мою фразу: Зун кӀвализ физва',
-    mode: 'check',
-  },
-];
 
 interface ChatMessage {
   id: string;
@@ -113,8 +71,10 @@ function EditorialProse({ text }: { text: string }) {
     <div className="space-y-3 text-[15px] leading-[1.68] text-foreground/95">
       {blocks.map((block, bIdx) => {
         const lines = block.split('\n').filter((l) => l.trim().length > 0);
-        const isBulletList = lines.length > 0 && lines.every((l) => /^[-•*]\s+/.test(l.trim()));
-        const isOrderedList = lines.length > 0 && lines.every((l) => /^\d+\.\s+/.test(l.trim()));
+        const isBulletList =
+          lines.length > 0 && lines.every((l) => /^[-•*]\s+/.test(l.trim()));
+        const isOrderedList =
+          lines.length > 0 && lines.every((l) => /^\d+\.\s+/.test(l.trim()));
 
         if (isBulletList) {
           return (
@@ -159,7 +119,6 @@ function EditorialProse({ text }: { text: string }) {
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  const [mode, setMode] = useState<TutorMode>('tutor');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -217,13 +176,9 @@ export function AiTutorWorkspace() {
     el.style.height = `${Math.min(el.scrollHeight, 150)}px`;
   }, [input]);
 
-  const activeModeConfig =
-    MODE_OPTIONS.find((m) => m.id === mode) ?? MODE_OPTIONS[0]!;
-
   async function runAssistantTurn(
     trimmed: string,
-    baseMessages: ChatMessage[],
-    effectiveMode: TutorMode
+    baseMessages: ChatMessage[]
   ) {
     setErrorText(null);
     setLoading(true);
@@ -236,7 +191,6 @@ export function AiTutorWorkspace() {
       const res = await chatWithAiTutorAction({
         message: trimmed,
         history: historyPayload,
-        mode: effectiveMode,
       });
 
       if (!res.ok) {
@@ -262,12 +216,9 @@ export function AiTutorWorkspace() {
     }
   }
 
-  async function sendMessage(rawText: string, overrideMode?: TutorMode) {
+  async function sendMessage(rawText: string) {
     const trimmed = rawText.trim();
     if (!trimmed || loading) return;
-
-    const effectiveMode = overrideMode ?? mode;
-    if (overrideMode) setMode(overrideMode);
 
     const priorMessages = messages;
     const userMsg: ChatMessage = {
@@ -278,21 +229,26 @@ export function AiTutorWorkspace() {
 
     setInput('');
     setMessages((prev) => [...prev, userMsg].slice(-MAX_STORED_MESSAGES));
-    await runAssistantTurn(trimmed, priorMessages, effectiveMode);
+    await runAssistantTurn(trimmed, priorMessages);
   }
 
   async function handleRegenerateLast() {
     if (loading || messages.length < 2) return;
     const lastMsg = messages[messages.length - 1];
     const prevUser = messages[messages.length - 2];
-    if (!lastMsg || lastMsg.role !== 'assistant' || !prevUser || prevUser.role !== 'user') {
+    if (
+      !lastMsg ||
+      lastMsg.role !== 'assistant' ||
+      !prevUser ||
+      prevUser.role !== 'user'
+    ) {
       return;
     }
 
     const baseWithoutLastAssistant = messages.slice(0, -1);
     const historyBeforeUser = messages.slice(0, -2);
     setMessages(baseWithoutLastAssistant);
-    await runAssistantTurn(prevUser.content, historyBeforeUser, mode);
+    await runAssistantTurn(prevUser.content, historyBeforeUser);
   }
 
   async function handleCopy(id: string, text: string) {
@@ -342,7 +298,6 @@ export function AiTutorWorkspace() {
   const memoryUsed = Math.min(messages.length, MAX_HISTORY_SENT);
   const isEmpty = messages.length === 0;
 
-  // Shared Claude × ChatGPT two-row floating composer
   const composerElement = (
     <div className="w-full space-y-2">
       {showLezgiKeys && (
@@ -373,53 +328,26 @@ export function AiTutorWorkspace() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={activeModeConfig.placeholder}
-          className="block max-h-36 min-h-[44px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1.5 text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+          aria-label="Сообщение репетитору"
+          className="block max-h-36 min-h-[44px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1.5 text-[15px] leading-relaxed text-foreground focus:outline-none"
         />
 
         <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-1">
-          {/* Left: Lezgi keyboard + Claude-style compact mode switcher */}
-          <div className="flex min-w-0 items-center gap-1 overflow-x-auto">
-            <button
-              type="button"
-              onClick={() => setShowLezgiKeys((v) => !v)}
-              aria-label="Лезгинские буквы"
-              title="Лезгинские буквы (Ӏ, кӀ, гъ…)"
-              className={cn(
-                'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-                showLezgiKeys
-                  ? 'bg-secondary text-foreground'
-                  : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
-              )}
-            >
-              <Keyboard className="h-4 w-4" />
-            </button>
+          <button
+            type="button"
+            onClick={() => setShowLezgiKeys((v) => !v)}
+            aria-label="Лезгинские буквы"
+            title="Лезгинские буквы (Ӏ, кӀ, гъ…)"
+            className={cn(
+              'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
+              showLezgiKeys
+                ? 'bg-secondary text-foreground'
+                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+            )}
+          >
+            <Keyboard className="h-4 w-4" />
+          </button>
 
-            <div className="mx-0.5 h-4 w-px shrink-0 bg-border/70" />
-
-            <div className="flex items-center gap-0.5">
-              {MODE_OPTIONS.map((opt) => {
-                const active = mode === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setMode(opt.id)}
-                    className={cn(
-                      'h-7 shrink-0 rounded-full px-2.5 text-xs font-medium transition-colors',
-                      active
-                        ? 'bg-secondary text-foreground'
-                        : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
-                    )}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right: memory counter + ChatGPT-style circular send button */}
           <div className="flex shrink-0 items-center gap-2">
             {messages.length > 0 && (
               <span
@@ -443,42 +371,22 @@ export function AiTutorWorkspace() {
     </div>
   );
 
-  // Empty State: Minimal centered composer + subtle starter chips
+  // Empty State: Clean centered composer only
   if (isEmpty) {
     return (
       <div className="flex min-h-[calc(100dvh-11rem)] flex-col items-center justify-center px-1 py-6">
-        <div className="w-full max-w-xl space-y-4">
-          {composerElement}
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {STARTER_CHIPS.map((chip) => (
-              <button
-                key={chip.label}
-                type="button"
-                onClick={() => void sendMessage(chip.prompt, chip.mode)}
-                className="rounded-full border border-border/80 bg-card/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-secondary/60 hover:text-foreground"
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <div className="w-full max-w-xl">{composerElement}</div>
       </div>
     );
   }
 
-  // Active Conversation State: Minimal bar + Clean ChatGPT/Claude stream + Sticky composer
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-10.5rem)] w-full max-w-2xl flex-col">
-      {/* Ultra-minimal Header */}
       <header className="sticky top-0 z-10 flex items-center justify-between bg-background/90 pb-3 pt-0.5 backdrop-blur">
         <div className="flex items-center gap-2">
           <LezgiBrandIcon className="h-5 w-5" />
           <span className="text-sm font-semibold tracking-tight text-foreground">
             Репетитор
-          </span>
-          <span className="text-xs text-muted-foreground">
-            · {activeModeConfig.label}
           </span>
         </div>
 
@@ -492,7 +400,6 @@ export function AiTutorWorkspace() {
         </button>
       </header>
 
-      {/* Conversation Stream */}
       <div className="flex-1 space-y-7 py-4">
         {messages.map((msg, idx) => {
           const isLastMessage = idx === messages.length - 1;
@@ -519,7 +426,6 @@ export function AiTutorWorkspace() {
               <div className="min-w-0 flex-1 space-y-3">
                 <EditorialProse text={msg.content} />
 
-                {/* Verified Lezgi phrase callout */}
                 {msg.lezHighlight && (
                   <div className="space-y-1 border-l-2 border-primary/65 py-0.5 pl-3.5">
                     <p className="text-[15px] font-semibold text-foreground">
@@ -569,7 +475,6 @@ export function AiTutorWorkspace() {
                   </div>
                 )}
 
-                {/* ChatGPT & Claude style micro-action bar */}
                 <div className="flex flex-wrap items-center gap-1 pt-0.5 text-muted-foreground">
                   <button
                     type="button"
@@ -591,7 +496,7 @@ export function AiTutorWorkspace() {
                     <button
                       type="button"
                       onClick={() => void handleRegenerateLast()}
-                      aria-label="Сгенерировать заново"
+                      aria-label="Ответить иначе"
                       title="Ответить иначе"
                       className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs transition-colors hover:bg-secondary hover:text-foreground"
                     >
@@ -634,7 +539,6 @@ export function AiTutorWorkspace() {
         <div ref={bottomRef} />
       </div>
 
-      {/* Sticky Bottom Composer */}
       <div className="sticky bottom-20 z-10 bg-background/95 pt-2 backdrop-blur sm:bottom-4">
         {composerElement}
       </div>

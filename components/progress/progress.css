@@ -11,15 +11,15 @@
 
 .duo-streak-modal {
   position: relative;
-  width: min(100%, 25.5rem);
+  width: min(100%, 24rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   border-radius: 1.5rem;
   border: 2px solid var(--border);
   background: var(--card);
   color: var(--foreground);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-  animation: duo-streak-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  animation: duo-streak-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .duo-streak-close {
@@ -29,38 +29,33 @@
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 9999px;
   border: 0;
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease;
 }
 
 .duo-streak-close:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-.duo-streak-close:active {
-  transform: scale(0.94);
-}
-
-/* Duolingo Hero Header */
+/* Sumakh-aligned Hero Header */
 .duo-streak-hero {
   position: relative;
-  padding: 1.5rem 1.5rem 1.35rem;
-  color: #ffffff;
-  overflow: hidden;
+  padding: 1.45rem 1.4rem 1.3rem;
+  color: #f8fafc;
 }
 
 .duo-streak-hero.is-lit {
-  background: linear-gradient(135deg, #ff9600 0%, #ff7a00 100%);
+  background: linear-gradient(135deg, #d93829 0%, #b92b1c 100%);
 }
 
 .duo-streak-hero.is-pending {
-  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #1e293b 0%, #131d33 100%);
 }
 
 .duo-streak-hero-row {
@@ -77,76 +72,66 @@
 
 .duo-streak-kicker {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  opacity: 0.88;
+  opacity: 0.85;
 }
 
 .duo-streak-count {
-  font-size: 3.75rem;
+  font-size: 3.5rem;
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   margin-top: 0.2rem;
-  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
 }
 
 .duo-streak-unit {
-  margin-top: 0.3rem;
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1.2;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  opacity: 0.95;
 }
 
-/* Expressive Duolingo Flame SVG */
+/* Flame in warm Sumakh gold/amber tones */
 .duo-streak-flame {
-  width: 5.5rem;
-  height: 6.25rem;
+  width: 5rem;
+  height: 5.75rem;
   flex-shrink: 0;
   overflow: visible;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.18));
 }
 
 .duo-streak-flame.is-lit .duo-flame-outer {
-  fill: #ffc800;
+  fill: #f59e0b;
   transform-origin: 56px 112px;
-  animation: duo-flame-sway 2.2s ease-in-out infinite alternate;
+  animation: duo-flame-sway 2.3s ease-in-out infinite alternate;
 }
 
 .duo-streak-flame.is-lit .duo-flame-mid {
-  fill: #ffde59;
+  fill: #fbbf24;
   transform-origin: 56px 112px;
-  animation: duo-flame-sway 1.6s ease-in-out infinite alternate-reverse;
+  animation: duo-flame-sway 1.7s ease-in-out infinite alternate-reverse;
 }
 
 .duo-streak-flame.is-lit .duo-flame-core {
-  fill: #fff7cc;
-}
-
-.duo-streak-flame.is-lit .duo-flame-shine {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: #fef3c7;
 }
 
 .duo-streak-flame.is-dim .duo-flame-outer {
-  fill: #64748b;
+  fill: #475569;
 }
 
 .duo-streak-flame.is-dim .duo-flame-mid {
-  fill: #94a3b8;
+  fill: #64748b;
 }
 
 .duo-streak-flame.is-dim .duo-flame-core {
-  fill: #cbd5e1;
-}
-
-.duo-streak-flame.is-dim .duo-flame-shine {
-  fill: rgba(255, 255, 255, 0.25);
+  fill: #94a3b8;
 }
 
 /* Modal Body */
 .duo-streak-body {
-  padding: 1.25rem 1.25rem 1.35rem;
+  padding: 1.2rem 1.2rem 1.3rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -154,18 +139,18 @@
 
 .duo-streak-status {
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.45;
-  color: var(--foreground);
+  color: var(--muted-foreground);
 }
 
-/* Connected Duolingo Week Card */
+/* Connected Week Card in site palette */
 .duo-week-card {
   border-radius: 1rem;
-  border: 2px solid var(--border);
+  border: 1.5px solid var(--border);
   background: var(--background);
-  padding: 0.9rem 0.65rem;
+  padding: 0.85rem 0.55rem;
 }
 
 .duo-week-grid {
@@ -181,20 +166,20 @@
 }
 
 .duo-week-label {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
 
 .duo-week-col.is-today .duo-week-label {
-  color: #ff9600;
+  color: var(--primary);
 }
 
 .duo-week-node-wrap {
   position: relative;
   width: 100%;
-  height: 2.15rem;
+  height: 2.1rem;
   display: grid;
   place-items: center;
 }
@@ -202,10 +187,10 @@
 .duo-week-connector {
   position: absolute;
   top: 50%;
-  height: 0.9rem;
+  height: 0.8rem;
   width: 52%;
   transform: translateY(-50%);
-  background: rgba(255, 150, 0, 0.28);
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
   z-index: 0;
 }
 
@@ -220,8 +205,8 @@
 .duo-week-circle {
   position: relative;
   z-index: 1;
-  width: 2.05rem;
-  height: 2.05rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 9999px;
   display: grid;
   place-items: center;
@@ -231,142 +216,54 @@
 }
 
 .duo-week-col.is-done .duo-week-circle {
-  border-color: #ff9600;
-  background: #ff9600;
-  color: #ffffff;
-  box-shadow: 0 3px 0 #d97706;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #f8fafc;
 }
 
 .duo-week-col.is-today:not(.is-done) .duo-week-circle {
-  border: 2px dashed #ff9600;
-  background: rgba(255, 150, 0, 0.12);
-  color: #ff9600;
+  border: 2px dashed var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
 }
 
 .duo-week-col.is-today.is-done .duo-week-circle {
-  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.35), 0 3px 0 #d97706;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
 }
 
-/* Milestone Goal Card */
-.duo-milestone-card {
-  border-radius: 1rem;
-  border: 2px solid var(--border);
-  background: var(--background);
-  padding: 0.85rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.duo-milestone-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.duo-milestone-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--foreground);
-}
-
-.duo-milestone-ratio {
-  font-size: 0.78rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: #ff9600;
-}
-
-.duo-milestone-track {
-  position: relative;
-  height: 0.85rem;
-  width: 100%;
-  border-radius: 9999px;
-  background: var(--secondary);
-  overflow: hidden;
-}
-
-.duo-milestone-fill {
-  position: relative;
-  height: 100%;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #ff9600 0%, #ffc800 100%);
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.duo-milestone-fill::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 6px;
-  right: 6px;
-  height: 4px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.duo-milestone-sub {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--muted-foreground);
-}
-
-/* Duolingo 3D Tactile Button */
+/* Primary 3D Tactile Button in site palette */
 .duo-streak-cta {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 3rem;
-  border-radius: 1rem;
+  height: 2.85rem;
+  border-radius: 0.95rem;
   border: 0;
-  font-size: 0.875rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  background: var(--primary);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  box-shadow: 0 3px 0 #9f2216;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
 }
 
-.duo-streak-cta.is-action {
-  background: #ff9600;
-  color: #ffffff;
-  box-shadow: 0 4px 0 #cc7800;
+.duo-streak-cta:hover {
+  opacity: 0.95;
 }
 
-.duo-streak-cta.is-action:hover {
-  filter: brightness(1.04);
-}
-
-.duo-streak-cta.is-action:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #cc7800;
-}
-
-.duo-streak-cta.is-done {
-  background: #58cc02;
-  color: #ffffff;
-  box-shadow: 0 4px 0 #46a302;
-}
-
-.duo-streak-cta.is-done:hover {
-  filter: brightness(1.04);
-}
-
-.duo-streak-cta.is-done:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #46a302;
+.duo-streak-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9f2216;
 }
 
 @keyframes duo-streak-pop {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(10px) scale(0.98);
   }
   to {
     opacity: 1;
