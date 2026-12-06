@@ -9,6 +9,7 @@ export interface DictionaryWordItem {
   transcription_ru: string | null;
   part_of_speech: string | null;
   grammar_notes_ru: string | null;
+  image_path?: string | null;
   audio_path: string | null;
   audio_status: ContentStatus;
   verified?: boolean;
@@ -43,6 +44,7 @@ export async function getPublishedDictionaryWords(): Promise<
       transcription_ru: w.transcription_ru ?? null,
       part_of_speech: w.part_of_speech ?? null,
       grammar_notes_ru: w.grammar_notes_ru ?? null,
+      image_path: w.image_path ?? null,
       audio_path: w.audio_path ?? null,
       audio_status: w.audio_status ?? 'draft',
       verified: w.verified ?? false,

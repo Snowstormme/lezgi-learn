@@ -208,7 +208,18 @@ export function SrsReviewDeck({
           ) : (
             <div className="animate-duo-popover space-y-4">
               {/* Revealed Answer Panel */}
-              <div className="space-y-2 rounded-xl border border-border bg-secondary/40 p-4 text-center">
+              <div className="space-y-2.5 rounded-xl border border-border bg-secondary/40 p-4 text-center">
+                {currentCard.image_path && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={currentCard.image_path}
+                    alt={currentCard.translation_ru}
+                    width={80}
+                    height={80}
+                    loading="lazy"
+                    className="mx-auto h-20 w-20 rounded-2xl border border-border/80 bg-[#131D33] object-cover"
+                  />
+                )}
                 <p className="text-xl font-bold text-primary">
                   {currentCard.translation_ru}
                 </p>

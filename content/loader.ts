@@ -20,6 +20,7 @@ import unit07Json from './courses/ru-lez/unit-07-languages/unit.json';
 import unit08Json from './courses/ru-lez/unit-08-motion/unit.json';
 import unit09Json from './courses/ru-lez/unit-09-ergative/unit.json';
 import unit10Json from './courses/ru-lez/unit-10-wellbeing/unit.json';
+import unit11Json from './courses/ru-lez/unit-11-animals/unit.json';
 
 import u01l01Json from './courses/ru-lez/unit-01-greetings/lessons/01-hello.json';
 import u01l02Json from './courses/ru-lez/unit-01-greetings/lessons/02-time-greetings.json';
@@ -101,6 +102,14 @@ import u10l05Json from './courses/ru-lez/unit-10-wellbeing/lessons/05-sorrow-ang
 import u10l06Json from './courses/ru-lez/unit-10-wellbeing/lessons/06-speech-particles.json';
 import u10l07Json from './courses/ru-lez/unit-10-wellbeing/lessons/07-comparisons-finale.json';
 import u10l08ExamJson from './courses/ru-lez/unit-10-wellbeing/lessons/08-unit-exam.json';
+import u11l01Json from './courses/ru-lez/unit-11-animals/lessons/01-pets-yard.json';
+import u11l02Json from './courses/ru-lez/unit-11-animals/lessons/02-cattle.json';
+import u11l03Json from './courses/ru-lez/unit-11-animals/lessons/03-poultry-birds.json';
+import u11l04Json from './courses/ru-lez/unit-11-animals/lessons/04-forest-predators.json';
+import u11l05Json from './courses/ru-lez/unit-11-animals/lessons/05-river-small-fauna.json';
+import u11l06Json from './courses/ru-lez/unit-11-animals/lessons/06-animals-adjectives.json';
+import u11l07Json from './courses/ru-lez/unit-11-animals/lessons/07-animals-sentences.json';
+import u11l08ExamJson from './courses/ru-lez/unit-11-animals/lessons/08-unit-exam.json';
 
 import {
   type ContentBundle,
@@ -141,6 +150,7 @@ const RAW_UNIT_FILES: unknown[] = [
   unit08Json,
   unit09Json,
   unit10Json,
+  unit11Json,
 ];
 
 const RAW_LESSON_FILES: unknown[] = [
@@ -224,6 +234,14 @@ const RAW_LESSON_FILES: unknown[] = [
   u10l06Json,
   u10l07Json,
   u10l08ExamJson,
+  u11l01Json,
+  u11l02Json,
+  u11l03Json,
+  u11l04Json,
+  u11l05Json,
+  u11l06Json,
+  u11l07Json,
+  u11l08ExamJson,
 ];
 
 let cachedContentBundle: ContentBundle | null = null;

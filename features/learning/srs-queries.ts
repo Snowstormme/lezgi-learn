@@ -28,6 +28,7 @@ export interface SrsReviewCardItem {
   grammar_notes_ru: string | null;
   audio_path: string | null;
   audio_status: ContentStatus;
+  image_path?: string | null;
   example_lez: string | null;
   example_ru: string | null;
   cardState: StoredSrsCardState;
@@ -171,6 +172,7 @@ export async function getSrsReviewDeck(): Promise<SrsDeckSummary> {
       grammar_notes_ru: word.grammar_notes_ru,
       audio_path: word.audio_path,
       audio_status: word.audio_status,
+      image_path: word.image_path ?? null,
       example_lez: word.examples[0]?.sentence_lez ?? null,
       example_ru: word.examples[0]?.translation_ru ?? null,
       cardState,

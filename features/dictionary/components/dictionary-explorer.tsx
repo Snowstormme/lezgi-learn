@@ -140,26 +140,37 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
           {filteredWords.map((word) => (
             <Card key={word.slug} className="overflow-hidden">
               <CardHeader className="pb-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <CardTitle className="text-xl font-extrabold text-primary">
-                        {word.lemma_lez}
-                      </CardTitle>
-                      {word.transcription_ru && (
-                        <span className="text-xs font-medium text-muted-foreground">
-                          [{word.transcription_ru}]
-                        </span>
-                      )}
-                      {word.part_of_speech && (
-                        <span className="text-xs font-medium text-muted-foreground">
-                          · {POS_LABELS[word.part_of_speech] ?? word.part_of_speech}
-                        </span>
-                      )}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    {word.image_path && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={word.image_path}
+                        alt={word.translation_ru}
+                        loading="lazy"
+                        className="h-14 w-14 shrink-0 rounded-xl border border-border/80 bg-[#131D33] object-cover"
+                      />
+                    )}
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <CardTitle className="text-xl font-extrabold text-primary">
+                          {word.lemma_lez}
+                        </CardTitle>
+                        {word.transcription_ru && (
+                          <span className="text-xs font-medium text-muted-foreground">
+                            [{word.transcription_ru}]
+                          </span>
+                        )}
+                        {word.part_of_speech && (
+                          <span className="text-xs font-medium text-muted-foreground">
+                            · {POS_LABELS[word.part_of_speech] ?? word.part_of_speech}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm font-bold text-foreground">
+                        {word.translation_ru}
+                      </p>
                     </div>
-                    <p className="text-sm font-bold text-foreground">
-                      {word.translation_ru}
-                    </p>
                   </div>
 
                   <AudioPlayerButton

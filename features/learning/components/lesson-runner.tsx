@@ -404,26 +404,40 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             </div>
 
             <div className="space-y-3">
-              {currentTeachWords.map((item) => (
+              {currentTeachWords.map((item) => {
+                const imgSrc =
+                  item.image_path ??
+                  lesson.word_images?.[item.lez.toLowerCase().trim()];
+                return (
                 <div
                   key={item.lez}
                   className="duo-card-3d rounded-2xl border-2 border-b-4 border-border bg-card p-4"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-xl font-black text-foreground">
-                          {item.lez}
-                        </span>
-                        {item.transcription_ru && (
-                          <span className="text-xs font-bold text-muted-foreground">
-                            [{item.transcription_ru}]
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      {imgSrc && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={imgSrc}
+                          alt={item.ru}
+                          className="h-16 w-16 shrink-0 rounded-2xl border border-border/80 bg-[#131D33] object-cover"
+                        />
+                      )}
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="text-xl font-black text-foreground">
+                            {item.lez}
                           </span>
-                        )}
+                          {item.transcription_ru && (
+                            <span className="text-xs font-bold text-muted-foreground">
+                              [{item.transcription_ru}]
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-base font-extrabold text-primary">
+                          {item.ru}
+                        </p>
                       </div>
-                      <p className="text-base font-extrabold text-primary">
-                        {item.ru}
-                      </p>
                     </div>
 
                     <AudioPlayerButton textLez={item.lez} />
@@ -443,7 +457,8 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                     </div>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         ) : (
@@ -529,54 +544,128 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                     </div>
                   </div>
 
-                  {/* 3D Option Cards with hover-sink and wrong-answer shake */}
-                  <div className="space-y-3">
-                    {currentExercise.payload.options.map((option, idx) => {
-                      const isSelected = selectedOption === idx;
-                      const isCorrectOption =
-                        idx === currentExercise.payload.correct_index;
-                      const isWrongSelected =
-                        checkResult === 'wrong' &&
-                        isSelected &&
-                        !isCorrectOption;
-
-                      return (
-                        <button
-                          key={option}
-                          type="button"
-                          disabled={checkResult !== null}
-                          onClick={() => setSelectedOption(idx)}
-                          className={cn(
-                            'duo-card-3d flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-base font-extrabold',
-                            isWrongSelected && 'animate-duo-shake',
-                            checkResult === null &&
-                              !isSelected &&
-                              'border-border bg-card text-foreground hover:bg-secondary',
-                            checkResult === null &&
-                              isSelected &&
-                              'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]',
-                            checkResult !== null &&
-                              isCorrectOption &&
-                              'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
-                            isWrongSelected &&
-                              'border-primary bg-primary/15 text-primary dark:bg-primary/20'
-                          )}
-                        >
-                          <span className="leading-snug">{option}</span>
-                          <span
-                            className={cn(
-                              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-xs font-black',
-                              isSelected && checkResult === null
-                                ? 'border-background/30 text-background dark:border-[#0B132B]/30 dark:text-[#0B132B]'
-                                : 'border-border text-muted-foreground'
-                            )}
-                          >
-                            {idx + 1}
-                          </span>
-                        </button>
+                  {/* 2x2 Visual Image Grid (when all options map to portraits) OR 3D Option List */}
+                  {(() => {
+                    const resolvedOptionImages =
+                      currentExercise.payload.options.map(
+                        (opt) =>
+                          lesson.word_images?.[opt.toLowerCase().trim()] ?? null
                       );
-                    })}
-                  </div>
+                    const isVisualGrid =
+                      currentExercise.payload.options.length === 4 &&
+                      resolvedOptionImages.every((src) => Boolean(src));
+
+                    if (isVisualGrid) {
+                      return (
+                        <div className="grid grid-cols-2 gap-3">
+                          {currentExercise.payload.options.map((option, idx) => {
+                            const isSelected = selectedOption === idx;
+                            const isCorrectOption =
+                              idx === currentExercise.payload.correct_index;
+                            const isWrongSelected =
+                              checkResult === 'wrong' &&
+                              isSelected &&
+                              !isCorrectOption;
+                            const optTr =
+                              lesson.word_transcriptions?.[
+                                option.toLowerCase().trim()
+                              ];
+
+                            return (
+                              <button
+                                key={option}
+                                type="button"
+                                disabled={checkResult !== null}
+                                onClick={() => setSelectedOption(idx)}
+                                className={cn(
+                                  'duo-card-3d flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-b-4 p-3.5 text-center transition-all',
+                                  isWrongSelected && 'animate-duo-shake',
+                                  checkResult === null &&
+                                    !isSelected &&
+                                    'border-border bg-card text-foreground hover:bg-secondary/60',
+                                  checkResult === null &&
+                                    isSelected &&
+                                    'border-primary bg-primary/10 text-foreground ring-1 ring-primary/40',
+                                  checkResult !== null &&
+                                    isCorrectOption &&
+                                    'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
+                                  isWrongSelected &&
+                                    'border-primary bg-primary/15 text-primary dark:bg-primary/20'
+                                )}
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={resolvedOptionImages[idx]!}
+                                  alt={option}
+                                  className="h-24 w-24 rounded-2xl border border-border/80 bg-[#131D33] object-cover"
+                                />
+                                <div className="space-y-0.5">
+                                  <span className="block text-base font-black leading-tight">
+                                    {option}
+                                  </span>
+                                  {optTr && (
+                                    <span className="block text-xs font-medium text-muted-foreground">
+                                      [{optTr}]
+                                    </span>
+                                  )}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <div className="space-y-3">
+                        {currentExercise.payload.options.map((option, idx) => {
+                          const isSelected = selectedOption === idx;
+                          const isCorrectOption =
+                            idx === currentExercise.payload.correct_index;
+                          const isWrongSelected =
+                            checkResult === 'wrong' &&
+                            isSelected &&
+                            !isCorrectOption;
+
+                          return (
+                            <button
+                              key={option}
+                              type="button"
+                              disabled={checkResult !== null}
+                              onClick={() => setSelectedOption(idx)}
+                              className={cn(
+                                'duo-card-3d flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-base font-extrabold',
+                                isWrongSelected && 'animate-duo-shake',
+                                checkResult === null &&
+                                  !isSelected &&
+                                  'border-border bg-card text-foreground hover:bg-secondary',
+                                checkResult === null &&
+                                  isSelected &&
+                                  'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]',
+                                checkResult !== null &&
+                                  isCorrectOption &&
+                                  'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
+                                isWrongSelected &&
+                                  'border-primary bg-primary/15 text-primary dark:bg-primary/20'
+                              )}
+                            >
+                              <span className="leading-snug">{option}</span>
+                              <span
+                                className={cn(
+                                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-xs font-black',
+                                  isSelected && checkResult === null
+                                    ? 'border-background/30 text-background dark:border-[#0B132B]/30 dark:text-[#0B132B]'
+                                    : 'border-border text-muted-foreground'
+                                )}
+                              >
+                                {idx + 1}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 

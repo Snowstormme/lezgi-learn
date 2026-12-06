@@ -104,13 +104,23 @@ export default async function LessonResultScreenPage({
                 key={word.slug}
                 className="flex items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-border bg-card px-4 py-3"
               >
-                <div className="min-w-0">
-                  <p className="text-base font-black text-primary">
-                    {word.lemma_lez}
-                  </p>
-                  <p className="text-xs font-bold text-foreground">
-                    {word.translation_ru}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3">
+                  {word.image_path && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={word.image_path}
+                      alt={word.translation_ru}
+                      className="h-12 w-12 shrink-0 rounded-xl border border-border/80 bg-[#131D33] object-cover"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-base font-black text-primary">
+                      {word.lemma_lez}
+                    </p>
+                    <p className="text-xs font-bold text-foreground">
+                      {word.translation_ru}
+                    </p>
+                  </div>
                 </div>
                 <AudioPlayerButton
                   textLez={word.lemma_lez}

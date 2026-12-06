@@ -1,0 +1,189 @@
+{
+  "slug": "u11-l4-forest-predators",
+  "unit_slug": "unit-11-animals",
+  "order_index": 4,
+  "title_ru": "Лесные звери: волк, лиса, медведь и заяц",
+  "grammar_tip_ru": "В лезгинских народных сказках часто встречаются «жанавур» (волк), хитрая «сикӀ» (лиса), могучий «сев» (медведь) и быстрый «къуьр» (заяц).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u11-l4-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "animal-zhanavur",
+      "prompt_ru": "Как по-лезгински «волк»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Волк и лиса",
+        "teach_note_ru": "В слове «сикӀ» (лиса) на конце произносится абруптивный «кӀ» с палочкой.",
+        "teach_words": [
+          {
+            "lez": "жанавур",
+            "ru": "волк",
+            "transcription_ru": "жанаву́р",
+            "image_path": "/images/animals/animal-zhanavur.jpg",
+            "example_lez": "Тама жанавур ава.",
+            "example_ru": "В лесу есть волк."
+          },
+          {
+            "lez": "сикӀ",
+            "ru": "лиса",
+            "transcription_ru": "си́кӀ",
+            "image_path": "/images/animals/animal-sik.jpg",
+            "example_lez": "Яру сикӀ.",
+            "example_ru": "Рыжая лиса."
+          }
+        ],
+        "question": "волк",
+        "options": [
+          "жанавур",
+          "сикӀ",
+          "сев",
+          "къуьр"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u11-l4-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова и перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "жанавур",
+            "right": "волк"
+          },
+          {
+            "left": "сикӀ",
+            "right": "лиса"
+          },
+          {
+            "left": "лекь",
+            "right": "орёл"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l4-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "animal-sik",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "рыжая лиса",
+        "word_hints": {
+          "рыжая": "яру",
+          "лиса": "сикӀ"
+        },
+        "word_bank": [
+          "яру",
+          "сикӀ",
+          "жанавур",
+          "лацу"
+        ],
+        "accepted_answers": [
+          "яру сикӀ",
+          "Яру сикӀ"
+        ]
+      }
+    },
+    {
+      "slug": "u11-l4-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "animal-sev",
+      "prompt_ru": "Что означает по-лезгински «сев»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Медведь и заяц",
+        "teach_note_ru": "В слове «къуьр» (заяц) сочетаются увулярный «къ» и мягкий губной гласный «уь».",
+        "teach_words": [
+          {
+            "lez": "сев",
+            "ru": "медведь",
+            "transcription_ru": "се́в",
+            "image_path": "/images/animals/animal-sev.jpg",
+            "example_lez": "ЧӀехи сев.",
+            "example_ru": "Большой медведь."
+          },
+          {
+            "lez": "къуьр",
+            "ru": "заяц",
+            "transcription_ru": "къуь́р",
+            "image_path": "/images/animals/animal-qur.jpg",
+            "example_lez": "Лацу къуьр.",
+            "example_ru": "Белый заяц."
+          }
+        ],
+        "word_hints": {
+          "сев": "медведь"
+        },
+        "question": "сев",
+        "options": [
+          "волк",
+          "лиса",
+          "медведь",
+          "заяц"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u11-l4-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте всех четырёх лесных зверей",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "жанавур",
+            "right": "волк"
+          },
+          {
+            "left": "сикӀ",
+            "right": "лиса"
+          },
+          {
+            "left": "сев",
+            "right": "медведь"
+          },
+          {
+            "left": "къуьр",
+            "right": "заяц"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l4-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "animal-qur",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "белый заяц",
+        "word_hints": {
+          "белый": "лацу",
+          "заяц": "къуьр"
+        },
+        "word_bank": [
+          "лацу",
+          "къуьр",
+          "сев",
+          "чӀехи"
+        ],
+        "accepted_answers": [
+          "лацу къуьр",
+          "Лацу къуьр"
+        ]
+      }
+    }
+  ]
+}

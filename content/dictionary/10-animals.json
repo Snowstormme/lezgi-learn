@@ -8,7 +8,15 @@
     "grammar_notes_ru": "Домашнее животное. Звук «цӀ» — абруптивный (с палочкой Ӏ).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-kits-ex-1",
+        "sentence_lez": "Гьаятда кицӀ ава.",
+        "translation_ru": "Во дворе есть собака.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kits.jpg"
   },
   {
     "slug": "animal-kats",
@@ -19,7 +27,15 @@
     "grammar_notes_ru": "Домашнее животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-kats-ex-1",
+        "sentence_lez": "КӀвале лацу кац ава.",
+        "translation_ru": "Дома есть белая кошка.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kats.jpg"
   },
   {
     "slug": "animal-balkan",
@@ -30,7 +46,15 @@
     "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-balkan-ex-1",
+        "sentence_lez": "Им гуьрчег чӀулав балкӀан я.",
+        "translation_ru": "Это красивый вороной конь.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-balkan.jpg"
   },
   {
     "slug": "animal-kal",
@@ -41,7 +65,15 @@
     "grammar_notes_ru": "Домашнее животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-kal-ex-1",
+        "sentence_lez": "Чи гьаятда кал ава.",
+        "translation_ru": "В нашем дворе есть корова.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kal.jpg"
   },
   {
     "slug": "animal-yats",
@@ -52,7 +84,15 @@
     "grammar_notes_ru": "Домашнее животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-yats-ex-1",
+        "sentence_lez": "ЧӀехи яц.",
+        "translation_ru": "Большой бык.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-yats.jpg"
   },
   {
     "slug": "animal-xeb",
@@ -70,7 +110,8 @@
         "translation_ru": "Вон ту овцу видишь?",
         "status": "published"
       }
-    ]
+    ],
+    "image_path": "/images/animals/animal-xeb.jpg"
   },
   {
     "slug": "animal-kel",
@@ -81,7 +122,15 @@
     "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-kel-ex-1",
+        "sentence_lez": "Лацу кӀел.",
+        "translation_ru": "Белый ягнёнок.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kel.jpg"
   },
   {
     "slug": "animal-tsegh",
@@ -92,7 +141,15 @@
     "grammar_notes_ru": "Домашнее животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-tsegh-ex-1",
+        "sentence_lez": "Яйлахда цӀегь ава.",
+        "translation_ru": "На горном пастбище есть коза.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-tsegh.jpg"
   },
   {
     "slug": "animal-lam",
@@ -103,7 +160,15 @@
     "grammar_notes_ru": "Домашнее животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-lam-ex-1",
+        "sentence_lez": "ГъвечӀи лам.",
+        "translation_ru": "Маленький осёл.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-lam.jpg"
   },
   {
     "slug": "animal-verch",
@@ -114,7 +179,15 @@
     "grammar_notes_ru": "Домашняя птица.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-verch-ex-1",
+        "sentence_lez": "Гьаятда верч ва кӀек ава.",
+        "translation_ru": "Во дворе есть курица и петух.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-verch.jpg"
   },
   {
     "slug": "animal-kek",
@@ -125,7 +198,15 @@
     "grammar_notes_ru": "Домашняя птица.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-kek-ex-1",
+        "sentence_lez": "Яру кӀек.",
+        "translation_ru": "Красный петух.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kek.jpg"
   },
   {
     "slug": "animal-zhanavur",
@@ -136,7 +217,15 @@
     "grammar_notes_ru": "Дикое животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-zhanavur-ex-1",
+        "sentence_lez": "Тама жанавур ава.",
+        "translation_ru": "В лесу есть волк.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-zhanavur.jpg"
   },
   {
     "slug": "animal-sik",
@@ -147,7 +236,15 @@
     "grammar_notes_ru": "Дикое животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-sik-ex-1",
+        "sentence_lez": "Яру сикӀ тама ава.",
+        "translation_ru": "Рыжая лиса находится в лесу.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-sik.jpg"
   },
   {
     "slug": "animal-sev",
@@ -158,7 +255,15 @@
     "grammar_notes_ru": "Дикое животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-sev-ex-1",
+        "sentence_lez": "ЧӀехи сев.",
+        "translation_ru": "Большой медведь.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-sev.jpg"
   },
   {
     "slug": "animal-qur",
@@ -169,7 +274,15 @@
     "grammar_notes_ru": "Дикое животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-qur-ex-1",
+        "sentence_lez": "Лацу къуьр.",
+        "translation_ru": "Белый заяц.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qur.jpg"
   },
   {
     "slug": "animal-leq",
@@ -180,7 +293,15 @@
     "grammar_notes_ru": "Хищная горная птица — символ гор.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-leq-ex-1",
+        "sentence_lez": "Дагъда чӀехи лекь ава.",
+        "translation_ru": "В горах есть большой орёл.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-leq.jpg"
   },
   {
     "slug": "animal-qush",
@@ -191,7 +312,15 @@
     "grammar_notes_ru": "Общее название птицы.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-qush-ex-1",
+        "sentence_lez": "ГъвечӀи къуш.",
+        "translation_ru": "Маленькая птица.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qush.jpg"
   },
   {
     "slug": "animal-balugh",
@@ -202,7 +331,15 @@
     "grammar_notes_ru": "Водное животное.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-balugh-ex-1",
+        "sentence_lez": "ВацӀа балугъ ава.",
+        "translation_ru": "В реке есть рыба.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-balugh.jpg"
   },
   {
     "slug": "animal-ghulyagh",
@@ -213,7 +350,15 @@
     "grammar_notes_ru": "Пресмыкающееся.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-ghulyagh-ex-1",
+        "sentence_lez": "ЧӀулав гъуьлягъ.",
+        "translation_ru": "Чёрная змея.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-ghulyagh.jpg"
   },
   {
     "slug": "animal-qif",
@@ -224,6 +369,14 @@
     "grammar_notes_ru": "Грызун.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [
+      {
+        "slug": "animal-qif-ex-1",
+        "sentence_lez": "ГъвечӀи кьиф.",
+        "translation_ru": "Маленькая мышь.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qif.jpg"
   }
 ]

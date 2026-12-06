@@ -52,6 +52,7 @@ export const wordSeedSchema = z.object({
     .nullable()
     .optional(),
   grammar_notes_ru: z.string().nullable().optional(),
+  image_path: z.string().nullable().optional(),
   audio_path: z.string().nullable().optional(),
   audio_status: contentStatusSchema.default('draft'),
   status: contentStatusSchema.default('draft'),
@@ -65,6 +66,7 @@ export const teachWordItemSchema = z.object({
   lez: lezgiTextSchema,
   ru: z.string().min(1),
   transcription_ru: z.string().optional(),
+  image_path: z.string().optional(),
   example_lez: lezgiTextSchema.optional(),
   example_ru: z.string().optional(),
 });

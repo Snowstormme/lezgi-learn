@@ -1,0 +1,206 @@
+{
+  "slug": "u11-l7-animals-sentences",
+  "unit_slug": "unit-11-animals",
+  "order_index": 7,
+  "title_ru": "Где кто обитает: двор, горы, лес и река",
+  "grammar_tip_ru": "Местный падеж отвечает на вопрос «гьина?» (где?): «кӀвале» (дома), «гьаятда» (во дворе), «дагъда» (в горах), «тама» (в лесу), «вацӀа» (в реке) + глагол «ава» (есть / находится).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u11-l7-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "animal-kits",
+      "prompt_ru": "Выберите лезгинское слово «собака» для фразы «Гьаятда ... ава»",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Дома, во дворе и в реке",
+        "teach_note_ru": "Порядок слов в лезгинском предложении: сначала место («гьаятда», «кӀвале», «вацӀа»), затем кто именно, и в самом конце глагол «ава».",
+        "teach_words": [
+          {
+            "lez": "Гьаятда кицӀ ава",
+            "ru": "Во дворе есть собака",
+            "transcription_ru": "гьаятда́ кицӀ ава́",
+            "image_path": "/images/animals/animal-kits.jpg",
+            "example_lez": "Чи гьаятда чӀехи кицӀ ава.",
+            "example_ru": "В нашем дворе есть большая собака."
+          },
+          {
+            "lez": "КӀвале кац ава",
+            "ru": "Дома есть кошка",
+            "transcription_ru": "кӀвале́ ка́ц ава́",
+            "image_path": "/images/animals/animal-kats.jpg",
+            "example_lez": "КӀвале лацу кац ава.",
+            "example_ru": "Дома есть белая кошка."
+          },
+          {
+            "lez": "ВацӀа балугъ ава",
+            "ru": "В реке есть рыба",
+            "transcription_ru": "вацӀа́ балу́гъ ава́",
+            "image_path": "/images/animals/animal-balugh.jpg",
+            "example_lez": "Къайи вацӀа балугъ ава.",
+            "example_ru": "В холодной реке есть рыба."
+          }
+        ],
+        "question": "собака",
+        "options": [
+          "кицӀ",
+          "кац",
+          "балугъ",
+          "верч"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u11-l7-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте предложения и их перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "Гьаятда кицӀ ава",
+            "right": "Во дворе есть собака"
+          },
+          {
+            "left": "КӀвале кац ава",
+            "right": "Дома есть кошка"
+          },
+          {
+            "left": "ВацӀа балугъ ава",
+            "right": "В реке есть рыба"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l7-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "animal-balugh",
+      "prompt_ru": "Соберите предложение на лезгинском языке",
+      "status": "published",
+      "payload": {
+        "question_ru": "В реке есть рыба",
+        "word_hints": {
+          "В реке": "вацӀа",
+          "рыба": "балугъ",
+          "есть": "ава"
+        },
+        "word_bank": [
+          "ВацӀа",
+          "балугъ",
+          "ава",
+          "авач",
+          "кац"
+        ],
+        "accepted_answers": [
+          "ВацӀа балугъ ава",
+          "ВацӀа балугъ ава."
+        ]
+      }
+    },
+    {
+      "slug": "u11-l7-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "animal-leq",
+      "prompt_ru": "Кто парит в горах во фразе «Дагъда лекь ава»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · В горах, в лесу и на пастбище",
+        "teach_note_ru": "Запомните три природных локатива: «дагъда» (в горах), «тама» (в лесу) и «яйлахда» (на горном пастбище).",
+        "teach_words": [
+          {
+            "lez": "Дагъда лекь ава",
+            "ru": "В горах есть орёл",
+            "transcription_ru": "дагъда́ ле́кь ава́",
+            "image_path": "/images/animals/animal-leq.jpg",
+            "example_lez": "Кьакьан дагъда лекь ава.",
+            "example_ru": "В высоких горах есть орёл."
+          },
+          {
+            "lez": "Тама сев ава",
+            "ru": "В лесу есть медведь",
+            "transcription_ru": "тама́ се́в ава́",
+            "image_path": "/images/animals/animal-sev.jpg",
+            "example_lez": "Тама чӀехи сев ава.",
+            "example_ru": "В лесу есть большой медведь."
+          },
+          {
+            "lez": "Яйлахда хеб ава",
+            "ru": "На пастбище есть овца",
+            "transcription_ru": "яйлахда́ хе́б ава́",
+            "image_path": "/images/animals/animal-xeb.jpg",
+            "example_lez": "Къацу яйлахда хеб ава.",
+            "example_ru": "На зелёном пастбище есть овца."
+          }
+        ],
+        "word_hints": {
+          "лекь": "орёл"
+        },
+        "question": "лекь",
+        "options": [
+          "медведь",
+          "овца",
+          "орёл",
+          "волк"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u11-l7-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте предложения о природе гор",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "Дагъда лекь ава",
+            "right": "В горах есть орёл"
+          },
+          {
+            "left": "Тама сев ава",
+            "right": "В лесу есть медведь"
+          },
+          {
+            "left": "Яйлахда хеб ава",
+            "right": "На пастбище есть овца"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l7-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "animal-leq",
+      "prompt_ru": "Соберите предложение на лезгинском языке",
+      "status": "published",
+      "payload": {
+        "question_ru": "В горах есть большой орёл",
+        "word_hints": {
+          "В горах": "дагъда",
+          "большой": "чӀехи",
+          "орёл": "лекь",
+          "есть": "ава"
+        },
+        "word_bank": [
+          "Дагъда",
+          "чӀехи",
+          "лекь",
+          "ава",
+          "тама"
+        ],
+        "accepted_answers": [
+          "Дагъда чӀехи лекь ава",
+          "Дагъда чӀехи лекь ава."
+        ]
+      }
+    }
+  ]
+}

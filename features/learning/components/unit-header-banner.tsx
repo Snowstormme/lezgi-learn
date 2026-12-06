@@ -178,6 +178,23 @@ const GUIDEBOOK_PHRASES_BY_UNIT: Record<number, readonly GuidebookPhrase[]> = {
       transcription: 'вун хьти́н дуст мад ава́ч',
     },
   ],
+  11: [
+    {
+      lez: 'Гьаятда кицӀ ва кац ава.',
+      ru: 'Во дворе есть собака и кошка.',
+      transcription: 'гьаятда́ кицӀ ва кац ава́',
+    },
+    {
+      lez: 'Дагъда чӀехи лекь ава.',
+      ru: 'В горах есть большой орёл.',
+      transcription: 'дагъда́ чӀехи́ лекь ава́',
+    },
+    {
+      lez: 'ВацӀа балугъ ава.',
+      ru: 'В реке есть рыба.',
+      transcription: 'вацӀа́ балу́гъ ава́',
+    },
+  ],
 };
 
 function stripUnitPrefix(title: string): string {
@@ -331,7 +348,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                       Справочник курса
                     </h2>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      Раздел 1 · Базовый курс (A1) · 10 модулей
+                      Раздел 1 · Базовый курс (A1) · {allUnits.length} модулей
                     </p>
                   </div>
 
@@ -464,17 +481,30 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                                 return (
                                   <div
                                     key={w.lez}
-                                    className="flex items-baseline justify-between gap-4 px-3.5 py-2.5"
+                                    className="flex items-center justify-between gap-3 px-3.5 py-2.5"
                                   >
-                                    <div className="min-w-0">
-                                      <span className="text-[13px] font-semibold text-foreground">
-                                        {w.lez}
-                                      </span>
-                                      {showTranscription && (
-                                        <span className="ml-1.5 text-[11px] text-muted-foreground">
-                                          [{w.transcription_ru}]
-                                        </span>
+                                    <div className="flex min-w-0 items-center gap-2.5">
+                                      {w.image_path && (
+                                        /* eslint-disable-next-line @next/next/no-img-element */
+                                        <img
+                                          src={w.image_path}
+                                          alt={w.ru}
+                                          width={36}
+                                          height={36}
+                                          loading="lazy"
+                                          className="h-9 w-9 shrink-0 rounded-lg border border-border/80 bg-[#131D33] object-cover"
+                                        />
                                       )}
+                                      <div className="min-w-0">
+                                        <span className="text-[13px] font-semibold text-foreground">
+                                          {w.lez}
+                                        </span>
+                                        {showTranscription && (
+                                          <span className="ml-1.5 text-[11px] text-muted-foreground">
+                                            [{w.transcription_ru}]
+                                          </span>
+                                        )}
+                                      </div>
                                     </div>
                                     <span className="text-right text-xs text-muted-foreground">
                                       {w.ru}
@@ -514,7 +544,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                 /* TAB 2: Full Course Program & All 10 Modules */
                 <div className="space-y-3.5 overflow-y-auto px-5 py-4 pb-6">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>10 модулей · {totalCourseLessons} уроков</span>
+                    <span>{allUnits.length} модулей · {totalCourseLessons} уроков</span>
                     <span className="tabular-nums font-medium text-foreground">
                       Пройдено {totalCompletedLessons} из {totalCourseLessons}
                     </span>

@@ -18,6 +18,7 @@ export interface LessonGuideWord {
   lez: string;
   ru: string;
   transcription_ru: string | null;
+  image_path?: string | null;
 }
 
 export interface LessonSummary {
@@ -56,6 +57,7 @@ export interface LessonPracticeWord {
   lemma_lez: string;
   translation_ru: string;
   transcription_ru: string | null;
+  image_path?: string | null;
 }
 
 export type LessonExerciseItem = ExerciseSeed & {
@@ -73,6 +75,8 @@ export interface LessonDetail {
   exercises: LessonExerciseItem[];
   practice_words: LessonPracticeWord[];
   next_lesson_slug: string | null;
+  word_images?: Record<string, string>;
+  word_transcriptions?: Record<string, string>;
 }
 
 async function readGuestProgressSafe(): Promise<GuestProgressMap> {
@@ -182,6 +186,8 @@ export const getPublishedUnitsWithLessons = cache(
                     tw.transcription_ru ??
                     fallbackDict?.transcription_ru ??
                     null,
+                  image_path:
+                    tw.image_path ?? fallbackDict?.image_path ?? null,
                 });
               }
             }
@@ -199,6 +205,7 @@ export const getPublishedUnitsWithLessons = cache(
                 lez: dictWord.lemma_lez,
                 ru: dictWord.translation_ru,
                 transcription_ru: dictWord.transcription_ru ?? null,
+                image_path: dictWord.image_path ?? null,
               });
             }
           }
@@ -268,11 +275,24 @@ export async function getPublishedLessonDetail(
 ): Promise<LessonDetail | null> {
   if (!cachedLessonDetailsBySlug) {
     const bundle = loadAndValidateContentBundle();
-    const wordBySlug = new Map(
-      bundle.words
-        .filter((w) => w.status === 'published')
-        .map((w) => [w.slug, w])
-    );
+    const publishedWords = bundle.words.filter((w) => w.status === 'published');
+    const wordBySlug = new Map(publishedWords.map((w) => [w.slug, w]));
+    const globalWordImages: Record<string, string> = {};
+    const globalWordTranscriptions: Record<string, string> = {};
+    for (const w of publishedWords) {
+      const lezKey = w.lemma_lez.toLowerCase().trim();
+      if (w.transcription_ru) {
+        globalWordTranscriptions[lezKey] = w.transcription_ru;
+      }
+      if (w.image_path) {
+        globalWordImages[lezKey] = w.image_path;
+        globalWordImages[w.translation_ru.toLowerCase().trim()] = w.image_path;
+        for (const part of w.translation_ru.split(/\s*(?:\/|;|,)\s*/)) {
+          const cleanPart = part.toLowerCase().trim();
+          if (cleanPart) globalWordImages[cleanPart] = w.image_path;
+        }
+      }
+    }
     const unitBySlug = new Map(bundle.units.map((u) => [u.slug, u]));
 
     const map = new Map<string, LessonDetail>();
@@ -306,6 +326,7 @@ export async function getPublishedLessonDetail(
               lemma_lez: word.lemma_lez,
               translation_ru: word.translation_ru,
               transcription_ru: word.transcription_ru ?? null,
+              image_path: word.image_path ?? null,
             });
           }
         }
@@ -321,6 +342,8 @@ export async function getPublishedLessonDetail(
         exercises: publishedExercises,
         practice_words: practiceWords,
         next_lesson_slug: nextLesson?.slug ?? null,
+        word_images: globalWordImages,
+        word_transcriptions: globalWordTranscriptions,
       });
     }
 

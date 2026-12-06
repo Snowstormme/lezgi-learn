@@ -1,0 +1,183 @@
+{
+  "slug": "u11-l1-pets-yard",
+  "unit_slug": "unit-11-animals",
+  "order_index": 1,
+  "title_ru": "Во дворе: собака, кошка, конь и осёл",
+  "grammar_tip_ru": "Обратите внимание на абруптивные согласные с палочкой: в слове «кицӀ» (собака) звучит резкий «цӀ», а в слове «балкӀан» (лошадь / конь) — «кӀ».",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u11-l1-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "animal-kits",
+      "prompt_ru": "Как по-лезгински «собака»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Собака и кошка",
+        "teach_note_ru": "Различайте по гласной и конечному звуку: «кицӀ» (собака, с абруптивным «цӀ») и «кац» (кошка / кот, с простым «ц»).",
+        "teach_words": [
+          {
+            "lez": "кицӀ",
+            "ru": "собака",
+            "transcription_ru": "кицӀ",
+            "image_path": "/images/animals/animal-kits.jpg",
+            "example_lez": "Гьаятда кицӀ ава.",
+            "example_ru": "Во дворе есть собака."
+          },
+          {
+            "lez": "кац",
+            "ru": "кошка / кот",
+            "transcription_ru": "ка́ц",
+            "image_path": "/images/animals/animal-kats.jpg",
+            "example_lez": "КӀвале лацу кац ава.",
+            "example_ru": "Дома есть белая кошка."
+          }
+        ],
+        "question": "собака",
+        "options": [
+          "кицӀ",
+          "кац",
+          "балкӀан",
+          "лам"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u11-l1-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте названия животных и перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "кицӀ",
+            "right": "собака"
+          },
+          {
+            "left": "кац",
+            "right": "кошка / кот"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l1-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "animal-kats",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "белая кошка",
+        "word_hints": {
+          "белая": "лацу",
+          "кошка": "кац"
+        },
+        "word_bank": [
+          "лацу",
+          "кац",
+          "кицӀ",
+          "чӀулав"
+        ],
+        "accepted_answers": [
+          "лацу кац",
+          "Лацу кац"
+        ]
+      }
+    },
+    {
+      "slug": "u11-l1-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "animal-balkan",
+      "prompt_ru": "Что означает по-лезгински «балкӀан»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Конь и осёл",
+        "teach_note_ru": "«БалкӀан» — верховой конь или лошадь, незаменимый помощник в горах; «лам» — осёл.",
+        "teach_words": [
+          {
+            "lez": "балкӀан",
+            "ru": "лошадь / конь",
+            "transcription_ru": "балкӀа́н",
+            "image_path": "/images/animals/animal-balkan.jpg",
+            "example_lez": "Им чӀулав балкӀан я.",
+            "example_ru": "Это вороной конь."
+          },
+          {
+            "lez": "лам",
+            "ru": "осёл",
+            "transcription_ru": "ла́м",
+            "image_path": "/images/animals/animal-lam.jpg",
+            "example_lez": "ГъвечӀи лам.",
+            "example_ru": "Маленький осёл."
+          }
+        ],
+        "word_hints": {
+          "балкӀан": "лошадь / конь"
+        },
+        "question": "балкӀан",
+        "options": [
+          "собака",
+          "кошка",
+          "лошадь",
+          "осёл"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u11-l1-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте изученные слова",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "балкӀан",
+            "right": "лошадь / конь"
+          },
+          {
+            "left": "лам",
+            "right": "осёл"
+          },
+          {
+            "left": "кицӀ",
+            "right": "собака"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l1-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "animal-balkan",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Это чёрный конь",
+        "word_hints": {
+          "Это": "им",
+          "чёрный": "чӀулав",
+          "конь": "балкӀан"
+        },
+        "word_bank": [
+          "Им",
+          "чӀулав",
+          "балкӀан",
+          "я",
+          "лам"
+        ],
+        "accepted_answers": [
+          "Им чӀулав балкӀан я",
+          "Им чӀулав балкӀан я."
+        ]
+      }
+    }
+  ]
+}

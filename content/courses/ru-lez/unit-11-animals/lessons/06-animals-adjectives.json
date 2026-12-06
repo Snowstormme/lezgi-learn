@@ -1,0 +1,200 @@
+{
+  "slug": "u11-l6-animals-adjectives",
+  "unit_slug": "unit-11-animals",
+  "order_index": 6,
+  "title_ru": "Описываем животных: размер, масть и счёт",
+  "grammar_tip_ru": "В лезгинском языке прилагательное и числительное стоят перед существительным и не изменяются по родам: «лацу хеб» (белая овца), «кьве балкӀан» (два коня).",
+  "status": "published",
+  "exercises": [
+    {
+      "slug": "u11-l6-ex1",
+      "order_index": 1,
+      "type": "multiple_choice",
+      "word_slug": "animal-sev",
+      "prompt_ru": "Какое животное называют словом «сев»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 1 · Размер и окрас",
+        "teach_note_ru": "Прилагательное всегда стоит перед названием животного: «чӀехи сев» (большой медведь), «лацу хеб» (белая овца), «чӀулав балкӀан» (вороной конь).",
+        "teach_words": [
+          {
+            "lez": "чӀехи сев",
+            "ru": "большой медведь",
+            "transcription_ru": "чӀехи́ се́в",
+            "image_path": "/images/animals/animal-sev.jpg",
+            "example_lez": "Им чӀехи сев я.",
+            "example_ru": "Это большой медведь."
+          },
+          {
+            "lez": "лацу хеб",
+            "ru": "белая овца",
+            "transcription_ru": "лацу́ хе́б",
+            "image_path": "/images/animals/animal-xeb.jpg",
+            "example_lez": "АтӀа лацу хеб я.",
+            "example_ru": "Вон то — белая овца."
+          },
+          {
+            "lez": "чӀулав балкӀан",
+            "ru": "вороной (чёрный) конь",
+            "transcription_ru": "чӀула́в балкӀа́н",
+            "image_path": "/images/animals/animal-balkan.jpg",
+            "example_lez": "Гуьрчег чӀулав балкӀан.",
+            "example_ru": "Красивый вороной конь."
+          }
+        ],
+        "question": "сев",
+        "options": [
+          "медведь",
+          "волк",
+          "бык",
+          "орёл"
+        ],
+        "correct_index": 0
+      }
+    },
+    {
+      "slug": "u11-l6-ex2",
+      "order_index": 2,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте словосочетания и перевод",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "чӀехи сев",
+            "right": "большой медведь"
+          },
+          {
+            "left": "лацу хеб",
+            "right": "белая овца"
+          },
+          {
+            "left": "чӀулав балкӀан",
+            "right": "вороной (чёрный) конь"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l6-ex3",
+      "order_index": 3,
+      "type": "word_input",
+      "word_slug": "animal-sev",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "Это большой медведь",
+        "word_hints": {
+          "Это": "им",
+          "большой": "чӀехи",
+          "медведь": "сев"
+        },
+        "word_bank": [
+          "Им",
+          "чӀехи",
+          "сев",
+          "я",
+          "гъвечӀи"
+        ],
+        "accepted_answers": [
+          "Им чӀехи сев я",
+          "Им чӀехи сев я."
+        ]
+      }
+    },
+    {
+      "slug": "u11-l6-ex4",
+      "order_index": 4,
+      "type": "multiple_choice",
+      "word_slug": "animal-tsegh",
+      "prompt_ru": "Как по-лезгински «коза»?",
+      "status": "published",
+      "payload": {
+        "teach_title_ru": "Часть 2 · Числительные с животными",
+        "teach_note_ru": "После числительных существительное остаётся в единственном числе: «кьве балкӀан» (два коня), «пуд цӀегь» (три козы), «цӀуд хеб» (десять овец).",
+        "teach_words": [
+          {
+            "lez": "кьве балкӀан",
+            "ru": "два коня",
+            "transcription_ru": "кьве балкӀа́н",
+            "image_path": "/images/animals/animal-balkan.jpg",
+            "example_lez": "Ина кьве балкӀан ава.",
+            "example_ru": "Здесь есть два коня."
+          },
+          {
+            "lez": "пуд цӀегь",
+            "ru": "три козы",
+            "transcription_ru": "пуд цӀе́гь",
+            "image_path": "/images/animals/animal-tsegh.jpg",
+            "example_lez": "Яйлахда пуд цӀегь ава.",
+            "example_ru": "На пастбище есть три козы."
+          },
+          {
+            "lez": "цӀуд хеб",
+            "ru": "десять овец",
+            "transcription_ru": "цӀуд хе́б",
+            "image_path": "/images/animals/animal-xeb.jpg",
+            "example_lez": "Яйлахда цӀуд хеб ава.",
+            "example_ru": "На пастбище есть десять овец."
+          }
+        ],
+        "question": "коза",
+        "options": [
+          "хеб",
+          "кӀел",
+          "цӀегь",
+          "кал"
+        ],
+        "correct_index": 2
+      }
+    },
+    {
+      "slug": "u11-l6-ex5",
+      "order_index": 5,
+      "type": "matching",
+      "prompt_ru": "Сопоставьте сочетания с числительными",
+      "status": "published",
+      "payload": {
+        "pairs": [
+          {
+            "left": "кьве балкӀан",
+            "right": "два коня"
+          },
+          {
+            "left": "пуд цӀегь",
+            "right": "три козы"
+          },
+          {
+            "left": "цӀуд хеб",
+            "right": "десять овец"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "u11-l6-ex6",
+      "order_index": 6,
+      "type": "word_input",
+      "word_slug": "animal-xeb",
+      "prompt_ru": "Соберите перевод на лезгинский язык",
+      "status": "published",
+      "payload": {
+        "question_ru": "десять овец",
+        "word_hints": {
+          "десять": "цӀуд",
+          "овец": "хеб"
+        },
+        "word_bank": [
+          "цӀуд",
+          "хеб",
+          "пуд",
+          "цӀегь"
+        ],
+        "accepted_answers": [
+          "цӀуд хеб",
+          "ЦӀуд хеб"
+        ]
+      }
+    }
+  ]
+}
