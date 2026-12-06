@@ -7,6 +7,7 @@ import dict06Numbers from './dictionary/06-numbers.json';
 import dict07Particles from './dictionary/07-particles.json';
 import dict08Adjectives from './dictionary/08-adjectives.json';
 import dict09Phrases from './dictionary/09-phrases.json';
+import dict10Animals from './dictionary/10-animals.json';
 import corePhrasesJson from './phrasebook/core-phrases.json';
 
 import unit01Json from './courses/ru-lez/unit-01-greetings/unit.json';
@@ -124,6 +125,7 @@ const RAW_DICTIONARY_FILES: unknown[] = [
   dict07Particles,
   dict08Adjectives,
   dict09Phrases,
+  dict10Animals,
 ];
 
 const RAW_PHRASEBOOK_FILES: unknown[] = [corePhrasesJson];

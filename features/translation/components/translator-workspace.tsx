@@ -32,6 +32,7 @@ const POS_SHORT: Record<string, string> = {
   adverb: 'нар.',
   particle: 'част.',
   numeral: 'числ.',
+  animal: 'животн.',
   phrase: 'фраза',
 };
 

@@ -1,0 +1,229 @@
+[
+  {
+    "slug": "animal-kits",
+    "lemma_lez": "кицӀ",
+    "translation_ru": "собака",
+    "transcription_ru": "кицӀ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное. Звук «цӀ» — абруптивный (с палочкой Ӏ).",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-kats",
+    "lemma_lez": "кац",
+    "translation_ru": "кошка / кот",
+    "transcription_ru": "ка́ц",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-balkan",
+    "lemma_lez": "балкӀан",
+    "translation_ru": "лошадь / конь",
+    "transcription_ru": "балкӀа́н",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-kal",
+    "lemma_lez": "кал",
+    "translation_ru": "корова",
+    "transcription_ru": "ка́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-yats",
+    "lemma_lez": "яц",
+    "translation_ru": "бык / вол",
+    "transcription_ru": "я́ц",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-xeb",
+    "lemma_lez": "хеб",
+    "translation_ru": "овца",
+    "transcription_ru": "хе́б",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-xeb-ex-1",
+        "sentence_lez": "Ангье, атӀа хеб аквазвани?",
+        "translation_ru": "Вон ту овцу видишь?",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "animal-kel",
+    "lemma_lez": "кӀел",
+    "translation_ru": "ягнёнок",
+    "transcription_ru": "кӀе́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное. Звук «кӀ» — абруптивный.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-tsegh",
+    "lemma_lez": "цӀегь",
+    "translation_ru": "коза",
+    "transcription_ru": "цӀе́гь",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-lam",
+    "lemma_lez": "лам",
+    "translation_ru": "осёл",
+    "transcription_ru": "ла́м",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-verch",
+    "lemma_lez": "верч",
+    "translation_ru": "курица",
+    "transcription_ru": "ве́рч",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашняя птица.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-kek",
+    "lemma_lez": "кӀек",
+    "translation_ru": "петух",
+    "transcription_ru": "кӀе́к",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашняя птица.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-zhanavur",
+    "lemma_lez": "жанавур",
+    "translation_ru": "волк",
+    "transcription_ru": "жанаву́р",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-sik",
+    "lemma_lez": "сикӀ",
+    "translation_ru": "лиса",
+    "transcription_ru": "си́кӀ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-sev",
+    "lemma_lez": "сев",
+    "translation_ru": "медведь",
+    "transcription_ru": "се́в",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-qur",
+    "lemma_lez": "къуьр",
+    "translation_ru": "заяц",
+    "transcription_ru": "къуь́р",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-leq",
+    "lemma_lez": "лекь",
+    "translation_ru": "орёл",
+    "transcription_ru": "ле́кь",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Хищная горная птица — символ гор.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-qush",
+    "lemma_lez": "къуш",
+    "translation_ru": "птица",
+    "transcription_ru": "къу́ш",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Общее название птицы.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-balugh",
+    "lemma_lez": "балугъ",
+    "translation_ru": "рыба",
+    "transcription_ru": "балу́гъ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Водное животное.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-ghulyagh",
+    "lemma_lez": "гъуьлягъ",
+    "translation_ru": "змея",
+    "transcription_ru": "гъуьля́гъ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Пресмыкающееся.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  },
+  {
+    "slug": "animal-qif",
+    "lemma_lez": "кьиф",
+    "translation_ru": "мышь",
+    "transcription_ru": "кьи́ф",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Грызун.",
+    "status": "published",
+    "verified": true,
+    "examples": []
+  }
+]

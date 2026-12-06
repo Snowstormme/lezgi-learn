@@ -19,6 +19,7 @@ const POS_LABELS: Record<string, string> = {
   adjective: 'Прил.',
   particle: 'Частица',
   numeral: 'Числ.',
+  animal: 'Животн.',
 };
 
 interface DictionaryExplorerProps {
@@ -40,6 +41,7 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
     { key: 'adverb', label: t('adverbFilter') },
     { key: 'particle', label: t('particleFilter') },
     { key: 'numeral', label: t('numeralFilter') },
+    { key: 'animal', label: t('animalFilter') },
   ];
 
   const filteredWords = useMemo(() => {

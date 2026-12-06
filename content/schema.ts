@@ -47,6 +47,7 @@ export const wordSeedSchema = z.object({
       'particle',
       'phrase',
       'numeral',
+      'animal',
     ])
     .nullable()
     .optional(),
