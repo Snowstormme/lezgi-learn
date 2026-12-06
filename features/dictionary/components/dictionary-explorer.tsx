@@ -22,6 +22,15 @@ const POS_LABELS: Record<string, string> = {
   animal: 'Животн.',
 };
 
+type AnimalSubFilter = 'all' | 'domestic' | 'wild' | 'birds_nature';
+
+function getAnimalSubGroup(word: DictionaryWordItem): AnimalSubFilter {
+  const notes = (word.grammar_notes_ru ?? '').toLowerCase();
+  if (notes.includes('домашн')) return 'domestic';
+  if (notes.includes('дикое') || notes.includes('грызун')) return 'wild';
+  return 'birds_nature';
+}
+
 interface DictionaryExplorerProps {
   words: DictionaryWordItem[];
 }
@@ -30,6 +39,8 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
   const t = useTranslations('dictionary');
   const [query, setQuery] = useState('');
   const [posFilter, setPosFilter] = useState<string>('all');
+  const [animalSubFilter, setAnimalSubFilter] =
+    useState<AnimalSubFilter>('all');
 
   const filterChips = [
     { key: 'all', label: t('allFilter') },
@@ -49,6 +60,14 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
     const list = words.filter((word) => {
       if (posFilter !== 'all' && word.part_of_speech !== posFilter) {
+        return false;
+      }
+
+      if (
+        posFilter === 'animal' &&
+        animalSubFilter !== 'all' &&
+        getAnimalSubGroup(word) !== animalSubFilter
+      ) {
         return false;
       }
 
@@ -77,7 +96,7 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
     }
 
     return list;
-  }, [words, query, posFilter]);
+  }, [words, query, posFilter, animalSubFilter]);
 
   return (
     <div className="space-y-4">
@@ -110,7 +129,12 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
             <button
               key={chip.key}
               type="button"
-              onClick={() => setPosFilter(chip.key)}
+              onClick={() => {
+                setPosFilter(chip.key);
+                if (chip.key !== 'animal') {
+                  setAnimalSubFilter('all');
+                }
+              }}
               className={cn(
                 'inline-flex h-8 items-center rounded-lg border px-3 text-xs font-semibold transition-colors',
                 isActive
@@ -123,6 +147,37 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
           );
         })}
       </div>
+
+      {/* Sub-filter inside Animals */}
+      {posFilter === 'animal' && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { key: 'all', label: 'Все животные' },
+              { key: 'domestic', label: 'Домашние' },
+              { key: 'wild', label: 'Дикие' },
+              { key: 'birds_nature', label: 'Птицы и природа' },
+            ] as const
+          ).map((sub) => {
+            const isSubActive = animalSubFilter === sub.key;
+            return (
+              <button
+                key={sub.key}
+                type="button"
+                onClick={() => setAnimalSubFilter(sub.key)}
+                className={cn(
+                  'inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors',
+                  isSubActive
+                    ? 'border-primary/60 bg-primary/15 text-primary'
+                    : 'border-border/80 bg-secondary/40 text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {sub.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
         <span>{t('foundCount', { count: filteredWords.length })}</span>

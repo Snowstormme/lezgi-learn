@@ -378,5 +378,309 @@
       }
     ],
     "image_path": "/images/animals/animal-qif.jpg"
+  },
+  {
+    "slug": "animal-lif",
+    "lemma_lez": "лиф",
+    "translation_ru": "голубь",
+    "transcription_ru": "ли́ф",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Птица. Мн. ч.: лифер (голуби).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-lif-ex-1",
+        "sentence_lez": "Лацу лиф цава ава.",
+        "translation_ru": "Белый голубь в небе.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-lif.jpg"
+  },
+  {
+    "slug": "animal-peq",
+    "lemma_lez": "пехъ",
+    "translation_ru": "ворона",
+    "transcription_ru": "пе́хъ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Птица. Мн. ч.: пехъер (вороны).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-peq-ex-1",
+        "sentence_lez": "ЧӀулав пехъ.",
+        "translation_ru": "Чёрная ворона.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-peq.jpg"
+  },
+  {
+    "slug": "animal-nuk",
+    "lemma_lez": "хуьруьн нуькӀ",
+    "translation_ru": "воробей",
+    "transcription_ru": "хуьруь́н нуькӀ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Птица (букв. «сельская птичка»). Мн. ч.: хуьруьн нуькӀер (воробьи).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-nuk-ex-1",
+        "sentence_lez": "Гьаятда хуьруьн нуькӀер ава.",
+        "translation_ru": "Во дворе есть воробьи.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-nuk.jpg"
+  },
+  {
+    "slug": "animal-qaz",
+    "lemma_lez": "къаз",
+    "translation_ru": "гусь",
+    "transcription_ru": "къа́з",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашняя птица. Мн. ч.: къазар (гуси).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-qaz-ex-1",
+        "sentence_lez": "Лацу къаз.",
+        "translation_ru": "Белый гусь.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qaz.jpg"
+  },
+  {
+    "slug": "animal-urdeg",
+    "lemma_lez": "уьрдег",
+    "translation_ru": "утка",
+    "transcription_ru": "уьрде́г",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашняя и дикая водоплавающая птица. Мн. ч.: уьрдегар (утки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-urdeg-ex-1",
+        "sentence_lez": "ВацӀа уьрдегар ава.",
+        "translation_ru": "На реке есть утки.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-urdeg.jpg"
+  },
+  {
+    "slug": "animal-tib",
+    "lemma_lez": "тӀиб",
+    "translation_ru": "сова / филин",
+    "transcription_ru": "тӀи́б",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Ночная хищная птица. Мн. ч.: тӀибер (совы / филины).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-tib-ex-1",
+        "sentence_lez": "Тама тӀиб ава.",
+        "translation_ru": "В лесу есть сова.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-tib.jpg"
+  },
+  {
+    "slug": "animal-mirg",
+    "lemma_lez": "мирг",
+    "translation_ru": "олень / марал",
+    "transcription_ru": "ми́рг",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое горное животное. Мн. ч.: миргер (олени).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-mirg-ex-1",
+        "sentence_lez": "Тама чӀехи мирг ава.",
+        "translation_ru": "В лесу есть большой олень.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-mirg.jpg"
+  },
+  {
+    "slug": "animal-vak",
+    "lemma_lez": "чӀуран вак",
+    "translation_ru": "кабан",
+    "transcription_ru": "чӀура́н ва́к",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное (букв. «дикая / полевая свинья»). Мн. ч.: чӀуран вакар (кабаны).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-vak-ex-1",
+        "sentence_lez": "Тама чӀуран вакар ава.",
+        "translation_ru": "В лесу есть дикие кабаны.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-vak.jpg"
+  },
+  {
+    "slug": "animal-qughur",
+    "lemma_lez": "кьуьгъуьр",
+    "translation_ru": "ёж",
+    "transcription_ru": "кьуьгъуь́р",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: кьуьгъуьрар (ежи).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-qughur-ex-1",
+        "sentence_lez": "ГъвечӀи кьуьгъуьр.",
+        "translation_ru": "Маленький ёж.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qughur.jpg"
+  },
+  {
+    "slug": "animal-qib",
+    "lemma_lez": "къиб",
+    "translation_ru": "лягушка",
+    "transcription_ru": "къи́б",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Земноводное. Мн. ч.: къибер (лягушки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-qib-ex-1",
+        "sentence_lez": "ВацӀа къибер ава.",
+        "translation_ru": "В реке есть лягушки.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qib.jpg"
+  },
+  {
+    "slug": "animal-xalxas-qib",
+    "lemma_lez": "хъалхъас къиб",
+    "translation_ru": "черепаха",
+    "transcription_ru": "хъалхъа́с къи́б",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Пресмыкающееся (букв. «панцирная лягушка»). Мн. ч.: хъалхъас къибер (черепахи).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-xalxas-qib-ex-1",
+        "sentence_lez": "Яваш хъалхъас къиб.",
+        "translation_ru": "Медленная черепаха.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-xalxas-qib.jpg"
+  },
+  {
+    "slug": "animal-deve",
+    "lemma_lez": "деве",
+    "translation_ru": "верблюд",
+    "transcription_ru": "деве́",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее вьючное животное. Мн. ч.: девеяр (верблюды — суффикс -яр после гласной).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-deve-ex-1",
+        "sentence_lez": "ЧӀехи деве.",
+        "translation_ru": "Большой верблюд.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-deve.jpg"
+  },
+  {
+    "slug": "animal-chaqal",
+    "lemma_lez": "чакъал",
+    "translation_ru": "шакал",
+    "transcription_ru": "чакъа́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: чакъалар (шакалы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-chaqal-ex-1",
+        "sentence_lez": "Тама чакъалар ава.",
+        "translation_ru": "В лесу есть шакалы.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-chaqal.jpg"
+  },
+  {
+    "slug": "animal-chizh",
+    "lemma_lez": "чӀиж",
+    "translation_ru": "пчела",
+    "transcription_ru": "чӀи́ж",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Насекомое. Мн. ч.: чӀижер (пчёлы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-chizh-ex-1",
+        "sentence_lez": "ЧӀижер кӀвалах ийизва.",
+        "translation_ru": "Пчёлы работают.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-chizh.jpg"
+  },
+  {
+    "slug": "animal-tsegv",
+    "lemma_lez": "цегв",
+    "translation_ru": "муравей",
+    "transcription_ru": "це́гв",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Насекомое. Мн. ч.: цеквер (муравьи — с чередованием согласной).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-tsegv-ex-1",
+        "sentence_lez": "ГъвечӀи цеквер.",
+        "translation_ru": "Маленькие муравьи.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-tsegv.jpg"
+  },
+  {
+    "slug": "animal-chepeluq",
+    "lemma_lez": "чепелукь",
+    "translation_ru": "бабочка",
+    "transcription_ru": "чепелу́кь",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Насекомое. Мн. ч.: чепелукьар (бабочки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-chepeluq-ex-1",
+        "sentence_lez": "Гуьрчег чепелукь.",
+        "translation_ru": "Красивая бабочка.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-chepeluq.jpg"
   }
 ]

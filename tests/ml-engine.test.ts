@@ -9,9 +9,9 @@ import {
 } from '@/features/ai/tutor-engine';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 1404-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 1430-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(1404);
+    expect(meta.stats.dictionaryWords).toBe(1430);
     expect(meta.stats.totalPairs).toBeGreaterThan(1000);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
   });
