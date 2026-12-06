@@ -13,6 +13,8 @@ export interface TutorLessonLink {
   titleRu: string;
 }
 
+export type TutorMode = 'tutor' | 'dialogue' | 'check';
+
 export interface TutorChatTurn {
   role: 'user' | 'assistant';
   content: string;
@@ -244,9 +246,19 @@ function trimHistory(history: TutorChatTurn[]): TutorChatTurn[] {
   return kept;
 }
 
-function buildSystemPrompt(groundingContext: string): string {
+const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
+  tutor:
+    'Режим «Учитель»: объясняй правила и переводы подробно, понятно и с примерами из проверенной базы.',
+  dialogue:
+    'Режим «Диалог»: веди живую беседу преимущественно на лезгинском языке (короткими естественными репликами уровня A1–A2), всегда добавляй транскрипцию в [скобках] и короткий перевод, мягко поправляй ошибки ученика и задавай следующий вопрос по теме.',
+  check:
+    'Режим «Проверка»: сосредоточься на разборе фразы ученика — сначала оцени, правильно ли написано (палочка Ӏ, эргатив, падеж, порядок слов SOV), покажи идеальный вариант с транскрипцией и кратко объясни каждую правку.',
+};
+
+function buildSystemPrompt(groundingContext: string, mode: TutorMode): string {
   return [
     'Ты — профессиональный, внимательный преподаватель лезгинского языка (литературная норма, словари Б. Б. Талибова и М. М. Гаджиева, грамматика М. Хаспельмата) на платформе Lezgi Learn.',
+    MODE_INSTRUCTIONS[mode],
     '',
     'Стиль общения:',
     '- Отвечай естественно и по-человечески на русском языке, как живой репетитор на индивидуальном занятии. Никакой шаблонной «воды» (не пиши «Отличный вопрос!», «Рад помочь!»), без эмодзи.',
@@ -303,8 +315,9 @@ function formatFallbackReply(localResp: TutorResponse): HybridTutorReply {
 export async function generateHybridTutorReply(params: {
   message: string;
   history?: TutorChatTurn[];
+  mode?: TutorMode;
 }): Promise<HybridTutorReply> {
-  const { message, history = [] } = params;
+  const { message, history = [], mode = 'tutor' } = params;
   const grounding = buildTutorGroundingContext(message);
   const ai = await getWorkersAiBinding();
 
@@ -313,7 +326,7 @@ export async function generateHybridTutorReply(params: {
       role: 'system' | 'user' | 'assistant';
       content: string;
     }> = [
-      { role: 'system', content: buildSystemPrompt(grounding.contextBlock) },
+      { role: 'system', content: buildSystemPrompt(grounding.contextBlock, mode) },
       ...trimHistory(history),
       { role: 'user', content: message.trim() },
     ];

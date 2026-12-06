@@ -48,6 +48,7 @@ const hybridTutorSchema = z.object({
     .min(1, 'Введите сообщение')
     .max(800, 'Максимум 800 символов'),
   history: z.array(chatTurnSchema).max(24).optional(),
+  mode: z.enum(['tutor', 'dialogue', 'check']).optional(),
 });
 
 export async function chatWithAiTutorAction(
@@ -65,6 +66,7 @@ export async function chatWithAiTutorAction(
   const reply = await generateHybridTutorReply({
     message: parsed.data.message,
     history: parsed.data.history ?? [],
+    mode: parsed.data.mode ?? 'tutor',
   });
   return { ok: true, data: reply };
 }
