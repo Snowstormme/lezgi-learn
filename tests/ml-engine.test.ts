@@ -7,6 +7,7 @@ import {
   respondAsAiTutor,
   startTutorDialogue,
 } from '@/features/ai/tutor-engine';
+import { buildTutorGroundingContext } from '@/features/ai/tutor-llm';
 
 describe('Database-trained Lezgi ML translation model', () => {
   it('loads trained weights exclusively derived from the 1430-word database corpus', () => {
@@ -74,5 +75,14 @@ describe('Database-trained Lezgi ML translation model', () => {
       activeStepIndex: 0,
     });
     expect(step2.dialogue?.stepIndex).toBe(1);
+  });
+
+  it('builds verified RAG grounding context (ML + dictionary + numerals + grammar) for the open-source LLM tutor', () => {
+    const ctx = buildTutorGroundingContext('Переведи: В горах есть большой орёл');
+    expect(ctx.contextBlock).toContain('лекь');
+    expect(ctx.contextBlock).toContain('ML-переводчик');
+
+    const numCtx = buildTutorGroundingContext('Как сказать 47 по-лезгински?');
+    expect(numCtx.contextBlock).toContain('яхцӀурни ирид');
   });
 });

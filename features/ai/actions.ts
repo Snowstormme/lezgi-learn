@@ -10,6 +10,10 @@ import {
   type TutorResponse,
   type TutorScenarioId,
 } from './tutor-engine';
+import {
+  generateHybridTutorReply,
+  type HybridTutorReply,
+} from './tutor-llm';
 
 const mlQuerySchema = z.object({
   queryText: z.string().trim().max(400, 'Максимум 400 символов'),
@@ -30,6 +34,39 @@ export async function translateWithMlAction(
 
   const output = runDatabaseMlTranslation(parsed.data.queryText, parsed.data.direction);
   return { ok: true, data: output };
+}
+
+const chatTurnSchema = z.object({
+  role: z.enum(['user', 'assistant']),
+  content: z.string().trim().min(1).max(2000),
+});
+
+const hybridTutorSchema = z.object({
+  message: z
+    .string()
+    .trim()
+    .min(1, 'Введите сообщение')
+    .max(800, 'Максимум 800 символов'),
+  history: z.array(chatTurnSchema).max(24).optional(),
+});
+
+export async function chatWithAiTutorAction(
+  input: z.infer<typeof hybridTutorSchema>
+): Promise<ActionResult<HybridTutorReply>> {
+  const parsed = hybridTutorSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? 'Некорректный запрос',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+
+  const reply = await generateHybridTutorReply({
+    message: parsed.data.message,
+    history: parsed.data.history ?? [],
+  });
+  return { ok: true, data: reply };
 }
 
 const tutorMessageSchema = z.object({

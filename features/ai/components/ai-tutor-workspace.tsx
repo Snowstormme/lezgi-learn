@@ -1,137 +1,206 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
-  HelpCircle,
+  ArrowUp,
+  ArrowUpRight,
+  Eye,
+  EyeOff,
   Keyboard,
-  RotateCcw,
-  SendHorizontal,
+  SquarePen,
 } from 'lucide-react';
 import { Link } from '@/lib/i18n/routing';
-import {
-  askAiTutorAction,
-  startTutorScenarioAction,
-} from '@/features/ai/actions';
+import { chatWithAiTutorAction } from '@/features/ai/actions';
 import type {
-  TutorResponse,
-  TutorScenarioId,
-} from '@/features/ai/tutor-engine';
+  HybridTutorReply,
+  TutorChatTurn,
+} from '@/features/ai/tutor-llm';
 import { cn } from '@/lib/utils';
+
+const STORAGE_KEY = 'lezgi_ai_tutor_chat_v2';
+const MAX_STORED_MESSAGES = 40;
+const MAX_HISTORY_SENT = 24;
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
 
-const SCENARIO_BUTTONS: Array<{
-  id: TutorScenarioId;
-  title: string;
-  subtitle: string;
-}> = [
-  { id: 'greetings', title: 'Знакомство', subtitle: 'Приветствие и дела' },
-  { id: 'hospitality', title: 'В гостях', subtitle: 'Чай и угощение' },
-  { id: 'family', title: 'Семья', subtitle: 'Родные и дом' },
-  { id: 'numbers', title: 'Числа', subtitle: 'Счёт 1–1000' },
-];
-
-const QUICK_QUESTIONS = [
-  'Объясни эргатив (за / на)',
-  'Как сказать 47?',
-  'Разбери: Зи чӀехи стха кӀвале',
-  'В чём разница ава и авач?',
+const STARTER_PROMPTS = [
+  'Потренируем диалог знакомства',
+  'Объясни разницу зун, за и заз',
+  'Переведи: В горах есть большой орёл',
+  'Проверь фразу: Зун кӀвализ физва',
 ];
 
 interface ChatMessage {
   id: string;
-  role: 'user' | 'tutor';
-  text?: string;
-  response?: TutorResponse;
+  role: 'user' | 'assistant';
+  content: string;
+  lezHighlight?: string;
+  transcription?: string;
+  translationRu?: string;
+  lessonLink?: {
+    slug: string;
+    titleRu: string;
+  };
+  source?: 'workers-ai' | 'local-ml';
+}
+
+function renderInlineBold(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-foreground">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
+function FormattedTeacherText({ text }: { text: string }) {
+  const paragraphs = text.split(/\n{2,}/).filter((p) => p.trim().length > 0);
+
+  return (
+    <div className="space-y-2.5 text-[14px] leading-[1.6] text-foreground/95">
+      {paragraphs.map((block, pIdx) => {
+        const lines = block.split('\n').filter((l) => l.trim().length > 0);
+        const isList = lines.every((l) => /^[-•*]\s+/.test(l.trim()));
+
+        if (isList) {
+          return (
+            <ul key={pIdx} className="space-y-1.5 pl-4 list-disc marker:text-muted-foreground/60">
+              {lines.map((line, lIdx) => (
+                <li key={lIdx} className="pl-0.5">
+                  {renderInlineBold(line.trim().replace(/^[-•*]\s+/, ''))}
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        return (
+          <p key={pIdx} className="whitespace-pre-line">
+            {renderInlineBold(block.trim())}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [hydrated, setHydrated] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [errorText, setErrorText] = useState<string | null>(null);
   const [showLezgiKeys, setShowLezgiKeys] = useState(false);
-  const [activeScenarioId, setActiveScenarioId] =
-    useState<TutorScenarioId | null>(null);
-  const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
-  const [revealedHints, setRevealedHints] = useState<Record<string, boolean>>(
-    {}
-  );
+  const [revealedTranslations, setRevealedTranslations] = useState<
+    Record<string, boolean>
+  >({});
 
-  const inputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
+  // Restore saved chat from localStorage
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ChatMessage[];
+        if (Array.isArray(parsed)) {
+          setMessages(parsed.slice(-MAX_STORED_MESSAGES));
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  // Persist chat to localStorage
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      if (messages.length === 0) {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(messages.slice(-MAX_STORED_MESSAGES))
+        );
+      }
+    } catch {
+      // Ignore quota errors
+    }
+  }, [messages, hydrated]);
+
+  // Auto-scroll to latest message
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, loading]);
 
-  async function handleStartScenario(scenarioId: TutorScenarioId) {
-    if (loading) return;
-    setLoading(true);
-    const res = await startTutorScenarioAction({ scenarioId });
-    setLoading(false);
-    if (!res.ok) return;
+  // Auto-resize textarea smoothly
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
+  }, [input]);
 
-    setActiveScenarioId(scenarioId);
-    setActiveStepIndex(0);
-    setShowLezgiKeys(true);
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `tutor-${Date.now()}`,
-        role: 'tutor',
-        response: res.data,
-      },
-    ]);
-    window.requestAnimationFrame(() => inputRef.current?.focus());
-  }
-
-  async function sendMessage(textToSend: string) {
-    const trimmed = textToSend.trim();
+  async function sendMessage(rawText: string) {
+    const trimmed = rawText.trim();
     if (!trimmed || loading) return;
 
+    setErrorText(null);
     setInput('');
     setLoading(true);
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `user-${Date.now()}`,
-        role: 'user',
-        text: trimmed,
-      },
-    ]);
 
-    const res = await askAiTutorAction({
-      message: trimmed,
-      activeScenarioId,
-      activeStepIndex,
-    });
-    setLoading(false);
+    const historyPayload: TutorChatTurn[] = messages
+      .slice(-MAX_HISTORY_SENT)
+      .map((m) => ({ role: m.role, content: m.content }));
 
-    if (!res.ok) return;
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      content: trimmed,
+    };
+    setMessages((prev) => [...prev, userMsg].slice(-MAX_STORED_MESSAGES));
 
-    if (res.data.dialogue) {
-      if (res.data.dialogue.completed) {
-        setActiveScenarioId(null);
-        setActiveStepIndex(null);
-      } else {
-        setActiveScenarioId(res.data.dialogue.scenarioId);
-        setActiveStepIndex(res.data.dialogue.stepIndex);
+    try {
+      const res = await chatWithAiTutorAction({
+        message: trimmed,
+        history: historyPayload,
+      });
+
+      if (!res.ok) {
+        setErrorText(res.error);
+        return;
       }
-    }
 
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `tutor-${Date.now() + 1}`,
-        role: 'tutor',
-        response: res.data,
-      },
-    ]);
+      const data: HybridTutorReply = res.data;
+      const assistantMsg: ChatMessage = {
+        id: `a-${Date.now() + 1}`,
+        role: 'assistant',
+        content: data.replyText,
+        lezHighlight: data.lezHighlight,
+        transcription: data.transcription,
+        translationRu: data.translationRu,
+        lessonLink: data.lessonLink,
+        source: data.source,
+      };
+      setMessages((prev) => [...prev, assistantMsg].slice(-MAX_STORED_MESSAGES));
+    } catch {
+      setErrorText('Не удалось получить ответ. Попробуйте ещё раз.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   function handleInsertChar(chars: string) {
-    const el = inputRef.current;
+    const el = textareaRef.current;
     if (!el) {
       setInput((prev) => prev + chars);
       return;
@@ -147,136 +216,137 @@ export function AiTutorWorkspace() {
     });
   }
 
-  function handleReset() {
+  function handleNewChat() {
     setMessages([]);
-    setActiveScenarioId(null);
-    setActiveStepIndex(null);
-    setRevealedHints({});
+    setRevealedTranslations({});
+    setErrorText(null);
     setInput('');
+    window.requestAnimationFrame(() => textareaRef.current?.focus());
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      void sendMessage(input);
+    }
   }
 
   return (
-    <div className="flex flex-col space-y-4">
-      {/* Compact Header */}
-      <div className="flex items-center justify-between gap-2 px-0.5">
-        <div>
-          <h1 className="text-base font-black tracking-tight text-foreground">
-            AI Tutor
+    <div className="flex min-h-[calc(100dvh-10.5rem)] flex-col">
+      {/* Minimal Top Bar */}
+      <header className="flex items-center justify-between border-b border-border/70 pb-3">
+        <div className="min-w-0">
+          <h1 className="text-[15px] font-bold tracking-tight text-foreground">
+            Репетитор лезгинского
           </h1>
           <p className="text-xs text-muted-foreground">
-            Диалоги, грамматика и разбор фраз по базе курса
+            Свободный диалог · база 1 430 слов и грамматика курса
           </p>
         </div>
+
         {messages.length > 0 && (
           <button
             type="button"
-            onClick={handleReset}
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            onClick={handleNewChat}
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Сначала</span>
+            <SquarePen className="h-3.5 w-3.5" />
+            <span>Новый чат</span>
           </button>
         )}
-      </div>
+      </header>
 
-      {/* Empty Welcome State: Dialogues + Quick Questions */}
-      {messages.length === 0 && (
-        <div className="space-y-4">
-          <div className="space-y-1.5">
-            <span className="block px-0.5 text-[11px] font-semibold text-muted-foreground">
-              Практика диалогов
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              {SCENARIO_BUTTONS.map((sc) => (
+      {/* Main Conversation Stream */}
+      <div className="flex-1 py-5">
+        {messages.length === 0 ? (
+          <div className="flex h-full flex-col justify-between gap-8 pt-4">
+            <div className="space-y-2.5">
+              <p className="text-[15px] font-semibold leading-snug text-foreground">
+                Салам алейкум. Чем займёмся сегодня?
+              </p>
+              <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                Можете писать на русском или по-лезгински: задавать любые
+                вопросы о грамматике, просить перевести фразу, присылать свои
+                предложения на проверку или просто пообщаться.
+              </p>
+            </div>
+
+            {/* Single unobtrusive prompt strip */}
+            <div className="flex flex-wrap gap-2">
+              {STARTER_PROMPTS.map((prompt) => (
                 <button
-                  key={sc.id}
+                  key={prompt}
                   type="button"
-                  onClick={() => handleStartScenario(sc.id)}
-                  className="rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:border-primary/45 hover:bg-secondary/40 active:scale-[0.98]"
+                  onClick={() => void sendMessage(prompt)}
+                  className="rounded-full border border-border bg-card/70 px-3.5 py-1.5 text-left text-xs font-medium text-foreground/90 transition-colors hover:border-foreground/30 hover:bg-secondary/60"
                 >
-                  <p className="text-xs font-bold text-foreground">{sc.title}</p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
-                    {sc.subtitle}
-                  </p>
+                  {prompt}
                 </button>
               ))}
             </div>
           </div>
-
-          <div className="space-y-1.5">
-            <span className="block px-0.5 text-[11px] font-semibold text-muted-foreground">
-              Или спросите по курсу
-            </span>
-            <div className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border bg-card">
-              {QUICK_QUESTIONS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => sendMessage(q)}
-                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-foreground transition-colors hover:bg-secondary/45"
-                >
-                  <span className="truncate">{q}</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Chat Messages */}
-      {messages.length > 0 && (
-        <div className="space-y-3">
-          {messages.map((msg) => {
-            if (msg.role === 'user') {
-              return (
-                <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-[#F8FAFC]">
-                    {msg.text}
+        ) : (
+          <div className="space-y-6">
+            {messages.map((msg) => {
+              if (msg.role === 'user') {
+                return (
+                  <div key={msg.id} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-secondary px-4 py-2.5 text-[14px] leading-relaxed text-foreground">
+                      {msg.content}
+                    </div>
                   </div>
-                </div>
-              );
-            }
+                );
+              }
 
-            const resp = msg.response;
-            if (!resp) return null;
-            const hintVisible = Boolean(revealedHints[msg.id]);
+              const showRu = Boolean(revealedTranslations[msg.id]);
 
-            return (
-              <div key={msg.id} className="flex justify-start">
-                <div className="w-full max-w-[95%] space-y-2.5 rounded-2xl rounded-bl-md border border-border bg-card p-3.5">
-                  <p className="whitespace-pre-line text-xs leading-relaxed text-foreground">
-                    {resp.textRu}
-                  </p>
+              return (
+                <div key={msg.id} className="space-y-3">
+                  <FormattedTeacherText text={msg.content} />
 
-                  {resp.lezHighlight && (
-                    <div className="rounded-xl border border-border/80 bg-secondary/40 px-3 py-2.5">
-                      <p className="text-base font-black text-primary">
-                        {resp.lezHighlight}
+                  {/* Optional verified Lezgi phrase callout */}
+                  {msg.lezHighlight && (
+                    <div className="border-l-2 border-primary/70 pl-3.5 py-0.5 space-y-1">
+                      <p className="text-sm font-semibold text-foreground">
+                        {msg.lezHighlight}
+                        {msg.transcription && (
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">
+                            [{msg.transcription}]
+                          </span>
+                        )}
                       </p>
-                      {resp.transcriptionRu && (
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          {resp.transcriptionRu}
-                        </p>
-                      )}
-                      {resp.dialogue?.nextPromptRu && (
-                        <div className="mt-2 border-t border-border/60 pt-1.5">
-                          {hintVisible ? (
-                            <p className="text-xs text-muted-foreground">
-                              Перевод: {resp.dialogue.nextPromptRu}
-                            </p>
+                      {msg.translationRu && (
+                        <div>
+                          {showRu ? (
+                            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                              <span>{msg.translationRu}</span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setRevealedTranslations((prev) => ({
+                                    ...prev,
+                                    [msg.id]: false,
+                                  }))
+                                }
+                                className="inline-flex items-center gap-1 text-muted-foreground/80 hover:text-foreground"
+                              >
+                                <EyeOff className="h-3 w-3" />
+                                <span>Скрыть</span>
+                              </button>
+                            </div>
                           ) : (
                             <button
                               type="button"
                               onClick={() =>
-                                setRevealedHints((prev) => ({
+                                setRevealedTranslations((prev) => ({
                                   ...prev,
                                   [msg.id]: true,
                                 }))
                               }
-                              className="text-[11px] font-semibold text-muted-foreground hover:text-foreground"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
                             >
-                              Показать перевод реплики
+                              <Eye className="h-3 w-3" />
+                              <span>Показать перевод</span>
                             </button>
                           )}
                         </div>
@@ -284,95 +354,49 @@ export function AiTutorWorkspace() {
                     </div>
                   )}
 
-                  {resp.cards && resp.cards.length > 0 && (
-                    <div className="divide-y divide-border/60 rounded-xl border border-border/70 bg-background/50">
-                      {resp.cards.map((c, idx) => (
-                        <div
-                          key={`${c.lez}-${idx}`}
-                          className="px-3 py-2 text-xs"
-                        >
-                          <div className="flex items-baseline justify-between gap-2">
-                            <span className="font-bold text-primary">
-                              {c.lez}
-                            </span>
-                            <span className="text-right text-foreground">
-                              {c.ru}
-                            </span>
-                          </div>
-                          {c.transcriptionRu && (
-                            <p className="text-[11px] text-muted-foreground">
-                              {c.transcriptionRu}
-                            </p>
-                          )}
-                        </div>
-                      ))}
+                  {/* Optional lesson reference link */}
+                  {msg.lessonLink && (
+                    <div>
+                      <Link
+                        href={`/lesson/${msg.lessonLink.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        <span>Урок по теме: {msg.lessonLink.titleRu}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
                   )}
-
-                  {resp.lessonLink && (
-                    <Link
-                      href={`/lesson/${resp.lessonLink.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-                    >
-                      <span>{resp.lessonLink.titleRu}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  )}
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
 
-          {loading && (
-            <div className="flex justify-start">
-              <div className="rounded-2xl border border-border bg-card px-3.5 py-2 text-xs text-muted-foreground">
-                AI Tutor отвечает...
+            {loading && (
+              <div className="flex items-center gap-1.5 py-1 text-xs text-muted-foreground">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/70" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/70 [animation-delay:150ms]" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground/70 [animation-delay:300ms]" />
               </div>
-            </div>
-          )}
-          <div ref={bottomRef} />
-        </div>
-      )}
+            )}
 
-      {/* Active Dialogue Controls */}
-      {activeScenarioId && activeStepIndex !== null && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2 text-xs">
-          <span className="font-semibold text-foreground">
-            Диалог · шаг {activeStepIndex + 1} / 3
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => sendMessage('подсказка')}
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-            >
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span>Подсказка</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveScenarioId(null);
-                setActiveStepIndex(null);
-              }}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Завершить
-            </button>
+            {errorText && (
+              <p className="text-xs font-medium text-destructive">{errorText}</p>
+            )}
+
+            <div ref={bottomRef} />
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Input Composer */}
-      <div className="space-y-2 rounded-2xl border border-border bg-card p-2.5">
+      {/* Sticky Bottom Composer */}
+      <div className="sticky bottom-20 z-10 bg-background/95 pt-2 backdrop-blur sm:bottom-4">
         {showLezgiKeys && (
-          <div className="flex flex-wrap items-center gap-1 border-b border-border/60 pb-2">
+          <div className="mb-2 flex flex-wrap gap-1.5">
             {LEZGI_KEYS.map((ch) => (
               <button
                 key={ch}
                 type="button"
                 onClick={() => handleInsertChar(ch)}
-                className="h-7 min-w-[2rem] rounded-lg border border-border bg-secondary/60 px-2 text-xs font-bold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary active:scale-95"
+                className="flex h-8 min-w-[34px] items-center justify-center rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary active:scale-95"
               >
                 {ch}
               </button>
@@ -383,45 +407,42 @@ export function AiTutorWorkspace() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            sendMessage(input);
+            void sendMessage(input);
           }}
-          className="flex items-center gap-2"
+          className="flex items-end gap-2 rounded-2xl border border-border bg-card px-3 py-2 shadow-sm transition-colors focus-within:border-foreground/35"
         >
           <button
             type="button"
             onClick={() => setShowLezgiKeys((v) => !v)}
-            aria-label="Клавиатура лезгинских букв"
-            title="Лезгинские буквы (Ӏ, кӀ, гъ...)"
+            aria-label="Лезгинские буквы"
+            title="Лезгинские буквы (Ӏ, кӀ, гъ…)"
             className={cn(
-              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors',
+              'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors',
               showLezgiKeys
-                ? 'border-primary/50 bg-primary/15 text-primary'
-                : 'border-border bg-secondary/50 text-muted-foreground hover:text-foreground'
+                ? 'bg-secondary text-foreground'
+                : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground'
             )}
           >
             <Keyboard className="h-4 w-4" />
           </button>
 
-          <input
-            ref={inputRef}
-            type="text"
+          <textarea
+            ref={textareaRef}
+            rows={1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={
-              activeScenarioId
-                ? 'Напишите ответ по-лезгински...'
-                : 'Задайте вопрос или напишите фразу...'
-            }
-            className="min-w-0 flex-1 bg-transparent text-sm font-medium text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+            onKeyDown={handleKeyDown}
+            placeholder="Напишите вопрос, фразу для перевода или ответ…"
+            className="max-h-32 min-h-[32px] flex-1 resize-none bg-transparent py-1 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
           />
 
           <button
             type="submit"
             disabled={!input.trim() || loading}
             aria-label="Отправить"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-[#F8FAFC] transition-opacity disabled:opacity-40"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-30"
           >
-            <SendHorizontal className="h-4 w-4" />
+            <ArrowUp className="h-4 w-4 stroke-[2.5]" />
           </button>
         </form>
       </div>
