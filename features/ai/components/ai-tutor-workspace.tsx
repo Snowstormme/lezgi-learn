@@ -330,8 +330,23 @@ export function AiTutorWorkspace() {
           e.preventDefault();
           void sendMessage(input);
         }}
-        className="rounded-3xl border border-border/90 bg-card shadow-sm transition-colors focus-within:border-foreground/30"
+        className="flex items-center gap-2 rounded-3xl border border-border/90 bg-card px-3 py-2 shadow-sm transition-colors focus-within:border-foreground/30"
       >
+        <button
+          type="button"
+          onClick={() => setShowLezgiKeys((v) => !v)}
+          aria-label="Лезгинские буквы"
+          title="Лезгинские буквы (Ӏ, кӀ, гъ…)"
+          className={cn(
+            'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
+            showLezgiKeys
+              ? 'bg-secondary text-foreground'
+              : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
+          )}
+        >
+          <Keyboard className="h-4 w-4" />
+        </button>
+
         <textarea
           ref={textareaRef}
           rows={1}
@@ -340,49 +355,31 @@ export function AiTutorWorkspace() {
           onKeyDown={handleKeyDown}
           placeholder="Чем я могу помочь?"
           aria-label="Сообщение репетитору"
-          className="block max-h-36 min-h-[44px] w-full resize-none overflow-hidden bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/65 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="block max-h-36 min-h-[24px] flex-1 resize-none overflow-hidden bg-transparent py-1.5 text-[15px] leading-6 text-foreground placeholder:text-muted-foreground/65 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         />
 
-        <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-0.5">
-          <button
-            type="button"
-            onClick={() => setShowLezgiKeys((v) => !v)}
-            aria-label="Лезгинские буквы"
-            title="Лезгинские буквы (Ӏ, кӀ, гъ…)"
-            className={cn(
-              'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors',
-              showLezgiKeys
-                ? 'bg-secondary text-foreground'
-                : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground'
-            )}
+        {messages.length > 0 && (
+          <span
+            title="Память диалога (сообщений в контексте)"
+            className="hidden shrink-0 text-[11px] tabular-nums text-muted-foreground/70 sm:inline"
           >
-            <Keyboard className="h-4 w-4" />
-          </button>
+            {memoryUsed}/{MAX_HISTORY_SENT}
+          </span>
+        )}
 
-          <div className="flex shrink-0 items-center gap-2">
-            {messages.length > 0 && (
-              <span
-                title="Память диалога (сообщений в контексте)"
-                className="hidden text-[11px] tabular-nums text-muted-foreground/70 sm:inline"
-              >
-                {memoryUsed}/{MAX_HISTORY_SENT}
-              </span>
-            )}
-            <button
-              type="submit"
-              disabled={!hasText || loading}
-              aria-label="Отправить"
-              className={cn(
-                'flex h-9 w-9 -translate-y-0.5 items-center justify-center rounded-full transition-colors',
-                hasText && !loading
-                  ? 'bg-primary text-[#F8FAFC] hover:opacity-90 active:scale-95'
-                  : 'bg-secondary text-muted-foreground/60'
-              )}
-            >
-              <ArrowUp className="h-[18px] w-[18px] stroke-[2.6]" />
-            </button>
-          </div>
-        </div>
+        <button
+          type="submit"
+          disabled={!hasText || loading}
+          aria-label="Отправить"
+          className={cn(
+            'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
+            hasText && !loading
+              ? 'bg-primary text-[#F8FAFC] hover:opacity-90 active:scale-95'
+              : 'bg-secondary text-muted-foreground/60'
+          )}
+        >
+          <ArrowUp className="h-[18px] w-[18px] stroke-[2.6]" />
+        </button>
       </form>
     </div>
   );
