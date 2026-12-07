@@ -950,5 +950,149 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "pron-ada",
+    "lemma_lez": "ада",
+    "translation_ru": "он / она (эргативный падеж)",
+    "transcription_ru": "ада́",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Эргативный падеж от «ам» (он / она) — подлежащее при переходных глаголах: Ада ктаб кӀелзава (Он/она читает книгу).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-ada-ex-1",
+        "sentence_lez": "Ада чар кӀелзава.",
+        "translation_ru": "Он читает письмо.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-adaz",
+    "lemma_lez": "адаз",
+    "translation_ru": "ему / ей (дательный падеж)",
+    "transcription_ru": "ада́з",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Дательный падеж от «ам» (он / она) — субъект при глаголах «кӀанзава», «чида», «аквазва».",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-adaz-ex-1",
+        "sentence_lez": "Адаз лезги чӀал чида.",
+        "translation_ru": "Он знает лезгинский язык.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-chna",
+    "lemma_lez": "чна",
+    "translation_ru": "мы (эргативный падеж)",
+    "transcription_ru": "чна",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Эргативный падеж от «чун» (мы) — подлежащее при переходных глаголах: Чна чай хъвазва (Мы пьём чай).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-chna-ex-1",
+        "sentence_lez": "Чна чими чай хъвазва.",
+        "translation_ru": "Мы пьём тёплый чай.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-chaz",
+    "lemma_lez": "чаз",
+    "translation_ru": "нам (дательный падеж)",
+    "transcription_ru": "чаз",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Дательный падеж от «чун» (мы): Чаз лезги чӀал чида (Мы знаем лезгинский язык).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-chaz-ex-1",
+        "sentence_lez": "Чаз чи дагълар кӀанзава.",
+        "translation_ru": "Мы любим наши горы.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-kune",
+    "lemma_lez": "куьне",
+    "translation_ru": "вы (эргативный падеж)",
+    "transcription_ru": "куьне́",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Эргативный падеж от «куьн» (вы): Куьне цӀийи гафар чирзава (Вы учите новые слова).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-kune-ex-1",
+        "sentence_lez": "Куьне цӀийи гафар чирзава.",
+        "translation_ru": "Вы учите новые слова.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-kvez",
+    "lemma_lez": "квез",
+    "translation_ru": "вам (дательный падеж)",
+    "transcription_ru": "квез",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Дательный падеж от «куьн» (вы): Квез чай кӀанзавани? (Вы хотите чай?).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-kvez-ex-1",
+        "sentence_lez": "Квез гафарган кӀанзавани?",
+        "translation_ru": "Вам нужен словарь?",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-aburu",
+    "lemma_lez": "абуру",
+    "translation_ru": "они (эргативный падеж)",
+    "transcription_ru": "абуру́",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Эргативный падеж от «абур» (они): Абуру хъсан кӀвалах ийизва (Они делают хорошую работу).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-aburu-ex-1",
+        "sentence_lez": "Абуру хъсан кӀвалах ийизва.",
+        "translation_ru": "Они делают хорошую работу.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-aburuz",
+    "lemma_lez": "абуруз",
+    "translation_ru": "им (дательный падеж)",
+    "transcription_ru": "абуру́з",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Дательный падеж от «абур» (они).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-aburuz-ex-1",
+        "sentence_lez": "Абуруз лезги чӀал чида.",
+        "translation_ru": "Они знают лезгинский язык.",
+        "status": "published"
+      }
+    ]
   }
 ]

@@ -128,6 +128,9 @@ function getRuntime(): HydratedRuntime {
   const lezPluralToSingular = new Map<string, string>([
     ['хпер', 'хеб'],
     ['цеквер', 'цегв'],
+    ['рухваяр', 'хва'],
+    ['йикъар', 'югъ'],
+    ['дагълар', 'дагъ'],
   ]);
   for (const lezKey of lezPhraseMap.keys()) {
     if (lezKey.includes(' ')) continue;
@@ -280,6 +283,93 @@ function scoreSequenceWithLmAndPos(
 
   return 0.42 * lmScore - posPenalty;
 }
+
+const RU_TO_ERGATIVE_PRONOUN: Record<string, string> = {
+  я: 'за',
+  ты: 'на',
+  он: 'ада',
+  она: 'ада',
+  мы: 'чна',
+  вы: 'куьне',
+  они: 'абуру',
+};
+
+const RU_TO_DATIVE_PRONOUN: Record<string, string> = {
+  я: 'заз',
+  ты: 'ваз',
+  он: 'адаз',
+  она: 'адаз',
+  мы: 'чаз',
+  вы: 'квез',
+  они: 'абуруз',
+};
+
+const LEZ_ERGATIVE_VERBS = new Set([
+  'незва',
+  'незвач',
+  'незвани',
+  'хъвазва',
+  'хъвазвач',
+  'хъвазвани',
+  'кӀелзава',
+  'кӀелзавач',
+  'кӀелзавани',
+  'кхьизва',
+  'кхьизвач',
+  'кхьизвани',
+  'чирзава',
+  'чирзавач',
+  'гузва',
+  'гузвач',
+  'къачузва',
+  'къачузвач',
+  'лугьузва',
+  'лугьузвач',
+  'ийизва',
+  'ийизвач',
+  'кӀвалах ийизва',
+  'кӀвалах ийизвач',
+]);
+
+const LEZ_DATIVE_VERBS = new Set([
+  'кӀанзава',
+  'кӀанзавач',
+  'кӀанзавани',
+  'чида',
+  'чидач',
+  'чидани',
+  'аквазва',
+  'аквазвач',
+  'аквазвани',
+]);
+
+const LEZ_SOV_CLAUSE_VERBS = new Set([
+  ...LEZ_ERGATIVE_VERBS,
+  ...LEZ_DATIVE_VERBS,
+  'физва',
+  'физвач',
+  'физвани',
+  'яшамиш жезва',
+  'яшамиш жезвач',
+  'ксузва',
+  'ксузвач',
+  'рахазва',
+  'рахазвач',
+  'гъавурда акьазва',
+  'гъавурда акьазвач',
+]);
+
+const LEZ_INTERROGATIVE_WORDS = new Set([
+  'вуч',
+  'вуж',
+  'гьина',
+  'гьиниз',
+  'гьикӀ',
+  'мус',
+  'шумуд',
+  'гьи',
+  'вучиз',
+]);
 
 export function getMlModelMetadata() {
   return {
@@ -552,9 +642,15 @@ export function runDatabaseMlTranslation(
       candidateMap.set(exactTgt, { emProb: 0.98, neuralSim: 0.99 });
     }
 
-    // (a) IBM Model 1 EM candidates (kept alongside exactSingle to disambiguate homonyms like "есть" -> ава / тӀуьн)
+    // (a) IBM Model 1 EM candidates (kept alongside exactSingle to disambiguate homonyms like "есть" -> ава / тӀуьн,
+    //     while filtering out incomplete 1-word halves of multi-word compound verbs like "яшамиш жезва")
+    const exactCompoundParts =
+      exactSingle && exactSingle.normTgt.includes(' ')
+        ? new Set(exactSingle.normTgt.split(' '))
+        : null;
     const emList = dirStats.emTable[tok] ?? [];
     for (const c of emList) {
+      if (exactCompoundParts?.has(c.target)) continue;
       const tgt =
         direction === 'ru_to_lez' && prevSegmentWasNumeral
           ? (rt.lezPluralToSingular.get(c.target) ?? c.target)
@@ -704,33 +800,73 @@ export function runDatabaseMlTranslation(
   }
 
   const bestBeam = beam[0];
-  let orderedChunks = bestBeam.chosen.map((c) => c.targetTokens);
+  let orderedChunks = bestBeam.chosen.map((c) => [...c.targetTokens]);
 
-  // Evaluate SOV clause-final predicate reordering for RU -> LEZ when learned position priors favor it
-  if (direction === 'ru_to_lez' && orderedChunks.length >= 2 && orderedChunks.length <= 6) {
-    let bestOrder = orderedChunks;
-    let bestOrderScore = scoreSequenceWithLmAndPos(orderedChunks, dirStats, true);
+  // Apply Lezgi Ergative / Dative subject-pronoun governance & SOV clause-final verb placement
+  if (direction === 'ru_to_lez' && orderedChunks.length >= 2) {
+    const hasErgativeVerb = orderedChunks.some((ch) => LEZ_ERGATIVE_VERBS.has(ch.join(' ')));
+    const hasDativeVerb =
+      !hasErgativeVerb && orderedChunks.some((ch) => LEZ_DATIVE_VERBS.has(ch.join(' ')));
 
-    // Candidate 1: move predicate-like chunk (high learned meanRelPos >= 0.68) to clause-final position
-    for (let i = 0; i < orderedChunks.length - 1; i++) {
-      const chunk = orderedChunks[i];
-      const lastTok = chunk[chunk.length - 1];
-      const relPos = dirStats.meanRelPos[lastTok];
-      if (relPos !== undefined && relPos >= 0.68) {
-        const candidate = [
-          ...orderedChunks.slice(0, i),
-          ...orderedChunks.slice(i + 1),
-          chunk,
-        ];
-        const sc = scoreSequenceWithLmAndPos(candidate, dirStats, true) + 0.18;
-        if (sc > bestOrderScore) {
-          bestOrderScore = sc;
-          bestOrder = candidate;
+    if (hasErgativeVerb || hasDativeVerb) {
+      for (let i = 0; i < segments.length; i++) {
+        const srcPron = segments[i].sourceLabel;
+        const governed = hasErgativeVerb
+          ? RU_TO_ERGATIVE_PRONOUN[srcPron]
+          : RU_TO_DATIVE_PRONOUN[srcPron];
+        if (governed) {
+          orderedChunks[i] = [governed];
         }
       }
     }
 
-    orderedChunks = bestOrder;
+    // Deterministic SOV verb-final placement when an overt finite verb precedes objects/locatives
+    const verbIdx = orderedChunks.findIndex((ch) => LEZ_SOV_CLAUSE_VERBS.has(ch.join(' ')));
+    if (verbIdx >= 0 && verbIdx < orderedChunks.length - 1) {
+      const verbChunk = orderedChunks[verbIdx];
+      orderedChunks = [
+        ...orderedChunks.slice(0, verbIdx),
+        ...orderedChunks.slice(verbIdx + 1),
+        verbChunk,
+      ];
+    } else if (orderedChunks.length <= 6) {
+      // Fallback: learned statistical SOV position priors (e.g. "ава", "авач", "я")
+      let bestOrder = orderedChunks;
+      let bestOrderScore = scoreSequenceWithLmAndPos(orderedChunks, dirStats, true);
+
+      for (let i = 0; i < orderedChunks.length - 1; i++) {
+        const chunk = orderedChunks[i];
+        const lastTok = chunk[chunk.length - 1];
+        const relPos = dirStats.meanRelPos[lastTok];
+        if (relPos !== undefined && relPos >= 0.68) {
+          const candidate = [
+            ...orderedChunks.slice(0, i),
+            ...orderedChunks.slice(i + 1),
+            chunk,
+          ];
+          const sc = scoreSequenceWithLmAndPos(candidate, dirStats, true) + 0.18;
+          if (sc > bestOrderScore) {
+            bestOrderScore = sc;
+            bestOrder = candidate;
+          }
+        }
+      }
+
+      orderedChunks = bestOrder;
+    }
+
+    // Yes/No question suffix "-ни" on affirmative clause-final finite verbs when no wh-word is present
+    if (trimmed.endsWith('?')) {
+      const allFlat = orderedChunks.flat();
+      const hasWhWord = allFlat.some((t) => LEZ_INTERROGATIVE_WORDS.has(t));
+      if (!hasWhWord && orderedChunks.length > 0) {
+        const lastChunk = orderedChunks[orderedChunks.length - 1];
+        const lastVerb = lastChunk[lastChunk.length - 1];
+        if (lastVerb && (lastVerb.endsWith('зва') || lastVerb.endsWith('зава') || lastVerb === 'чида' || lastVerb === 'ава')) {
+          lastChunk[lastChunk.length - 1] = `${lastVerb}ни`;
+        }
+      }
+    }
   }
 
   // Restore canonical Lezgi/Russian surface tokens

@@ -10,9 +10,9 @@ import {
 import { buildTutorGroundingContext } from '@/features/ai/tutor-llm';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 1544-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 1732-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(1544);
+    expect(meta.stats.dictionaryWords).toBe(1732);
     expect(meta.stats.totalPairs).toBeGreaterThan(1000);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
   });
@@ -51,6 +51,17 @@ describe('Database-trained Lezgi ML translation model', () => {
     expect(runDatabaseMlTranslation('три овцы', 'ru_to_lez').translatedText).toBe('Пуд хеб');
     expect(runDatabaseMlTranslation('у меня есть буйвол', 'ru_to_lez').translatedText).toBe('Захъ гамуш ава');
     expect(runDatabaseMlTranslation('старая собака', 'ru_to_lez').translatedText).toBe('Кьуьзуь кицӀ');
+
+    // Multi-section Ergative, Dative, Directional, Negation, Feminine Accusative, Plurals & SOV
+    expect(runDatabaseMlTranslation('я хочу холодную рыбу', 'ru_to_lez').translatedText).toBe('Заз къайи балугъ кӀанзава');
+    expect(runDatabaseMlTranslation('мы не хотим кофе', 'ru_to_lez').translatedText).toBe('Чаз къагьве кӀанзавач');
+    expect(runDatabaseMlTranslation('она ест сладкую грушу', 'ru_to_lez').translatedText).toBe('Ада ширин чуьхвер незва');
+    expect(runDatabaseMlTranslation('мы пьём холодную воду', 'ru_to_lez').translatedText).toBe('Чна къайи яд хъвазва');
+    expect(runDatabaseMlTranslation('вы читаете новые книги', 'ru_to_lez').translatedText).toBe('Куьне цӀийи ктабар кӀелзава');
+    expect(runDatabaseMlTranslation('мы идём в школу', 'ru_to_lez').translatedText).toBe('Чун мектебдиз физва');
+    expect(runDatabaseMlTranslation('ты живёшь в городе', 'ru_to_lez').translatedText).toBe('Вун шегьерда яшамиш жезва');
+    expect(runDatabaseMlTranslation('чистые руки', 'ru_to_lez').translatedText).toBe('Михьи гъилер.');
+    expect(runDatabaseMlTranslation('тёплые руки', 'ru_to_lez').translatedText).toBe('Чими гъилер');
   });
 
   it('translates Lezgi sentences into Russian and retrieves nearest corpus examples', () => {

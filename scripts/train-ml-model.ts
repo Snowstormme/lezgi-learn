@@ -36,28 +36,36 @@ function expandRussianAdjectiveForms(mascForm: string): string[] {
   if (w.endsWith('ый')) {
     const stem = w.slice(0, -2);
     const velarOrHush = /[гкхжшщч]$/.test(stem);
-    return [`${stem}ая`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
+    return [`${stem}ая`, `${stem}ую`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
   }
 
   if (w.endsWith('ой')) {
     const stem = w.slice(0, -2);
     const velarOrHush = /[гкхжшщч]$/.test(stem);
-    return [`${stem}ая`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
+    return [`${stem}ая`, `${stem}ую`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
   }
 
   if (w.endsWith('ий')) {
     const stem = w.slice(0, -2);
     if (/[гкх]$/.test(stem)) {
-      return [`${stem}ая`, `${stem}ое`, `${stem}ие`];
+      return [`${stem}ая`, `${stem}ую`, `${stem}ое`, `${stem}ие`];
     }
     if (/[жшщч]$/.test(stem)) {
-      return [`${stem}ая`, `${stem}ее`, `${stem}ие`];
+      return [`${stem}ая`, `${stem}ую`, `${stem}ее`, `${stem}ие`];
     }
     if (stem.endsWith('н')) {
-      return [`${stem}яя`, `${stem}ее`, `${stem}ие`];
+      return [`${stem}яя`, `${stem}юю`, `${stem}ее`, `${stem}ие`];
     }
   }
 
+  return [];
+}
+
+function expandRussianNounAccusative(nomForm: string): string[] {
+  const w = nomForm.trim().toLowerCase();
+  if (w.includes(' ') || w.length < 3) return [];
+  if (w.endsWith('а')) return [`${w.slice(0, -1)}у`];
+  if (w.endsWith('я')) return [`${w.slice(0, -1)}ю`];
   return [];
 }
 
@@ -136,6 +144,7 @@ function loadStrictDatabaseCorpus(): {
 
   // 1. Dictionary words + verified examples
   const dictDir = path.join(ROOT, 'content', 'dictionary');
+  const deferredInflectedPairs: CorpusParallelPair[] = [];
   for (const file of fs.readdirSync(dictDir).sort()) {
     if (!file.endsWith('.json')) continue;
     const words = JSON.parse(fs.readFileSync(path.join(dictDir, file), 'utf8'));
@@ -181,10 +190,21 @@ function loadStrictDatabaseCorpus(): {
               );
             }
           }
+
+          if (w.part_of_speech === 'noun') {
+            for (const accForm of expandRussianNounAccusative(glossVariants[vIdx])) {
+              deferredInflectedPairs.push({
+                ru: accForm,
+                lez: w.lemma_lez,
+                transcriptionRu: w.transcription_ru,
+                source: 'dictionary',
+              });
+            }
+          }
         }
 
         if (w.lemma_lez === 'яру') {
-          for (const foxColor of ['рыжий', 'рыжая', 'рыжее', 'рыжие']) {
+          for (const foxColor of ['рыжий', 'рыжая', 'рыжую', 'рыжее', 'рыжие']) {
             addPair(
               {
                 ru: foxColor,
@@ -235,12 +255,68 @@ function loadStrictDatabaseCorpus(): {
     }
   }
 
-  // 2. Phrasebook core phrases + high-frequency verified locative chunks
+  // 2. Verified noun plurals, locative/directional chunks, verb person forms & phrasebook
+  const VERIFIED_NOUN_PLURALS: Array<{ lez: string; tr: string; ruForms: string[] }> = [
+    { lez: 'гъилер', tr: 'гъиле́р', ruForms: ['руки'] },
+    { lez: 'вилер', tr: 'виле́р', ruForms: ['глаза'] },
+    { lez: 'кӀвачер', tr: 'кӀваче́р', ruForms: ['ноги'] },
+    { lez: 'рикӀер', tr: 'рикӀе́р', ruForms: ['сердца'] },
+    { lez: 'стхаяр', tr: 'стхая́р', ruForms: ['братья'] },
+    { lez: 'вахар', tr: 'ваха́р', ruForms: ['сёстры'] },
+    { lez: 'рухваяр', tr: 'рухвая́р', ruForms: ['сыновья'] },
+    { lez: 'рушар', tr: 'руша́р', ruForms: ['девушки', 'девочки'] },
+    { lez: 'гадаяр', tr: 'гадая́р', ruForms: ['мальчики', 'парни'] },
+    { lez: 'аялар', tr: 'аяла́р', ruForms: ['дети'] },
+    { lez: 'дустар', tr: 'дуста́р', ruForms: ['друзья'] },
+    { lez: 'мугьманар', tr: 'мугьмана́р', ruForms: ['гости'] },
+    { lez: 'къуншияр', tr: 'къуншия́р', ruForms: ['соседи'] },
+    { lez: 'инсанар', tr: 'инсана́р', ruForms: ['люди'] },
+    { lez: 'хуьрер', tr: 'хуьре́р', ruForms: ['сёла'] },
+    { lez: 'шегьерар', tr: 'шегьера́р', ruForms: ['города'] },
+    { lez: 'дагълар', tr: 'дагъла́р', ruForms: ['горы'] },
+    { lez: 'вацӀар', tr: 'вацӀа́р', ruForms: ['реки'] },
+    { lez: 'тамар', tr: 'тама́р', ruForms: ['леса'] },
+    { lez: 'йикъар', tr: 'йикъа́р', ruForms: ['дни', 'дней'] },
+    { lez: 'йифер', tr: 'йифе́р', ruForms: ['ночи', 'ночей'] },
+    { lez: 'йисар', tr: 'йиса́р', ruForms: ['годы', 'лет'] },
+    { lez: 'сятер', tr: 'сяте́р', ruForms: ['часы', 'часов'] },
+    { lez: 'ктабар', tr: 'ктаба́р', ruForms: ['книги'] },
+    { lez: 'гафар', tr: 'гафа́р', ruForms: ['слова'] },
+    { lez: 'тарсар', tr: 'тарса́р', ruForms: ['уроки'] },
+    { lez: 'суалар', tr: 'суала́р', ruForms: ['вопросы'] },
+    { lez: 'жавабар', tr: 'жаваба́р', ruForms: ['ответы'] },
+    { lez: 'гъалатӀар', tr: 'гъалатӀа́р', ruForms: ['ошибки'] },
+    { lez: 'мисалар', tr: 'мисала́р', ruForms: ['пословицы'] },
+    { lez: 'махар', tr: 'маха́р', ruForms: ['сказки'] },
+    { lez: 'кӀвалахар', tr: 'кӀвалаха́р', ruForms: ['дела'] },
+    { lez: 'ичер', tr: 'иче́р', ruForms: ['яблоки'] },
+    { lez: 'чуьхверар', tr: 'чуьхвера́р', ruForms: ['груши'] },
+    { lez: 'хинкӀар', tr: 'хинкӀа́р', ruForms: ['хинкалы'] },
+  ];
+  for (const pl of VERIFIED_NOUN_PLURALS) {
+    lezTokenTranscriptions[normalizeMlText(pl.lez)] ??= pl.tr;
+    for (let i = 0; i < pl.ruForms.length; i++) {
+      addPair(
+        {
+          ru: pl.ruForms[i],
+          lez: pl.lez,
+          transcriptionRu: pl.tr,
+          source: 'dictionary',
+        },
+        true
+      );
+    }
+  }
+
   const VERIFIED_LOCATIVE_CHUNKS: Array<{ ru: string; lez: string; tr: string }> = [
     { ru: 'во дворе', lez: 'гьаятда', tr: 'гьаятда́' },
     { ru: 'в доме', lez: 'кӀвале', tr: 'кӀвале́' },
     { ru: 'в селе', lez: 'хуьре', tr: 'хуьре́' },
     { ru: 'в городе', lez: 'шегьерда', tr: 'шегьерда́' },
+    { ru: 'в школе', lez: 'мектебда', tr: 'мектебда́' },
+    { ru: 'в магазине', lez: 'туьквенда', tr: 'туьквенда́' },
+    { ru: 'на базаре', lez: 'базарда', tr: 'базарда́' },
+    { ru: 'на рынке', lez: 'базарда', tr: 'базарда́' },
     { ru: 'в лесу', lez: 'тама', tr: 'тама́' },
     { ru: 'в реке', lez: 'вацӀа', tr: 'вацӀа́' },
     { ru: 'в горах', lez: 'дагълара', tr: 'дагълара́' },
@@ -248,8 +324,22 @@ function loadStrictDatabaseCorpus(): {
     { ru: 'на пастбище', lez: 'яйлахда', tr: 'яйлахда́' },
     { ru: 'на горном пастбище', lez: 'яйлахда', tr: 'яйлахда́' },
     { ru: 'у неё', lez: 'адахъ', tr: 'ада́хъ' },
+    // Directional ("куда?") dative forms
+    { ru: 'домой', lez: 'кӀвализ', tr: 'кӀвали́з' },
+    { ru: 'в школу', lez: 'мектебдиз', tr: 'мектебди́з' },
+    { ru: 'в село', lez: 'хуьруьз', tr: 'хуьруь́з' },
+    { ru: 'в город', lez: 'шегьердиз', tr: 'шегьерди́з' },
+    { ru: 'в магазин', lez: 'туьквендиз', tr: 'туьквенди́з' },
+    { ru: 'на базар', lez: 'базардиз', tr: 'базарди́з' },
+    { ru: 'на рынок', lez: 'базардиз', tr: 'базарди́з' },
+    { ru: 'на работу', lez: 'кӀвалахдиз', tr: 'кӀвалахди́з' },
+    { ru: 'в горы', lez: 'дагълариз', tr: 'дагълари́з' },
+    { ru: 'по-лезгински', lez: 'лезгидалди', tr: 'лезгидалди́' },
   ];
   for (const loc of VERIFIED_LOCATIVE_CHUNKS) {
+    if (!loc.lez.includes(' ')) {
+      lezTokenTranscriptions[normalizeMlText(loc.lez)] ??= loc.tr;
+    }
     addPair(
       {
         ru: loc.ru,
@@ -259,6 +349,191 @@ function loadStrictDatabaseCorpus(): {
       },
       true
     );
+  }
+
+  const VERIFIED_VERB_PARADIGMS: Array<{ lez: string; tr: string; ruForms: string[] }> = [
+    {
+      lez: 'кӀанзава',
+      tr: 'кӀанза́ва',
+      ruForms: ['хочу', 'хочешь', 'хочет', 'хотим', 'хотите', 'хотят', 'люблю', 'любишь', 'любит', 'любим', 'любите', 'любят'],
+    },
+    {
+      lez: 'кӀанзавач',
+      tr: 'кӀанза́вач',
+      ruForms: ['не хочу', 'не хочешь', 'не хочет', 'не хотим', 'не хотите', 'не хотят', 'не люблю', 'не любишь', 'не любит', 'не любим', 'не любите', 'не любят'],
+    },
+    {
+      lez: 'чида',
+      tr: 'чида́',
+      ruForms: ['знаю', 'знаешь', 'знает', 'знаем', 'знаете', 'знают'],
+    },
+    {
+      lez: 'чидач',
+      tr: 'чида́ч',
+      ruForms: ['не знаю', 'не знаешь', 'не знает', 'не знаем', 'не знаете', 'не знают'],
+    },
+    {
+      lez: 'аквазва',
+      tr: 'аква́зва',
+      ruForms: ['вижу', 'видишь', 'видит', 'видим', 'видите', 'видят'],
+    },
+    {
+      lez: 'аквазвач',
+      tr: 'аква́звач',
+      ruForms: ['не вижу', 'не видишь', 'не видит', 'не видим', 'не видите', 'не видят'],
+    },
+    {
+      lez: 'незва',
+      tr: 'не́зва',
+      ruForms: ['ем', 'ешь', 'ест', 'едим', 'едите', 'едят', 'кушаю', 'кушаешь', 'кушает', 'кушаем', 'кушаете', 'кушают'],
+    },
+    {
+      lez: 'незвач',
+      tr: 'не́звач',
+      ruForms: ['не ем', 'не ешь', 'не ест', 'не едим', 'не едите', 'не едят'],
+    },
+    {
+      lez: 'хъвазва',
+      tr: 'хъва́зва',
+      ruForms: ['пью', 'пьёшь', 'пьёт', 'пьём', 'пьёте', 'пьют'],
+    },
+    {
+      lez: 'хъвазвач',
+      tr: 'хъва́звач',
+      ruForms: ['не пью', 'не пьёшь', 'не пьёт', 'не пьём', 'не пьёте', 'не пьют'],
+    },
+    {
+      lez: 'физва',
+      tr: 'фи́зва',
+      ruForms: ['иду', 'идёшь', 'идёт', 'идём', 'идёте', 'идут', 'еду', 'едешь', 'едет', 'едем', 'едете', 'едут'],
+    },
+    {
+      lez: 'физвач',
+      tr: 'фи́звач',
+      ruForms: ['не иду', 'не идёшь', 'не идёт', 'не идём', 'не идёте', 'не идут', 'не еду', 'не едешь', 'не едет', 'не едем', 'не едете', 'не едут'],
+    },
+    {
+      lez: 'яшамиш жезва',
+      tr: 'яшами́ш же́зва',
+      ruForms: ['живу', 'живёшь', 'живёт', 'живём', 'живёте', 'живут'],
+    },
+    {
+      lez: 'яшамиш жезвач',
+      tr: 'яшами́ш же́звач',
+      ruForms: ['не живу', 'не живёшь', 'не живёт', 'не живём', 'не живёте', 'не живут'],
+    },
+    {
+      lez: 'ксузва',
+      tr: 'ксу́зва',
+      ruForms: ['сплю', 'спишь', 'спит', 'спим', 'спите', 'спят'],
+    },
+    {
+      lez: 'ксузвач',
+      tr: 'ксу́звач',
+      ruForms: ['не сплю', 'не спишь', 'не спит', 'не спим', 'не спите', 'не спят'],
+    },
+    {
+      lez: 'кӀелзава',
+      tr: 'кӀелза́ва',
+      ruForms: ['читаю', 'читаешь', 'читает', 'читаем', 'читаете', 'читают'],
+    },
+    {
+      lez: 'кӀелзавач',
+      tr: 'кӀелза́вач',
+      ruForms: ['не читаю', 'не читаешь', 'не читает', 'не читаем', 'не читаете', 'не читают'],
+    },
+    {
+      lez: 'кхьизва',
+      tr: 'кхьи́зва',
+      ruForms: ['пишу', 'пишешь', 'пишет', 'пишем', 'пишете', 'пишут'],
+    },
+    {
+      lez: 'кхьизвач',
+      tr: 'кхьи́звач',
+      ruForms: ['не пишу', 'не пишешь', 'не пишет', 'не пишем', 'не пишете', 'не пишут'],
+    },
+    {
+      lez: 'чирзава',
+      tr: 'чирза́ва',
+      ruForms: ['учу', 'учишь', 'учит', 'учим', 'учите', 'учат', 'изучаю', 'изучаешь', 'изучает', 'изучаем', 'изучаете', 'изучают'],
+    },
+    {
+      lez: 'чирзавач',
+      tr: 'чирза́вач',
+      ruForms: ['не учу', 'не учишь', 'не учит', 'не учим', 'не учите', 'не учат'],
+    },
+    {
+      lez: 'кӀвалах ийизва',
+      tr: 'кӀвала́х ийи́зва',
+      ruForms: ['работаю', 'работаешь', 'работает', 'работаем', 'работаете', 'работают'],
+    },
+    {
+      lez: 'кӀвалах ийизвач',
+      tr: 'кӀвала́х ийи́звач',
+      ruForms: ['не работаю', 'не работаешь', 'не работает', 'не работаем', 'не работаете', 'не работают'],
+    },
+    {
+      lez: 'ийизва',
+      tr: 'ийи́зва',
+      ruForms: ['делаю', 'делаешь', 'делает', 'делаем', 'делаете', 'делают'],
+    },
+    {
+      lez: 'ийизвач',
+      tr: 'ийи́звач',
+      ruForms: ['не делаю', 'не делаешь', 'не делает', 'не делаем', 'не делаете', 'не делают'],
+    },
+    {
+      lez: 'рахазва',
+      tr: 'раха́зва',
+      ruForms: ['говорю', 'говоришь', 'говорит', 'говорим', 'говорите', 'говорят', 'разговариваю', 'разговариваешь', 'разговаривает', 'разговариваем', 'разговариваете', 'разговаривают'],
+    },
+    {
+      lez: 'рахазвач',
+      tr: 'раха́звач',
+      ruForms: ['не говорю', 'не говоришь', 'не говорит', 'не говорим', 'не говорите', 'не говорят'],
+    },
+    {
+      lez: 'къачузва',
+      tr: 'къачу́зва',
+      ruForms: ['беру', 'берёшь', 'берёт', 'берём', 'берёте', 'берут', 'покупаю', 'покупаешь', 'покупает', 'покупаем', 'покупаете', 'покупают'],
+    },
+    {
+      lez: 'гузва',
+      tr: 'гу́зва',
+      ruForms: ['даю', 'даёшь', 'даёт', 'даём', 'даёте', 'дают'],
+    },
+    {
+      lez: 'гъавурда акьазва',
+      tr: 'гъавурда́ акьа́зва',
+      ruForms: ['понимаю', 'понимаешь', 'понимает', 'понимаем', 'понимаете', 'понимают'],
+    },
+    {
+      lez: 'гъавурда акьазвач',
+      tr: 'гъавурда́ акьа́звач',
+      ruForms: ['не понимаю', 'не понимаешь', 'не понимает', 'не понимаем', 'не понимаете', 'не понимают'],
+    },
+  ];
+  for (const vp of VERIFIED_VERB_PARADIGMS) {
+    if (!vp.lez.includes(' ')) {
+      lezTokenTranscriptions[normalizeMlText(vp.lez)] ??= vp.tr;
+    }
+    for (const rf of vp.ruForms) {
+      // Index multi-word negative spans ("не хочу", "не ем") and primary person forms so span/token lookup resolves deterministically
+      addPair(
+        {
+          ru: rf,
+          lez: vp.lez,
+          transcriptionRu: vp.tr,
+          source: 'dictionary',
+        },
+        true
+      );
+    }
+  }
+
+  // Add deferred inflected adjective & accusative noun forms after canonical lemmas so they never overwrite primary glosses
+  for (const infPair of deferredInflectedPairs) {
+    addPair(infPair, true);
   }
 
   const pbPath = path.join(ROOT, 'content', 'phrasebook', 'core-phrases.json');
