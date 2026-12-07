@@ -682,5 +682,309 @@
       }
     ],
     "image_path": "/images/animals/animal-chepeluq.jpg"
+  },
+  {
+    "slug": "animal-aslan",
+    "lemma_lez": "аслан",
+    "translation_ru": "лев",
+    "transcription_ru": "асла́н",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное (хищник). Мн. ч.: асланар (львы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-aslan-ex-1",
+        "sentence_lez": "ЧӀехи аслан.",
+        "translation_ru": "Большой лев.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-aslan.jpg"
+  },
+  {
+    "slug": "animal-qaplan",
+    "lemma_lez": "къаплан",
+    "translation_ru": "тигр / барс",
+    "transcription_ru": "къапла́н",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное (хищник). Мн. ч.: къапланар (тигры / барсы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-qaplan-ex-1",
+        "sentence_lez": "ЧӀехи къаплан.",
+        "translation_ru": "Большой тигр.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-qaplan.jpg"
+  },
+  {
+    "slug": "animal-fil",
+    "lemma_lez": "фил",
+    "translation_ru": "слон",
+    "transcription_ru": "фи́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: филер (слоны).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-fil-ex-1",
+        "sentence_lez": "ЧӀехи фил.",
+        "translation_ru": "Большой слон.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-fil.jpg"
+  },
+  {
+    "slug": "animal-maymun",
+    "lemma_lez": "маймун",
+    "translation_ru": "обезьяна",
+    "transcription_ru": "майму́н",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: маймунар (обезьяны).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-maymun-ex-1",
+        "sentence_lez": "ГъвечӀи маймун.",
+        "translation_ru": "Маленькая обезьяна.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-maymun.jpg"
+  },
+  {
+    "slug": "animal-timsah",
+    "lemma_lez": "тимсагь",
+    "translation_ru": "крокодил",
+    "transcription_ru": "тимса́гь",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Пресмыкающееся (хищник). Мн. ч.: тимсагьар (крокодилы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-timsah-ex-1",
+        "sentence_lez": "ВацӀа тимсагь ава.",
+        "translation_ru": "В реке есть крокодил.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-timsah.jpg"
+  },
+  {
+    "slug": "animal-gamush",
+    "lemma_lez": "гамуш",
+    "translation_ru": "буйвол",
+    "transcription_ru": "гаму́ш",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: гамушар (буйволы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-gamush-ex-1",
+        "sentence_lez": "ЧӀулав гамуш.",
+        "translation_ru": "Чёрный буйвол.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-gamush.jpg"
+  },
+  {
+    "slug": "animal-dana",
+    "lemma_lez": "дана",
+    "translation_ru": "телёнок",
+    "transcription_ru": "дана́",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное. Мн. ч.: данаяр (телята — суффикс -яр после гласной).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-dana-ex-1",
+        "sentence_lez": "Гьаятда гъвечӀи дана ава.",
+        "translation_ru": "Во дворе есть маленький телёнок.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-dana.jpg"
+  },
+  {
+    "slug": "animal-gher",
+    "lemma_lez": "гьер",
+    "translation_ru": "баран",
+    "transcription_ru": "гье́р",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Домашнее животное (самец овцы). Мн. ч.: гьерер (бараны).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-gher-ex-1",
+        "sentence_lez": "Яйлахда чӀехи гьер ава.",
+        "translation_ru": "На горном пастбище есть большой баран.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-gher.jpg"
+  },
+  {
+    "slug": "animal-squirrel",
+    "lemma_lez": "цуцӀул",
+    "translation_ru": "белка",
+    "transcription_ru": "цуцӀу́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое лесное животное (грызун). Мн. ч.: цуцӀулар (белки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-squirrel-ex-1",
+        "sentence_lez": "Тама яру цуцӀул ава.",
+        "translation_ru": "В лесу есть рыжая белка.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-squirrel.jpg"
+  },
+  {
+    "slug": "animal-badger",
+    "lemma_lez": "муьнуьгъ",
+    "translation_ru": "барсук",
+    "transcription_ru": "муьнуь́гъ",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Дикое животное. Мн. ч.: муьнуьгъар (барсуки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-badger-ex-1",
+        "sentence_lez": "Тама муьнуьгъ ава.",
+        "translation_ru": "В лесу есть барсук.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-badger.jpg"
+  },
+  {
+    "slug": "animal-kard",
+    "lemma_lez": "кард",
+    "translation_ru": "сокол",
+    "transcription_ru": "ка́рд",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Хищная птица. Мн. ч.: кардар (соколы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-kard-ex-1",
+        "sentence_lez": "Цава кард ава.",
+        "translation_ru": "В небе есть сокол.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-kard.jpg"
+  },
+  {
+    "slug": "animal-bilbil",
+    "lemma_lez": "билбил",
+    "translation_ru": "соловей",
+    "transcription_ru": "билби́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Певчая птица. Мн. ч.: билбилер (соловьи).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-bilbil-ex-1",
+        "sentence_lez": "Тама билбилер ава.",
+        "translation_ru": "В лесу есть соловьи.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-bilbil.jpg"
+  },
+  {
+    "slug": "animal-swallow",
+    "lemma_lez": "чубарук",
+    "translation_ru": "ласточка",
+    "transcription_ru": "чубару́к",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Птица. Мн. ч.: чубарукар (ласточки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-swallow-ex-1",
+        "sentence_lez": "Цава чубарукар ава.",
+        "translation_ru": "В небе есть ласточки.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-swallow.jpg"
+  },
+  {
+    "slug": "animal-legleg",
+    "lemma_lez": "легьлегь",
+    "translation_ru": "аист",
+    "transcription_ru": "легьле́гь",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Птица. Мн. ч.: легьлегьар (аисты).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-legleg-ex-1",
+        "sentence_lez": "Лацу легьлегь.",
+        "translation_ru": "Белый аист.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-legleg.jpg"
+  },
+  {
+    "slug": "animal-spider",
+    "lemma_lez": "хуьшрекан",
+    "translation_ru": "паук",
+    "transcription_ru": "хуьшрека́н",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Паукообразное. Мн. ч.: хуьшреканар (пауки).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-spider-ex-1",
+        "sentence_lez": "ГъвечӀи хуьшрекан.",
+        "translation_ru": "Маленький паук.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-spider.jpg"
+  },
+  {
+    "slug": "animal-lizard",
+    "lemma_lez": "къвершил",
+    "translation_ru": "ящерица",
+    "transcription_ru": "къверши́л",
+    "part_of_speech": "animal",
+    "grammar_notes_ru": "Пресмыкающееся. Мн. ч.: къвершилар (ящерицы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "animal-lizard-ex-1",
+        "sentence_lez": "Къацу къвершил.",
+        "translation_ru": "Зелёная ящерица.",
+        "status": "published"
+      }
+    ],
+    "image_path": "/images/animals/animal-lizard.jpg"
   }
 ]
