@@ -254,7 +254,7 @@
   {
     "slug": "adj-kugne",
     "lemma_lez": "куьгьне",
-    "translation_ru": "старый / древний",
+    "translation_ru": "ветхий / древний / старый (о предметах)",
     "transcription_ru": "куьгьне́",
     "part_of_speech": "adjective",
     "grammar_notes_ru": "О вещах, зданиях, городах и обычаях («старый, старинный, устаревший»).",
@@ -463,6 +463,258 @@
         "slug": "adj-zayif-ex-1",
         "sentence_lez": "Зайиф ван.",
         "translation_ru": "Слабый голос.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-quzu",
+    "lemma_lez": "кьуьзуь",
+    "translation_ru": "старый / пожилой",
+    "transcription_ru": "кьуьзуь́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "О людях, животных и деревьях (в отличие от «куьгьне» — старый о вещах).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-quzu-ex-1",
+        "sentence_lez": "Кьуьзуь лам.",
+        "translation_ru": "Старый осёл.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-yigin",
+    "lemma_lez": "йигин",
+    "translation_ru": "быстрый / проворный",
+    "transcription_ru": "йиги́н",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "О быстром движении, человеке, коне или птице. Антоним — «яваш» (медленный).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-yigin-ex-1",
+        "sentence_lez": "Йигин балкӀан.",
+        "translation_ru": "Быстрый конь.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-yavash",
+    "lemma_lez": "яваш",
+    "translation_ru": "медленный / тихий",
+    "transcription_ru": "ява́ш",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Медленный, негромкий; как наречие — медленно, тихо.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-yavash-ex-1",
+        "sentence_lez": "Яваш хъалхъас къиб.",
+        "translation_ru": "Медленная черепаха.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-aqullu",
+    "lemma_lez": "акьуллу",
+    "translation_ru": "умный / разумный",
+    "transcription_ru": "акьуллу́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "От «акьул» (ум, разум).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-aqullu-ex-1",
+        "sentence_lez": "Акьуллу кицӀ.",
+        "translation_ru": "Умная собака.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-amaldar",
+    "lemma_lez": "амалдар",
+    "translation_ru": "хитрый",
+    "transcription_ru": "амалда́р",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Хитрый, находчивый (часто о лисе в сказках: амалдар сикӀ).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-amaldar-ex-1",
+        "sentence_lez": "Амалдар сикӀ.",
+        "translation_ru": "Хитрая лиса.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-churan",
+    "lemma_lez": "чӀуран",
+    "translation_ru": "дикий / полевой",
+    "transcription_ru": "чӀура́н",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Дикий (живущий в дикой природе): чӀуран вак — дикий кабан.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-churan-ex-1",
+        "sentence_lez": "ЧӀуран къаз.",
+        "translation_ru": "Дикий гусь.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-kvalin",
+    "lemma_lez": "кӀвалин",
+    "translation_ru": "домашний",
+    "transcription_ru": "кӀвали́н",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Родительный падеж от «кӀвал» (дом) в роли определения: домашний.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-kvalin-ex-1",
+        "sentence_lez": "КӀвалин кац.",
+        "translation_ru": "Домашняя кошка.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-qaqan",
+    "lemma_lez": "кьакьан",
+    "translation_ru": "высокий",
+    "transcription_ru": "кьакьа́н",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Высокий (о горах, деревьях, росте).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-qaqan-ex-1",
+        "sentence_lez": "Кьакьан дагъ.",
+        "translation_ru": "Высокая гора.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-vili",
+    "lemma_lez": "вили",
+    "translation_ru": "синий / голубой",
+    "transcription_ru": "вили́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Синий, голубой, лазурный (вили цав — синее небо).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-vili-ex-1",
+        "sentence_lez": "Вили цав.",
+        "translation_ru": "Синее небо.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-mixi",
+    "lemma_lez": "михьи",
+    "translation_ru": "чистый",
+    "transcription_ru": "михьи́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Чистый, прозрачный.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-mixi-ex-1",
+        "sentence_lez": "Михьи яд.",
+        "translation_ru": "Чистая вода.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-kevi",
+    "lemma_lez": "кӀеви",
+    "translation_ru": "крепкий / твёрдый / громкий",
+    "transcription_ru": "кӀеви́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Прочный, твёрдый, сильный.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-kevi-ex-1",
+        "sentence_lez": "КӀеви гаф.",
+        "translation_ru": "Твёрдое слово.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-zalan",
+    "lemma_lez": "залан",
+    "translation_ru": "тяжёлый / трудный",
+    "transcription_ru": "зала́н",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Тяжёлый по весу или трудный. Антоним — «кьезил» (лёгкий).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-zalan-ex-1",
+        "sentence_lez": "Залан кӀвалах.",
+        "translation_ru": "Тяжёлая работа.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-qezil",
+    "lemma_lez": "кьезил",
+    "translation_ru": "лёгкий / простой",
+    "transcription_ru": "кьези́л",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Лёгкий по весу или несложный.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-qezil-ex-1",
+        "sentence_lez": "Кьезил рехъ.",
+        "translation_ru": "Лёгкая дорога.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "adj-yatsu",
+    "lemma_lez": "яцӀу",
+    "translation_ru": "толстый / полный",
+    "transcription_ru": "яцӀу́",
+    "part_of_speech": "adjective",
+    "grammar_notes_ru": "Толстый, объёмный.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "adj-yatsu-ex-1",
+        "sentence_lez": "ЯцӀу кац.",
+        "translation_ru": "Толстый кот.",
         "status": "published"
       }
     ]

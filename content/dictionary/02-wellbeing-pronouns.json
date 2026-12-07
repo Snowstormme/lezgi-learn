@@ -734,5 +734,221 @@
         "status": "published"
       }
     ]
+  },
+  {
+    "slug": "pron-adan",
+    "lemma_lez": "адан",
+    "translation_ru": "его / её",
+    "transcription_ru": "ада́н",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Родительный падеж от «ам» (он / она). Не различает рода.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-adan-ex-1",
+        "sentence_lez": "Адан чӀулав балкӀан.",
+        "translation_ru": "Его вороной конь.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-aburun",
+    "lemma_lez": "абурун",
+    "translation_ru": "их",
+    "transcription_ru": "абуру́н",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Родительный падеж от «абур» (они).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-aburun-ex-1",
+        "sentence_lez": "Абурун кӀвал.",
+        "translation_ru": "Их дом.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-zax",
+    "lemma_lez": "захъ",
+    "translation_ru": "у меня",
+    "transcription_ru": "за́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «зун» (я): в сочетании с «ава / авач» выражает обладание (Захъ кицӀ ава — У меня есть собака).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-zax-ex-1",
+        "sentence_lez": "Захъ кицӀ ава.",
+        "translation_ru": "У меня есть собака.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-vax",
+    "lemma_lez": "вахъ",
+    "translation_ru": "у тебя",
+    "transcription_ru": "ва́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «вун» (ты): Вахъ кац авани? — У тебя есть кошка?",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-vax-ex-1",
+        "sentence_lez": "Вахъ кац авани?",
+        "translation_ru": "У тебя есть кошка?",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-adax",
+    "lemma_lez": "адахъ",
+    "translation_ru": "у него / у неё",
+    "transcription_ru": "ада́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «ам» (он / она) для выражения обладания.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-adax-ex-1",
+        "sentence_lez": "Адахъ кьве балкӀан ава.",
+        "translation_ru": "У него есть два коня.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-chax",
+    "lemma_lez": "чахъ",
+    "translation_ru": "у нас",
+    "transcription_ru": "ча́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «чун» (мы): Чахъ гамуш ава — У нас есть буйвол.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-chax-ex-1",
+        "sentence_lez": "Чахъ гамуш ава.",
+        "translation_ru": "У нас есть буйвол.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-kvex",
+    "lemma_lez": "квехъ",
+    "translation_ru": "у вас",
+    "transcription_ru": "кве́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «куьн» (вы).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-kvex-ex-1",
+        "sentence_lez": "Квехъ хпер ава.",
+        "translation_ru": "У вас есть овцы.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-aburux",
+    "lemma_lez": "абурухъ",
+    "translation_ru": "у них",
+    "transcription_ru": "абуру́хъ",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Местный II падеж от «абур» (они).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-aburux-ex-1",
+        "sentence_lez": "Абурухъ калер ава.",
+        "translation_ru": "У них есть коровы.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-i-attr",
+    "lemma_lez": "и",
+    "translation_ru": "этот / эта / это / эти",
+    "transcription_ru": "и",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Указательное местоимение перед существительным (и кац — эта кошка, и кӀвал — этот дом), в отличие от самостоятельного «им» (это).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-i-attr-ex-1",
+        "sentence_lez": "И кац гуьрчег я.",
+        "translation_ru": "Эта кошка красивая.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "pron-ata",
+    "lemma_lez": "атӀа",
+    "translation_ru": "тот / та / то / вон тот",
+    "transcription_ru": "атӀа́",
+    "part_of_speech": "pronoun",
+    "grammar_notes_ru": "Указательное местоимение для удалённого предмета.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "pron-ata-ex-1",
+        "sentence_lez": "АтӀа балкӀан йигин я.",
+        "translation_ru": "Вон тот конь быстрый.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-attr-sa",
+    "lemma_lez": "са",
+    "translation_ru": "один / одна / одно",
+    "transcription_ru": "са",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Форма числительного «сад» (1) перед существительным: са кицӀ (одна собака), са югъ (один день).",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-attr-sa-ex-1",
+        "sentence_lez": "Са хеб.",
+        "translation_ru": "Одна овца.",
+        "status": "published"
+      }
+    ]
+  },
+  {
+    "slug": "num-attr-kve",
+    "lemma_lez": "кьве",
+    "translation_ru": "два / две",
+    "transcription_ru": "кьве",
+    "part_of_speech": "numeral",
+    "grammar_notes_ru": "Форма числительного «кьвед» (2) перед существительным: кьве кац (две кошки), кьве стха (два брата). Существительное после числительного стоит в единственном числе.",
+    "status": "published",
+    "verified": true,
+    "examples": [
+      {
+        "slug": "num-attr-kve-ex-1",
+        "sentence_lez": "Кьве кац.",
+        "translation_ru": "Две кошки.",
+        "status": "published"
+      }
+    ]
   }
 ]

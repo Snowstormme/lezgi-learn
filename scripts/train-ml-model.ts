@@ -29,6 +29,38 @@ function createRng(seed: number) {
   };
 }
 
+function expandRussianAdjectiveForms(mascForm: string): string[] {
+  const w = mascForm.trim().toLowerCase();
+  if (w.includes(' ') || w.length < 4) return [];
+
+  if (w.endsWith('ый')) {
+    const stem = w.slice(0, -2);
+    const velarOrHush = /[гкхжшщч]$/.test(stem);
+    return [`${stem}ая`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
+  }
+
+  if (w.endsWith('ой')) {
+    const stem = w.slice(0, -2);
+    const velarOrHush = /[гкхжшщч]$/.test(stem);
+    return [`${stem}ая`, `${stem}ое`, `${stem}${velarOrHush ? 'ие' : 'ые'}`];
+  }
+
+  if (w.endsWith('ий')) {
+    const stem = w.slice(0, -2);
+    if (/[гкх]$/.test(stem)) {
+      return [`${stem}ая`, `${stem}ое`, `${stem}ие`];
+    }
+    if (/[жшщч]$/.test(stem)) {
+      return [`${stem}ая`, `${stem}ее`, `${stem}ие`];
+    }
+    if (stem.endsWith('н')) {
+      return [`${stem}яя`, `${stem}ее`, `${stem}ие`];
+    }
+  }
+
+  return [];
+}
+
 function splitRuGlossVariants(rawRu: string): string[] {
   const stripped = rawRu.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
   const parts = stripped
@@ -135,6 +167,57 @@ function loadStrictDatabaseCorpus(): {
             },
             vIdx < 2
           );
+
+          if (w.part_of_speech === 'adjective') {
+            for (const inflected of expandRussianAdjectiveForms(glossVariants[vIdx])) {
+              addPair(
+                {
+                  ru: inflected,
+                  lez: w.lemma_lez,
+                  transcriptionRu: w.transcription_ru,
+                  source: 'dictionary',
+                },
+                false
+              );
+            }
+          }
+        }
+
+        if (w.lemma_lez === 'яру') {
+          for (const foxColor of ['рыжий', 'рыжая', 'рыжее', 'рыжие']) {
+            addPair(
+              {
+                ru: foxColor,
+                lez: 'яру',
+                transcriptionRu: w.transcription_ru,
+                source: 'dictionary',
+              },
+              false
+            );
+          }
+        }
+
+        // Extract verified plural forms from grammar_notes_ru: "Мн. ч.: <lez_pl> (<ru_pl>)"
+        if (typeof w.grammar_notes_ru === 'string') {
+          const plMatch = w.grammar_notes_ru.match(
+            /Мн\.\s*ч\.:\s*([а-яёӀ]+(?:\s+[а-яёӀ]+)?)\s*\(([^)—–-]+)/i
+          );
+          if (plMatch) {
+            const lezPl = plMatch[1]!.trim();
+            const ruPlCandidates = splitRuGlossVariants(plMatch[2]!.trim());
+            for (const ruPl of ruPlCandidates) {
+              if (ruPl && !ruPl.includes('суффикс') && !ruPl.includes('исключение')) {
+                addPair(
+                  {
+                    ru: ruPl,
+                    lez: lezPl,
+                    source: 'dictionary',
+                  },
+                  true
+                );
+              }
+            }
+          }
         }
       }
 
@@ -152,7 +235,32 @@ function loadStrictDatabaseCorpus(): {
     }
   }
 
-  // 2. Phrasebook core phrases
+  // 2. Phrasebook core phrases + high-frequency verified locative chunks
+  const VERIFIED_LOCATIVE_CHUNKS: Array<{ ru: string; lez: string; tr: string }> = [
+    { ru: 'во дворе', lez: 'гьаятда', tr: 'гьаятда́' },
+    { ru: 'в доме', lez: 'кӀвале', tr: 'кӀвале́' },
+    { ru: 'в селе', lez: 'хуьре', tr: 'хуьре́' },
+    { ru: 'в городе', lez: 'шегьерда', tr: 'шегьерда́' },
+    { ru: 'в лесу', lez: 'тама', tr: 'тама́' },
+    { ru: 'в реке', lez: 'вацӀа', tr: 'вацӀа́' },
+    { ru: 'в горах', lez: 'дагълара', tr: 'дагълара́' },
+    { ru: 'в небе', lez: 'цава', tr: 'цава́' },
+    { ru: 'на пастбище', lez: 'яйлахда', tr: 'яйлахда́' },
+    { ru: 'на горном пастбище', lez: 'яйлахда', tr: 'яйлахда́' },
+    { ru: 'у неё', lez: 'адахъ', tr: 'ада́хъ' },
+  ];
+  for (const loc of VERIFIED_LOCATIVE_CHUNKS) {
+    addPair(
+      {
+        ru: loc.ru,
+        lez: loc.lez,
+        transcriptionRu: loc.tr,
+        source: 'dictionary',
+      },
+      true
+    );
+  }
+
   const pbPath = path.join(ROOT, 'content', 'phrasebook', 'core-phrases.json');
   const phrases = JSON.parse(fs.readFileSync(pbPath, 'utf8'));
   for (const p of phrases) {

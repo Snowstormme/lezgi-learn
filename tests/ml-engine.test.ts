@@ -10,9 +10,9 @@ import {
 import { buildTutorGroundingContext } from '@/features/ai/tutor-llm';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 1456-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 1544-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(1456);
+    expect(meta.stats.dictionaryWords).toBe(1544);
     expect(meta.stats.totalPairs).toBeGreaterThan(1000);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
   });
@@ -42,6 +42,15 @@ describe('Database-trained Lezgi ML translation model', () => {
     expect(res.translatedText).toContain('кӀвале');
     expect(res.unknownTokens).toHaveLength(0);
     expect(res.confidence).toBeGreaterThanOrEqual(80);
+
+    // Gender-invariant adjectives + unseen animal combinations + plural + numeral + possessive
+    expect(runDatabaseMlTranslation('большая белка', 'ru_to_lez').translatedText).toBe('ЧӀехи цуцӀул');
+    expect(runDatabaseMlTranslation('маленькая ласточка', 'ru_to_lez').translatedText).toBe('ГъвечӀи чубарук');
+    expect(runDatabaseMlTranslation('быстрые соколы', 'ru_to_lez').translatedText).toBe('Йигин кардар');
+    expect(runDatabaseMlTranslation('две белки', 'ru_to_lez').translatedText).toBe('Кьве цуцӀул');
+    expect(runDatabaseMlTranslation('три овцы', 'ru_to_lez').translatedText).toBe('Пуд хеб');
+    expect(runDatabaseMlTranslation('у меня есть буйвол', 'ru_to_lez').translatedText).toBe('Захъ гамуш ава');
+    expect(runDatabaseMlTranslation('старая собака', 'ru_to_lez').translatedText).toBe('Кьуьзуь кицӀ');
   });
 
   it('translates Lezgi sentences into Russian and retrieves nearest corpus examples', () => {

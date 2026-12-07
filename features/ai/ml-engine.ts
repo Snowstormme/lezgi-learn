@@ -43,6 +43,7 @@ interface HydratedRuntime {
   corpusLezEmb: Int8Array;
   ruPhraseMap: Map<string, LexicalEntry>;
   lezPhraseMap: Map<string, LexicalEntry>;
+  lezPluralToSingular: Map<string, string>;
   singleLexicalIndices: number[];
 }
 
@@ -92,9 +93,11 @@ function getRuntime(): HydratedRuntime {
       singleLexicalIndices.push(i);
     }
 
-    const preferOverwrite = item.source === 'dictionary';
-    if (ruWords.length <= 4 && (!ruPhraseMap.has(normRu) || preferOverwrite)) {
-      if (!ruPhraseMap.has(normRu)) {
+    const isDict = item.source === 'dictionary';
+    if (ruWords.length <= 4) {
+      const existing = ruPhraseMap.get(normRu);
+      const existingIsDict = existing ? model.corpus[existing.corpusIdx]?.source === 'dictionary' : false;
+      if (!existing || (isDict && !existingIsDict)) {
         ruPhraseMap.set(normRu, {
           normSrc: normRu,
           normTgt: normLez,
@@ -105,15 +108,37 @@ function getRuntime(): HydratedRuntime {
         });
       }
     }
-    if (lezWords.length <= 4 && !lezPhraseMap.has(normLez)) {
-      lezPhraseMap.set(normLez, {
-        normSrc: normLez,
-        normTgt: normRu,
-        rawSrc: item.lez,
-        rawTgt: item.ru,
-        transcriptionRu: item.transcriptionRu,
-        corpusIdx: i,
-      });
+    if (lezWords.length <= 4) {
+      const existing = lezPhraseMap.get(normLez);
+      const existingIsDict = existing ? model.corpus[existing.corpusIdx]?.source === 'dictionary' : false;
+      if (!existing || (isDict && !existingIsDict)) {
+        lezPhraseMap.set(normLez, {
+          normSrc: normLez,
+          normTgt: normRu,
+          rawSrc: item.lez,
+          rawTgt: item.ru,
+          transcriptionRu: item.transcriptionRu,
+          corpusIdx: i,
+        });
+      }
+    }
+  }
+
+  // Build Lezgi plural -> singular map from verified dictionary lemmas
+  const lezPluralToSingular = new Map<string, string>([
+    ['хпер', 'хеб'],
+    ['цеквер', 'цегв'],
+  ]);
+  for (const lezKey of lezPhraseMap.keys()) {
+    if (lezKey.includes(' ')) continue;
+    for (const suf of ['яр', 'ар', 'ер']) {
+      if (lezKey.length > suf.length + 1 && lezKey.endsWith(suf)) {
+        const base = lezKey.slice(0, -suf.length);
+        if (lezPhraseMap.has(base)) {
+          lezPluralToSingular.set(lezKey, base);
+          break;
+        }
+      }
     }
   }
 
@@ -124,6 +149,7 @@ function getRuntime(): HydratedRuntime {
     corpusLezEmb,
     ruPhraseMap,
     lezPhraseMap,
+    lezPluralToSingular,
     singleLexicalIndices,
   };
   return cachedRuntime;
@@ -440,6 +466,7 @@ export function runDatabaseMlTranslation(
   const unknownTokens: string[] = [];
 
   let cursor = 0;
+  let prevSegmentWasNumeral = false;
   while (cursor < rawQueryTokens.length) {
     let matchedSpan = false;
 
@@ -461,6 +488,7 @@ export function runDatabaseMlTranslation(
           isUnknown: false,
         });
         cursor += spanLen;
+        prevSegmentWasNumeral = false;
         matchedSpan = true;
         break;
       }
@@ -478,32 +506,69 @@ export function runDatabaseMlTranslation(
     const candidateMap = new Map<string, { emProb: number; neuralSim: number }>();
 
     // Fast exact single-token dictionary or 1..1000 numeral lookup if present
+    const isFollowedByWord = cursor < rawQueryTokens.length;
     const tokenNumeral = lookupNumeralByQuery(tok, direction);
+    let currentIsNumeral = false;
     if (tokenNumeral) {
+      currentIsNumeral = true;
+      let lezNumForm = tokenNumeral.lez;
+      if (direction === 'ru_to_lez' && isFollowedByWord) {
+        if (tokenNumeral.value === 1) lezNumForm = 'са';
+        else if (tokenNumeral.value === 2) lezNumForm = 'кьве';
+      }
       const tgtNorm = normalizeMlText(
-        direction === 'ru_to_lez' ? tokenNumeral.lez : tokenNumeral.ruWord
+        direction === 'ru_to_lez' ? lezNumForm : tokenNumeral.ruWord
       );
-      candidateMap.set(tgtNorm, { emProb: 0.96, neuralSim: 0.98 });
+      candidateMap.set(tgtNorm, { emProb: 0.99, neuralSim: 0.99 });
+    } else if (direction === 'ru_to_lez' && isFollowedByWord && (tok === 'одна' || tok === 'одно' || tok === 'две')) {
+      currentIsNumeral = true;
+      candidateMap.set(tok === 'две' ? 'кьве' : 'са', { emProb: 0.99, neuralSim: 0.99 });
+    }
+
+    if (currentIsNumeral) {
+      const [numTgt] = [...candidateMap.keys()];
+      segments.push({
+        sourceLabel: tok,
+        options: [
+          {
+            targetTokens: numTgt.split(' ').filter(Boolean),
+            score: 0.0,
+            confidence: 98,
+            method: 'phrase',
+          },
+        ],
+        isUnknown: false,
+      });
+      prevSegmentWasNumeral = true;
+      continue;
     }
 
     const exactSingle = phraseMap.get(tok);
     if (exactSingle) {
-      candidateMap.set(exactSingle.normTgt, { emProb: 0.92, neuralSim: 0.95 });
+      const exactTgt =
+        direction === 'ru_to_lez' && prevSegmentWasNumeral
+          ? (rt.lezPluralToSingular.get(exactSingle.normTgt) ?? exactSingle.normTgt)
+          : exactSingle.normTgt;
+      candidateMap.set(exactTgt, { emProb: 0.98, neuralSim: 0.99 });
     }
 
-    // (a) IBM Model 1 EM candidates
+    // (a) IBM Model 1 EM candidates (kept alongside exactSingle to disambiguate homonyms like "есть" -> ава / тӀуьн)
     const emList = dirStats.emTable[tok] ?? [];
     for (const c of emList) {
-      const prev = candidateMap.get(c.target);
+      const tgt =
+        direction === 'ru_to_lez' && prevSegmentWasNumeral
+          ? (rt.lezPluralToSingular.get(c.target) ?? c.target)
+          : c.target;
+      const prev = candidateMap.get(tgt);
       if (prev) {
         prev.emProb = Math.max(prev.emProb, c.prob);
       } else {
-        candidateMap.set(c.target, { emProb: c.prob, neuralSim: 0 });
+        candidateMap.set(tgt, { emProb: c.prob, neuralSim: 0 });
       }
     }
 
-    // (b) Neural Subword Encoder stem matching against single-concept dictionary entries in DB
-    const tokEmb = encodeQuery(tok, srcEnc);
+    // (b) Neural Subword Encoder stem matching ONLY when token has no exact dictionary match
+    const tokEmb = !exactSingle && candidateMap.size === 0 ? encodeQuery(tok, srcEnc) : null;
     if (tokEmb) {
       const tokStem = tok.slice(0, Math.min(3, tok.length));
       const lexicalHits: Array<{ tgtNorm: string; sim: number }> = [];
@@ -527,14 +592,19 @@ export function runDatabaseMlTranslation(
       }
       lexicalHits.sort((a, b) => b.sim - a.sim);
       for (const h of lexicalHits.slice(0, 5)) {
-        const prev = candidateMap.get(h.tgtNorm);
+        const tgt =
+          direction === 'ru_to_lez' && prevSegmentWasNumeral
+            ? (rt.lezPluralToSingular.get(h.tgtNorm) ?? h.tgtNorm)
+            : h.tgtNorm;
+        const prev = candidateMap.get(tgt);
         if (prev) {
           prev.neuralSim = Math.max(prev.neuralSim, h.sim);
         } else {
-          candidateMap.set(h.tgtNorm, { emProb: 0, neuralSim: h.sim });
+          candidateMap.set(tgt, { emProb: 0, neuralSim: h.sim });
         }
       }
     }
+    prevSegmentWasNumeral = false;
 
     // Rank combined EM + Neural candidates
     const options: ChunkOption[] = [];

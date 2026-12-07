@@ -26,7 +26,25 @@ export function tokenizeMlWords(input: string): string[] {
   return norm.split(' ').filter((t) => t.length > 0);
 }
 
-const RU_LIGHT_STOPWORDS = new Set(['и', 'в', 'на', 'к', 'по', 'из', 'за', 'о', 'об', 'от', 'до', 'же', 'ли', 'бы']);
+const RU_LIGHT_STOPWORDS = new Set([
+  'и',
+  'в',
+  'во',
+  'на',
+  'к',
+  'ко',
+  'по',
+  'из',
+  'за',
+  'о',
+  'об',
+  'обо',
+  'от',
+  'до',
+  'же',
+  'ли',
+  'бы',
+]);
 
 export function isLightRussianPreposition(token: string): boolean {
   return RU_LIGHT_STOPWORDS.has(token);
