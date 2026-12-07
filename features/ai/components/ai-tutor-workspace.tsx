@@ -27,6 +27,13 @@ const MAX_HISTORY_SENT = 24;
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
 
+function getTimeGreeting(hour: number): string {
+  if (hour >= 5 && hour < 12) return 'Доброе утро';
+  if (hour >= 12 && hour < 18) return 'Добрый день';
+  if (hour >= 18 && hour < 23) return 'Добрый вечер';
+  return 'Доброй ночи';
+}
+
 interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -119,6 +126,7 @@ function EditorialProse({ text }: { text: string }) {
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [greeting, setGreeting] = useState('Добрый день');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -132,6 +140,7 @@ export function AiTutorWorkspace() {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setGreeting(getTimeGreeting(new Date().getHours()));
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -297,6 +306,7 @@ export function AiTutorWorkspace() {
 
   const memoryUsed = Math.min(messages.length, MAX_HISTORY_SENT);
   const isEmpty = messages.length === 0;
+  const hasText = input.trim().length > 0;
 
   const composerElement = (
     <div className="w-full space-y-2">
@@ -328,11 +338,12 @@ export function AiTutorWorkspace() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
+          placeholder="Чем я могу помочь?"
           aria-label="Сообщение репетитору"
-          className="block max-h-36 min-h-[44px] w-full resize-none bg-transparent px-4 pt-3.5 pb-1.5 text-[15px] leading-relaxed text-foreground focus:outline-none"
+          className="block max-h-36 min-h-[44px] w-full resize-none overflow-hidden bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-relaxed text-foreground placeholder:text-muted-foreground/65 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         />
 
-        <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-1">
+        <div className="flex items-center justify-between gap-2 px-3 pb-3 pt-0.5">
           <button
             type="button"
             onClick={() => setShowLezgiKeys((v) => !v)}
@@ -359,11 +370,16 @@ export function AiTutorWorkspace() {
             )}
             <button
               type="submit"
-              disabled={!input.trim() || loading}
+              disabled={!hasText || loading}
               aria-label="Отправить"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-90 disabled:opacity-25"
+              className={cn(
+                'flex h-9 w-9 -translate-y-0.5 items-center justify-center rounded-full transition-colors',
+                hasText && !loading
+                  ? 'bg-primary text-[#F8FAFC] hover:opacity-90 active:scale-95'
+                  : 'bg-secondary text-muted-foreground/60'
+              )}
             >
-              <ArrowUp className="h-4 w-4 stroke-[2.5]" />
+              <ArrowUp className="h-[18px] w-[18px] stroke-[2.6]" />
             </button>
           </div>
         </div>
@@ -371,11 +387,19 @@ export function AiTutorWorkspace() {
     </div>
   );
 
-  // Empty State: Clean centered composer only
+  // Empty State: Claude-style time greeting with icon on the right + centered composer
   if (isEmpty) {
     return (
       <div className="flex min-h-[calc(100dvh-11rem)] flex-col items-center justify-center px-1 py-6">
-        <div className="w-full max-w-xl">{composerElement}</div>
+        <div className="w-full max-w-xl space-y-5">
+          <div className="flex items-center justify-center gap-2.5">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              {greeting}
+            </h1>
+            <LezgiBrandIcon className="h-6 w-6 shrink-0" />
+          </div>
+          {composerElement}
+        </div>
       </div>
     );
   }
