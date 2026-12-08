@@ -208,14 +208,14 @@ export function getMountainDecor(items: PathItem[]): MountainDecor[] {
 
   const decors: MountainDecor[] = [];
 
-  for (const spec of specs) {
+  for (let idx = 0; idx < specs.length; idx++) {
+    const spec = specs[idx];
     const a = items[spec.afterIndex];
     const b = items[spec.afterIndex + 1];
     if (!a || !b) continue;
 
-    const avgCx = (a.cx + b.cx) / 2;
-    // Place on the wide-open opposite margin from the road curve
-    const x = avgCx < MAP_CENTER ? MAP_WIDTH - 46 : 46;
+    // Strictly alternate left and right sides along the path
+    const x = idx % 2 === 0 ? 46 : MAP_WIDTH - 46;
     const y = Math.round((a.cy + b.cy) / 2);
 
     decors.push({
