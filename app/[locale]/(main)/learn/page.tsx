@@ -34,8 +34,7 @@ export default async function UnitMapPage() {
   };
 
   return (
-    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] overflow-hidden px-4 pt-6 pb-28">
-      <LearnTwilightBackdrop unitCount={units.length} />
+    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] overflow-hidden bg-[#EEF3FA] px-4 pt-6 pb-28 dark:bg-[#080C1E]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
@@ -45,14 +44,19 @@ export default async function UnitMapPage() {
           <section
             id={`unit-${unit.order_index}`}
             key={unit.slug}
-            className="scroll-mt-20 space-y-6"
+            className="relative scroll-mt-20 space-y-6"
           >
-            <UnitHeaderBanner unit={unit} allUnits={units} />
+            <div className="pointer-events-none absolute -inset-x-4 -inset-y-5 z-0 overflow-hidden">
+              <LearnTwilightBackdrop />
+            </div>
+            <div className="relative z-10 space-y-6">
+              <UnitHeaderBanner unit={unit} allUnits={units} />
 
-            <CoursePathMap
-              lessons={unit.lessons}
-              unitOrderIndex={unit.order_index}
-            />
+              <CoursePathMap
+                lessons={unit.lessons}
+                unitOrderIndex={unit.order_index}
+              />
+            </div>
           </section>
         ))}
       </div>
