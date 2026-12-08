@@ -300,9 +300,6 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
         >
           <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#F8FAFC]/85">
             <span>Раздел 1, Модуль {unit.order_index}</span>
-            <span className="rounded-md bg-black/20 px-1.5 py-0.5 text-[10px] tabular-nums text-[#F8FAFC]">
-              {unit.completed_count}/{unit.lessons.length}
-            </span>
           </span>
           <h2 className="text-balance text-[15px] font-black leading-snug text-[#F8FAFC] sm:text-base">
             {cleanUnitTitle}

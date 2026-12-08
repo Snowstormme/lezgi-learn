@@ -13,8 +13,6 @@ import {
   buildRoadSegments,
   getMapHeight,
   getMountainDecor,
-  LABEL_GAP,
-  LABEL_WIDTH,
   MAP_WIDTH,
 } from '@/features/learning/course-path';
 import { PathDecor, type TimeOfDay } from '@/components/course/PathDecor';
@@ -385,23 +383,8 @@ export function CoursePathMap({
         })}
       </svg>
 
-      {/* Path Nodes, Sibling Labels & Animated Start Popovers */}
+      {/* Path Nodes & Animated Start Popovers */}
       {items.map((item) => {
-        const labelStyle =
-          item.labelSide === 'right'
-            ? {
-                left: item.cx + LABEL_GAP,
-                top: item.cy,
-                width: LABEL_WIDTH,
-              }
-            : {
-                right: MAP_WIDTH - item.cx + LABEL_GAP,
-                top: item.cy,
-                width: LABEL_WIDTH,
-              };
-
-        const labelAlignClass =
-          item.labelSide === 'right' ? 'text-left' : 'text-right';
         const isSelected = selectedKey === item.key;
         const showPopoverAbove = item.index >= items.length - 1;
         const arrowOffsetLeft = Math.max(
@@ -417,7 +400,6 @@ export function CoursePathMap({
           const isLocked = !lesson.is_unlocked;
           const isCurrent = !isLocked && item.lessonIdx === activeLessonIndex;
           const isCompleted = lesson.is_completed;
-          const numLabel = String(lesson.order_index).padStart(2, '0');
 
           // 4B "Beacon in the Mountains" circular 3D milestone medallions (01, 02, 03...)
           const puckClasses = cn(
@@ -461,21 +443,14 @@ export function CoursePathMap({
               {isExam ? (
                 <Trophy className="relative z-10 h-7 w-7 stroke-[2.4] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]" />
               ) : isLocked ? (
-                <span className="relative z-10 text-[18px] font-black leading-none tracking-tight tabular-nums">
-                  {numLabel}
-                </span>
+                <Star className="relative z-10 h-7 w-7 fill-current stroke-[1.8] opacity-45" />
               ) : (
-                <div className="relative z-10 flex flex-col items-center justify-center leading-none">
-                  <Star
-                    className={cn(
-                      'mb-0.5 h-3 w-3 fill-current stroke-[2]',
-                      isCompleted ? 'text-primary' : 'text-[#FDE047]'
-                    )}
-                  />
-                  <span className="text-[19px] font-black leading-none tracking-tight tabular-nums">
-                    {numLabel}
-                  </span>
-                </div>
+                <Star
+                  className={cn(
+                    'relative z-10 h-7 w-7 fill-current stroke-[1.8]',
+                    isCompleted ? 'text-primary' : 'text-white'
+                  )}
+                />
               )}
 
               {isCompleted && (
@@ -493,37 +468,7 @@ export function CoursePathMap({
 
           const labelTitle = isExam
             ? 'Экзамен раздела'
-            : `${lesson.order_index}. ${lesson.title_ru.split(':')[0]}`;
-
-          const labelContent = (
-            <>
-              <p
-                className={cn(
-                  'text-balance text-xs font-extrabold leading-snug',
-                  isExam && 'uppercase tracking-wider',
-                  isCurrent || isSelected
-                    ? 'text-foreground'
-                    : isCompleted
-                      ? 'text-primary'
-                      : isExam
-                        ? 'text-amber-600 dark:text-[#FFC800]/80'
-                        : 'text-muted-foreground'
-                )}
-              >
-                {labelTitle}
-              </p>
-              {isExam && !isCompleted && (
-                <p className="mt-0.5 text-[11px] font-bold text-[#94A3B8]">
-                  Итоговый тест модуля
-                </p>
-              )}
-              {lesson.best_score !== null && (
-                <span className="mt-1 inline-block text-[11px] font-extrabold text-primary">
-                  ★ {lesson.best_score}%
-                </span>
-              )}
-            </>
-          );
+            : lesson.title_ru.split(':')[0];
 
           return (
             <Fragment key={item.key}>
@@ -573,21 +518,6 @@ export function CoursePathMap({
                   </div>
                 </div>
               </div>
-
-              <button
-                type="button"
-                style={labelStyle}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleToggleNode(item.key);
-                }}
-                className={cn(
-                  'absolute -translate-y-1/2 cursor-pointer transition-opacity duration-75 hover:opacity-90',
-                  labelAlignClass
-                )}
-              >
-                {labelContent}
-              </button>
 
               {/* Animated Duolingo-style Lesson Start Card Popover */}
               {isSelected && (
@@ -729,37 +659,6 @@ export function CoursePathMap({
                 </button>
               </div>
 
-              <button
-                type="button"
-                style={labelStyle}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleToggleNode(item.key);
-                }}
-                className={cn(
-                  'absolute -translate-y-1/2 cursor-pointer transition-opacity duration-75 hover:opacity-90',
-                  labelAlignClass
-                )}
-              >
-                <p
-                  className={cn(
-                    'text-balance text-xs font-extrabold leading-snug',
-                    item.reached || isSelected
-                      ? 'text-[#FFC800]'
-                      : 'text-[#64748B]'
-                  )}
-                >
-                  Сундук этапа
-                </p>
-                <p className="mt-0.5 text-[11px] font-bold text-[#94A3B8]">
-                  {isClaimed
-                    ? 'Сундук открыт!'
-                    : item.reached
-                      ? 'Открыть сундук'
-                      : 'Пройдите 5 уроков'}
-                </p>
-              </button>
-
               {/* Animated Chest Reward Popover Card */}
               {isSelected && (
                 <div
@@ -854,20 +753,6 @@ export function CoursePathMap({
               >
                 <Flag className="h-5 w-5 stroke-[2.5]" />
               </div>
-            </div>
-
-            <div
-              style={labelStyle}
-              className={cn('absolute -translate-y-1/2', labelAlignClass)}
-            >
-              <p
-                className={cn(
-                  'text-balance text-xs font-extrabold uppercase tracking-wider leading-snug',
-                  item.reached ? 'text-foreground' : 'text-muted-foreground'
-                )}
-              >
-                Финиш модуля
-              </p>
             </div>
           </Fragment>
         );
