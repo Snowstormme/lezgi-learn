@@ -8,6 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ReportMistakeTrigger } from '@/features/shared/components/report-mistake-trigger';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
+import { AlphabetSection } from '@/features/dictionary/components/alphabet-section';
+import { wordStartsWithAlphabetKey } from '@/features/dictionary/lezgi-alphabet';
 import { cn } from '@/lib/utils';
 
 const POS_LABELS: Record<string, string> = {
@@ -39,11 +41,13 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
   const t = useTranslations('dictionary');
   const [query, setQuery] = useState('');
   const [posFilter, setPosFilter] = useState<string>('all');
+  const [letterFilter, setLetterFilter] = useState<string | null>(null);
   const [animalSubFilter, setAnimalSubFilter] =
     useState<AnimalSubFilter>('all');
 
   const filterChips = [
     { key: 'all', label: t('allFilter') },
+    { key: 'alphabet', label: t('alphabetFilter') },
     { key: 'phrase', label: t('phraseFilter') },
     { key: 'noun', label: t('nounFilter') },
     { key: 'verb', label: t('verbFilter') },
@@ -59,7 +63,15 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
     const rawLowerQuery = query.trim().toLowerCase();
 
     const list = words.filter((word) => {
+      if (posFilter === 'alphabet') {
+        return false;
+      }
+
       if (posFilter !== 'all' && word.part_of_speech !== posFilter) {
+        return false;
+      }
+
+      if (letterFilter && !wordStartsWithAlphabetKey(word.lemma_lez, letterFilter)) {
         return false;
       }
 
@@ -96,7 +108,7 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
     }
 
     return list;
-  }, [words, query, posFilter, animalSubFilter]);
+  }, [words, query, posFilter, letterFilter, animalSubFilter]);
 
   return (
     <div className="space-y-4">
@@ -131,6 +143,7 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
               type="button"
               onClick={() => {
                 setPosFilter(chip.key);
+                setLetterFilter(null);
                 if (chip.key !== 'animal') {
                   setAnimalSubFilter('all');
                 }
@@ -179,11 +192,33 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-        <span>{t('foundCount', { count: filteredWords.length })}</span>
-      </div>
+      {posFilter === 'alphabet' ? (
+        <AlphabetSection
+          words={words}
+          searchQuery={query}
+          onSelectLetterForDictionary={(key) => {
+            setLetterFilter(key);
+            setPosFilter('all');
+            setQuery('');
+          }}
+        />
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
+            <span>{t('foundCount', { count: filteredWords.length })}</span>
+            {letterFilter && (
+              <button
+                type="button"
+                onClick={() => setLetterFilter(null)}
+                className="inline-flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary hover:bg-primary/15"
+              >
+                <span>На букву «{letterFilter.toUpperCase().replace(/ӏ/g, 'Ӏ')}»</span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
+          </div>
 
-      {/* Word cards */}
+          {/* Word cards */}
       {filteredWords.length === 0 ? (
         <Card>
           <CardContent className="py-8 text-center text-xs font-semibold text-muted-foreground">
@@ -263,6 +298,8 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
             </Card>
           ))}
         </div>
+      )}
+        </>
       )}
     </div>
   );
