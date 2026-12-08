@@ -51,7 +51,7 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
   const night = (time ?? auto) === "night";
   const { kind, x, y } = decor;
   return (
-    <g transform={`translate(${x}, ${y})`} className="ld-scene" data-time={night ? "night" : "day"} aria-hidden="true">
+    <g transform={`translate(${x}, ${y}) scale(2)`} className="ld-scene" data-time={night ? "night" : "day"} aria-hidden="true">
       {kind === "campfire" ? (
         <Campfire night={night} />
       ) : kind === "watchtower" ? (
