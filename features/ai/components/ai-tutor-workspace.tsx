@@ -22,8 +22,14 @@ import type {
 import { cn } from '@/lib/utils';
 
 const STORAGE_KEY = 'lezgi_ai_tutor_chat_v2';
+const QUOTA_STORAGE_KEY = 'lezgi_ai_tutor_daily_quota_v1';
+const DAILY_MESSAGE_LIMIT = 5;
 const MAX_STORED_MESSAGES = 40;
-const MAX_HISTORY_SENT = 24;
+const MAX_HISTORY_SENT = 6;
+
+function getTodayDateKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
 
@@ -129,6 +135,7 @@ export function AiTutorWorkspace() {
   const [greeting, setGreeting] = useState('Добрый день');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [usedToday, setUsedToday] = useState(0);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [showLezgiKeys, setShowLezgiKeys] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -142,6 +149,14 @@ export function AiTutorWorkspace() {
   useEffect(() => {
     setGreeting(getTimeGreeting(new Date().getHours()));
     try {
+      const today = getTodayDateKey();
+      const rawQuota = window.localStorage.getItem(QUOTA_STORAGE_KEY);
+      if (rawQuota) {
+        const parsedQuota = JSON.parse(rawQuota) as { date?: string; count?: number };
+        if (parsedQuota.date === today && typeof parsedQuota.count === 'number') {
+          setUsedToday(Math.min(DAILY_MESSAGE_LIMIT, Math.max(0, parsedQuota.count)));
+        }
+      }
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as ChatMessage[];
@@ -203,9 +218,33 @@ export function AiTutorWorkspace() {
       });
 
       if (!res.ok) {
+        if (res.code === 'RATE_LIMITED') {
+          setUsedToday(DAILY_MESSAGE_LIMIT);
+          try {
+            window.localStorage.setItem(
+              QUOTA_STORAGE_KEY,
+              JSON.stringify({ date: getTodayDateKey(), count: DAILY_MESSAGE_LIMIT })
+            );
+          } catch {
+            // ignore
+          }
+        }
         setErrorText(res.error);
         return;
       }
+
+      setUsedToday((prev) => {
+        const next = Math.min(DAILY_MESSAGE_LIMIT, prev + 1);
+        try {
+          window.localStorage.setItem(
+            QUOTA_STORAGE_KEY,
+            JSON.stringify({ date: getTodayDateKey(), count: next })
+          );
+        } catch {
+          // ignore
+        }
+        return next;
+      });
 
       const data: HybridTutorReply = res.data;
       const assistantMsg: ChatMessage = {
@@ -228,6 +267,12 @@ export function AiTutorWorkspace() {
   async function sendMessage(rawText: string) {
     const trimmed = rawText.trim();
     if (!trimmed || loading) return;
+    if (usedToday >= DAILY_MESSAGE_LIMIT) {
+      setErrorText(
+        `Дневной лимит исчерпан (${DAILY_MESSAGE_LIMIT} сообщений в день). Попробуйте завтра.`
+      );
+      return;
+    }
 
     const priorMessages = messages;
     const userMsg: ChatMessage = {
@@ -304,7 +349,8 @@ export function AiTutorWorkspace() {
     }
   }
 
-  const memoryUsed = Math.min(messages.length, MAX_HISTORY_SENT);
+  const remainingToday = Math.max(0, DAILY_MESSAGE_LIMIT - usedToday);
+  const limitReached = remainingToday === 0;
   const isEmpty = messages.length === 0;
   const hasText = input.trim().length > 0;
 
@@ -351,29 +397,32 @@ export function AiTutorWorkspace() {
           ref={textareaRef}
           rows={1}
           value={input}
+          disabled={limitReached}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Чем я могу помочь?"
+          placeholder={
+            limitReached
+              ? 'Лимит 5 сообщений на сегодня исчерпан'
+              : 'Чем я могу помочь?'
+          }
           aria-label="Сообщение репетитору"
-          className="block max-h-36 min-h-[24px] flex-1 resize-none overflow-hidden bg-transparent py-1.5 text-[15px] leading-6 text-foreground placeholder:text-muted-foreground/65 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="block max-h-36 min-h-[24px] flex-1 resize-none overflow-hidden bg-transparent py-1.5 text-[15px] leading-6 text-foreground placeholder:text-muted-foreground/65 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         />
 
-        {messages.length > 0 && (
-          <span
-            title="Память диалога (сообщений в контексте)"
-            className="hidden shrink-0 text-[11px] tabular-nums text-muted-foreground/70 sm:inline"
-          >
-            {memoryUsed}/{MAX_HISTORY_SENT}
-          </span>
-        )}
+        <span
+          title="Осталось сообщений на сегодня"
+          className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground/75"
+        >
+          {remainingToday}/{DAILY_MESSAGE_LIMIT}
+        </span>
 
         <button
           type="submit"
-          disabled={!hasText || loading}
+          disabled={!hasText || loading || limitReached}
           aria-label="Отправить"
           className={cn(
             'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors',
-            hasText && !loading
+            hasText && !loading && !limitReached
               ? 'bg-primary text-[#F8FAFC] hover:opacity-90 active:scale-95'
               : 'bg-secondary text-muted-foreground/60'
           )}

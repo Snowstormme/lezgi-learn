@@ -1,5 +1,6 @@
 'use server';
 
+import { cookies } from 'next/headers';
 import { z } from 'zod';
 import type { ActionResult } from '@/features/shared/types';
 import { runDatabaseMlTranslation } from './ml-engine';
@@ -41,13 +42,20 @@ const chatTurnSchema = z.object({
   content: z.string().trim().min(1).max(2000),
 });
 
+const DAILY_AI_MESSAGE_LIMIT = 5;
+const AI_QUOTA_COOKIE = 'lezgi_ai_daily_quota';
+
+function getTodayQuotaDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 const hybridTutorSchema = z.object({
   message: z
     .string()
     .trim()
     .min(1, 'Введите сообщение')
     .max(800, 'Максимум 800 символов'),
-  history: z.array(chatTurnSchema).max(24).optional(),
+  history: z.array(chatTurnSchema).max(10).optional(),
   mode: z.enum(['tutor', 'dialogue', 'check']).optional(),
 });
 
@@ -63,11 +71,35 @@ export async function chatWithAiTutorAction(
     };
   }
 
+  const today = getTodayQuotaDate();
+  const cookieStore = await cookies();
+  const rawQuota = cookieStore.get(AI_QUOTA_COOKIE)?.value ?? '';
+  const [savedDate, savedCountRaw] = rawQuota.split(':');
+  const usedToday =
+    savedDate === today ? Math.max(0, Number.parseInt(savedCountRaw ?? '0', 10) || 0) : 0;
+
+  if (usedToday >= DAILY_AI_MESSAGE_LIMIT) {
+    return {
+      ok: false,
+      error: `Дневной лимит исчерпан (${DAILY_AI_MESSAGE_LIMIT} сообщений в день). Попробуйте завтра.`,
+      code: 'RATE_LIMITED',
+    };
+  }
+
   const reply = await generateHybridTutorReply({
     message: parsed.data.message,
-    history: parsed.data.history ?? [],
+    history: (parsed.data.history ?? []).slice(-6),
     mode: parsed.data.mode ?? 'tutor',
   });
+
+  cookieStore.set(AI_QUOTA_COOKIE, `${today}:${usedToday + 1}`, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24,
+  });
+
   return { ok: true, data: reply };
 }
 

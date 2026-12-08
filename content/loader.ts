@@ -248,10 +248,21 @@ let cachedContentBundle: ContentBundle | null = null;
 
 /**
  * Loads, validates, and caches the Lezgi Learn content bundle in memory.
- * Runs Zod parsing once per isolate so subsequent reads take 0ms of CPU.
+ * In development & tests, runs full Zod schema + integrity validation.
+ * In production (Cloudflare Workers 10ms CPU budget), skips redundant runtime
+ * Zod re-parsing of build-validated static JSON imports so cold starts stay <1ms.
  */
 export function loadAndValidateContentBundle(): ContentBundle {
   if (cachedContentBundle) {
+    return cachedContentBundle;
+  }
+
+  if (process.env.NODE_ENV === 'production') {
+    const words = (RAW_DICTIONARY_FILES as WordSeed[][]).flat();
+    const phrases = (RAW_PHRASEBOOK_FILES as VerifiedPhraseSeed[][]).flat();
+    const units = RAW_UNIT_FILES as UnitSeed[];
+    const lessons = RAW_LESSON_FILES as LessonSeed[];
+    cachedContentBundle = { words, units, lessons, phrases };
     return cachedContentBundle;
   }
 

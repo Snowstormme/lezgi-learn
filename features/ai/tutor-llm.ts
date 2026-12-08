@@ -43,8 +43,8 @@ interface WorkersAiBinding {
 
 const PRIMARY_OPEN_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const FALLBACK_OPEN_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
-const MAX_HISTORY_TURNS = 24;
-const MAX_HISTORY_CHARS = 8000;
+const MAX_HISTORY_TURNS = 6;
+const MAX_HISTORY_CHARS = 2400;
 
 const LEZGI_SPECIFIC_RE = /[Ӏ1]|кӀ|пӀ|тӀ|цӀ|чӀ|гъ|къ|хъ|уь|гь|кь/i;
 
