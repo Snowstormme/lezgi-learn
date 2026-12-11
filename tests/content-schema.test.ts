@@ -19,9 +19,9 @@ describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
       (w) => w.status !== 'published'
     );
 
-    expect(publishedWords.length).toBe(1732);
+    expect(publishedWords.length).toBe(1731);
     expect(publishedWords.every((w) => w.verified === true)).toBe(true);
-    expect(nonPublishedWords.length).toBe(5);
+    expect(nonPublishedWords.length).toBe(6);
 
     const allExercises = bundle.lessons.flatMap((l) => l.exercises);
     expect(allExercises.length).toBe(528);

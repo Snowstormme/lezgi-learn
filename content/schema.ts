@@ -9,6 +9,45 @@ export const contentStatusSchema = z.enum([
   'archived',
 ]);
 
+export const linguisticValidationStatusSchema = z.enum([
+  'unknown',
+  'heuristic_unverified',
+  'supported_by_corpus',
+  'pending_native_review',
+  'verified_by_native_speaker',
+]);
+
+export const dialectIdSchema = z.enum([
+  'unknown',
+  'kyurin_literary',
+  'samur_akhty',
+  'quba',
+  'other',
+]);
+
+export const linguisticProvenanceFields = {
+  sourceId: z.string().trim().min(1).max(120).nullable().optional(),
+  sourceReference: z.string().trim().min(1).max(300).nullable().optional(),
+  license: z.string().trim().min(1).max(120).nullable().optional(),
+  dialectId: dialectIdSchema.nullable().optional(),
+  validationStatus: linguisticValidationStatusSchema.nullable().optional(),
+  reviewerReference: z.string().trim().min(1).max(160).nullable().optional(),
+  validationNotes: z.string().trim().max(500).nullable().optional(),
+};
+
+function hasValidNativeReviewAttribution(entry: {
+  validationStatus?: string | null;
+  reviewerReference?: string | null;
+}): boolean {
+  if (entry.validationStatus === 'verified_by_native_speaker') {
+    return Boolean(entry.reviewerReference && entry.reviewerReference.trim().length > 0);
+  }
+  return true;
+}
+
+export type LinguisticValidationStatus = z.infer<typeof linguisticValidationStatusSchema>;
+export type DialectId = z.infer<typeof dialectIdSchema>;
+
 export const slugSchema = z
   .string()
   .min(2)
@@ -23,42 +62,55 @@ const lezgiTextSchema = z
   .min(1, 'Lezgi text cannot be empty')
   .transform((val) => normalizeLezgiOrthography(val));
 
-export const wordExampleSeedSchema = z.object({
-  slug: slugSchema,
-  sentence_lez: lezgiTextSchema,
-  translation_ru: z.string().min(1),
-  audio_path: z.string().nullable().optional(),
-  status: contentStatusSchema.default('draft'),
-});
+export const wordExampleSeedSchema = z
+  .object({
+    slug: slugSchema,
+    sentence_lez: lezgiTextSchema,
+    translation_ru: z.string().min(1),
+    audio_path: z.string().nullable().optional(),
+    status: contentStatusSchema.default('draft'),
+    ...linguisticProvenanceFields,
+  })
+  .refine(hasValidNativeReviewAttribution, {
+    message: 'verified_by_native_speaker requires a non-empty reviewerReference',
+    path: ['reviewerReference'],
+  });
 
-export const wordSeedSchema = z.object({
-  slug: slugSchema,
-  lemma_lez: lezgiTextSchema,
-  translation_ru: z.string().min(1),
-  translation_az: z.string().nullable().optional(),
-  transcription_ru: z.string().nullable().optional(),
-  part_of_speech: z
-    .enum([
-      'noun',
-      'verb',
-      'adjective',
-      'pronoun',
-      'adverb',
-      'particle',
-      'phrase',
-      'numeral',
-      'animal',
-    ])
-    .nullable()
-    .optional(),
-  grammar_notes_ru: z.string().nullable().optional(),
-  image_path: z.string().nullable().optional(),
-  audio_path: z.string().nullable().optional(),
-  audio_status: contentStatusSchema.default('draft'),
-  status: contentStatusSchema.default('draft'),
-  verified: z.boolean().default(false),
-  examples: z.array(wordExampleSeedSchema).default([]),
-});
+export const wordSeedSchema = z
+  .object({
+    slug: slugSchema,
+    lemma_lez: lezgiTextSchema,
+    translation_ru: z.string().min(1),
+    translation_az: z.string().nullable().optional(),
+    translation_en: z.string().nullable().optional(),
+    transcription_ru: z.string().nullable().optional(),
+    part_of_speech: z
+      .enum([
+        'noun',
+        'verb',
+        'adjective',
+        'pronoun',
+        'adverb',
+        'particle',
+        'phrase',
+        'numeral',
+        'animal',
+      ])
+      .nullable()
+      .optional(),
+    grammar_notes_ru: z.string().nullable().optional(),
+    image_path: z.string().nullable().optional(),
+    audio_path: z.string().nullable().optional(),
+    audio_status: contentStatusSchema.default('draft'),
+    status: contentStatusSchema.default('draft'),
+    verified: z.boolean().default(false),
+    examples: z.array(wordExampleSeedSchema).default([]),
+    ...linguisticProvenanceFields,
+  })
+  .refine(hasValidNativeReviewAttribution, {
+    message: 'verified_by_native_speaker requires a non-empty reviewerReference',
+    path: ['reviewerReference'],
+  });
 
 export const dictionaryFileSchema = z.array(wordSeedSchema).min(1);
 
@@ -165,17 +217,23 @@ export const phraseCategorySchema = z.enum([
   'daily',
 ]);
 
-export const verifiedPhraseSeedSchema = z.object({
-  slug: slugSchema,
-  category: phraseCategorySchema,
-  source_ru: z.string().min(1),
-  target_lez: lezgiTextSchema,
-  transcription_ru: z.string().nullable().optional(),
-  context_note_ru: z.string().nullable().optional(),
-  audio_path: z.string().nullable().optional(),
-  audio_status: contentStatusSchema.default('draft'),
-  status: contentStatusSchema.default('draft'),
-});
+export const verifiedPhraseSeedSchema = z
+  .object({
+    slug: slugSchema,
+    category: phraseCategorySchema,
+    source_ru: z.string().min(1),
+    target_lez: lezgiTextSchema,
+    transcription_ru: z.string().nullable().optional(),
+    context_note_ru: z.string().nullable().optional(),
+    audio_path: z.string().nullable().optional(),
+    audio_status: contentStatusSchema.default('draft'),
+    status: contentStatusSchema.default('draft'),
+    ...linguisticProvenanceFields,
+  })
+  .refine(hasValidNativeReviewAttribution, {
+    message: 'verified_by_native_speaker requires a non-empty reviewerReference',
+    path: ['reviewerReference'],
+  });
 
 export const phrasebookFileSchema = z.array(verifiedPhraseSeedSchema).min(1);
 

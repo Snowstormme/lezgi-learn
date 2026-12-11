@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "language": "lez",
-  "description": "Structured linguistic validation dataset for native Lezgi speaker and linguist review. All unreviewed entries remain unverified (0 verified_by_native_speaker) and use conservative confidence labels (medium for corpus-attested, low for heuristic/unknown).",
+  "description": "Prioritized 100-entry linguistic validation dataset for native Lezgi speaker and linguist review. All 100 entries remain pending human review (0 verified_by_native_speaker).",
   "allowedValidationStatuses": [
     "verified_by_native_speaker",
     "supported_by_corpus",
@@ -24,7 +24,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (nouns_and_cases)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "noun-case-02",
@@ -41,7 +46,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (nouns_and_cases)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "noun-case-03",
@@ -58,7 +68,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (nouns_and_cases)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "pronoun-01",
@@ -75,7 +90,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (pronouns)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "pronoun-02",
@@ -92,7 +112,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (pronouns)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "verb-paradigm-01",
@@ -109,7 +134,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (verb_paradigms)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "verb-paradigm-02",
@@ -126,7 +156,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (verb_paradigms)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "negation-01",
@@ -143,7 +178,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (negation)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "negation-02",
@@ -160,7 +200,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (negation)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "tense-aspect-01",
@@ -177,7 +222,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (tense_and_aspect)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "tense-aspect-02",
@@ -194,7 +244,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (tense_and_aspect)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "ergative-01",
@@ -211,7 +266,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (ergative_constructions)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "ergative-02",
@@ -228,7 +288,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (ergative_constructions)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "osv-word-order-01",
@@ -245,7 +310,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (osv_and_word_order)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "osv-word-order-02",
@@ -262,7 +332,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (osv_and_word_order)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "multi-clause-01",
@@ -279,7 +354,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (multi_clause_sentences)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "orthography-01",
@@ -296,7 +376,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (punctuation_and_orthography)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "orthography-02",
@@ -313,7 +398,12 @@
       "reviewerCorrection": null,
       "reviewerNotes": "",
       "reviewedBy": null,
-      "reviewedAt": null
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (punctuation_and_orthography)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
     },
     {
       "id": "dialect-01",
@@ -326,6 +416,1793 @@
       "expectedAnalysis": "Native speakers from Kyurin, Samur/Akhty, and Quba regions must supply attested dialectal forms before any dialect normalization is added.",
       "confidence": "low",
       "validationStatus": "unknown",
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "context": "Existing P2 baseline review item (dialect_variation)",
+      "reviewerQuestions": [
+        "Подтвердите корректность лезгинской формы и литературной орфографии (включая Ӏ).",
+        "Верно ли указан грамматический разбор и русский перевод?"
+      ]
+    },
+    {
+      "id": "ambig-muhman",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: muhman)",
+      "sourceExample": "мугьман",
+      "translationRu": "гость",
+      "context": "Synonym / lexical nuance verification (noun)",
+      "currentImplementation": "Indexed in dictionary as published lemma",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for мугьман (гость).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «мугьман» по сравнению с близкими синонимами?",
+        "Корректна ли транскрипция «мугьма́н»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "ambig-qunagh",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: qunagh)",
+      "sourceExample": "къунагъ",
+      "translationRu": "гость",
+      "context": "Synonym / lexical nuance verification (noun)",
+      "currentImplementation": "Indexed in dictionary as published lemma (transcription_ru missing)",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for къунагъ (гость).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «къунагъ» по сравнению с близкими синонимами?",
+        "Укажите корректную литературную транскрипцию (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "ambig-dishegli",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: dishegli)",
+      "sourceExample": "дишегьли",
+      "translationRu": "женщина",
+      "context": "Synonym / lexical nuance verification (noun)",
+      "currentImplementation": "Indexed in dictionary as published lemma (transcription_ru missing)",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for дишегьли (женщина).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «дишегьли» по сравнению с близкими синонимами?",
+        "Укажите корректную литературную транскрипцию (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "ambig-pab",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: pab)",
+      "sourceExample": "паб",
+      "translationRu": "женщина",
+      "context": "Synonym / lexical nuance verification (noun)",
+      "currentImplementation": "Indexed in dictionary as published lemma (transcription_ru missing)",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for паб (женщина).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «паб» по сравнению с близкими синонимами?",
+        "Укажите корректную литературную транскрипцию (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "ambig-bade",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: bade)",
+      "sourceExample": "баде",
+      "translationRu": "бабушка",
+      "context": "Synonym / lexical nuance verification (noun)",
+      "currentImplementation": "Indexed in dictionary as published lemma (transcription_ru missing)",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for баде (бабушка).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «баде» по сравнению с близкими синонимами?",
+        "Укажите корректную литературную транскрипцию (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "ambig-chexi-dide",
+      "category": "ambiguous_and_synonyms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chexi-dide)",
+      "sourceExample": "чӀехи диде",
+      "translationRu": "бабушка",
+      "context": "Synonym / lexical nuance verification (phrase)",
+      "currentImplementation": "Indexed in dictionary as published lemma",
+      "expectedAnalysis": "Confirm exact semantic distinction, register, and literary transcription for чӀехи диде (бабушка).",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "В каких контекстах используется «чӀехи диде» по сравнению с близкими синонимами?",
+        "Корректна ли транскрипция «чӀехи́ диде́»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-akun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-akun)",
+      "sourceExample": "акун",
+      "translationRu": "видеть",
+      "context": "High-frequency verb masdar & subject-case governance (Основа: ва-/вад-. Ахьтин глагол — см. словарь: «акун».)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «акун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-ksun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-ksun)",
+      "sourceExample": "ксун",
+      "translationRu": "спать",
+      "context": "High-frequency verb masdar & subject-case governance (no grammar note)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «ксун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-acukhun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-acukhun)",
+      "sourceExample": "ацукьун",
+      "translationRu": "сидеть",
+      "context": "High-frequency verb masdar & subject-case governance (no grammar note)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «ацукьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-atun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-atun)",
+      "sourceExample": "атун",
+      "translationRu": "приходить",
+      "context": "High-frequency verb masdar & subject-case governance (Буд. вр.: къведа; прош.: атана; повелит.: ша.)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «атун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-fin",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-fin)",
+      "sourceExample": "фин",
+      "translationRu": "идти / ехать / уходить",
+      "context": "High-frequency verb masdar & subject-case governance (Наст. вр.: физва; буд.: фида; прош.: фена; повелит.: алад.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «фин» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-kiligun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-kiligun)",
+      "sourceExample": "килигун",
+      "translationRu": "смотреть / взглянуть",
+      "context": "High-frequency verb masdar & subject-case governance (Наст. вр.: килигзава; повелит.: килиг. Предмет, на который смотрят, ставится в направительном падеже (-диз / -из).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «килигун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-kan-xhun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-kan-xhun)",
+      "sourceExample": "кӀан хьун",
+      "translationRu": "хотеть / любить",
+      "context": "High-frequency verb masdar & subject-case governance (Тот, кто хочет или любит, ставится в дательном падеже (заз, ваз). Наст. вр.: кӀанзава (Заз чай кӀанзава — Я хочу чай).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «кӀан хьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-ava",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: ava)",
+      "sourceExample": "ава",
+      "translationRu": "есть / имеется / находится",
+      "context": "High-frequency verb masdar & subject-case governance (Глагол-связка наличия и местонахождения (КӀвале мугьман ава — Дома есть гость; Захъ ктаб ава — У меня есть книга). Отрицание: авач.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «ава» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-avach",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: avach)",
+      "sourceExample": "авач",
+      "translationRu": "нет / отсутствует / не имеется",
+      "context": "High-frequency verb masdar & subject-case governance (Отрицательная форма глагола наличия «ава».)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «авач» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-tanish-xhun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: tanish-xhun)",
+      "sourceExample": "таниш хьун",
+      "translationRu": "знакомиться / познакомиться",
+      "context": "High-frequency verb masdar & subject-case governance (Таниш — знакомый; таниш хьун — стать знакомым.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «таниш хьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-yashamish-xhun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-yashamish-xhun)",
+      "sourceExample": "яшамиш хьун",
+      "translationRu": "жить / проживать",
+      "context": "High-frequency verb masdar & subject-case governance (Наст. вр.: яшамиш жезва (Зун хуьре яшамиш жезва — Я живу в селе).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «яшамиш хьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-raxun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: raxun)",
+      "sourceExample": "рахун",
+      "translationRu": "говорить / разговаривать",
+      "context": "High-frequency verb masdar & subject-case governance (Наст. вр.: рахазва (говорит); повелит.: рахух (говори).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «рахун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-chir-xhun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chir-xhun)",
+      "sourceExample": "чир хьун",
+      "translationRu": "узнавать / становиться известным",
+      "context": "High-frequency verb masdar & subject-case governance (Чирун — учить, изучать.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «чир хьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-chirzava",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chirzava)",
+      "sourceExample": "чирзава",
+      "translationRu": "учу / изучаю (в настоящее время)",
+      "context": "High-frequency verb masdar & subject-case governance (Форма настоящего времени от «чирун». Требует эргатива: За чирзава.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «чирзава» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-chida",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chida)",
+      "sourceExample": "чида",
+      "translationRu": "знаю / знает",
+      "context": "High-frequency verb masdar & subject-case governance (Субъект ставится в дательном падеже: Заз чида (Мне известно / Я знаю).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «чида» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-chidach",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chidach)",
+      "sourceExample": "чидач",
+      "translationRu": "не знаю / не знает",
+      "context": "High-frequency verb masdar & subject-case governance (Отрицательная форма от «чида» (суффикс -ч): Заз чидач.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «чидач» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-ghavurda-hatun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: ghavurda-hatun)",
+      "sourceExample": "гъавурда гьатун",
+      "translationRu": "понимать / разобраться",
+      "context": "High-frequency verb masdar & subject-case governance (Зун гъавурда гьатна — Я понял.)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «гъавурда гьатун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-khin",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-khin)",
+      "sourceExample": "кхьин",
+      "translationRu": "писать",
+      "context": "High-frequency verb masdar & subject-case governance (Буд. вр.: кхьида.)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «кхьин» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-kelun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-kelun)",
+      "sourceExample": "кӀелун",
+      "translationRu": "читать",
+      "context": "High-frequency verb masdar & subject-case governance (no grammar note)",
+      "currentImplementation": "Dictionary lemma (transcription_ru missing); finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «кӀелун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "verb-core-v-lugun",
+      "category": "verb_paradigms",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: v-lugun)",
+      "sourceExample": "лугьун",
+      "translationRu": "говорить / сказать",
+      "context": "High-frequency verb masdar & subject-case governance (Наст. вр.: лугьузва; буд.: лугьуда; прош.: лагьана; повелит.: лагь. Переходный глагол (подлежащее в эргативе: За дуьз лугьузва).)",
+      "currentImplementation": "Dictionary lemma with transcription; finite forms only partially covered in ATTESTED_VERB_FORMS.",
+      "expectedAnalysis": "Confirm masdar spelling, subject case requirement (absolutive/ergative/dative), present imperfective, aorist, future, and imperative forms.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какой падеж подлежащего требует глагол «лугьун» (абсолютив, эргатив или датив)?",
+        "Подтвердите формы настоящего, прошедшего (аориста), будущего времени и повелительного наклонения."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-zun",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: zun)",
+      "sourceExample": "зун",
+      "translationRu": "я (абсолютный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «я (абсолютный падеж)» для «зун»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-za",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: za)",
+      "sourceExample": "за",
+      "translationRu": "я (эргативный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «я (эргативный падеж)» для «за»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-zi",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: zi)",
+      "sourceExample": "зи",
+      "translationRu": "мой / моя / моё / мои",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «мой / моя / моё / мои» для «зи»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-zaz",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: zaz)",
+      "sourceExample": "заз",
+      "translationRu": "мне (дательный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «мне (дательный падеж)» для «заз»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-vun",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: vun)",
+      "sourceExample": "вун",
+      "translationRu": "ты (абсолютный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «ты (абсолютный падеж)» для «вун»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-na",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: na)",
+      "sourceExample": "на",
+      "translationRu": "ты (эргативный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «ты (эргативный падеж)» для «на»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-vi",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: vi)",
+      "sourceExample": "ви",
+      "translationRu": "твой / твоя / твоё / твои",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «твой / твоя / твоё / твои» для «ви»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-vaz",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: vaz)",
+      "sourceExample": "ваз",
+      "translationRu": "тебе (дательный падеж)",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «тебе (дательный падеж)» для «ваз»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-am",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: am)",
+      "sourceExample": "ам",
+      "translationRu": "он / она / оно / тот",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «он / она / оно / тот» для «ам»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-im",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: im)",
+      "sourceExample": "им",
+      "translationRu": "это / этот / эта",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «это / этот / эта» для «им»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-chun",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chun)",
+      "sourceExample": "чун",
+      "translationRu": "мы",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «мы» для «чун»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-chi",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: chi)",
+      "sourceExample": "чи",
+      "translationRu": "наш / наша / наше / наши",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «наш / наша / наше / наши» для «чи»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-kun",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: kun)",
+      "sourceExample": "куьн",
+      "translationRu": "вы",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «вы» для «куьн»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-ku",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: ku)",
+      "sourceExample": "куь",
+      "translationRu": "ваш / ваша / ваше / ваши",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «ваш / ваша / ваше / ваши» для «куь»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "pron-core-abur",
+      "category": "pronouns",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: abur)",
+      "sourceExample": "абур",
+      "translationRu": "они",
+      "context": "Core pronoun form from published dictionary",
+      "currentImplementation": "Stored in dictionary; mapped in PRONOUN_PARADIGM or lexical lookup.",
+      "expectedAnalysis": "Confirm literary spelling, case/function, and natural Russian translation.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Верно ли указано значение «они» для «абур»?",
+        "Есть ли важные падежные или контекстные ограничения?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-itim",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: itim)",
+      "sourceExample": "итим",
+      "translationRu": "мужчина / муж",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «итим»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-ghul",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: ghul)",
+      "sourceExample": "гъуьл",
+      "translationRu": "муж",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «гъуьл»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-ayal",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: ayal)",
+      "sourceExample": "аял",
+      "translationRu": "ребёнок / малыш",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «аял»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-xtul",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: xtul)",
+      "sourceExample": "хтул",
+      "translationRu": "внук / внучка",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «хтул»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-svas",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: svas)",
+      "sourceExample": "свас",
+      "translationRu": "невеста / невестка",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «свас»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-yezne",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: yezne)",
+      "sourceExample": "езне",
+      "translationRu": "зять (муж дочери или сестры)",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «езне»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-qari",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: qari)",
+      "sourceExample": "къари",
+      "translationRu": "старушка / пожилая женщина",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «къари»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-quzha",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: quzha)",
+      "sourceExample": "къужа",
+      "translationRu": "старик",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «къужа»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-kas",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: kas)",
+      "sourceExample": "кас",
+      "translationRu": "человек / личность",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «кас»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-zhemyat",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: zhemyat)",
+      "sourceExample": "жемят",
+      "translationRu": "общество / народ / община (жители одного определённого населённого пункта)",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «жемят»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-yetim",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: yetim)",
+      "sourceExample": "етим",
+      "translationRu": "сирота",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «етим»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-yuldash",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: yuldash)",
+      "sourceExample": "юлдаш",
+      "translationRu": "товарищ / спутник",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «юлдаш»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-suvar",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: suvar)",
+      "sourceExample": "сувар",
+      "translationRu": "праздник",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «сувар»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-gatfar",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: gatfar)",
+      "sourceExample": "гатфар",
+      "translationRu": "весна",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «гатфар»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-gad",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: gad)",
+      "sourceExample": "гад",
+      "translationRu": "лето",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «гад»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-zul",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: zul)",
+      "sourceExample": "зул",
+      "translationRu": "осень",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «зул»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-qud",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: qud)",
+      "sourceExample": "кьуьд",
+      "translationRu": "зима",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «кьуьд»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-hafte",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: hafte)",
+      "sourceExample": "гьафте",
+      "translationRu": "неделя",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «гьафте»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-islen",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: islen)",
+      "sourceExample": "ислен",
+      "translationRu": "понедельник",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «ислен»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-salasa",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: salasa)",
+      "sourceExample": "саласа",
+      "translationRu": "вторник",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «саласа»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-arbe",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: arbe)",
+      "sourceExample": "арбе",
+      "translationRu": "среда",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «арбе»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "noun-core-xemis",
+      "category": "nouns_and_cases",
+      "dialect": "unknown",
+      "sourceRef": "content/dictionary (slug: xemis)",
+      "sourceExample": "хемис",
+      "translationRu": "четверг",
+      "context": "Core noun lemma & oblique stem verification (missing transcription_ru)",
+      "currentImplementation": "Dictionary lemma; inflected forms currently rely on heuristic suffix stripping (heuristic_unverified).",
+      "expectedAnalysis": "Confirm absolutive lemma, plural form, ergative/oblique stem, and Russian gloss.",
+      "confidence": "low",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Какова точная форма эргатива (косвенной основы) и множественного числа слова «хемис»?",
+        "Укажите корректную транскрипцию слова (сейчас отсутствует)."
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-salam-aleikum-stxa",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-salam-aleikum-stxa)",
+      "sourceExample": "Салам алейкум, стха! Ви кӀвалахар гьикӀ я?",
+      "translationRu": "Здравствуй, брат! Как твои дела?",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Салам алейкум, стха! Ви кӀвалахар гьикӀ я?» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Здравствуй, брат! Как твои дела?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-aleikum-salam-viri-xsan",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-aleikum-salam-viri-xsan)",
+      "sourceExample": "Алейкум салам! Чухсагъул, вири хъсан я.",
+      "translationRu": "И тебе мир! Спасибо, всё хорошо.",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Алейкум салам! Чухсагъул, вири хъсан я.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «И тебе мир! Спасибо, всё хорошо.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-pakaman-xiyirar-dide",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-pakaman-xiyirar-dide)",
+      "sourceExample": "Пакаман хийирар! Хийирар хьуй!",
+      "translationRu": "Доброе утро! Как спалось?",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Пакаман хийирар! Хийирар хьуй!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Доброе утро! Как спалось?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-nisinin-xiyirar-dustar",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-nisinin-xiyirar-dustar)",
+      "sourceExample": "Нисинин хийирар, играми дустар!",
+      "translationRu": "Добрый день, дорогие друзья!",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Нисинин хийирар, играми дустар!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Добрый день, дорогие друзья!»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-nyanin-xiyirar-qunshi",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-nyanin-xiyirar-qunshi)",
+      "sourceExample": "Нянин хийирар, къунши!",
+      "translationRu": "Добрый вечер, сосед!",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Нянин хийирар, къунши!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Добрый вечер, сосед!»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-yifen-xiyirar",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-yifen-xiyirar)",
+      "sourceExample": "Йифен хийирар! Ширин ахварар хьуй.",
+      "translationRu": "Спокойной ночи! Приятных снов.",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Йифен хийирар! Ширин ахварар хьуй.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Спокойной ночи! Приятных снов.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-vun-akuna-shad-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-vun-akuna-shad-ya)",
+      "sourceExample": "Вун акуна зун гзаф шад я!",
+      "translationRu": "Я очень рад тебя видеть!",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Вун акуна зун гзаф шад я!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Я очень рад тебя видеть!»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-kefiyar-hik-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-kefiyar-hik-ya)",
+      "sourceExample": "Ви кефияр, сагъламвал гьикӀ я?",
+      "translationRu": "Как твоё настроение и здоровье?",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Ви кефияр, сагъламвал гьикӀ я?» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Как твоё настроение и здоровье?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-sagh-xhuxh-gurushmish",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-sagh-xhuxh-gurushmish)",
+      "sourceExample": "Сагъ хьухь, ахпа гуьруьшмиш жеда!",
+      "translationRu": "До свидания, потом увидимся!",
+      "context": "Core phrasebook sentence (category: greetings)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Сагъ хьухь, ахпа гуьруьшмиш жеда!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «До свидания, потом увидимся!»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-xizan-hik-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-xizan-hik-ya)",
+      "sourceExample": "Ви хизан гьикӀ ава?",
+      "translationRu": "Как поживает твоя семья?",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Ви хизан гьикӀ ава?» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Как поживает твоя семья?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-dide-buba-saghlam-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-dide-buba-saghlam-ya)",
+      "sourceExample": "Дидени буба сагълам я, ваз салам лугьузва.",
+      "translationRu": "Мама и папа здоровы, передают тебе привет.",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Дидени буба сагълам я, ваз салам лугьузва.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Мама и папа здоровы, передают тебе привет.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-im-zi-chexi-stxa-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-im-zi-chexi-stxa-ya)",
+      "sourceExample": "Им зи чӀехи стха я.",
+      "translationRu": "Это мой старший брат.",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Им зи чӀехи стха я.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Это мой старший брат.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-chexi-buba-xure-ava",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-chexi-buba-xure-ava)",
+      "sourceExample": "ЧӀехи бубани чӀехи диде хуьре яшамиш жезва.",
+      "translationRu": "Дедушка и бабушка живут в селе.",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «ЧӀехи бубани чӀехи диде хуьре яшамиш жезва.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Дедушка и бабушка живут в селе.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-chexi-buruz-hurmet",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-chexi-buruz-hurmet)",
+      "sourceExample": "ЧӀехибуруз гьуьрмет ая.",
+      "translationRu": "Уважай старших.",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «ЧӀехибуруз гьуьрмет ая.» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Уважай старших.»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-vi-tvar-vuzh-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-vi-tvar-vuzh-ya)",
+      "sourceExample": "Ви тӀвар вуж я, ви сихил гьим я?",
+      "translationRu": "Как тебя зовут и из какого ты рода?",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Ви тӀвар вуж я, ви сихил гьим я?» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Как тебя зовут и из какого ты рода?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-vaz-shumud-yis-ya",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-vaz-shumud-yis-ya)",
+      "sourceExample": "Ваз шумуд йис я?",
+      "translationRu": "Сколько тебе лет?",
+      "context": "Core phrasebook sentence (category: family)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Ваз шумуд йис я?» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Сколько тебе лет?»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-sha-ilifa-kvaliz",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-sha-ilifa-kvaliz)",
+      "sourceExample": "Ша, илифа чи кӀвализ!",
+      "translationRu": "Заходи, добро пожаловать в наш дом!",
+      "context": "Core phrasebook sentence (category: guest)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Ша, илифа чи кӀвализ!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Заходи, добро пожаловать в наш дом!»?"
+      ],
+      "reviewerDecision": "pending",
+      "reviewerCorrection": null,
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "sent-phrase-pb-buyur-atsuqa",
+      "category": "sentence_structures",
+      "dialect": "unknown",
+      "sourceRef": "content/phrasebook/core-phrases.json (slug: pb-buyur-atsuqa)",
+      "sourceExample": "Буюр, суфрадихъ ацукьа!",
+      "translationRu": "Пожалуйста, присаживайтесь за стол!",
+      "context": "Core phrasebook sentence (category: guest)",
+      "currentImplementation": "Indexed in phrasebook & ML retrieval corpus as published pair.",
+      "expectedAnalysis": "Confirm naturalness, literary orthography, word order, and Russian translation equivalence.",
+      "confidence": "medium",
+      "validationStatus": "supported_by_corpus",
+      "reviewerQuestions": [
+        "Звучит ли предложение «Буюр, суфрадихъ ацукьа!» естественно для носителя литературного лезгинского языка?",
+        "Точен ли русский перевод «Пожалуйста, присаживайтесь за стол!»?"
+      ],
       "reviewerDecision": "pending",
       "reviewerCorrection": null,
       "reviewerNotes": "",

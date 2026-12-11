@@ -394,6 +394,128 @@ const LEZ_PRONOUN_PERSON: Record<string, RuPerson> = {
   абуруз: '3pl',
 };
 
+type LezPronounCase = 'absolutive' | 'ergative' | 'dative';
+
+const LEZ_PRONOUN_CASE: Record<string, LezPronounCase> = {
+  зун: 'absolutive',
+  вун: 'absolutive',
+  ам: 'absolutive',
+  чун: 'absolutive',
+  куьн: 'absolutive',
+  абур: 'absolutive',
+  за: 'ergative',
+  на: 'ergative',
+  ада: 'ergative',
+  чна: 'ergative',
+  куьне: 'ergative',
+  абуру: 'ergative',
+  заз: 'dative',
+  ваз: 'dative',
+  адаз: 'dative',
+  чаз: 'dative',
+  квез: 'dative',
+  абуруз: 'dative',
+};
+
+const LEZ_PRONOUN_TO_RU_NOM: Record<RuPerson, string> = {
+  '1sg': 'я',
+  '2sg': 'ты',
+  '3sg': 'он',
+  '1pl': 'мы',
+  '2pl': 'вы',
+  '3pl': 'они',
+};
+
+const LEZ_ABS_PRONOUN_TO_RU_ACC: Record<string, string> = {
+  зун: 'меня',
+  вун: 'тебя',
+  ам: 'его',
+  чун: 'нас',
+  куьн: 'вас',
+  абур: 'их',
+};
+
+/**
+ * Conservative Russian inflectional lookup for dictionary matching.
+ * Never alters original user input and never fabricates translations:
+ * only returns a match when a single unambiguous citation lemma exists in `phraseMap`.
+ */
+export function lookupConservativeRussianLemma(
+  normToken: string,
+  phraseMap: Map<string, LexicalEntry>
+): LexicalEntry | null {
+  if (!normToken || normToken.length < 5 || normToken.includes(' ')) return null;
+  if (phraseMap.has(normToken)) return phraseMap.get(normToken) ?? null;
+
+  const adjRules: Array<{ suffix: string; replacements: string[] }> = [
+    { suffix: 'ыми', replacements: ['ый', 'ий', 'ой'] },
+    { suffix: 'ими', replacements: ['ий', 'ый'] },
+    { suffix: 'ого', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'его', replacements: ['ий', 'ый'] },
+    { suffix: 'ому', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'ему', replacements: ['ий', 'ый'] },
+    { suffix: 'ую', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'юю', replacements: ['ий', 'ый'] },
+    { suffix: 'ая', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'яя', replacements: ['ий', 'ый'] },
+    { suffix: 'ое', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'ее', replacements: ['ий', 'ый'] },
+    { suffix: 'ые', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'ие', replacements: ['ий', 'ый'] },
+    { suffix: 'ых', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'их', replacements: ['ий', 'ый'] },
+    { suffix: 'ым', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'им', replacements: ['ий', 'ый'] },
+    { suffix: 'ой', replacements: ['ый', 'ой', 'ий'] },
+    { suffix: 'ей', replacements: ['ий', 'ый'] },
+  ];
+
+  const matched = new Map<string, LexicalEntry>();
+
+  for (const rule of adjRules) {
+    if (!normToken.endsWith(rule.suffix)) continue;
+    const stem = normToken.slice(0, -rule.suffix.length);
+    if (stem.length < 3) continue;
+    for (const rep of rule.replacements) {
+      const cand = `${stem}${rep}`;
+      const hit = phraseMap.get(cand);
+      if (hit && !hit.normSrc.includes(' ')) {
+        matched.set(hit.normTgt, hit);
+      }
+    }
+    if (matched.size > 0) break;
+  }
+
+  if (matched.size === 0 && normToken.length >= 5) {
+    const nounRules: Array<{ suffix: string; replacements: string[] }> = [
+      { suffix: 'у', replacements: ['а', ''] },
+      { suffix: 'ю', replacements: ['я', 'ь'] },
+      { suffix: 'ы', replacements: ['а', ''] },
+      { suffix: 'и', replacements: ['я', 'ь', ''] },
+      { suffix: 'е', replacements: ['а', 'я', ''] },
+    ];
+    for (const rule of nounRules) {
+      if (!normToken.endsWith(rule.suffix)) continue;
+      const stem = normToken.slice(0, -rule.suffix.length);
+      if (stem.length < 4) continue;
+      for (const rep of rule.replacements) {
+        const cand = `${stem}${rep}`;
+        const hit = phraseMap.get(cand);
+        if (hit && !hit.normSrc.includes(' ')) {
+          matched.set(hit.normTgt, hit);
+        }
+      }
+      if (matched.size > 0) break;
+    }
+  }
+
+  // Only accept when exactly one unambiguous target lemma is found
+  if (matched.size === 1) {
+    return [...matched.values()][0] ?? null;
+  }
+  return null;
+}
+
 const LEZ_POSSESSIVE_LOC2 = new Set([
   'захъ',
   'вахъ',
@@ -627,49 +749,64 @@ export function runDatabaseMlTranslation(
     }
   }
 
-  // Multi-clause splitting for longer sentences (comma / semicolon / period separated)
-  // Prevents SOV/SVO reordering from scrambling independent clauses in long texts
-  if (rawQueryTokens.length >= 6 && /[;.]/.test(trimmed.slice(0, -1))) {
+  // Multi-clause splitting for comma / semicolon / period separated clauses.
+  // Prevents SOV/SVO reordering from mixing verbs across independent clauses while preserving punctuation.
+  if (rawQueryTokens.length >= 4 && /[,;.]/.test(trimmed.slice(0, -1))) {
     const rawClauses = trimmed
-      .split(/([;.])\s+/)
+      .split(/([,;.])\s+/)
       .filter((part) => part.trim().length > 0);
-    const clauseOutputs: MlTranslationOutput[] = [];
-    const joinedParts: string[] = [];
-    for (let i = 0; i < rawClauses.length; i++) {
-      const part = rawClauses[i]!;
-      if (part === ';' || part === '.') {
-        if (joinedParts.length > 0) {
-          joinedParts[joinedParts.length - 1] = `${joinedParts[joinedParts.length - 1]}${part}`;
+    const clauseTexts = rawClauses.filter((p) => p !== ',' && p !== ';' && p !== '.');
+    const allSubstantialClauses =
+      clauseTexts.length >= 2 && clauseTexts.every((c) => tokenizeMlWords(c).length >= 2);
+
+    if (allSubstantialClauses) {
+      const clauseOutputs: MlTranslationOutput[] = [];
+      const joinedParts: string[] = [];
+      let prevDelim: string | null = null;
+
+      for (let i = 0; i < rawClauses.length; i++) {
+        const part = rawClauses[i]!;
+        if (part === ',' || part === ';' || part === '.') {
+          if (joinedParts.length > 0) {
+            joinedParts[joinedParts.length - 1] = `${joinedParts[joinedParts.length - 1]}${part}`;
+          }
+          prevDelim = part;
+          continue;
         }
-        continue;
+        const sub = runDatabaseMlTranslation(part, direction);
+        clauseOutputs.push(sub);
+        let clauseStr = sub.translatedText;
+        if (prevDelim === ',' || prevDelim === ';') {
+          clauseStr = clauseStr.charAt(0).toLowerCase() + clauseStr.slice(1);
+        }
+        joinedParts.push(clauseStr);
+        prevDelim = null;
       }
-      const sub = runDatabaseMlTranslation(part, direction);
-      clauseOutputs.push(sub);
-      joinedParts.push(sub.translatedText);
-    }
-    if (clauseOutputs.length >= 2) {
-      const allUnknown = clauseOutputs.flatMap((c) => c.unknownTokens);
-      const allAlign = clauseOutputs.flatMap((c) => c.alignments);
-      const avgC = Math.round(
-        clauseOutputs.reduce((acc, c) => acc + c.confidence, 0) / clauseOutputs.length
-      );
-      const fullText = joinedParts.join(' ');
-      return {
-        direction,
-        queryText: trimmed,
-        translatedText: fullText,
-        transcriptionRu: buildTranscriptionForLezTokens(
-          direction === 'ru_to_lez' ? fullText : trimmed,
-          model.ruToLez
-        ),
-        confidence: Math.min(82, avgC),
-        confidenceCalibration:
-          allUnknown.length > 0 ? 'low_coverage_oov' : 'compositional_heuristic',
-        mode: allUnknown.length > 0 ? 'partial_unknown' : 'statistical_neural_beam',
-        unknownTokens: allUnknown,
-        alignments: allAlign,
-        nearestExamples,
-      };
+
+      if (clauseOutputs.length >= 2) {
+        const allUnknown = clauseOutputs.flatMap((c) => c.unknownTokens);
+        const allAlign = clauseOutputs.flatMap((c) => c.alignments);
+        const avgC = Math.round(
+          clauseOutputs.reduce((acc, c) => acc + c.confidence, 0) / clauseOutputs.length
+        );
+        const fullText = joinedParts.join(' ');
+        return {
+          direction,
+          queryText: trimmed,
+          translatedText: fullText,
+          transcriptionRu: buildTranscriptionForLezTokens(
+            direction === 'ru_to_lez' ? fullText : trimmed,
+            model.ruToLez
+          ),
+          confidence: Math.min(82, avgC),
+          confidenceCalibration:
+            allUnknown.length > 0 ? 'low_coverage_oov' : 'compositional_heuristic',
+          mode: allUnknown.length > 0 ? 'partial_unknown' : 'statistical_neural_beam',
+          unknownTokens: allUnknown,
+          alignments: allAlign,
+          nearestExamples,
+        };
+      }
     }
   }
 
@@ -789,6 +926,17 @@ export function runDatabaseMlTranslation(
         prev.emProb = Math.max(prev.emProb, c.prob);
       } else {
         candidateMap.set(tgt, { emProb: c.prob, neuralSim: 0 });
+      }
+    }
+
+    // (b0) Conservative Russian inflectional lemma fallback ONLY when token has no exact or EM match
+    if (direction === 'ru_to_lez' && !exactSingle && candidateMap.size === 0) {
+      const lemmaHit = lookupConservativeRussianLemma(tok, phraseMap);
+      if (lemmaHit) {
+        const tgt = prevSegmentWasNumeral
+          ? (rt.lezPluralToSingular.get(lemmaHit.normTgt) ?? lemmaHit.normTgt)
+          : lemmaHit.normTgt;
+        candidateMap.set(tgt, { emProb: 0.86, neuralSim: 0.88 });
       }
     }
 
@@ -998,20 +1146,52 @@ export function runDatabaseMlTranslation(
     }
   }
 
-  // Apply Lezgi SOV -> Russian SVO reordering + subject-verb person agreement for LEZ -> RU
+  // Apply case-aware Lezgi SOV/OSV -> Russian SVO reordering + subject-verb person agreement for LEZ -> RU
   if (direction === 'lez_to_ru' && orderedChunks.length >= 3) {
     const firstSrc = segments[0]?.sourceLabel ?? '';
+    const secondSrc = segments[1]?.sourceLabel ?? '';
     const lastSrc = segments[segments.length - 1]?.sourceLabel ?? '';
     const lastChunk = orderedChunks[orderedChunks.length - 1]!;
-    const person = LEZ_PRONOUN_PERSON[firstSrc];
 
-    if (person && LEZ_VERB_TO_RU_CONJUGATION[lastSrc]) {
-      const conjugated = LEZ_VERB_TO_RU_CONJUGATION[lastSrc]![person];
-      orderedChunks = [
-        orderedChunks[0]!,
-        conjugated,
-        ...orderedChunks.slice(1, -1),
-      ];
+    if (LEZ_VERB_TO_RU_CONJUGATION[lastSrc]) {
+      const requiredCase: LezPronounCase = LEZ_DATIVE_VERBS.has(lastSrc)
+        ? 'dative'
+        : LEZ_ERGATIVE_VERBS.has(lastSrc)
+          ? 'ergative'
+          : 'absolutive';
+
+      const firstCase = LEZ_PRONOUN_CASE[firstSrc];
+      const secondCase = LEZ_PRONOUN_CASE[secondSrc];
+      const firstPerson = LEZ_PRONOUN_PERSON[firstSrc];
+      const secondPerson = LEZ_PRONOUN_PERSON[secondSrc];
+
+      if (firstPerson && firstCase === requiredCase) {
+        // Standard SOV: segments[0] is grammatically licensed as subject
+        const conjugated = LEZ_VERB_TO_RU_CONJUGATION[lastSrc]![firstPerson];
+        orderedChunks = [
+          [LEZ_PRONOUN_TO_RU_NOM[firstPerson]],
+          conjugated,
+          ...orderedChunks.slice(1, -1),
+        ];
+      } else if (
+        secondPerson &&
+        secondCase === requiredCase &&
+        (!firstCase || firstCase === 'absolutive')
+      ) {
+        // Grammatical OSV (e.g. "Вун заз кӀанзава", "Ам за кӀелзава"):
+        // segments[1] carries the required ergative/dative subject case; segments[0] is the absolutive object.
+        const conjugated = LEZ_VERB_TO_RU_CONJUGATION[lastSrc]![secondPerson];
+        const ruObject = LEZ_ABS_PRONOUN_TO_RU_ACC[firstSrc]
+          ? [LEZ_ABS_PRONOUN_TO_RU_ACC[firstSrc]]
+          : orderedChunks[0]!;
+        orderedChunks = [
+          [LEZ_PRONOUN_TO_RU_NOM[secondPerson]],
+          conjugated,
+          ruObject,
+          ...orderedChunks.slice(2, -1),
+        ];
+      }
+      // Otherwise: grammatical case evidence cannot safely identify the subject — preserve conservative order without inventing roles.
     } else if (
       (LEZ_POSSESSIVE_LOC2.has(firstSrc) || LEZ_EXISTENTIAL_LOCATIVES.has(firstSrc)) &&
       (lastSrc === 'ава' || lastSrc === 'авач' || lastSrc === 'авани')
