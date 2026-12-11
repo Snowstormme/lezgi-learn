@@ -1,0 +1,19 @@
+# Disposable isolated PostgreSQL 15 instance for migration & RLS security verification.
+# NEVER connect this to production or staging databases.
+services:
+  pg-test:
+    image: postgres:15-alpine
+    container_name: lezgi-learn-pg-test
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: lezgi_test_password
+      POSTGRES_DB: lezgi_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lezgi_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

@@ -10,7 +10,9 @@ import {
 } from 'lucide-react';
 import {
   buildCoursePathItems,
+  buildMilestoneChestKey,
   buildRoadSegments,
+  CHEST_EVERY,
   getMapHeight,
   getMountainDecor,
   MAP_WIDTH,
@@ -106,11 +108,13 @@ function ChestIcon({
 interface CoursePathMapProps {
   lessons: LessonSummary[];
   unitOrderIndex?: number;
+  initialClaimedChests?: string[];
 }
 
 export function CoursePathMap({
   lessons,
   unitOrderIndex = 1,
+  initialClaimedChests = [],
 }: CoursePathMapProps) {
   const router = useRouter();
   const [isClaimingChest, startChestTransition] = useTransition();
@@ -125,8 +129,9 @@ export function CoursePathMap({
   const isNight = theme === 'dark';
   const time: TimeOfDay = isNight ? 'night' : 'day';
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const [claimedChests, setClaimedChests] = useState<string[]>([]);
+  const [claimedChests, setClaimedChests] = useState<string[]>(initialClaimedChests);
   const [burstChestKey, setBurstChestKey] = useState<string | null>(null);
+  const [chestError, setChestError] = useState<string | null>(null);
 
   const items = buildCoursePathItems(lessons);
   const segments = buildRoadSegments(items);
@@ -144,15 +149,25 @@ export function CoursePathMap({
     .filter((l) => l.is_completed).length;
 
   function handleToggleNode(key: string) {
+    setChestError(null);
     setSelectedKey((prev) => (prev === key ? null : key));
   }
 
   function handleClaimChest(chestKey: string) {
-    if (claimedChests.includes(chestKey)) return;
-    setClaimedChests((prev) => [...prev, chestKey]);
-    setBurstChestKey(chestKey);
+    if (claimedChests.includes(chestKey) || isClaimingChest) return;
+    setChestError(null);
     startChestTransition(async () => {
-      await claimMilestoneChestAction({ chestKey });
+      const res = await claimMilestoneChestAction({ chestKey });
+      if (!res.ok) {
+        setChestError(res.error || 'Не удалось открыть сундук. Попробуйте позже.');
+        return;
+      }
+      setClaimedChests((prev) =>
+        prev.includes(chestKey) ? prev : [...prev, chestKey]
+      );
+      if (!res.data.alreadyClaimed && res.data.xpAwarded > 0) {
+        setBurstChestKey(chestKey);
+      }
       router.refresh();
     });
   }
@@ -611,10 +626,15 @@ export function CoursePathMap({
         }
 
         if (item.kind === 'chest') {
-          const chestClaimKey =
-            unitOrderIndex > 1
-              ? `chest-u${unitOrderIndex}-${item.key}`
-              : item.key;
+          const afterMatch = item.key.match(/after-(\d+)$/);
+          const afterCount = Number.parseInt(
+            afterMatch?.[1] ?? String(CHEST_EVERY),
+            10
+          );
+          const chestClaimKey = buildMilestoneChestKey(
+            unitOrderIndex,
+            afterCount
+          );
           const isClaimed = claimedChests.includes(chestClaimKey);
 
           return (
@@ -703,6 +723,12 @@ export function CoursePathMap({
                             : 'Завершите первые 5 уроков модуля, чтобы открыть этот сундук.'}
                       </p>
                     </div>
+
+                    {chestError && (
+                      <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-2.5 py-1.5 text-xs font-semibold text-destructive">
+                        {chestError}
+                      </p>
+                    )}
 
                     {isClaimed ? (
                       <div className="animate-duo-pop flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#FFC800] bg-[#FFC800]/15 text-xs font-extrabold uppercase tracking-wider text-[#FFC800]">

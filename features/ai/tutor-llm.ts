@@ -1,6 +1,9 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { loadAndValidateContentBundle } from '@/content/loader';
 import { lookupNumeralByQuery } from '@/features/shared/lezgi-numerals';
+import { analyzeLezgiSentence } from '@/features/nlp/morphology-engine';
+import type { LearnerTutorContext } from './learner-context';
+import { generateExercisesUnified } from './orchestrator';
 import { runDatabaseMlTranslation } from './ml-engine';
 import { normalizeMlText, tokenizeMlWords } from './ml-text';
 import {
@@ -13,7 +16,7 @@ export interface TutorLessonLink {
   titleRu: string;
 }
 
-export type TutorMode = 'tutor' | 'dialogue' | 'check';
+export type TutorMode = 'tutor' | 'dialogue' | 'check' | 'practice' | 'assessment';
 
 export interface TutorChatTurn {
   role: 'user' | 'assistant';
@@ -202,7 +205,36 @@ export function buildTutorGroundingContext(userMessage: string): GroundingContex
     lines.push(`Словарь курса:\n- ${matchedWords.join('\n- ')}`);
   }
 
-  // 4. Grammar tip & lesson link from the 11-unit course
+  // 4. Morphological & grammatical diagnostics when message contains Lezgi text
+  if (hasLezgiMarkers || cleanedPhrase.length >= 2) {
+    const morph = analyzeLezgiSentence(cleanedPhrase || userMessage);
+    if (morph.diagnostics.length > 0) {
+      const diagLines = morph.diagnostics.map(
+        (d) => `- [${d.code}] ${d.messageRu}`
+      );
+      lines.push(
+        `Морфологическая проверка:\n${diagLines.join('\n')}` +
+          (morph.suggestedCorrection
+            ? `\nИсправленный вариант: «${morph.suggestedCorrection}»`
+            : '')
+      );
+    }
+    const analyzedVerified = morph.tokens.filter(
+      (t) => t.sourceStatus !== 'unknown_token'
+    );
+    if (hasLezgiMarkers && analyzedVerified.length > 0) {
+      const glossStr = analyzedVerified
+        .slice(0, 8)
+        .map(
+          (t) =>
+            `${t.surface} (${t.partOfSpeech}${t.grammaticalCase ? `, ${t.grammaticalCase}` : ''}${t.tenseAspect ? `, ${t.tenseAspect}` : ''}: ${t.translationRu ?? t.lemma})`
+        )
+        .join('; ');
+      lines.push(`Морфологический разбор: ${glossStr}`);
+    }
+  }
+
+  // 5. Grammar tip & lesson link from the 11-unit course
   let lessonLink: TutorLessonLink | undefined;
   for (const rule of GRAMMAR_KEYWORDS) {
     if (rule.keywords.some((kw) => lowerMsg.includes(kw))) {
@@ -248,29 +280,57 @@ function trimHistory(history: TutorChatTurn[]): TutorChatTurn[] {
 
 const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
   tutor:
-    'Режим «Учитель»: объясняй правила и переводы подробно, понятно и с примерами из проверенной базы.',
+    'Режим «Учитель» (Teaching): объясняй правила и переводы подробно, понятно и строго с опорой на проверенную базу. Рекомендуй подходящий урок курса.',
   dialogue:
-    'Режим «Диалог»: веди живую беседу преимущественно на лезгинском языке (короткими естественными репликами уровня A1–A2), всегда добавляй транскрипцию в [скобках] и короткий перевод, мягко поправляй ошибки ученика и задавай следующий вопрос по теме.',
+    'Режим «Диалог» (Dialogue): веди живую беседу преимущественно на лезгинском языке (короткими естественными репликами уровня ученика), всегда добавляй транскрипцию в [скобках] и короткий перевод, мягко поправляй ошибки и задавай следующий вопрос по теме.',
   check:
-    'Режим «Проверка»: сосредоточься на разборе фразы ученика — сначала оцени, правильно ли написано (палочка Ӏ, эргатив, падеж, порядок слов SOV), покажи идеальный вариант с транскрипцией и кратко объясни каждую правку.',
+    'Режим «Проверка» (Correction): сосредоточься на разборе фразы ученика с опорой на морфологическую проверку — оцени палочку Ӏ, эргатив/датив, согласование с числительным и порядок слов SOV, покажи идеальный вариант с транскрипцией и кратко объясни каждую правку.',
+  practice:
+    'Режим «Практика» (Practice): дай ученику 1–2 коротких упражнения строго на лексике проверенной базы (перевод или выбор падежа/формы), дождись его ответа и разбери ошибки с объяснением причины.',
+  assessment:
+    'Режим «Оценка уровня» (Assessment): задавай по одному проверочному вопросу возрастающей сложности (A1 → A2 → B1) на лексику, эргатив, датив и падежи, фиксируй сильные и слабые стороны и рекомендуй конкретный модуль курса.',
 };
 
-function buildSystemPrompt(groundingContext: string, mode: TutorMode): string {
+function formatLearnerContextBlock(ctx?: LearnerTutorContext): string {
+  if (!ctx) return '';
+  const parts: string[] = [
+    `Уровень ученика: ${ctx.cefrLevel} (пройдено уроков: ${ctx.completedLessonsCount}/${ctx.totalLessonsCount})`,
+  ];
+  if (ctx.currentUnitTitleRu && ctx.currentLessonTitleRu) {
+    parts.push(
+      `Текущая точка в курсе: ${ctx.currentUnitTitleRu} — «${ctx.currentLessonTitleRu}»`
+    );
+  }
+  if (ctx.weakFSRSWordLemmas.length > 0) {
+    parts.push(
+      `Слова к повторению (FSRS, к повторению сейчас ${ctx.dueReviewCount}): ${ctx.weakFSRSWordLemmas.join(', ')}`
+    );
+  }
+  return `\n=== КОНТЕКСТ УЧЕНИКА ===\n${parts.join('\n')}`;
+}
+
+function buildSystemPrompt(
+  groundingContext: string,
+  mode: TutorMode,
+  publishedWordCount: number,
+  learnerContext?: LearnerTutorContext
+): string {
   return [
     'Ты — профессиональный, внимательный преподаватель лезгинского языка (литературная норма, словари Б. Б. Талибова и М. М. Гаджиева, грамматика М. Хаспельмата) на платформе Lezgi Learn.',
     MODE_INSTRUCTIONS[mode],
     '',
     'Стиль общения:',
     '- Отвечай естественно и по-человечески на русском языке, как живой репетитор на индивидуальном занятии. Никакой шаблонной «воды» (не пиши «Отличный вопрос!», «Рад помочь!»), без эмодзи.',
-    '- Ученик может писать тебе на любую тему: задавать вопросы о языке и культуре, просить перевести, тренировать диалог или присылать свои фразы на проверку.',
-    '- Всегда помни контекст предыдущих сообщений беседы и отвечай с его учётом.',
+    '- Ученик может писать тебе на любую тему: задавать вопросы о языке и культуре, просить перевести, тренировать диалог, получать упражнения или присылать свои фразы на проверку.',
+    '- Всегда помни контекст предыдущих сообщений беседы и учитывай уровень и слабые слова ученика.',
     '',
     'Строгие правила точности по лезгинскому языку:',
-    '- Используй проверенную базу ниже (из нашей ML-модели, словаря на 1 430 слов и 11 модулей курса) как главный источник лексики, орфографии (особенно палочки «Ӏ» и диграфов кӀ, пӀ, тӀ, цӀ, чӀ, гъ, къ, хъ, уь), форм множественного числа и транскрипции.',
-    '- НИКОГДА не выдумывай несуществующие лезгинские слова. Если пользователь просит перевести редкое слово, которого нет в проверенной базе и в котором ты не уверен на 100%, честно скажи: «Этого слова пока нет в словаре курса, поэтому не буду выдумывать перевод» — и предложи близкий проверенный вариант или объясни структуру фразы.',
+    `- Используй проверенную базу ниже (из нашей ML-модели, морфологического анализатора, словаря на ${publishedWordCount} записей и 11 модулей курса) как главный источник лексики, орфографии (особенно палочки «Ӏ» и диграфов кӀ, пӀ, тӀ, цӀ, чӀ, гъ, къ, хъ, уь), форм множественного числа и транскрипции.`,
+    '- НИКОГДА не выдумывай несуществующие лезгинские слова и не выдавай неподтверждённые грамматические правила за достоверные. Если слова или правила нет в проверенной базе и ты не уверен на 100%, честно скажи: «Этого слова/правила пока нет в проверенной базе курса — требуется проверка носителем языка» — и предложи близкий проверенный вариант.',
     '- Когда приводишь лезгинскую фразу, выделяй её **жирным** и рядом давай транскрипцию в [квадратных скобках] и перевод.',
-    '- Если ученик написал попытку по-лезгински — сначала мягко проверь (палочка Ӏ, эргатив за/на, порядок слов SOV, падеж), покажи исправленный вариант и продолжи беседу одним коротким вопросом или репликой.',
+    '- Если морфологическая проверка ниже выявила ошибку (палочка Ӏ, эргатив за/на/ада, датив заз/ваз, числительное + ед. ч., порядок слов SOV), обязательно разбери её и покажи исправленный вариант.',
     '- Пиши компактно и структурированно: 1–3 коротких абзаца, без громоздких заголовков.',
+    formatLearnerContextBlock(learnerContext),
     '',
     '=== ПРОВЕРЕННАЯ БАЗА ДЛЯ ТЕКУЩЕГО СООБЩЕНИЯ ===',
     groundingContext,
@@ -316,8 +376,11 @@ export async function generateHybridTutorReply(params: {
   message: string;
   history?: TutorChatTurn[];
   mode?: TutorMode;
+  learnerContext?: LearnerTutorContext;
 }): Promise<HybridTutorReply> {
-  const { message, history = [], mode = 'tutor' } = params;
+  const { message, history = [], mode = 'tutor', learnerContext } = params;
+  const bundle = loadAndValidateContentBundle();
+  const publishedWordCount = bundle.words.filter((w) => w.status === 'published').length;
   const grounding = buildTutorGroundingContext(message);
   const ai = await getWorkersAiBinding();
 
@@ -326,7 +389,15 @@ export async function generateHybridTutorReply(params: {
       role: 'system' | 'user' | 'assistant';
       content: string;
     }> = [
-      { role: 'system', content: buildSystemPrompt(grounding.contextBlock, mode) },
+      {
+        role: 'system',
+        content: buildSystemPrompt(
+          grounding.contextBlock,
+          mode,
+          publishedWordCount,
+          learnerContext
+        ),
+      },
       ...trimHistory(history),
       { role: 'user', content: message.trim() },
     ];
@@ -347,12 +418,57 @@ export async function generateHybridTutorReply(params: {
             lezHighlight: grounding.suggestedHighlight?.lez,
             transcription: grounding.suggestedHighlight?.transcription,
             translationRu: grounding.suggestedHighlight?.ru,
-            lessonLink: grounding.lessonLink,
+            lessonLink:
+              grounding.lessonLink ??
+              (learnerContext?.currentLessonSlug && learnerContext.currentLessonTitleRu
+                ? {
+                    slug: learnerContext.currentLessonSlug,
+                    titleRu: learnerContext.currentLessonTitleRu,
+                  }
+                : undefined),
           };
         }
       } catch {
-        // Try secondary model, then fall back to local ML tutor
+        // Try secondary model, then fall back to deterministic local tutor
       }
+    }
+  }
+
+  // Mode-aware deterministic fallback (uses morphology & verified course generator — never pure keyword matching)
+  if (mode === 'check') {
+    const morph = analyzeLezgiSentence(message);
+    if (morph.diagnostics.length > 0) {
+      const notes = morph.diagnostics.map((d) => `- ${d.messageRu}`).join('\n');
+      return {
+        replyText: `Проверка фразы:\n${notes}${morph.suggestedCorrection ? `\n\nИсправленный вариант: **${morph.suggestedCorrection}**` : ''}`,
+        source: 'local-ml',
+        lezHighlight: morph.suggestedCorrection ?? morph.canonical,
+        lessonLink: grounding.lessonLink,
+      };
+    }
+  }
+
+  if (mode === 'practice' || mode === 'assessment') {
+    const exercises = generateExercisesUnified({
+      topic: message,
+      level: learnerContext?.cefrLevel ?? 'A1',
+      count: 1,
+    });
+    const ex = exercises[0];
+    if (ex) {
+      return {
+        replyText:
+          `${mode === 'assessment' ? `Проверочное задание (уровень ${ex.level})` : 'Практическое задание'}: ${ex.promptRu}` +
+          (ex.hintRu ? `\n\nПодсказка: ${ex.hintRu}` : ''),
+        source: 'local-ml',
+        lessonLink:
+          learnerContext?.currentLessonSlug && learnerContext.currentLessonTitleRu
+            ? {
+                slug: learnerContext.currentLessonSlug,
+                titleRu: learnerContext.currentLessonTitleRu,
+              }
+            : grounding.lessonLink,
+      };
     }
   }
 

@@ -495,6 +495,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_milestone_claims: {
+        Row: {
+          id: string;
+          user_id: string;
+          unit_id: string | null;
+          chest_key: string;
+          xp_awarded: number;
+          claimed_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          unit_id?: string | null;
+          chest_key: string;
+          xp_awarded?: number;
+          claimed_at?: string;
+        };
+        Update: {
+          xp_awarded?: number;
+        };
+        Relationships: [];
+      };
+      user_daily_xp: {
+        Row: {
+          user_id: string;
+          activity_date: string;
+          practice_xp: number;
+          total_xp: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          activity_date: string;
+          practice_xp?: number;
+          total_xp?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          practice_xp?: number;
+          total_xp?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -503,6 +549,40 @@ export type Database = {
       is_reviewer_or_admin: {
         Args: Record<string, never>;
         Returns: boolean;
+      };
+      claim_milestone_chest_verified: {
+        Args: {
+          p_chest_key: string;
+        };
+        Returns: Array<{
+          xp_awarded: number;
+          already_claimed: boolean;
+        }>;
+      };
+      complete_lesson_verified: {
+        Args: {
+          p_lesson_slug: string;
+          p_submissions: Json;
+        };
+        Returns: Array<{
+          xp_awarded: number;
+          best_score: number;
+          verified_score: number;
+          daily_practice_xp_used: number;
+          mistake_word_ids: string[];
+        }>;
+      };
+      record_word_card_review_verified: {
+        Args: {
+          p_word_id: string;
+          p_grade: number;
+          p_state: number;
+          p_due: string;
+          p_stability: number;
+          p_difficulty: number;
+          p_scheduled_days: number;
+        };
+        Returns: Database['public']['Tables']['user_word_cards']['Row'];
       };
     };
     Enums: {

@@ -90,6 +90,30 @@ async function readGuestProgressSafe(): Promise<GuestProgressMap> {
   }
 }
 
+export const getClaimedMilestoneKeys = cache(async (): Promise<string[]> => {
+  const user = await getCurrentAuthUser();
+
+  if (user && isSupabaseConfigured()) {
+    try {
+      const supabase = await createSupabaseServerClient();
+      const { data, error } = await supabase
+        .from('user_milestone_claims')
+        .select('chest_key')
+        .eq('user_id', user.id);
+
+      if (!error && data) {
+        return data.map((row) => row.chest_key);
+      }
+    } catch {
+      // Fall back to empty list if migration 0005 has not been applied yet
+    }
+    return [];
+  }
+
+  const guestProgress = await readGuestProgressSafe();
+  return Object.keys(guestProgress).filter((key) => key.startsWith('chest-'));
+});
+
 export const getPublishedUnitsWithLessons = cache(
   async (): Promise<UnitWithLessons[]> => {
     const bundle = loadAndValidateContentBundle();

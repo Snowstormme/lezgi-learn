@@ -13,6 +13,8 @@
     "test:watch": "vitest",
     "content:validate": "tsx scripts/seed-content.ts --dry-run",
     "ml:train": "tsx scripts/train-ml-model.ts",
+    "ml:eval": "tsx scripts/evaluate-ml-model.ts",
+    "mcp:stdio": "tsx scripts/mcp-stdio.ts",
     "db:seed": "tsx scripts/seed-content.ts",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -31,7 +33,7 @@
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.0.2",
     "ts-fsrs": "^6.0.0",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.18",

@@ -1,4 +1,7 @@
-import { getPublishedUnitsWithLessons } from '@/features/learning/queries';
+import {
+  getClaimedMilestoneKeys,
+  getPublishedUnitsWithLessons,
+} from '@/features/learning/queries';
 import { CoursePathMap } from '@/features/learning/components/course-path-map';
 import { UnitHeaderBanner } from '@/features/learning/components/unit-header-banner';
 import { LearnTwilightBackdrop } from '@/components/course/LearnTwilightBackdrop';
@@ -7,7 +10,7 @@ import { buildPageMetadata, getAbsoluteUrl } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'Курс лезгинского языка — уроки и модули',
   description:
-    'Интерактивный курс лезгинского языка с нуля: 10 модулей и 80 уроков — приветствия, семья, числа, быт, глаголы и разговорные фразы.',
+    'Интерактивный курс лезгинского языка с нуля: 11 модулей и 88 уроков — приветствия, семья, числа, прилагательные, быт, глаголы, эргатив и животные.',
   path: '/learn',
   keywords: [
     'курс лезгинского языка',
@@ -17,13 +20,16 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function UnitMapPage() {
-  const units = await getPublishedUnitsWithLessons();
+  const [units, claimedMilestoneKeys] = await Promise.all([
+    getPublishedUnitsWithLessons(),
+    getClaimedMilestoneKeys(),
+  ]);
   const courseJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: 'Курс лезгинского языка с нуля',
     description:
-      'Пошаговые уроки лезгинского языка с нуля: 10 модулей и 80 уроков для русскоязычных учеников.',
+      'Пошаговые уроки лезгинского языка с нуля: 11 модулей и 88 уроков для русскоязычных учеников.',
     provider: {
       '@type': 'Organization',
       name: 'Lezgi Learn',
@@ -55,6 +61,7 @@ export default async function UnitMapPage() {
               <CoursePathMap
                 lessons={unit.lessons}
                 unitOrderIndex={unit.order_index}
+                initialClaimedChests={claimedMilestoneKeys}
               />
             </div>
           </section>

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "models": [
+    {
+      "id": "lezgi-mt-db-1.0",
+      "stage": "production_baseline",
+      "architecture": "56-dim Subword Dual-Encoder (InfoNCE, Int8) + IBM Model 1 EM + Bigram LM + Rule-Guided SOV/SVO Case Decoder",
+      "artifactPath": "content/ml/lezgi-mt-model.json",
+      "trainingScript": "scripts/train-ml-model.ts",
+      "evaluationScript": "scripts/evaluate-ml-model.ts",
+      "evaluationReportPath": "content/ml/benchmarks/latest-eval-report.json",
+      "supportedDirections": ["ru_to_lez", "lez_to_ru"],
+      "unsupportedDirections": ["az_to_lez", "lez_to_az", "en_to_lez", "lez_to_en"],
+      "license": "MIT (code & project-authored curriculum data; dictionary references audited separately)",
+      "commercialAllowed": true,
+      "datasetVersion": "lezgi-learn-corpus-v0.4",
+      "metricsSnapshot": {
+        "inSampleIndexTop1Pct": 94.7,
+        "inSampleWarning": "Memorization on training index only — never treat as generalization accuracy.",
+        "heldOutDocDevRecallAt1Pct": 83.7,
+        "heldOutDocTestRecallAt1Pct": 78.5,
+        "heldOutGallerySize": 1937,
+        "independentRuToLezBleu4": 92.65,
+        "independentRuToLezChrfPP": 97.78,
+        "independentLezToRuBleu4": 23.87,
+        "independentLezToRuChrfPP": 60.36,
+        "evaluationLimitation": "Small unreviewed compositional smoke set (n=40 RU->LEZ, n=20 LEZ->RU, pending_native_review); not evidence of production open-domain translation quality."
+      }
+    },
+    {
+      "id": "lezgi-nmt-v2-planned",
+      "stage": "architecture_planned_awaiting_gpu_and_corpus",
+      "architecture": "Seq2Seq Multilingual Encoder-Decoder Fine-Tune (Permissive Apache-2.0 / MIT base: mBART-50 or mT5/MADLAD-400 + SentencePiece palochka-preserving BPE extension)",
+      "supportedDirections": ["ru_to_lez", "lez_to_ru", "az_to_lez", "lez_to_az", "en_to_lez", "lez_to_en"],
+      "requirements": [
+        "10,000+ license-cleared parallel sentences per direction (RU/AZ/EN <-> LEZ)",
+        "Native Lezgi speaker & linguist validation of held-out test sets",
+        "GPU training run (A100/L40S 24-40GB VRAM, LoRA/full fine-tune + CTranslate2/ONNX export)"
+      ]
+    }
+  ]
+}

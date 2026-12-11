@@ -371,6 +371,81 @@ const LEZ_INTERROGATIVE_WORDS = new Set([
   'вучиз',
 ]);
 
+type RuPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl';
+
+const LEZ_PRONOUN_PERSON: Record<string, RuPerson> = {
+  зун: '1sg',
+  за: '1sg',
+  заз: '1sg',
+  вун: '2sg',
+  на: '2sg',
+  ваз: '2sg',
+  ам: '3sg',
+  ада: '3sg',
+  адаз: '3sg',
+  чун: '1pl',
+  чна: '1pl',
+  чаз: '1pl',
+  куьн: '2pl',
+  куьне: '2pl',
+  квез: '2pl',
+  абур: '3pl',
+  абуру: '3pl',
+  абуруз: '3pl',
+};
+
+const LEZ_POSSESSIVE_LOC2 = new Set([
+  'захъ',
+  'вахъ',
+  'адахъ',
+  'чахъ',
+  'квехъ',
+  'абурухъ',
+]);
+
+const LEZ_VERB_TO_RU_CONJUGATION: Record<string, Record<RuPerson, string[]>> = {
+  кӀанзава: { '1sg': ['хочу'], '2sg': ['хочешь'], '3sg': ['хочет'], '1pl': ['хотим'], '2pl': ['хотите'], '3pl': ['хотят'] },
+  кӀанзавач: { '1sg': ['не', 'хочу'], '2sg': ['не', 'хочешь'], '3sg': ['не', 'хочет'], '1pl': ['не', 'хотим'], '2pl': ['не', 'хотите'], '3pl': ['не', 'хотят'] },
+  кӀанзавани: { '1sg': ['хочу'], '2sg': ['хочешь'], '3sg': ['хочет'], '1pl': ['хотим'], '2pl': ['хотите'], '3pl': ['хотят'] },
+  чида: { '1sg': ['знаю'], '2sg': ['знаешь'], '3sg': ['знает'], '1pl': ['знаем'], '2pl': ['знаете'], '3pl': ['знают'] },
+  чидач: { '1sg': ['не', 'знаю'], '2sg': ['не', 'знаешь'], '3sg': ['не', 'знает'], '1pl': ['не', 'знаем'], '2pl': ['не', 'знаете'], '3pl': ['не', 'знают'] },
+  чидани: { '1sg': ['знаю'], '2sg': ['знаешь'], '3sg': ['знает'], '1pl': ['знаем'], '2pl': ['знаете'], '3pl': ['знают'] },
+  аквазва: { '1sg': ['вижу'], '2sg': ['видишь'], '3sg': ['видит'], '1pl': ['видим'], '2pl': ['видите'], '3pl': ['видят'] },
+  аквазвач: { '1sg': ['не', 'вижу'], '2sg': ['не', 'видишь'], '3sg': ['не', 'видит'], '1pl': ['не', 'видим'], '2pl': ['не', 'видите'], '3pl': ['не', 'видят'] },
+  незва: { '1sg': ['ем'], '2sg': ['ешь'], '3sg': ['ест'], '1pl': ['едим'], '2pl': ['едите'], '3pl': ['едят'] },
+  незвач: { '1sg': ['не', 'ем'], '2sg': ['не', 'ешь'], '3sg': ['не', 'ест'], '1pl': ['не', 'едим'], '2pl': ['не', 'едите'], '3pl': ['не', 'едят'] },
+  хъвазва: { '1sg': ['пью'], '2sg': ['пьёшь'], '3sg': ['пьёт'], '1pl': ['пьём'], '2pl': ['пьёте'], '3pl': ['пьют'] },
+  хъвазвач: { '1sg': ['не', 'пью'], '2sg': ['не', 'пьёшь'], '3sg': ['не', 'пьёт'], '1pl': ['не', 'пьём'], '2pl': ['не', 'пьёте'], '3pl': ['не', 'пьют'] },
+  физва: { '1sg': ['иду'], '2sg': ['идёшь'], '3sg': ['идёт'], '1pl': ['идём'], '2pl': ['идёте'], '3pl': ['идут'] },
+  физвач: { '1sg': ['не', 'иду'], '2sg': ['не', 'идёшь'], '3sg': ['не', 'идёт'], '1pl': ['не', 'идём'], '2pl': ['не', 'идёте'], '3pl': ['не', 'идут'] },
+  физвани: { '1sg': ['иду'], '2sg': ['идёшь'], '3sg': ['идёт'], '1pl': ['идём'], '2pl': ['идёте'], '3pl': ['идут'] },
+  'яшамиш жезва': { '1sg': ['живу'], '2sg': ['живёшь'], '3sg': ['живёт'], '1pl': ['живём'], '2pl': ['живёте'], '3pl': ['живут'] },
+  'яшамиш жезвач': { '1sg': ['не', 'живу'], '2sg': ['не', 'живёшь'], '3sg': ['не', 'живёт'], '1pl': ['не', 'живём'], '2pl': ['не', 'живёте'], '3pl': ['не', 'живут'] },
+  ксузва: { '1sg': ['сплю'], '2sg': ['спишь'], '3sg': ['спит'], '1pl': ['спим'], '2pl': ['спите'], '3pl': ['спят'] },
+  кӀелзава: { '1sg': ['читаю'], '2sg': ['читаешь'], '3sg': ['читает'], '1pl': ['читаем'], '2pl': ['читаете'], '3pl': ['читают'] },
+  кӀелзавач: { '1sg': ['не', 'читаю'], '2sg': ['не', 'читаешь'], '3sg': ['не', 'читает'], '1pl': ['не', 'читаем'], '2pl': ['не', 'читаете'], '3pl': ['не', 'читают'] },
+  кхьизва: { '1sg': ['пишу'], '2sg': ['пишешь'], '3sg': ['пишет'], '1pl': ['пишем'], '2pl': ['пишете'], '3pl': ['пишут'] },
+  чирзава: { '1sg': ['учу'], '2sg': ['учишь'], '3sg': ['учит'], '1pl': ['учим'], '2pl': ['учите'], '3pl': ['учат'] },
+  рахазва: { '1sg': ['говорю'], '2sg': ['говоришь'], '3sg': ['говорит'], '1pl': ['говорим'], '2pl': ['говорите'], '3pl': ['говорят'] },
+  къачузва: { '1sg': ['беру'], '2sg': ['берёшь'], '3sg': ['берёт'], '1pl': ['берём'], '2pl': ['берёте'], '3pl': ['берут'] },
+  гузва: { '1sg': ['даю'], '2sg': ['даёшь'], '3sg': ['даёт'], '1pl': ['даём'], '2pl': ['даёте'], '3pl': ['дают'] },
+  'кӀвалах ийизва': { '1sg': ['работаю'], '2sg': ['работаешь'], '3sg': ['работает'], '1pl': ['работаем'], '2pl': ['работаете'], '3pl': ['работают'] },
+};
+
+const LEZ_EXISTENTIAL_LOCATIVES = new Set([
+  'тама',
+  'дагълара',
+  'дагъда',
+  'кӀвале',
+  'хуьре',
+  'шегьерда',
+  'гьаятда',
+  'вацӀа',
+  'цава',
+  'яйлахда',
+  'ина',
+]);
+
 export function getMlModelMetadata() {
   return {
     version: model.version,
@@ -458,6 +533,7 @@ export function runDatabaseMlTranslation(
       translatedText: outText,
       transcriptionRu: directNumeral.transcriptionRu,
       confidence: 99,
+      confidenceCalibration: 'verified_exact_corpus',
       mode: 'neural_retrieval',
       unknownTokens: [],
       alignments: [
@@ -488,6 +564,7 @@ export function runDatabaseMlTranslation(
         directPhrase.transcriptionRu
       ),
       confidence: 98,
+      confidenceCalibration: 'verified_exact_corpus',
       mode: 'neural_retrieval',
       unknownTokens: [],
       alignments: [
@@ -510,9 +587,12 @@ export function runDatabaseMlTranslation(
     );
     const tokenDiff = Math.abs(rawQueryTokens.length - bestSrcTokens.length);
 
+    const isExactNormalizedMatch =
+      normalizeMlText(direction === 'ru_to_lez' ? bestEntry.ru : bestEntry.lez) === normQuery;
+
     if (
       (best.combined >= 0.91 && tokenDiff <= 1) ||
-      normalizeMlText(direction === 'ru_to_lez' ? bestEntry.ru : bestEntry.lez) === normQuery
+      isExactNormalizedMatch
     ) {
       const rawTarget = direction === 'ru_to_lez' ? bestEntry.lez : bestEntry.ru;
       const outText = formatSentenceCase([rawTarget], trimmed);
@@ -529,6 +609,9 @@ export function runDatabaseMlTranslation(
           bestEntry.transcriptionRu
         ),
         confidence: conf,
+        confidenceCalibration: isExactNormalizedMatch
+          ? 'verified_exact_corpus'
+          : 'compositional_heuristic',
         mode: 'neural_retrieval',
         unknownTokens: [],
         alignments: [
@@ -539,6 +622,52 @@ export function runDatabaseMlTranslation(
             method: 'phrase',
           },
         ],
+        nearestExamples,
+      };
+    }
+  }
+
+  // Multi-clause splitting for longer sentences (comma / semicolon / period separated)
+  // Prevents SOV/SVO reordering from scrambling independent clauses in long texts
+  if (rawQueryTokens.length >= 6 && /[;.]/.test(trimmed.slice(0, -1))) {
+    const rawClauses = trimmed
+      .split(/([;.])\s+/)
+      .filter((part) => part.trim().length > 0);
+    const clauseOutputs: MlTranslationOutput[] = [];
+    const joinedParts: string[] = [];
+    for (let i = 0; i < rawClauses.length; i++) {
+      const part = rawClauses[i]!;
+      if (part === ';' || part === '.') {
+        if (joinedParts.length > 0) {
+          joinedParts[joinedParts.length - 1] = `${joinedParts[joinedParts.length - 1]}${part}`;
+        }
+        continue;
+      }
+      const sub = runDatabaseMlTranslation(part, direction);
+      clauseOutputs.push(sub);
+      joinedParts.push(sub.translatedText);
+    }
+    if (clauseOutputs.length >= 2) {
+      const allUnknown = clauseOutputs.flatMap((c) => c.unknownTokens);
+      const allAlign = clauseOutputs.flatMap((c) => c.alignments);
+      const avgC = Math.round(
+        clauseOutputs.reduce((acc, c) => acc + c.confidence, 0) / clauseOutputs.length
+      );
+      const fullText = joinedParts.join(' ');
+      return {
+        direction,
+        queryText: trimmed,
+        translatedText: fullText,
+        transcriptionRu: buildTranscriptionForLezTokens(
+          direction === 'ru_to_lez' ? fullText : trimmed,
+          model.ruToLez
+        ),
+        confidence: Math.min(82, avgC),
+        confidenceCalibration:
+          allUnknown.length > 0 ? 'low_coverage_oov' : 'compositional_heuristic',
+        mode: allUnknown.length > 0 ? 'partial_unknown' : 'statistical_neural_beam',
+        unknownTokens: allUnknown,
+        alignments: allAlign,
         nearestExamples,
       };
     }
@@ -869,6 +998,43 @@ export function runDatabaseMlTranslation(
     }
   }
 
+  // Apply Lezgi SOV -> Russian SVO reordering + subject-verb person agreement for LEZ -> RU
+  if (direction === 'lez_to_ru' && orderedChunks.length >= 3) {
+    const firstSrc = segments[0]?.sourceLabel ?? '';
+    const lastSrc = segments[segments.length - 1]?.sourceLabel ?? '';
+    const lastChunk = orderedChunks[orderedChunks.length - 1]!;
+    const person = LEZ_PRONOUN_PERSON[firstSrc];
+
+    if (person && LEZ_VERB_TO_RU_CONJUGATION[lastSrc]) {
+      const conjugated = LEZ_VERB_TO_RU_CONJUGATION[lastSrc]![person];
+      orderedChunks = [
+        orderedChunks[0]!,
+        conjugated,
+        ...orderedChunks.slice(1, -1),
+      ];
+    } else if (
+      (LEZ_POSSESSIVE_LOC2.has(firstSrc) || LEZ_EXISTENTIAL_LOCATIVES.has(firstSrc)) &&
+      (lastSrc === 'ава' || lastSrc === 'авач' || lastSrc === 'авани')
+    ) {
+      const existentialRu = lastSrc === 'авач' ? ['нет'] : ['есть'];
+      orderedChunks = [
+        orderedChunks[0]!,
+        existentialRu,
+        ...orderedChunks.slice(1, -1),
+      ];
+    } else if (
+      lastChunk.length === 1 &&
+      (lastChunk[0] === 'есть' || lastChunk[0] === 'нет') &&
+      LEZ_EXISTENTIAL_LOCATIVES.has(firstSrc)
+    ) {
+      orderedChunks = [
+        orderedChunks[0]!,
+        lastChunk,
+        ...orderedChunks.slice(1, -1),
+      ];
+    }
+  }
+
   // Restore canonical Lezgi/Russian surface tokens
   const surfaceWords = orderedChunks.flat().map((t) => dirStats.tokenSurface[t] ?? t);
   const translatedText = formatSentenceCase(surfaceWords, trimmed);
@@ -885,10 +1051,14 @@ export function runDatabaseMlTranslation(
 
   const avgConf =
     alignments.reduce((acc, a) => acc + a.confidence, 0) / Math.max(1, alignments.length);
-  const confidence = Math.max(
-    0,
-    Math.min(96, Math.round(avgConf * (unknownTokens.length > 0 ? 0.78 : 1)))
-  );
+  // Calibrate compositional confidence honestly so heuristic decoding never claims 96%+ certainty
+  const oovRatio = unknownTokens.length / Math.max(1, segments.length);
+  const compositionalCeiling =
+    unknownTokens.length > 0 ? 72 : direction === 'lez_to_ru' ? 78 : 86;
+  const calibrated = Math.round(avgConf * (1 - 0.55 * oovRatio) * (compositionalCeiling / 96));
+  const confidence = Math.max(0, Math.min(compositionalCeiling, calibrated));
+  const confidenceCalibration =
+    unknownTokens.length > 0 ? 'low_coverage_oov' : 'compositional_heuristic';
 
   const lezSideText = direction === 'ru_to_lez' ? translatedText : trimmed;
   const transcriptionRu = buildTranscriptionForLezTokens(lezSideText, model.ruToLez);
@@ -899,6 +1069,7 @@ export function runDatabaseMlTranslation(
     translatedText,
     transcriptionRu,
     confidence,
+    confidenceCalibration,
     mode: unknownTokens.length > 0 ? 'partial_unknown' : 'statistical_neural_beam',
     unknownTokens,
     alignments,

@@ -4,6 +4,18 @@ export const ROW_HEIGHT = 136;
 export const MAP_TOP = 78;
 export const MAP_BOTTOM_PAD = 70;
 export const CHEST_EVERY = 5;
+export const CANONICAL_MILESTONE_KEY_RE = /^chest-u([1-9]\d*)-after-([1-9]\d*)$/;
+
+/**
+ * Canonical milestone chest key shared across UI, Server Actions, and Postgres constraints.
+ * Example: Unit 1 after 5 lessons -> `chest-u1-after-5`, Unit 2 -> `chest-u2-after-5`.
+ */
+export function buildMilestoneChestKey(
+  unitOrderIndex: number,
+  afterLessonCount: number = CHEST_EVERY
+): string {
+  return `chest-u${unitOrderIndex}-after-${afterLessonCount}`;
+}
 export const LABEL_WIDTH = 132;
 export const LABEL_GAP = 49;
 

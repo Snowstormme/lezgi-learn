@@ -1,8 +1,18 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import crypto from 'node:crypto';
+import { cookies, headers } from 'next/headers';
 import { z } from 'zod';
+import { extractClientIp } from '@/lib/rate-limit';
+import {
+  completeStrictAiQuota,
+  consumeStrictAiQuota,
+  refundStrictAiQuota,
+} from '@/lib/strict-ai-quota';
+import { isSupabaseConfigured } from '@/lib/env';
+import { getCurrentAuthUser } from '@/lib/supabase/server';
 import type { ActionResult } from '@/features/shared/types';
+import { loadLearnerTutorContext } from './learner-context';
 import { runDatabaseMlTranslation } from './ml-engine';
 import type { MlTranslationOutput } from './ml-types';
 import {
@@ -45,10 +55,6 @@ const chatTurnSchema = z.object({
 const DAILY_AI_MESSAGE_LIMIT = 5;
 const AI_QUOTA_COOKIE = 'lezgi_ai_daily_quota';
 
-function getTodayQuotaDate(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
 const hybridTutorSchema = z.object({
   message: z
     .string()
@@ -56,7 +62,8 @@ const hybridTutorSchema = z.object({
     .min(1, 'Введите сообщение')
     .max(800, 'Максимум 800 символов'),
   history: z.array(chatTurnSchema).max(10).optional(),
-  mode: z.enum(['tutor', 'dialogue', 'check']).optional(),
+  mode: z.enum(['tutor', 'dialogue', 'check', 'practice', 'assessment']).optional(),
+  requestId: z.string().trim().min(8).max(128).optional(),
 });
 
 export async function chatWithAiTutorAction(
@@ -71,14 +78,44 @@ export async function chatWithAiTutorAction(
     };
   }
 
-  const today = getTodayQuotaDate();
-  const cookieStore = await cookies();
-  const rawQuota = cookieStore.get(AI_QUOTA_COOKIE)?.value ?? '';
-  const [savedDate, savedCountRaw] = rawQuota.split(':');
-  const usedToday =
-    savedDate === today ? Math.max(0, Number.parseInt(savedCountRaw ?? '0', 10) || 0) : 0;
+  let clientIp = 'anonymous';
+  try {
+    clientIp = extractClientIp(await headers());
+  } catch {
+    // Outside request context
+  }
 
-  if (usedToday >= DAILY_AI_MESSAGE_LIMIT) {
+  // Identity resolution: verified Supabase user.id for authenticated users;
+  // server-derived client IP (CF-Connecting-IP in production) for guests.
+  let quotaSubject = `guest-ip:${clientIp}`;
+  if (isSupabaseConfigured()) {
+    try {
+      const authUser = await getCurrentAuthUser();
+      if (authUser?.id) {
+        quotaSubject = `user:${authUser.id}`;
+      }
+    } catch {
+      // Fall back to guest IP subject for unauthenticated / non-request contexts
+    }
+  }
+
+  // Reserve 1 slot atomically BEFORE calling the LLM so parallel requests cannot bypass the limit.
+  // Retries carrying the same requestId are deduplicated (no double-counting).
+  const requestId = parsed.data.requestId ?? crypto.randomUUID();
+  const quota = await consumeStrictAiQuota({
+    subjectKey: quotaSubject,
+    limit: DAILY_AI_MESSAGE_LIMIT,
+    requestId,
+  });
+
+  if (!quota.allowed) {
+    if (quota.failClosed) {
+      return {
+        ok: false,
+        error: 'Сервис учёта лимитов временно недоступен. Попробуйте позже.',
+        code: 'RATE_LIMITED',
+      };
+    }
     return {
       ok: false,
       error: `Дневной лимит исчерпан (${DAILY_AI_MESSAGE_LIMIT} сообщений в день). Попробуйте завтра.`,
@@ -86,19 +123,48 @@ export async function chatWithAiTutorAction(
     };
   }
 
-  const reply = await generateHybridTutorReply({
-    message: parsed.data.message,
-    history: (parsed.data.history ?? []).slice(-6),
-    mode: parsed.data.mode ?? 'tutor',
+  const learnerContext = await loadLearnerTutorContext();
+
+  let reply: HybridTutorReply;
+  try {
+    reply = await generateHybridTutorReply({
+      message: parsed.data.message,
+      history: (parsed.data.history ?? []).slice(-6),
+      mode: parsed.data.mode ?? 'tutor',
+      learnerContext,
+    });
+  } catch (err) {
+    // Release reserved slot against the exact dayKey reserved if upstream LLM failed
+    if (!quota.deduplicated) {
+      await refundStrictAiQuota({
+        subjectKey: quotaSubject,
+        dayKey: quota.dayKey,
+        requestId,
+      });
+    }
+    throw err;
+  }
+
+  // Finalize reservation (reserved -> completed) against the exact reserved dayKey
+  await completeStrictAiQuota({
+    subjectKey: quotaSubject,
+    dayKey: quota.dayKey,
+    requestId,
   });
 
-  cookieStore.set(AI_QUOTA_COOKIE, `${today}:${usedToday + 1}`, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-    maxAge: 60 * 60 * 24,
-  });
+  // Best-effort UI hint cookie only (never trusted as authoritative quota enforcement)
+  try {
+    const cookieStore = await cookies();
+    cookieStore.set(AI_QUOTA_COOKIE, `${quota.dayKey}:${quota.used}`, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: 60 * 60 * 24,
+    });
+  } catch {
+    // Ignore cookie write errors outside request context
+  }
 
   return { ok: true, data: reply };
 }
