@@ -1,6 +1,6 @@
 # Isolated PostgreSQL & Supabase Verification Runbook
 
-> **Status in current environment:** Live PostgreSQL verification has **NOT** been executed in this environment because `docker`, `psql`, and `supabase` CLI are not installed locally. This runbook and the test suite under `tests/db/` make execution reproducible in one command once those tools are available.
+> **Status:** **VERIFIED on real isolated PostgreSQL 18.6** (`/Library/PostgreSQL/18/bin`, ephemeral `/tmp` cluster on `127.0.0.1:55432`) via `bash tests/db/run-pg-tests.sh`. All 5 migrations (`0001`–`0005`), all 6 role/RLS/RPC/FK/rollback test blocks (`tests/db/security-verification.sql`), and all 3 8-way concurrency suites (`tests/db/run-concurrency-test.sh`) passed with exit code `0`. Note: `supabase db lint` (Supabase CLI) has not yet been run against the full Supabase stack.
 
 ## 1. Prerequisites Installation (macOS)
 

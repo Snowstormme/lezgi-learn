@@ -170,7 +170,7 @@ begin
   -- 2i. Direct INSERT into user_daily_xp must fail
   v_blocked := false;
   begin
-    insert into public.user_daily_xp (user_id, xp_date, practice_xp)
+    insert into public.user_daily_xp (user_id, activity_date, practice_xp)
     values (v_uid::uuid, current_date, 0);
   exception when insufficient_privilege then
     v_blocked := true;
