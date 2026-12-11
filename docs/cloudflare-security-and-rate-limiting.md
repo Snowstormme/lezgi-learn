@@ -1,54 +1,38 @@
-# Cloudflare Infrastructure Security & Distributed Rate-Limiting Architecture
+# Cloudflare Infrastructure Security, API Abuse Protection & Strict AI Quota Architecture
 
-## 1. Current Deployment Inspection (`wrangler.jsonc` & `open-next.config.ts`)
+## 1. Critical Architectural Distinction
 
-- **Runtime:** Cloudflare Workers via `@opennextjs/cloudflare` (`main: ".open-next/worker.js"`, `compatibility_date: "2026-01-01"`, `compatibility_flags: ["nodejs_compat"]`).
-- **Active Bindings:**
-  - `ASSETS` (`.open-next/assets`) — static assets.
-  - `AI` — Cloudflare Workers AI binding (used by `features/ai/tutor-llm.ts`).
-- **Missing Distributed State Bindings:** Neither Cloudflare Rate Limiting (`ratelimits`), KV (`kv_namespaces`), nor Durable Objects are currently configured in `wrangler.jsonc`.
-
-## 2. Security Evaluation
-
-### A. Trusted Proxy Headers & IP Extraction (`lib/rate-limit.ts`)
-- Behind Cloudflare Workers, `CF-Connecting-IP` is injected by Cloudflare's edge and cannot be spoofed by end clients.
-- `extractClientIp()` prioritizes `cf-connecting-ip` first, then validates IPv4/IPv6 syntax strictly (`VALID_IP_RE`, max 45 chars) before falling back to `x-forwarded-for` / `x-real-ip` for non-Cloudflare environments.
-- **Residual risk:** If the app is ever deployed behind an untrusted reverse proxy outside Cloudflare, `x-forwarded-for` first-hop can be spoofed by clients. Only trust `cf-connecting-ip` in Cloudflare production.
-
-### B. Cloudflare Workers Isolate Behavior
-- Cloudflare Workers run across dozens of PoPs and recycle V8 isolates unpredictably.
-- The current in-memory `Map` in `lib/rate-limit.ts` (capped at `MAX_BUCKETS = 2000`) **only protects within a single warm isolate**.
-- An attacker rotating across PoPs, waiting for cold starts, or sending distributed bursts resets the in-memory bucket.
-
-### C. AI Daily Quota Enforcement (`features/ai/actions.ts`)
-- `DAILY_AI_MESSAGE_LIMIT = 5` is currently enforced by:
-  1. HttpOnly cookie `lezgi_ai_daily_quota` (trivial to clear by the client).
-  2. Isolate-local `checkRateLimit("ai-daily:YYYY-MM-DD:<ip>", 5, 24h)` (resets on isolate recycle / PoP shift).
-- **Exploitability:** Clearing cookies + triggering a new isolate allows >5 AI Tutor calls/day, consuming Workers AI neuron quota.
-- **Note on Authenticated Users:** Logged-in users should be keyed by `user.id` (not just IP) inside a durable store (Cloudflare KV or a Supabase Postgres daily counter RPC) so NAT/shared Wi-Fi users don't collide and cookie clearing cannot reset quotas.
-
-### D. Public API Abuse & Resource Exhaustion (`/api/v1/*`, `/api/mcp`)
-- Mitigated at the request layer in P1 (`16 KB` body cap, `MAX_JSON_DEPTH = 10`, `MAX_JSON_NODES = 300`, `Content-Type` check, cached dictionary normalization).
-- Still needs edge/distributed rate limiting so sustained multi-PoP floods cannot exhaust Workers CPU time.
-
-## 3. Low-Cost Distributed Rate-Limiting Proposal
-
-No paid third-party Redis/Upstash service is needed. Use **two native Cloudflare primitives** (implemented via adapter in `lib/distributed-rate-limit.ts`):
-
-| Use Case | Recommended Primitive | Cost | Consistency |
+| Concern | Mechanism | Consistency Guarantee | Where Used |
 |---|---|---|---|
-| Burst protection on `/api/v1/*` and `/api/mcp` (e.g. 60 req/60s per IP) | **Cloudflare Workers Rate Limiting Binding** (`ratelimits`) | Included on Free & Paid Workers plans (\$0 extra) | Sub-millisecond per-PoP + regional |
-| Daily AI Tutor quota (`5 messages/day` per user/IP) | **Cloudflare KV** (with 24h TTL) or **Supabase Postgres RPC** | KV Free tier: 100k reads / 1k writes/day (\$0); Paid Workers \$5/mo includes 10M reads / 1M writes | KV: eventual (~60s); Postgres RPC: strict ACID |
+| **A. Best-Effort Public API Abuse Protection** | Cloudflare Workers Rate Limiting (`API_RATE_LIMITER`) + isolate-local fallback (`lib/distributed-rate-limit.ts`) | **Approximate & per-location (PoP)** — NOT globally linearizable | `/api/v1/*` (8 routes), `/api/mcp` |
+| **B. Strict AI Usage Accounting** | Cloudflare **Durable Object** (`AI_QUOTA_DO`, `AiQuotaDurableObject` in `lib/strict-ai-quota.ts`) | **Globally linearizable atomic per-subject actor** across UTC day windows | `features/ai/actions.ts` (`chatWithAiTutorAction`) |
 
-## 4. Required External Cloudflare Configuration (When Ready to Enable)
+> **Why Workers KV Is NOT Used for Strict AI Quotas:** Cloudflare Workers KV is eventually consistent (~60s global propagation) and cannot execute atomic read-modify-write increments. Under parallel requests (`Promise.all`), KV permits race-condition bypasses. Durable Objects serialize every `/consume` and `/refund` per subject key atomically.
 
-`wrangler.jsonc` was **not modified** in this task per strict rules (no production config changes without approval). To enable distributed rate limiting on staging/production:
+## 2. Current Deployment State (`wrangler.jsonc`)
 
-1. Create a KV namespace for daily AI quotas:
-   ```bash
-   npx wrangler kv namespace create AI_QUOTA_KV
-   ```
-2. Add the bindings to `wrangler.jsonc`:
+- Currently configured bindings: `ASSETS`, `AI`.
+- **Not yet provisioned in `wrangler.jsonc`:** `API_RATE_LIMITER` (Workers Rate Limiting) and `AI_QUOTA_DO` (Durable Object).
+- Until those bindings are configured in Cloudflare and added to `wrangler.jsonc`, both modules degrade to single-isolate in-memory fallback (effective only within one warm isolate).
+
+## 3. Strict AI Quota Guarantees & Honest Limitations (`features/ai/actions.ts`)
+
+### Guarantees Implemented
+1. **Verified Identity:** Authenticated users are keyed by server-verified Supabase `user:<authUser.id>`; guests are keyed by `guest-ip:<clientIp>` where `extractClientIp()` trusts ONLY `CF-Connecting-IP` in production (ignoring spoofed `X-Forwarded-For` / `X-Real-IP` unless `TRUST_PROXY_IP_HEADERS=1`).
+2. **Pre-LLM Reservation (Parallel Request Protection):** Quota is reserved atomically **before** `generateHybridTutorReply()` runs, preventing parallel bursts from slipping past the `5/day` limit.
+3. **Fail-Closed on Backend Outage:** When `AI_QUOTA_DO` is configured and throws or returns 5xx, `consumeStrictAiQuota()` returns `allowed: false, failClosed: true` — it **never** silently opens unlimited Workers AI usage.
+4. **Idempotent Retries (No Double-Counting):** Requests carrying the same `requestId` are deduplicated within the UTC day window.
+5. **Refund on Failed Upstream AI Call:** If `generateHybridTutorReply()` throws an unhandled exception before returning a reply, `refundStrictAiQuota()` releases the reserved slot.
+6. **Cookie Manipulation Cannot Bypass:** `lezgi_ai_daily_quota` is written only as a non-authoritative UI hint; clearing or editing the cookie cannot grant extra quota.
+
+### Honest Remaining Limitations
+- **Before `AI_QUOTA_DO` is bound in Cloudflare:** The in-process fallback only enforces limits within a single V8 isolate (cold starts or PoP shifts reset it).
+- **Authenticated-to-Guest Logout Split:** An authenticated user who exhausts `user:<id>` (`5/5`) and logs out becomes `guest-ip:<ip>` (separate bucket). Combining IP+user buckets would penalize shared NAT/school Wi-Fi networks; if stricter abuse prevention is needed, require authentication for AI Tutor or lower the guest IP cap.
+- **New Sessions:** New browser sessions for the **same authenticated user** do NOT reset quota (`user:<id>` persists). New sessions for a guest on a **different IP** receive a fresh `guest-ip:<ip>` bucket.
+
+## 4. Required External Cloudflare Configuration (Do Not Apply Without Approval)
+
+1. Export `AiQuotaDurableObject` from the Worker entrypoint and add to `wrangler.jsonc`:
    ```jsonc
    "ratelimits": [
      {
@@ -57,12 +41,19 @@ No paid third-party Redis/Upstash service is needed. Use **two native Cloudflare
        "simple": { "limit": 60, "period": 60 }
      }
    ],
-   "kv_namespaces": [
+   "durable_objects": {
+     "bindings": [
+       {
+         "name": "AI_QUOTA_DO",
+         "class_name": "AiQuotaDurableObject"
+       }
+     ]
+   },
+   "migrations": [
      {
-       "binding": "AI_QUOTA_KV",
-       "id": "<REPLACE_WITH_KV_NAMESPACE_ID>"
+       "tag": "v1",
+       "new_sqlite_classes": ["AiQuotaDurableObject"]
      }
    ]
    ```
-3. Code integration is **already wired** via `resolveCloudflareRateLimitBindings()` + `checkDistributedRateLimit()` (`lib/distributed-rate-limit.ts`) inside `lib/api-v1.ts` (all 8 `/api/v1/*` routes), `app/api/mcp/route.ts`, and `features/ai/actions.ts` (keyed by authenticated `user:<id>` or `ip:<ip>`). Once the bindings above are provisioned in Cloudflare and added to `wrangler.jsonc`, distributed enforcement activates automatically without further code changes. Until then, isolate-local memory fallback remains active.
-4. Add a Cloudflare WAF Rate Limiting rule on `/api/*` in the Cloudflare Dashboard as a defense-in-depth edge shield before requests even invoke the Worker.
+2. Add a Cloudflare WAF Rate Limiting rule on `/api/*` as an edge defense-in-depth shield.

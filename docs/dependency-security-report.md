@@ -16,9 +16,10 @@ Generated from live `npm audit` and `npm audit --omit=dev` against `package-lock
 ## 2. Remaining `npm audit` Findings (Unfiltered)
 
 ### Production Dependencies (`npm audit --omit=dev` — 2 vulnerabilities: 1 moderate, 1 high)
-1. **`postcss <=8.5.22`** (bundled as `postcss@8.4.31` inside `next@15.5.29`) — **High** (`GHSA-6g55-p6wh-862q`, `GHSA-r28c-9q8g-f849`, `GHSA-fxqj-rqcc-2cmp`, `GHSA-qx2v-qp2m-jg93`).
-   - *Context:* `next@15.5.29` is already the latest `15.x` backport release (`npm view next dist-tags`). PostCSS is build-time CSS tooling inside Next.js and does not process untrusted user CSS at runtime. Upstream fix requires a breaking major upgrade to `next@16.5.1` (deferred until `@opennextjs/cloudflare` and `next-intl` compatibility is verified).
-2. **`next@15.5.29`** — **Moderate** (transitive dependency on `postcss` above).
+1. **`postcss@8.4.31`** (exact-pinned inside `node_modules/next/package.json` of `next@15.5.29`) — **High** (`GHSA-6g55-p6wh-862q`, `GHSA-r28c-9q8g-f849`, `GHSA-fxqj-rqcc-2cmp`, `GHSA-qx2v-qp2m-jg93`).
+   - *Verified via `npm ls next postcss`:* Top-level `postcss` (used by `tailwindcss`, `autoprefixer`, `vite`) is already **`8.5.33`** (patched, NOT vulnerable). Only `next@15.5.29`'s internal exact pin (`"postcss": "8.4.31"`) triggers the advisory.
+   - *Upgrade path:* `next@15.5.29` is the latest `15.x` backport release. No compatible non-major patch exists without forcing `next@16.5.1` (breaking major, requires `@opennextjs/cloudflare` & `next-intl` compatibility verification) or an unsupported `overrides` hack. Next.js's internal PostCSS runs only at build time on trusted first-party CSS (zero runtime untrusted CSS exposure).
+2. **`next@15.5.29`** — **Moderate** (transitive dependency on `postcss@8.4.31` above).
 
 ### Development-Only Dependencies (`npm audit` total: 16 vulnerabilities — 8 moderate, 5 high, 3 critical)
 None of these ship in the production Cloudflare Worker bundle, but they affect local dev / CI machines:

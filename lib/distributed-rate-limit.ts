@@ -1,8 +1,15 @@
 import { checkRateLimit, type RateLimitResult } from '@/lib/rate-limit';
 
 /**
- * Minimal interface matching Cloudflare Workers Rate Limiting binding (`ratelimits` in wrangler.jsonc).
- * See docs/cloudflare-security-and-rate-limiting.md for binding configuration.
+ * BEST-EFFORT ABUSE PROTECTION FOR PUBLIC API & MCP TRAFFIC.
+ *
+ * IMPORTANT ARCHITECTURAL DISTINCTION:
+ * - Cloudflare Workers Rate Limiting (`API_RATE_LIMITER`) is approximate and per-location (PoP).
+ * - Cloudflare Workers KV is eventually consistent and NOT an atomic counter.
+ * - Isolate-local memory (`checkRateLimit`) is single-isolate best-effort only.
+ *
+ * Do NOT use this module for globally strict AI usage accounting.
+ * For strict per-subject AI quotas, use `lib/strict-ai-quota.ts` (Durable Objects).
  */
 export interface CloudflareRateLimitBinding {
   limit(options: { key: string }): Promise<{ success: boolean }>;
