@@ -1,4 +1,7 @@
-import { getPublishedUnitsWithLessons } from '@/features/learning/queries';
+import {
+  getClaimedMilestoneKeys,
+  getPublishedUnitsWithLessons,
+} from '@/features/learning/queries';
 import { CoursePathMap } from '@/features/learning/components/course-path-map';
 import { UnitHeaderBanner } from '@/features/learning/components/unit-header-banner';
 import { LearnTwilightBackdrop } from '@/components/course/LearnTwilightBackdrop';
@@ -17,7 +20,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function UnitMapPage() {
-  const units = await getPublishedUnitsWithLessons();
+  const [units, claimedMilestoneKeys] = await Promise.all([
+    getPublishedUnitsWithLessons(),
+    getClaimedMilestoneKeys(),
+  ]);
   const courseJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Course',
@@ -55,6 +61,7 @@ export default async function UnitMapPage() {
               <CoursePathMap
                 lessons={unit.lessons}
                 unitOrderIndex={unit.order_index}
+                initialClaimedChests={claimedMilestoneKeys}
               />
             </div>
           </section>

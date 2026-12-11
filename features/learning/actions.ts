@@ -7,6 +7,7 @@ import { loadAndValidateContentBundle } from '@/content/loader';
 import { isSupabaseConfigured } from '@/lib/env';
 import { checkRateLimit, extractClientIp } from '@/lib/rate-limit';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import type { Json } from '@/lib/supabase/database.types';
 import type { ActionResult } from '@/features/shared/types';
 import {
   createInitialSrsCardState,
@@ -14,8 +15,25 @@ import {
 } from './fsrs';
 import {
   computeVerifiedLessonXp,
+  getTrustedServerDateString,
   gradeLessonSubmissionOnServer,
+  isLessonUnlockedForCompletedSet,
 } from './grading';
+import {
+  getAuthoritativeMilestoneByKey,
+  hasCompletedMilestonePrerequisites,
+} from './milestones';
+import {
+  checkAndMarkLessonCooldown,
+  getActorDailyPracticeXp,
+  hasGuestClaimedMilestone,
+  markGuestClaimedMilestone,
+  recordActorDailyPracticeXp,
+  releaseLessonLock,
+  releaseMilestoneLock,
+  tryAcquireLessonLock,
+  tryAcquireMilestoneLock,
+} from './security-guards';
 import {
   GUEST_SRS_COOKIE,
   parseGuestSrsCookie,
@@ -28,36 +46,21 @@ import {
 } from './progression';
 import {
   ACTIVITY_LOG_COOKIE,
-  computeNextStreak,
-  getLocalDateString,
   parseActivityLogCookie,
-  parseTzOffsetCookie,
   recordActivityXp,
-  TZ_OFFSET_COOKIE,
 } from '@/lib/daily-activity';
 
-async function getRequestLocalDateString(): Promise<string> {
-  try {
-    const cookieStore = await cookies();
-    const tzOffset = parseTzOffsetCookie(
-      cookieStore.get(TZ_OFFSET_COOKIE)?.value
-    );
-    return getLocalDateString(new Date(), tzOffset);
-  } catch {
-    return getLocalDateString();
-  }
-}
-
 async function recordDailyActivityCookie(
-  todayStr: string,
+  todayUtcStr: string,
   xpDelta: number
 ): Promise<void> {
+  if (xpDelta <= 0) return;
   try {
     const cookieStore = await cookies();
     const current = parseActivityLogCookie(
       cookieStore.get(ACTIVITY_LOG_COOKIE)?.value
     );
-    const updated = recordActivityXp(current, todayStr, xpDelta);
+    const updated = recordActivityXp(current, todayUtcStr, xpDelta);
     cookieStore.set(ACTIVITY_LOG_COOKIE, JSON.stringify(updated), {
       httpOnly: true,
       sameSite: 'lax',
@@ -73,7 +76,7 @@ async function saveGuestLessonCompletion(
   lessonSlug: string,
   score: number,
   xpEarned: number,
-  todayStr: string
+  todayUtcStr: string
 ): Promise<number> {
   const cookieStore = await cookies();
   const current = parseGuestProgressCookie(
@@ -88,11 +91,15 @@ async function saveGuestLessonCompletion(
     maxAge: 60 * 60 * 24 * 30,
   });
 
-  await recordDailyActivityCookie(todayStr, xpEarned);
+  await recordDailyActivityCookie(todayUtcStr, xpEarned);
 
-  revalidatePath('/', 'layout');
-  revalidatePath('/learn');
-  revalidatePath('/[locale]/(main)/learn', 'page');
+  try {
+    revalidatePath('/', 'layout');
+    revalidatePath('/learn');
+    revalidatePath('/[locale]/(main)/learn', 'page');
+  } catch {
+    // Ignore outside Next.js request context
+  }
 
   return updated[lessonSlug] ?? score;
 }
@@ -113,32 +120,24 @@ const exerciseSubmissionSchema = z.object({
   hadMistake: z.boolean().optional(),
 });
 
+// Verified submissions are mandatory; client-supplied score is accepted only for
+// backward-compatible call shape and is NEVER used as an authoritative score.
 const completeLessonSchema = z.object({
   lessonSlug: z.string().min(2).max(80),
-  score: z.number().int().min(0).max(100),
-  submissions: z.array(exerciseSubmissionSchema).max(40).optional(),
+  score: z.number().int().min(0).max(100).optional(),
+  submissions: z
+    .array(exerciseSubmissionSchema)
+    .min(1, 'Требуются ответы упражнений для серверной проверки')
+    .max(40),
 });
 
 export interface CompleteLessonPayload {
   savedToAccount: boolean;
   xpEarned: number;
   bestScore: number;
-  verifiedByServer?: boolean;
-  mistakeWordSlugs?: string[];
-}
-
-const LESSON_XP_COOLDOWN_MS = 60_000;
-const recentLessonAwards = new Map<string, number>();
-
-function isWithinLessonCooldown(actorKey: string, lessonSlug: string): boolean {
-  const key = `${actorKey}:${lessonSlug}`;
-  const last = recentLessonAwards.get(key);
-  const now = Date.now();
-  if (last && now - last < LESSON_XP_COOLDOWN_MS) {
-    return true;
-  }
-  recentLessonAwards.set(key, now);
-  return false;
+  verifiedScore: number;
+  verifiedByServer: true;
+  mistakeWordSlugs: string[];
 }
 
 async function scheduleGuestMistakesToFsrs(
@@ -166,6 +165,60 @@ async function scheduleGuestMistakesToFsrs(
   }
 }
 
+function mapRpcErrorToActionFailure<T>(
+  message: string | undefined,
+  fallbackError: string
+): ActionResult<T> {
+  const msg = message ?? '';
+  if (msg.includes('LESSON_LOCKED')) {
+    return {
+      ok: false,
+      error: 'Урок пока закрыт. Сначала завершите предыдущий урок.',
+      code: 'LESSON_LOCKED',
+    };
+  }
+  if (msg.includes('PREREQUISITE_NOT_MET')) {
+    return {
+      ok: false,
+      error: 'Сначала пройдите требуемые уроки этого модуля.',
+      code: 'PREREQUISITE_NOT_MET',
+    };
+  }
+  if (msg.includes('VALIDATION_ERROR')) {
+    return {
+      ok: false,
+      error: 'Некорректные входные данные.',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+  if (msg.includes('NOT_FOUND')) {
+    return {
+      ok: false,
+      error: 'Запрошенный ресурс не найден.',
+      code: 'NOT_FOUND',
+    };
+  }
+  if (msg.includes('AUTH_REQUIRED')) {
+    return {
+      ok: false,
+      error: 'Требуется авторизация.',
+      code: 'AUTH_REQUIRED',
+    };
+  }
+  if (msg.includes('RATE_LIMITED')) {
+    return {
+      ok: false,
+      error: 'Слишком много запросов. Повторите чуть позже.',
+      code: 'RATE_LIMITED',
+    };
+  }
+  return {
+    ok: false,
+    error: fallbackError,
+    code: 'DB_ERROR',
+  };
+}
+
 export async function completeLessonAction(
   input: z.infer<typeof completeLessonSchema>
 ): Promise<ActionResult<CompleteLessonPayload>> {
@@ -173,7 +226,8 @@ export async function completeLessonAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: 'Некорректные данные завершения урока',
+      error:
+        parsed.error.issues[0]?.message ?? 'Некорректные данные завершения урока',
       code: 'VALIDATION_ERROR',
     };
   }
@@ -194,7 +248,7 @@ export async function completeLessonAction(
     };
   }
 
-  // Server-side verification against authoritative published content bundle
+  // Authoritatively verify lesson existence & grade submissions on the server
   const bundle = loadAndValidateContentBundle();
   const publishedLesson = bundle.lessons.find(
     (l) => l.slug === parsed.data.lessonSlug && l.status === 'published'
@@ -207,284 +261,195 @@ export async function completeLessonAction(
     };
   }
 
-  let authoritativeScore = parsed.data.score;
-  let verifiedByServer = false;
-  let mistakeWordSlugs: string[] = [];
-
-  if (parsed.data.submissions && parsed.data.submissions.length > 0) {
-    const graded = gradeLessonSubmissionOnServer(
-      parsed.data.lessonSlug,
-      parsed.data.submissions
-    );
-    if (graded.found) {
-      authoritativeScore = graded.score;
-      verifiedByServer = true;
-      mistakeWordSlugs = graded.mistakeWordSlugs;
-    }
-  }
-
-  const todayStr = await getRequestLocalDateString();
-
-  if (!isSupabaseConfigured()) {
-    const cookieStore = await cookies();
-    const currentGuest = parseGuestProgressCookie(
-      cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
-    );
-    const isFirstCompletion = currentGuest[parsed.data.lessonSlug] === undefined;
-    const withinCooldown = isWithinLessonCooldown(clientIp, parsed.data.lessonSlug);
-    const xpEarned = computeVerifiedLessonXp({
-      score: authoritativeScore,
-      isFirstCompletion,
-      withinCooldown,
-    });
-
-    const bestScore = await saveGuestLessonCompletion(
-      parsed.data.lessonSlug,
-      authoritativeScore,
-      xpEarned,
-      todayStr
-    );
-    await scheduleGuestMistakesToFsrs(mistakeWordSlugs);
-    return {
-      ok: true,
-      data: {
-        savedToAccount: false,
-        xpEarned,
-        bestScore,
-        verifiedByServer,
-        mistakeWordSlugs,
-      },
-    };
-  }
-
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    const cookieStore = await cookies();
-    const currentGuest = parseGuestProgressCookie(
-      cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
-    );
-    const isFirstCompletion = currentGuest[parsed.data.lessonSlug] === undefined;
-    const withinCooldown = isWithinLessonCooldown(clientIp, parsed.data.lessonSlug);
-    const xpEarned = computeVerifiedLessonXp({
-      score: authoritativeScore,
-      isFirstCompletion,
-      withinCooldown,
-    });
-
-    const bestScore = await saveGuestLessonCompletion(
-      parsed.data.lessonSlug,
-      authoritativeScore,
-      xpEarned,
-      todayStr
-    );
-    await scheduleGuestMistakesToFsrs(mistakeWordSlugs);
-    return {
-      ok: true,
-      data: {
-        savedToAccount: false,
-        xpEarned,
-        bestScore,
-        verifiedByServer,
-        mistakeWordSlugs,
-      },
-    };
-  }
-
-  const { data: lesson } = await supabase
-    .from('lessons')
-    .select('id')
-    .eq('slug', parsed.data.lessonSlug)
-    .eq('status', 'published')
-    .single();
-
-  if (!lesson) {
+  const graded = gradeLessonSubmissionOnServer(
+    parsed.data.lessonSlug,
+    parsed.data.submissions
+  );
+  if (!graded.found) {
     return {
       ok: false,
-      error: 'Урок не найден в базе данных',
+      error: 'Урок не найден в опубликованном курсе',
       code: 'NOT_FOUND',
     };
   }
 
-  const lessonId = lesson.id;
+  const authoritativeScore = graded.score;
+  const mistakeWordSlugs = graded.mistakeWordSlugs;
+  // Always use trusted server UTC date for streak & daily practice XP enforcement
+  const todayUtcStr = getTrustedServerDateString();
 
-  const [
-    { data: existingProgress },
-    { data: profile },
-    { data: lessonExercises },
-  ] = await Promise.all([
-    supabase
-      .from('user_progress')
-      .select('id, score, attempts_count, updated_at')
-      .eq('user_id', user.id)
-      .eq('lesson_id', lessonId)
-      .maybeSingle(),
-    supabase
-      .from('profiles')
-      .select('xp, streak_days, last_active_date')
-      .eq('id', user.id)
-      .single(),
-    supabase
-      .from('exercises')
-      .select('word_id')
-      .eq('lesson_id', lessonId)
-      .not('word_id', 'is', null),
-  ]);
+  if (isSupabaseConfigured()) {
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-  const isFirstCompletion = !existingProgress;
-  const lastUpdatedMs = existingProgress?.updated_at
-    ? new Date(existingProgress.updated_at).getTime()
-    : 0;
-  const withinDbCooldown =
-    !isFirstCompletion &&
-    lastUpdatedMs > 0 &&
-    Date.now() - lastUpdatedMs < LESSON_XP_COOLDOWN_MS;
-  const withinCooldown =
-    withinDbCooldown || isWithinLessonCooldown(user.id, parsed.data.lessonSlug);
+    if (authError) {
+      return {
+        ok: false,
+        error: 'Не удалось проверить авторизацию',
+        code: 'AUTH_ERROR',
+      };
+    }
 
-  const xpEarned = computeVerifiedLessonXp({
-    score: authoritativeScore,
-    isFirstCompletion,
-    withinCooldown,
-  });
+    if (user) {
+      if (!tryAcquireLessonLock(user.id, parsed.data.lessonSlug)) {
+        return {
+          ok: false,
+          error: 'Запрос уже обрабатывается. Подождите секунду.',
+          code: 'CONCURRENT_REQUEST',
+        };
+      }
 
-  const uniqueWordIds = [
-    ...new Set(
-      (lessonExercises ?? [])
-        .map((ex) => ex.word_id)
-        .filter((wid): wid is string => Boolean(wid))
-    ),
-  ];
-
-  const bestScore = Math.max(
-    authoritativeScore,
-    existingProgress?.score ?? 0
-  );
-  const attemptsCount = (existingProgress?.attempts_count ?? 0) + 1;
-
-  const progressUpsertPromise = supabase.from('user_progress').upsert(
-    {
-      user_id: user.id,
-      lesson_id: lessonId,
-      status: 'completed',
-      score: bestScore,
-      attempts_count: attemptsCount,
-      completed_at: new Date().toISOString(),
-    },
-    { onConflict: 'user_id,lesson_id' }
-  );
-
-  // Link lesson words to FSRS, scheduling any missed words with Rating.Again (immediate review priority)
-  const cardsUpsertPromise =
-    uniqueWordIds.length > 0
-      ? (async () => {
-          const initialCard = createInitialSrsCardState();
-          const cardRows = uniqueWordIds.map((wordId) => ({
-            user_id: user.id,
-            word_id: wordId,
-            ...initialCard,
-          }));
-          await supabase.from('user_word_cards').upsert(cardRows, {
-            onConflict: 'user_id,word_id',
-            ignoreDuplicates: true,
-          });
-
-          if (mistakeWordSlugs.length > 0) {
-            const { data: mistakeWords } = await supabase
-              .from('words')
-              .select('id, slug')
-              .in('slug', mistakeWordSlugs);
-            const mistakeIds = (mistakeWords ?? []).map((w) => w.id);
-            if (mistakeIds.length > 0) {
-              const { data: existingCards } = await supabase
-                .from('user_word_cards')
-                .select(
-                  'word_id, state, due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, last_review'
-                )
-                .eq('user_id', user.id)
-                .in('word_id', mistakeIds);
-              const existingMap = new Map(
-                (existingCards ?? []).map((c) => [c.word_id, c])
-              );
-              const now = new Date();
-              const lapsedRows = mistakeIds.map((wordId) => {
-                const prev = existingMap.get(wordId) ?? createInitialSrsCardState(now);
-                const next = scheduleNextSrsCardState(prev, 1, now);
-                return {
-                  user_id: user.id,
-                  word_id: wordId,
-                  ...next,
-                };
-              });
-              await supabase
-                .from('user_word_cards')
-                .upsert(lapsedRows, { onConflict: 'user_id,word_id' });
-            }
+      try {
+        const { data: rpcData, error: rpcError } = await supabase.rpc(
+          'complete_lesson_verified',
+          {
+            p_lesson_slug: parsed.data.lessonSlug,
+            p_submissions: parsed.data.submissions as unknown as Json,
           }
-          return { error: null };
-        })()
-      : Promise.resolve({ error: null });
+        );
 
-  const profileUpdatePromise =
-    profile && xpEarned > 0
-      ? (() => {
-          const nextStreak = computeNextStreak(
-            profile.streak_days,
-            profile.last_active_date,
-            todayStr
+        if (rpcError) {
+          return mapRpcErrorToActionFailure(
+            rpcError.message,
+            'Не удалось сохранить прогресс урока'
           );
-          return supabase
-            .from('profiles')
-            .update({
-              xp: profile.xp + xpEarned,
-              streak_days: nextStreak,
-              last_active_date: todayStr,
-            })
-            .eq('id', user.id);
-        })()
-      : Promise.resolve({ error: null });
+        }
 
-  const [progressResult] = await Promise.all([
-    progressUpsertPromise,
-    cardsUpsertPromise,
-    profileUpdatePromise,
-    xpEarned > 0 ? recordDailyActivityCookie(todayStr, xpEarned) : Promise.resolve(),
-  ]);
+        const row = Array.isArray(rpcData) ? rpcData[0] : rpcData;
+        if (!row) {
+          return {
+            ok: false,
+            error: 'Не удалось получить подтверждение сохранения урока',
+            code: 'DB_ERROR',
+          };
+        }
 
-  if (progressResult.error) {
+        const xpEarned = Math.max(0, Number(row.xp_awarded ?? 0));
+        const bestScore = Math.max(0, Math.min(100, Number(row.best_score ?? authoritativeScore)));
+        const verifiedScore = Math.max(
+          0,
+          Math.min(100, Number(row.verified_score ?? authoritativeScore))
+        );
+
+        if (xpEarned > 0) {
+          await recordDailyActivityCookie(todayUtcStr, xpEarned);
+        }
+
+        try {
+          revalidatePath('/', 'layout');
+          revalidatePath('/learn');
+          revalidatePath('/[locale]/(main)/learn', 'page');
+          revalidatePath('/profile');
+          revalidatePath('/review');
+        } catch {
+          // Ignore outside Next.js request context
+        }
+
+        return {
+          ok: true,
+          data: {
+            savedToAccount: true,
+            xpEarned,
+            bestScore,
+            verifiedScore,
+            verifiedByServer: true,
+            mistakeWordSlugs,
+          },
+        };
+      } finally {
+        releaseLessonLock(user.id, parsed.data.lessonSlug);
+      }
+    }
+  }
+
+  // Guest path: enforce sequential unlock, concurrency lock, cooldown, and daily practice XP cap
+  if (!tryAcquireLessonLock(`guest:${clientIp}`, parsed.data.lessonSlug)) {
     return {
       ok: false,
-      error: 'Не удалось сохранить прогресс урока',
-      code: 'DB_ERROR',
+      error: 'Запрос уже обрабатывается. Подождите секунду.',
+      code: 'CONCURRENT_REQUEST',
     };
   }
 
-  revalidatePath('/', 'layout');
-  revalidatePath('/learn');
-  revalidatePath('/[locale]/(main)/learn', 'page');
-  revalidatePath('/profile');
-  revalidatePath('/review');
+  try {
+    const cookieStore = await cookies();
+    const currentGuest = parseGuestProgressCookie(
+      cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
+    );
+    const completedLessonSlugs = new Set(
+      Object.keys(currentGuest).filter((k) => !k.startsWith('chest-'))
+    );
 
-  return {
-    ok: true,
-    data: {
-      savedToAccount: true,
+    const unlockCheck = isLessonUnlockedForCompletedSet(
+      parsed.data.lessonSlug,
+      completedLessonSlugs
+    );
+    if (!unlockCheck.exists) {
+      return {
+        ok: false,
+        error: 'Урок не найден в опубликованном курсе',
+        code: 'NOT_FOUND',
+      };
+    }
+    if (!unlockCheck.isUnlocked) {
+      return {
+        ok: false,
+        error: 'Урок пока закрыт. Сначала завершите предыдущий урок.',
+        code: 'LESSON_LOCKED',
+      };
+    }
+
+    const isFirstCompletion = currentGuest[parsed.data.lessonSlug] === undefined;
+    const withinCooldown = checkAndMarkLessonCooldown(
+      `guest:${clientIp}`,
+      parsed.data.lessonSlug
+    );
+    const dailyPracticeXpUsed = getActorDailyPracticeXp(
+      `guest:${clientIp}`,
+      todayUtcStr
+    );
+
+    const xpEarned = computeVerifiedLessonXp({
+      score: authoritativeScore,
+      isFirstCompletion,
+      withinCooldown,
+      dailyPracticeXpUsed,
+    });
+
+    if (!isFirstCompletion && xpEarned > 0) {
+      recordActorDailyPracticeXp(`guest:${clientIp}`, todayUtcStr, xpEarned);
+    }
+
+    const bestScore = await saveGuestLessonCompletion(
+      parsed.data.lessonSlug,
+      authoritativeScore,
       xpEarned,
-      bestScore,
-      verifiedByServer,
-      mistakeWordSlugs,
-    },
-  };
+      todayUtcStr
+    );
+    await scheduleGuestMistakesToFsrs(mistakeWordSlugs);
+
+    return {
+      ok: true,
+      data: {
+        savedToAccount: false,
+        xpEarned,
+        bestScore,
+        verifiedScore: authoritativeScore,
+        verifiedByServer: true,
+        mistakeWordSlugs,
+      },
+    };
+  } finally {
+    releaseLessonLock(`guest:${clientIp}`, parsed.data.lessonSlug);
+  }
 }
 
 const claimChestSchema = z.object({
-  chestKey: z.string().regex(/^chest-(?:u\d+-)?after-\d+$/),
+  chestKey: z.string().trim().min(1).max(64),
 });
-
-const claimedChestsByUserMemory = new Set<string>();
 
 export async function claimMilestoneChestAction(
   input: z.infer<typeof claimChestSchema>
@@ -498,155 +463,170 @@ export async function claimMilestoneChestAction(
     };
   }
 
-  const requiredMatch = parsed.data.chestKey.match(/after-(\d+)$/);
-  const requiredCompleted = Math.max(
-    1,
-    Number.parseInt(requiredMatch?.[1] ?? '5', 10) || 5
-  );
-
-  const todayStr = await getRequestLocalDateString();
-  const cookieStore = await cookies();
-  const currentGuest = parseGuestProgressCookie(
-    cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
-  );
-  const alreadyInCookie = currentGuest[parsed.data.chestKey] !== undefined;
-
-  if (isSupabaseConfigured()) {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (user) {
-        const memKey = `${user.id}:${parsed.data.chestKey}`;
-        if (alreadyInCookie || claimedChestsByUserMemory.has(memKey)) {
-          return {
-            ok: true,
-            data: { xpAwarded: 0, alreadyClaimed: true },
-          };
-        }
-
-        // Verify server-side that the user actually completed enough lessons
-        const { count: completedCount } = await supabase
-          .from('user_progress')
-          .select('id', { count: 'exact', head: true })
-          .eq('user_id', user.id)
-          .eq('status', 'completed');
-
-        if ((completedCount ?? 0) < requiredCompleted) {
-          return {
-            ok: false,
-            error: `Сначала пройдите минимум ${requiredCompleted} уроков`,
-            code: 'PREREQUISITE_NOT_MET',
-          };
-        }
-
-        // Check persistent DB claim table if migration 0005 is applied
-        const claimInsert = await supabase
-          .from('user_milestone_claims')
-          .insert({
-            user_id: user.id,
-            chest_key: parsed.data.chestKey,
-            xp_awarded: 25,
-          });
-        if (claimInsert.error && claimInsert.error.code === '23505') {
-          claimedChestsByUserMemory.add(memKey);
-          return {
-            ok: true,
-            data: { xpAwarded: 0, alreadyClaimed: true },
-          };
-        }
-
-        claimedChestsByUserMemory.add(memKey);
-
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('xp, streak_days, last_active_date')
-          .eq('id', user.id)
-          .single();
-
-        if (profile) {
-          const nextStreak = computeNextStreak(
-            profile.streak_days,
-            profile.last_active_date,
-            todayStr
-          );
-          await supabase
-            .from('profiles')
-            .update({
-              xp: profile.xp + 25,
-              streak_days: nextStreak,
-              last_active_date: todayStr,
-            })
-            .eq('id', user.id);
-        }
-
-        const updated = mergeGuestProgress(
-          currentGuest,
-          parsed.data.chestKey,
-          100
-        );
-        cookieStore.set(GUEST_COMPLETED_COOKIE, JSON.stringify(updated), {
-          httpOnly: true,
-          sameSite: 'lax',
-          path: '/',
-          maxAge: 60 * 60 * 24 * 30,
-        });
-        await recordDailyActivityCookie(todayStr, 25);
-
-        revalidatePath('/', 'layout');
-        revalidatePath('/learn');
-        revalidatePath('/[locale]/(main)/learn', 'page');
-
-        return {
-          ok: true,
-          data: { xpAwarded: 25, alreadyClaimed: false },
-        };
-      }
-    } catch {
-      // Fall through to verified guest check
-    }
+  let clientIp = 'anonymous';
+  try {
+    clientIp = extractClientIp(await headers());
+  } catch {
+    // Outside request context
   }
 
-  // Guest path: verify guest cookie actually has >= requiredCompleted non-chest lessons
-  const guestLessonCount = Object.keys(currentGuest).filter(
-    (k) => !k.startsWith('chest-')
-  ).length;
-  if (!alreadyInCookie && guestLessonCount < requiredCompleted) {
+  const rl = checkRateLimit(`chest:${clientIp}`, 20, 60_000);
+  if (!rl.allowed) {
     return {
       ok: false,
-      error: `Сначала пройдите минимум ${requiredCompleted} уроков`,
-      code: 'PREREQUISITE_NOT_MET',
+      error: 'Слишком много запросов. Повторите через минуту.',
+      code: 'RATE_LIMITED',
     };
   }
 
-  if (!alreadyInCookie) {
-    const updated = mergeGuestProgress(
-      currentGuest,
-      parsed.data.chestKey,
-      100
+  // Strictly validate against the server-side authoritative milestone allowlist
+  const milestone = getAuthoritativeMilestoneByKey(parsed.data.chestKey);
+  if (!milestone) {
+    return {
+      ok: false,
+      error: 'Некорректный ключ сундука этапа',
+      code: 'VALIDATION_ERROR',
+    };
+  }
+
+  const todayUtcStr = getTrustedServerDateString();
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError) {
+      return {
+        ok: false,
+        error: 'Не удалось проверить авторизацию',
+        code: 'AUTH_ERROR',
+      };
+    }
+
+    if (user) {
+      if (!tryAcquireMilestoneLock(user.id, milestone.chestKey)) {
+        return {
+          ok: false,
+          error: 'Запрос на открытие сундука уже обрабатывается.',
+          code: 'CONCURRENT_REQUEST',
+        };
+      }
+
+      try {
+        // Atomic DB verification of unit prerequisites, insert-once claim, and XP award
+        const { data: rpcData, error: rpcError } = await supabase.rpc(
+          'claim_milestone_chest_verified',
+          { p_chest_key: milestone.chestKey }
+        );
+
+        if (rpcError) {
+          return mapRpcErrorToActionFailure(
+            rpcError.message,
+            'Не удалось открыть сундук. Попробуйте позже.'
+          );
+        }
+
+        const row = Array.isArray(rpcData) ? rpcData[0] : rpcData;
+        if (!row) {
+          return {
+            ok: false,
+            error: 'Не удалось получить подтверждение открытия сундука',
+            code: 'DB_ERROR',
+          };
+        }
+
+        const xpAwarded = Math.max(0, Number(row.xp_awarded ?? 0));
+        const alreadyClaimed = Boolean(row.already_claimed);
+
+        if (!alreadyClaimed && xpAwarded > 0) {
+          await recordDailyActivityCookie(todayUtcStr, xpAwarded);
+        }
+
+        try {
+          revalidatePath('/', 'layout');
+          revalidatePath('/learn');
+          revalidatePath('/[locale]/(main)/learn', 'page');
+          revalidatePath('/profile');
+        } catch {
+          // Ignore outside Next.js request context
+        }
+
+        return {
+          ok: true,
+          data: { xpAwarded, alreadyClaimed },
+        };
+      } finally {
+        releaseMilestoneLock(user.id, milestone.chestKey);
+      }
+    }
+  }
+
+  // Guest path: verify exact unit prerequisite lessons, prevent repeat & concurrent claims
+  const guestActor = `guest:${clientIp}`;
+  if (!tryAcquireMilestoneLock(guestActor, milestone.chestKey)) {
+    return {
+      ok: false,
+      error: 'Запрос на открытие сундука уже обрабатывается.',
+      code: 'CONCURRENT_REQUEST',
+    };
+  }
+
+  try {
+    const cookieStore = await cookies();
+    const currentGuest = parseGuestProgressCookie(
+      cookieStore.get(GUEST_COMPLETED_COOKIE)?.value
     );
+    const alreadyInCookie = currentGuest[milestone.chestKey] !== undefined;
+    if (alreadyInCookie || hasGuestClaimedMilestone(guestActor, milestone.chestKey)) {
+      return {
+        ok: true,
+        data: { xpAwarded: 0, alreadyClaimed: true },
+      };
+    }
+
+    const completedLessonSlugs = new Set(
+      Object.keys(currentGuest).filter((k) => !k.startsWith('chest-'))
+    );
+    if (!hasCompletedMilestonePrerequisites(milestone, completedLessonSlugs)) {
+      return {
+        ok: false,
+        error: `Сначала пройдите первые ${milestone.requiredCount} уроков этого модуля`,
+        code: 'PREREQUISITE_NOT_MET',
+      };
+    }
+
+    markGuestClaimedMilestone(guestActor, milestone.chestKey);
+
+    const updated = mergeGuestProgress(currentGuest, milestone.chestKey, 100);
     cookieStore.set(GUEST_COMPLETED_COOKIE, JSON.stringify(updated), {
       httpOnly: true,
       sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
     });
-    await recordDailyActivityCookie(todayStr, 25);
+    await recordDailyActivityCookie(todayUtcStr, milestone.xpReward);
+
+    try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/learn');
+      revalidatePath('/[locale]/(main)/learn', 'page');
+    } catch {
+      // Ignore outside Next.js request context
+    }
+
+    return {
+      ok: true,
+      data: {
+        xpAwarded: milestone.xpReward,
+        alreadyClaimed: false,
+      },
+    };
+  } finally {
+    releaseMilestoneLock(guestActor, milestone.chestKey);
   }
-
-  revalidatePath('/', 'layout');
-  revalidatePath('/learn');
-  revalidatePath('/[locale]/(main)/learn', 'page');
-
-  return {
-    ok: true,
-    data: {
-      xpAwarded: alreadyInCookie ? 0 : 25,
-      alreadyClaimed: alreadyInCookie,
-    },
-  };
 }
 
 const reportSchema = z.object({

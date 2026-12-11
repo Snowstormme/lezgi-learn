@@ -1,5 +1,8 @@
 import { loadAndValidateContentBundle } from '@/content/loader';
 import { isLezgiAnswerCorrect } from '@/lib/lezgi-utils';
+import { applySequentialUnlockAcrossUnits } from './progression';
+
+export const DAILY_PRACTICE_XP_LIMIT = 50;
 
 export interface ExerciseSubmissionInput {
   exerciseSlug: string;
@@ -133,20 +136,68 @@ export function gradeLessonSubmissionOnServer(
 }
 
 /**
+ * Returns trusted server UTC date (`YYYY-MM-DD`) for streak & daily XP enforcement,
+ * completely ignoring client-supplied timezone offset cookies.
+ */
+export function getTrustedServerDateString(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/**
+ * Authoritatively checks whether a published lesson is sequentially unlocked
+ * given a learner's set of completed lesson slugs.
+ */
+export function isLessonUnlockedForCompletedSet(
+  lessonSlug: string,
+  completedLessonSlugs: ReadonlySet<string>
+): { exists: boolean; isUnlocked: boolean } {
+  const bundle = loadAndValidateContentBundle();
+  const publishedUnits = [...bundle.units]
+    .filter((u) => u.status === 'published')
+    .sort((a, b) => a.order_index - b.order_index);
+
+  const unitsWithCompletion = publishedUnits.map((unit) => ({
+    slug: unit.slug,
+    lessons: [...bundle.lessons]
+      .filter((l) => l.unit_slug === unit.slug && l.status === 'published')
+      .sort((a, b) => a.order_index - b.order_index)
+      .map((l) => ({
+        slug: l.slug,
+        is_completed: completedLessonSlugs.has(l.slug),
+      })),
+  }));
+
+  const unlockedUnits = applySequentialUnlockAcrossUnits(unitsWithCompletion);
+  for (const unit of unlockedUnits) {
+    for (const lesson of unit.lessons) {
+      if (lesson.slug === lessonSlug) {
+        return { exists: true, isUnlocked: lesson.is_unlocked };
+      }
+    }
+  }
+
+  return { exists: false, isUnlocked: false };
+}
+
+/**
  * Computes anti-farming XP award:
  * - First completion of a lesson: full XP (5..15)
- * - Subsequent replay outside cooldown: reduced practice XP (2..5)
+ * - Subsequent replay outside cooldown: reduced practice XP (2..5), capped by DAILY_PRACTICE_XP_LIMIT
  * - Replay within 60 seconds: 0 XP
  */
 export function computeVerifiedLessonXp(params: {
   score: number;
   isFirstCompletion: boolean;
   withinCooldown: boolean;
+  dailyPracticeXpUsed?: number;
 }): number {
   const clamped = Math.max(0, Math.min(100, Math.round(params.score)));
   if (params.withinCooldown) return 0;
   if (params.isFirstCompletion) {
     return Math.max(5, Math.round(clamped * 0.15));
   }
-  return Math.max(2, Math.min(5, Math.round(clamped * 0.05)));
+  const rawReplay = Math.max(2, Math.min(5, Math.round(clamped * 0.05)));
+  const used = Math.max(0, params.dailyPracticeXpUsed ?? 0);
+  const remaining = Math.max(0, DAILY_PRACTICE_XP_LIMIT - used);
+  return Math.min(remaining, rawReplay);
 }
