@@ -2,7 +2,13 @@
 
 import { cookies, headers } from 'next/headers';
 import { z } from 'zod';
-import { checkRateLimit, extractClientIp } from '@/lib/rate-limit';
+import { extractClientIp } from '@/lib/rate-limit';
+import {
+  checkDistributedRateLimit,
+  resolveCloudflareRateLimitBindings,
+} from '@/lib/distributed-rate-limit';
+import { isSupabaseConfigured } from '@/lib/env';
+import { getCurrentAuthUser } from '@/lib/supabase/server';
 import type { ActionResult } from '@/features/shared/types';
 import { loadLearnerTutorContext } from './learner-context';
 import { runDatabaseMlTranslation } from './ml-engine';
@@ -80,13 +86,27 @@ export async function chatWithAiTutorAction(
     // Outside request context
   }
 
-  // Server-side IP burst & daily limit guard (prevents cookie-clearing bypass)
-  const ipDaily = checkRateLimit(
-    `ai-daily:${getTodayQuotaDate()}:${clientIp}`,
-    DAILY_AI_MESSAGE_LIMIT,
-    24 * 60 * 60 * 1000
-  );
-  if (!ipDaily.allowed) {
+  let quotaSubject = `ip:${clientIp}`;
+  if (isSupabaseConfigured()) {
+    try {
+      const authUser = await getCurrentAuthUser();
+      if (authUser?.id) {
+        quotaSubject = `user:${authUser.id}`;
+      }
+    } catch {
+      // Fall back to IP-based quota subject for unauthenticated / non-request contexts
+    }
+  }
+
+  // Server-side distributed (Cloudflare KV when configured) + isolate-memory daily limit guard
+  const { kvBinding } = await resolveCloudflareRateLimitBindings();
+  const dailyGuard = await checkDistributedRateLimit({
+    key: `ai-daily:${getTodayQuotaDate()}:${quotaSubject}`,
+    limit: DAILY_AI_MESSAGE_LIMIT,
+    windowMs: 24 * 60 * 60 * 1000,
+    kvBinding,
+  });
+  if (!dailyGuard.allowed) {
     return {
       ok: false,
       error: `Дневной лимит исчерпан (${DAILY_AI_MESSAGE_LIMIT} сообщений в день). Попробуйте завтра.`,

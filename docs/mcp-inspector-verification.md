@@ -1,6 +1,6 @@
 # External MCP Interoperability & Inspector Verification Procedure
 
-> **Verification Status:** Internal automated tests cover JSON-RPC 2.0 dispatch, HTTP handler behavior (`app/api/mcp/route.ts`), and a real spawned child-process stdio session (`scripts/mcp-stdio.ts`). **An actual external MCP client (MCP Inspector, Claude Desktop, or Cursor) has NOT yet been executed against this server.** Do not claim full external interoperability until the procedure below is executed and recorded.
+> **Verification Status:** Verified locally with official **`@modelcontextprotocol/inspector@2.13.0`** (`--cli`) against BOTH **stdio** (`scripts/mcp-stdio.ts`) and **Streamable HTTP** (`http://127.0.0.1:3199/api/mcp` via `next start`) for `tools/list`, `tools/call` (`analyze_lezgi_sentence`), and `GET Accept: text/event-stream` (`405 Method Not Allowed`). Desktop GUI clients (Claude Desktop / Cursor) have not been tested against a deployed remote HTTPS endpoint yet.
 
 ## 1. Specification Summary (`MCP 2025-03-26`)
 

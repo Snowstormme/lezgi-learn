@@ -12,7 +12,7 @@ export function OPTIONS() {
 }
 
 export async function GET(request: Request) {
-  const rate = enforceApiRateLimit(request, 'dict-search', 120, 60_000);
+  const rate = await enforceApiRateLimit(request, 'dict-search', 120, 60_000);
   if (!rate.ok) return rate.response;
 
   return runApiSafely(rate.rl, () => {

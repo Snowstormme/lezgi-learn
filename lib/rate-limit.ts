@@ -109,17 +109,24 @@ export function extractClientIp(headersLike: {
   const cfIp = sanitizeIpCandidate(headersLike.get('cf-connecting-ip'));
   if (cfIp) return cfIp;
 
-  // Outside Cloudflare, validate IP syntax strictly to prevent arbitrary header-value
-  // injection or bucket-key rotation via malformed X-Forwarded-For / X-Real-IP headers.
-  const forwarded = headersLike.get('x-forwarded-for');
-  if (forwarded && forwarded.length <= 256) {
-    const parts = forwarded.split(',');
-    const first = sanitizeIpCandidate(parts[0]);
-    if (first) return first;
-  }
+  // In production without Cloudflare, do NOT trust arbitrary client-supplied
+  // X-Forwarded-For / X-Real-IP headers unless the deployment explicitly opts in
+  // via TRUST_PROXY_IP_HEADERS=1 (prevents trivial IP-spoofing rate-limit bypass).
+  const allowProxyHeaders =
+    process.env.NODE_ENV !== 'production' ||
+    process.env.TRUST_PROXY_IP_HEADERS === '1';
 
-  const realIp = sanitizeIpCandidate(headersLike.get('x-real-ip'));
-  if (realIp) return realIp;
+  if (allowProxyHeaders) {
+    const forwarded = headersLike.get('x-forwarded-for');
+    if (forwarded && forwarded.length <= 256) {
+      const parts = forwarded.split(',');
+      const first = sanitizeIpCandidate(parts[0]);
+      if (first) return first;
+    }
+
+    const realIp = sanitizeIpCandidate(headersLike.get('x-real-ip'));
+    if (realIp) return realIp;
+  }
 
   return 'anonymous';
 }

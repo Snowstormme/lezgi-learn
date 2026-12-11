@@ -64,5 +64,5 @@ No paid third-party Redis/Upstash service is needed. Use **two native Cloudflare
      }
    ]
    ```
-3. Wire `getCloudflareContext().env.API_RATE_LIMITER` and `getCloudflareContext().env.AI_QUOTA_KV` into `checkDistributedRateLimit()` (`lib/distributed-rate-limit.ts`) inside `lib/api-v1.ts`, `app/api/mcp/route.ts`, and `features/ai/actions.ts`.
+3. Code integration is **already wired** via `resolveCloudflareRateLimitBindings()` + `checkDistributedRateLimit()` (`lib/distributed-rate-limit.ts`) inside `lib/api-v1.ts` (all 8 `/api/v1/*` routes), `app/api/mcp/route.ts`, and `features/ai/actions.ts` (keyed by authenticated `user:<id>` or `ip:<ip>`). Once the bindings above are provisioned in Cloudflare and added to `wrangler.jsonc`, distributed enforcement activates automatically without further code changes. Until then, isolate-local memory fallback remains active.
 4. Add a Cloudflare WAF Rate Limiting rule on `/api/*` in the Cloudflare Dashboard as a defense-in-depth edge shield before requests even invoke the Worker.

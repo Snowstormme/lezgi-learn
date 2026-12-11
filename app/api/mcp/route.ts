@@ -59,7 +59,7 @@ export function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const rate = enforceApiRateLimit(request, 'mcp', 90, 60_000);
+  const rate = await enforceApiRateLimit(request, 'mcp', 90, 60_000);
   if (!rate.ok) {
     return NextResponse.json(
       {

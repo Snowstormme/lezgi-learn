@@ -22,7 +22,7 @@ export function OPTIONS() {
 }
 
 export async function POST(request: Request) {
-  const rate = enforceApiRateLimit(request, 'generate', 60, 60_000);
+  const rate = await enforceApiRateLimit(request, 'generate', 60, 60_000);
   if (!rate.ok) return rate.response;
 
   return runApiSafely(rate.rl, async () => {

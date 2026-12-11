@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { z } from 'zod';
 import {
-  checkRateLimit,
   extractClientIp,
   type RateLimitResult,
 } from '@/lib/rate-limit';
+import {
+  checkDistributedRateLimit,
+  resolveCloudflareRateLimitBindings,
+} from '@/lib/distributed-rate-limit';
 
 export const API_V1_VERSION = '1.0.0';
 export const MAX_JSON_BODY_BYTES = 16 * 1024; // 16 KB strict cap
@@ -61,14 +64,20 @@ export function apiError(
   );
 }
 
-export function enforceApiRateLimit(
+export async function enforceApiRateLimit(
   request: Request,
   bucketPrefix: string,
   limit = 60,
   windowMs = 60_000
-): { ok: true; rl: RateLimitResult } | { ok: false; response: NextResponse } {
+): Promise<{ ok: true; rl: RateLimitResult } | { ok: false; response: NextResponse }> {
   const ip = extractClientIp(request.headers);
-  const rl = checkRateLimit(`api-v1:${bucketPrefix}:${ip}`, limit, windowMs);
+  const { cfRateLimitBinding } = await resolveCloudflareRateLimitBindings();
+  const rl = await checkDistributedRateLimit({
+    key: `api-v1:${bucketPrefix}:${ip}`,
+    limit,
+    windowMs,
+    cfRateLimitBinding,
+  });
   if (!rl.allowed) {
     return {
       ok: false,
@@ -246,11 +255,11 @@ export async function readBoundedJsonBody(
   return { ok: true, data: raw };
 }
 
-export async function parseValidatedJson<Output, Input = Output>(
+export async function parseValidatedJson<T extends z.ZodType>(
   request: Request,
-  schema: z.ZodType<Output, z.ZodTypeDef, Input>,
+  schema: T,
   rl?: RateLimitResult
-): Promise<{ ok: true; data: Output } | { ok: false; response: NextResponse }> {
+): Promise<{ ok: true; data: z.infer<T> } | { ok: false; response: NextResponse }> {
   const readRes = await readBoundedJsonBody(request, MAX_JSON_BODY_BYTES);
   if (!readRes.ok) {
     return {

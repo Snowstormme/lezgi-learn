@@ -3,10 +3,11 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   checkDistributedRateLimit,
+  resolveCloudflareRateLimitBindings,
   type CloudflareKvCounterBinding,
   type CloudflareRateLimitBinding,
 } from '@/lib/distributed-rate-limit';
-import { resetRateLimitBuckets } from '@/lib/rate-limit';
+import { extractClientIp, resetRateLimitBuckets } from '@/lib/rate-limit';
 import { analyzeLezgiSentence } from '@/features/nlp/morphology-engine';
 
 describe('P2: Distributed Rate Limiting Adapter (Cloudflare + Fallback)', () => {
@@ -109,6 +110,49 @@ describe('P2: Distributed Rate Limiting Adapter (Cloudflare + Fallback)', () => 
     expect(r2.allowed).toBe(false);
     expect(r2.backend).toBe('isolate-memory');
   });
+
+  it('resolves missing Cloudflare bindings cleanly outside Workers and handles concurrent bursts', async () => {
+    const bindings = await resolveCloudflareRateLimitBindings();
+    expect(bindings.cfRateLimitBinding).toBeNull();
+    expect(bindings.kvBinding).toBeNull();
+
+    resetRateLimitBuckets();
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        checkDistributedRateLimit({
+          key: 'concurrent-burst-test',
+          limit: 3,
+          windowMs: 60_000,
+        })
+      )
+    );
+    const allowedCount = results.filter((r) => r.allowed).length;
+    const blockedCount = results.filter((r) => !r.allowed).length;
+    expect(allowedCount).toBe(3);
+    expect(blockedCount).toBe(5);
+  });
+
+  it('ignores client-spoofed X-Forwarded-For in production when TRUST_PROXY_IP_HEADERS is unset', () => {
+    const prevEnv = process.env.NODE_ENV;
+    const prevTrust = process.env.TRUST_PROXY_IP_HEADERS;
+    try {
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
+      delete process.env.TRUST_PROXY_IP_HEADERS;
+
+      const spoofed = new Headers({ 'x-forwarded-for': '203.0.113.99' });
+      expect(extractClientIp(spoofed)).toBe('anonymous');
+
+      const cfTrusted = new Headers({
+        'cf-connecting-ip': '198.51.100.42',
+        'x-forwarded-for': '203.0.113.99',
+      });
+      expect(extractClientIp(cfTrusted)).toBe('198.51.100.42');
+    } finally {
+      (process.env as Record<string, string | undefined>).NODE_ENV = prevEnv;
+      if (prevTrust === undefined) delete process.env.TRUST_PROXY_IP_HEADERS;
+      else process.env.TRUST_PROXY_IP_HEADERS = prevTrust;
+    }
+  });
 });
 
 describe('P2: Lezgi Linguistic Validation Dataset Integrity', () => {
@@ -121,6 +165,8 @@ describe('P2: Lezgi Linguistic Validation Dataset Integrity', () => {
     entries: Array<{
       id: string;
       category: string;
+      dialect: string;
+      sourceRef: string;
       sourceExample: string;
       currentImplementation: string;
       expectedAnalysis: string;
@@ -131,7 +177,7 @@ describe('P2: Lezgi Linguistic Validation Dataset Integrity', () => {
     }>;
   };
 
-  it('covers all 10 required linguistic categories with valid labels and no fabricated native verification', () => {
+  it('covers all 10 required linguistic categories with unique examples, metadata, conservative confidence, and no fabricated native verification', () => {
     const requiredCategories = [
       'nouns_and_cases',
       'pronouns',
@@ -157,16 +203,28 @@ describe('P2: Lezgi Linguistic Validation Dataset Integrity', () => {
       'unknown',
     ]);
 
+    const seenIds = new Set<string>();
+    const seenExamples = new Set<string>();
+
     for (const entry of dataset.entries) {
+      expect(seenIds.has(entry.id)).toBe(false);
+      seenIds.add(entry.id);
+      expect(seenExamples.has(entry.sourceExample)).toBe(false);
+      seenExamples.add(entry.sourceExample);
+
       expect(allowed.has(entry.validationStatus)).toBe(true);
+      expect(entry.dialect.length).toBeGreaterThan(0);
+      expect(entry.sourceRef.length).toBeGreaterThan(0);
       expect(entry.sourceExample.length).toBeGreaterThan(0);
       expect(entry.currentImplementation.length).toBeGreaterThan(0);
       expect(entry.expectedAnalysis.length).toBeGreaterThan(0);
 
-      // Never allow fabricated native-speaker verification without reviewer attribution
+      // Never allow fabricated native-speaker verification or inflated 'high' confidence without human review
       if (entry.validationStatus === 'verified_by_native_speaker') {
         expect(entry.reviewedBy).toBeTruthy();
         expect(entry.reviewedAt).toBeTruthy();
+      } else {
+        expect(entry.confidence).not.toBe('high');
       }
     }
   });

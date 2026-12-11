@@ -17,6 +17,43 @@ export interface CloudflareKvCounterBinding {
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 
+export interface CloudflareRateLimitEnvBindings {
+  cfRateLimitBinding: CloudflareRateLimitBinding | null;
+  kvBinding: CloudflareKvCounterBinding | null;
+}
+
+/**
+ * Safely resolves optional Cloudflare Workers bindings (`API_RATE_LIMITER`, `AI_QUOTA_KV`)
+ * from `@opennextjs/cloudflare` context. Returns nulls cleanly outside Cloudflare Workers
+ * (Node.js dev, Vitest, or deployments where bindings are not yet provisioned).
+ */
+export async function resolveCloudflareRateLimitBindings(): Promise<CloudflareRateLimitEnvBindings> {
+  try {
+    const mod = await import('@opennextjs/cloudflare');
+    const ctx = await mod.getCloudflareContext({ async: true });
+    const env = ctx?.env as Record<string, unknown> | undefined;
+    if (!env || typeof env !== 'object') {
+      return { cfRateLimitBinding: null, kvBinding: null };
+    }
+
+    const rawRl = env.API_RATE_LIMITER as Partial<CloudflareRateLimitBinding> | undefined;
+    const cfRateLimitBinding =
+      rawRl && typeof rawRl.limit === 'function'
+        ? (rawRl as CloudflareRateLimitBinding)
+        : null;
+
+    const rawKv = env.AI_QUOTA_KV as Partial<CloudflareKvCounterBinding> | undefined;
+    const kvBinding =
+      rawKv && typeof rawKv.get === 'function' && typeof rawKv.put === 'function'
+        ? (rawKv as CloudflareKvCounterBinding)
+        : null;
+
+    return { cfRateLimitBinding, kvBinding };
+  } catch {
+    return { cfRateLimitBinding: null, kvBinding: null };
+  }
+}
+
 export interface DistributedRateLimitResult extends RateLimitResult {
   backend: 'cloudflare-ratelimit' | 'cloudflare-kv' | 'isolate-memory';
 }

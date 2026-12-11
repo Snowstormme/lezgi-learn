@@ -38,10 +38,10 @@ on conflict (id) do nothing;
 
 -- 4. One deterministic word_input exercise per lesson in Unit 1
 insert into public.exercises (id, slug, lesson_id, order_index, type, word_id, prompt_ru, payload, status) values
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd1', 'ex-u1-l1', 'cccccccc-cccc-cccc-cccc-ccccccccccc1', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published'),
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd2', 'ex-u1-l2', 'cccccccc-cccc-cccc-cccc-ccccccccccc2', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published'),
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd3', 'ex-u1-l3', 'cccccccc-cccc-cccc-cccc-ccccccccccc3', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published'),
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd4', 'ex-u1-l4', 'cccccccc-cccc-cccc-cccc-ccccccccccc4', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published'),
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd5', 'ex-u1-l5', 'cccccccc-cccc-cccc-cccc-ccccccccccc5', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published'),
-  ('dddddddd-dddd-dddd-dddd-ddddddddddd6', 'ex-u1-l6', 'cccccccc-cccc-cccc-cccc-ccccccccccc6', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"acceptedAnswers":["салам"]}'::jsonb, 'published')
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd1', 'ex-u1-l1', 'cccccccc-cccc-cccc-cccc-ccccccccccc1', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published'),
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd2', 'ex-u1-l2', 'cccccccc-cccc-cccc-cccc-ccccccccccc2', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published'),
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd3', 'ex-u1-l3', 'cccccccc-cccc-cccc-cccc-ccccccccccc3', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published'),
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd4', 'ex-u1-l4', 'cccccccc-cccc-cccc-cccc-ccccccccccc4', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published'),
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd5', 'ex-u1-l5', 'cccccccc-cccc-cccc-cccc-ccccccccccc5', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published'),
+  ('dddddddd-dddd-dddd-dddd-ddddddddddd6', 'ex-u1-l6', 'cccccccc-cccc-cccc-cccc-ccccccccccc6', 1, 'word_input', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1', 'Напишите привет', '{"accepted_answers":["салам"]}'::jsonb, 'published')
 on conflict (id) do nothing;
