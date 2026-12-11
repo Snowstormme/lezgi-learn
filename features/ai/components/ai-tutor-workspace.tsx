@@ -18,6 +18,7 @@ import { chatWithAiTutorAction } from '@/features/ai/actions';
 import type {
   HybridTutorReply,
   TutorChatTurn,
+  TutorMode,
 } from '@/features/ai/tutor-llm';
 import { cn } from '@/lib/utils';
 
@@ -129,8 +130,17 @@ function EditorialProse({ text }: { text: string }) {
   );
 }
 
+const TUTOR_MODES: ReadonlyArray<{ id: TutorMode; label: string }> = [
+  { id: 'tutor', label: 'Учитель' },
+  { id: 'dialogue', label: 'Диалог' },
+  { id: 'check', label: 'Проверка' },
+  { id: 'practice', label: 'Практика' },
+  { id: 'assessment', label: 'Оценка' },
+];
+
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [mode, setMode] = useState<TutorMode>('tutor');
   const [hydrated, setHydrated] = useState(false);
   const [greeting, setGreeting] = useState('Добрый день');
   const [input, setInput] = useState('');
@@ -215,6 +225,7 @@ export function AiTutorWorkspace() {
       const res = await chatWithAiTutorAction({
         message: trimmed,
         history: historyPayload,
+        mode,
       });
 
       if (!res.ok) {
@@ -430,6 +441,33 @@ export function AiTutorWorkspace() {
           <ArrowUp className="h-[18px] w-[18px] stroke-[2.6]" />
         </button>
       </form>
+
+      {/* Subtle compact mode bar — passes active mode into chatWithAiTutorAction */}
+      <div
+        role="group"
+        aria-label="Режим AI-репетитора"
+        className="flex flex-wrap items-center justify-center gap-1"
+      >
+        {TUTOR_MODES.map((m) => {
+          const active = mode === m.id;
+          return (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMode(m.id)}
+              aria-pressed={active}
+              className={cn(
+                'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
+                active
+                  ? 'bg-secondary text-foreground'
+                  : 'text-muted-foreground/75 hover:text-foreground'
+              )}
+            >
+              {m.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 

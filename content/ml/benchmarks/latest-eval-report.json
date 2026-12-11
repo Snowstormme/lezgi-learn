@@ -1,0 +1,249 @@
+{
+  "evaluatedAt": "2026-12-11T20:06:29.955Z",
+  "modelVersion": "lezgi-mt-db-1.0",
+  "modelTrainedAt": "2026-12-07",
+  "inSampleWarning": "model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.",
+  "inSampleArtifactStats": {
+    "top1AccuracyInSample": 94.7,
+    "top3AccuracyInSample": 98.5,
+    "totalPairs": 2404,
+    "dictionaryWords": 1732
+  },
+  "leakageAudit": {
+    "independentRuToLez": {
+      "exactSourceMatches": 0,
+      "exactTargetMatches": 0,
+      "exactPairMatches": 0,
+      "nearDuplicateCount": 0,
+      "nearDuplicateSamples": []
+    },
+    "independentLezToRu": {
+      "exactSourceMatches": 0,
+      "exactTargetMatches": 0,
+      "exactPairMatches": 0,
+      "nearDuplicateCount": 0,
+      "nearDuplicateSamples": []
+    }
+  },
+  "documentGroupedHeldOutRetrieval": {
+    "splitStrategy": "Train = dictionary + examples + phrasebook; Val/Test = unseen multi-word lesson sentences (strictly disjoint normalized RU & LEZ)",
+    "validation": {
+      "trainSize": 1844,
+      "evalSize": 93,
+      "recallAt1Pct": 92.5,
+      "recallAt3Pct": 100,
+      "leakage": {
+        "exactSourceMatches": 0,
+        "exactTargetMatches": 0,
+        "exactPairMatches": 0,
+        "nearDuplicateCount": 0,
+        "nearDuplicateSamples": []
+      }
+    },
+    "test": {
+      "trainSize": 1844,
+      "evalSize": 94,
+      "recallAt1Pct": 94.7,
+      "recallAt3Pct": 97.9,
+      "leakage": {
+        "exactSourceMatches": 0,
+        "exactTargetMatches": 0,
+        "exactPairMatches": 0,
+        "nearDuplicateCount": 1,
+        "nearDuplicateSamples": [
+          {
+            "testText": "спокойная ночь",
+            "trainText": "ночь спокойная",
+            "jaccard": 1
+          }
+        ]
+      }
+    }
+  },
+  "independentCompositionalBenchmark": {
+    "testSetVersion": "1.0.0",
+    "nativeVerificationStatus": "pending_native_review",
+    "directions": [
+      {
+        "direction": "ru_to_lez",
+        "sampleCount": 40,
+        "supportedByModel": true,
+        "bleu4": 96.38,
+        "chrfPlusPlus": 97.91,
+        "exactMatchPct": 95,
+        "tokenF1": 98.13,
+        "oovTokenRatePct": 0.72,
+        "meanConfidence": 83.2,
+        "meanConfidenceExact": 84.4,
+        "meanConfidenceNonExact": 60.5
+      },
+      {
+        "direction": "lez_to_ru",
+        "sampleCount": 20,
+        "supportedByModel": true,
+        "bleu4": 57.23,
+        "chrfPlusPlus": 70.53,
+        "exactMatchPct": 30,
+        "tokenF1": 63.58,
+        "oovTokenRatePct": 0,
+        "meanConfidence": 75.7,
+        "meanConfidenceExact": 76.7,
+        "meanConfidenceNonExact": 75.2
+      },
+      {
+        "direction": "az_to_lez",
+        "sampleCount": 0,
+        "supportedByModel": false,
+        "bleu4": 0,
+        "chrfPlusPlus": 0,
+        "exactMatchPct": 0,
+        "tokenF1": 0,
+        "oovTokenRatePct": 0,
+        "meanConfidence": 0,
+        "meanConfidenceExact": null,
+        "meanConfidenceNonExact": null
+      },
+      {
+        "direction": "lez_to_az",
+        "sampleCount": 0,
+        "supportedByModel": false,
+        "bleu4": 0,
+        "chrfPlusPlus": 0,
+        "exactMatchPct": 0,
+        "tokenF1": 0,
+        "oovTokenRatePct": 0,
+        "meanConfidence": 0,
+        "meanConfidenceExact": null,
+        "meanConfidenceNonExact": null
+      },
+      {
+        "direction": "en_to_lez",
+        "sampleCount": 0,
+        "supportedByModel": false,
+        "bleu4": 0,
+        "chrfPlusPlus": 0,
+        "exactMatchPct": 0,
+        "tokenF1": 0,
+        "oovTokenRatePct": 0,
+        "meanConfidence": 0,
+        "meanConfidenceExact": null,
+        "meanConfidenceNonExact": null
+      },
+      {
+        "direction": "lez_to_en",
+        "sampleCount": 0,
+        "supportedByModel": false,
+        "bleu4": 0,
+        "chrfPlusPlus": 0,
+        "exactMatchPct": 0,
+        "tokenF1": 0,
+        "oovTokenRatePct": 0,
+        "meanConfidence": 0,
+        "meanConfidenceExact": null,
+        "meanConfidenceNonExact": null
+      }
+    ],
+    "ruToLezErrorsSample": [
+      {
+        "id": "ru-lez-17",
+        "source": "я не вижу тёмную ночь",
+        "reference": "Заз мичӀи йиф аквазвач",
+        "hypothesis": "Заз [темную] йиф аквазвач",
+        "confidence": 47
+      },
+      {
+        "id": "ru-lez-35",
+        "source": "холодные дни",
+        "reference": "Мекьи йикъар",
+        "hypothesis": "Къайи йикъар",
+        "confidence": 74
+      }
+    ],
+    "lezToRuErrorsSample": [
+      {
+        "id": "lez-ru-01",
+        "source": "чӀехи тӀиб",
+        "reference": "большая сова",
+        "hypothesis": "Большой филин",
+        "confidence": 66
+      },
+      {
+        "id": "lez-ru-02",
+        "source": "гъвечӀи уьрдег",
+        "reference": "маленькая утка",
+        "hypothesis": "Маленький утка",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-04",
+        "source": "къайи нек",
+        "reference": "холодное молоко",
+        "hypothesis": "Холодная молоко",
+        "confidence": 65
+      },
+      {
+        "id": "lez-ru-05",
+        "source": "ширин ич",
+        "reference": "сладкое яблоко",
+        "hypothesis": "Сладкий яблоко",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-06",
+        "source": "цӀийи гафар",
+        "reference": "новые слова",
+        "hypothesis": "Новый слова",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-07",
+        "source": "дерин вацӀар",
+        "reference": "глубокие реки",
+        "hypothesis": "Глубокий реки",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-08",
+        "source": "чими яд",
+        "reference": "тёплая вода",
+        "hypothesis": "Тёплый вода",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-09",
+        "source": "чи гъвечӀи вах",
+        "reference": "наша младшая сестра",
+        "hypothesis": "Наш маленький сестра",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-11",
+        "source": "за ширин чуьхвер незва",
+        "reference": "я ем сладкую грушу",
+        "hypothesis": "Я ем сладкая груша",
+        "confidence": 78
+      },
+      {
+        "id": "lez-ru-12",
+        "source": "чна къайи яд хъвазва",
+        "reference": "мы пьём холодную воду",
+        "hypothesis": "Мы пьём холодная вода",
+        "confidence": 73
+      },
+      {
+        "id": "lez-ru-14",
+        "source": "адаз лезги ктабар чида",
+        "reference": "он знает лезгинские книги",
+        "hypothesis": "Он знает лезгинский книги",
+        "confidence": 69
+      },
+      {
+        "id": "lez-ru-18",
+        "source": "тама чӀехи сикӀ ава",
+        "reference": "в лесу есть большая лиса",
+        "hypothesis": "В лесу есть большой лиса",
+        "confidence": 78
+      }
+    ]
+  }
+}

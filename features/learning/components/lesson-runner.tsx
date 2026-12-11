@@ -17,6 +17,7 @@ import type {
 } from '@/features/learning/queries';
 import type { TeachWordItem } from '@/content/schema';
 import { completeLessonAction } from '@/features/learning/actions';
+import type { ExerciseSubmissionInput } from '@/features/learning/grading';
 import { isLezgiAnswerCorrect } from '@/lib/lezgi-utils';
 import { LessonProgressBar } from '@/components/ui/progress-bar';
 import { Button } from '@/components/ui/button';
@@ -69,6 +70,9 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
 
   const [showGrammarTip, setShowGrammarTip] = useState(false);
   const [firstPassCorrectCount, setFirstPassCorrectCount] = useState(0);
+  const [submissionsBySlug, setSubmissionsBySlug] = useState<
+    Record<string, ExerciseSubmissionInput>
+  >({});
 
   // Per-exercise state
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -208,6 +212,19 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
       if (nextMatched.length === currentExercise.payload.pairs.length) {
         const isCleanRun = !hadMatchingMistake;
         setCheckResult('correct');
+        if (!isMistakeReviewPass) {
+          setSubmissionsBySlug((prev) => ({
+            ...prev,
+            [currentExercise.slug]: {
+              exerciseSlug: currentExercise.slug,
+              matchedPairs: currentExercise.payload.pairs.map((p) => ({
+                left: p.left,
+                right: p.right,
+              })),
+              hadMistake: hadMatchingMistake,
+            },
+          }));
+        }
         if (isCleanRun) {
           if (!isMistakeReviewPass) {
             setFirstPassCorrectCount((c) => c + 1);
@@ -233,6 +250,16 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
       const isRight =
         selectedOption === currentExercise.payload.correct_index;
       setCheckResult(isRight ? 'correct' : 'wrong');
+      if (!isMistakeReviewPass) {
+        setSubmissionsBySlug((prev) => ({
+          ...prev,
+          [currentExercise.slug]: {
+            exerciseSlug: currentExercise.slug,
+            selectedIndex: selectedOption,
+            hadMistake: !isRight,
+          },
+        }));
+      }
       if (isRight) {
         if (!isMistakeReviewPass) {
           setFirstPassCorrectCount((c) => c + 1);
@@ -250,6 +277,16 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
         currentExercise.payload.accepted_answers
       );
       setCheckResult(isRight ? 'correct' : 'wrong');
+      if (!isMistakeReviewPass) {
+        setSubmissionsBySlug((prev) => ({
+          ...prev,
+          [currentExercise.slug]: {
+            exerciseSlug: currentExercise.slug,
+            textAnswer: activeAnswerText,
+            hadMistake: !isRight,
+          },
+        }));
+      }
       if (isRight) {
         if (!isMistakeReviewPass) {
           setFirstPassCorrectCount((c) => c + 1);
@@ -275,13 +312,15 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
       const res = await completeLessonAction({
         lessonSlug: lesson.slug,
         score: finalScore,
+        submissions: Object.values(submissionsBySlug),
       });
 
-      const xp = res.ok ? res.data.xpEarned : 15;
+      const authoritativeScore = res.ok ? res.data.bestScore : finalScore;
+      const xp = res.ok ? res.data.xpEarned : 0;
       const saved = res.ok && res.data.savedToAccount ? '1' : '0';
 
       router.push(
-        `/lesson/${lesson.slug}/result?score=${finalScore}&correct=${firstPassCorrectCount}&total=${baseExerciseCount}&xp=${xp}&saved=${saved}`
+        `/lesson/${lesson.slug}/result?score=${authoritativeScore}&correct=${firstPassCorrectCount}&total=${baseExerciseCount}&xp=${xp}&saved=${saved}`
       );
     });
   }

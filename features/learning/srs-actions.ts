@@ -30,17 +30,19 @@ const reviewCardSchema = z.object({
     z.literal(3),
     z.literal(4),
   ]),
-  currentState: z.object({
-    state: z.number(),
-    due: z.string(),
-    stability: z.number(),
-    difficulty: z.number(),
-    elapsed_days: z.number(),
-    scheduled_days: z.number(),
-    reps: z.number(),
-    lapses: z.number(),
-    last_review: z.string().nullable(),
-  }),
+  currentState: z
+    .object({
+      state: z.number(),
+      due: z.string(),
+      stability: z.number(),
+      difficulty: z.number(),
+      elapsed_days: z.number(),
+      scheduled_days: z.number(),
+      reps: z.number(),
+      lapses: z.number(),
+      last_review: z.string().nullable(),
+    })
+    .optional(),
 });
 
 export async function reviewWordCardAction(
@@ -60,18 +62,42 @@ export async function reviewWordCardAction(
     };
   }
 
-  const nextState = scheduleNextSrsCardState(
-    parsed.data.currentState ?? createInitialSrsCardState(),
-    parsed.data.grade as SrsRatingGrade
-  );
-
   const user = isSupabaseConfigured()
     ? await getCurrentAuthUser().catch(() => null)
     : null;
 
+  // Authoritatively compute FSRS state from server-stored card state (never trusting client stability/reps)
   if (user && isSupabaseConfigured() && parsed.data.wordId) {
     try {
       const supabase = await createSupabaseServerClient();
+      const { data: existingRow } = await supabase
+        .from('user_word_cards')
+        .select(
+          'state, due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, last_review'
+        )
+        .eq('user_id', user.id)
+        .eq('word_id', parsed.data.wordId)
+        .maybeSingle();
+
+      const authoritativeCurrent: StoredSrsCardState = existingRow
+        ? {
+            state: existingRow.state,
+            due: existingRow.due,
+            stability: existingRow.stability,
+            difficulty: existingRow.difficulty,
+            elapsed_days: existingRow.elapsed_days,
+            scheduled_days: existingRow.scheduled_days,
+            reps: existingRow.reps,
+            lapses: existingRow.lapses,
+            last_review: existingRow.last_review,
+          }
+        : createInitialSrsCardState();
+
+      const nextState = scheduleNextSrsCardState(
+        authoritativeCurrent,
+        parsed.data.grade as SrsRatingGrade
+      );
+
       const { error } = await supabase.from('user_word_cards').upsert(
         {
           user_id: user.id,
@@ -97,31 +123,46 @@ export async function reviewWordCardAction(
         };
       }
     } catch {
-      // Fall through to cookie persistence
+      // Fall through to guest cookie persistence
     }
   }
 
-  // Persist spaced-repetition schedule for guests in cookie so daily review works without login
+  // Persist spaced-repetition schedule for guests using server-read cookie state
+  let guestCurrent = createInitialSrsCardState();
   if (parsed.data.slug) {
     try {
       const cookieStore = await cookies();
       const existing = parseGuestSrsCookie(
         cookieStore.get(GUEST_SRS_COOKIE)?.value
       );
+      guestCurrent = existing[parsed.data.slug] ?? createInitialSrsCardState();
+      const nextState = scheduleNextSrsCardState(
+        guestCurrent,
+        parsed.data.grade as SrsRatingGrade
+      );
       existing[parsed.data.slug] = nextState;
       cookieStore.set(GUEST_SRS_COOKIE, serializeGuestSrsCookie(existing), {
+        httpOnly: true,
         path: '/',
         maxAge: 60 * 60 * 24 * 180,
         sameSite: 'lax',
       });
       revalidatePath('/review');
+      return {
+        ok: true,
+        data: { nextState, savedToDb: false },
+      };
     } catch {
       // Ignore cookie write errors in non-request contexts
     }
   }
 
+  const fallbackNext = scheduleNextSrsCardState(
+    guestCurrent,
+    parsed.data.grade as SrsRatingGrade
+  );
   return {
     ok: true,
-    data: { nextState, savedToDb: false },
+    data: { nextState: fallbackNext, savedToDb: false },
   };
 }

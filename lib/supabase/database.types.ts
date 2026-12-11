@@ -495,6 +495,26 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_milestone_claims: {
+        Row: {
+          id: string;
+          user_id: string;
+          chest_key: string;
+          xp_awarded: number;
+          claimed_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          chest_key: string;
+          xp_awarded?: number;
+          claimed_at?: string;
+        };
+        Update: {
+          xp_awarded?: number;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

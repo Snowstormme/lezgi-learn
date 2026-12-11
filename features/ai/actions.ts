@@ -1,8 +1,10 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { z } from 'zod';
+import { checkRateLimit, extractClientIp } from '@/lib/rate-limit';
 import type { ActionResult } from '@/features/shared/types';
+import { loadLearnerTutorContext } from './learner-context';
 import { runDatabaseMlTranslation } from './ml-engine';
 import type { MlTranslationOutput } from './ml-types';
 import {
@@ -56,7 +58,7 @@ const hybridTutorSchema = z.object({
     .min(1, 'Введите сообщение')
     .max(800, 'Максимум 800 символов'),
   history: z.array(chatTurnSchema).max(10).optional(),
-  mode: z.enum(['tutor', 'dialogue', 'check']).optional(),
+  mode: z.enum(['tutor', 'dialogue', 'check', 'practice', 'assessment']).optional(),
 });
 
 export async function chatWithAiTutorAction(
@@ -68,6 +70,27 @@ export async function chatWithAiTutorAction(
       ok: false,
       error: parsed.error.issues[0]?.message ?? 'Некорректный запрос',
       code: 'VALIDATION_ERROR',
+    };
+  }
+
+  let clientIp = 'anonymous';
+  try {
+    clientIp = extractClientIp(await headers());
+  } catch {
+    // Outside request context
+  }
+
+  // Server-side IP burst & daily limit guard (prevents cookie-clearing bypass)
+  const ipDaily = checkRateLimit(
+    `ai-daily:${getTodayQuotaDate()}:${clientIp}`,
+    DAILY_AI_MESSAGE_LIMIT,
+    24 * 60 * 60 * 1000
+  );
+  if (!ipDaily.allowed) {
+    return {
+      ok: false,
+      error: `Дневной лимит исчерпан (${DAILY_AI_MESSAGE_LIMIT} сообщений в день). Попробуйте завтра.`,
+      code: 'RATE_LIMITED',
     };
   }
 
@@ -86,10 +109,13 @@ export async function chatWithAiTutorAction(
     };
   }
 
+  const learnerContext = await loadLearnerTutorContext();
+
   const reply = await generateHybridTutorReply({
     message: parsed.data.message,
     history: (parsed.data.history ?? []).slice(-6),
     mode: parsed.data.mode ?? 'tutor',
+    learnerContext,
   });
 
   cookieStore.set(AI_QUOTA_COOKIE, `${today}:${usedToday + 1}`, {

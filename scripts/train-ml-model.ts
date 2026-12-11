@@ -1218,7 +1218,9 @@ function main() {
 
   const top1Accuracy = Number(((top1 / M) * 100).toFixed(1));
   const top3Accuracy = Number(((top3 / M) * 100).toFixed(1));
-  console.log(`Indexed retrieval accuracy (${M} items): Top-1 = ${top1Accuracy}%, Top-3 = ${top3Accuracy}%`);
+  console.log(
+    `In-sample indexed retrieval (${M} items — memorization check only, run \`npm run ml:eval\` for zero-leakage held-out BLEU/chrF++): Top-1 = ${top1Accuracy}%, Top-3 = ${top3Accuracy}%`
+  );
 
   // Quantize encoder matrices & corpus embeddings to Int8
   const qRu = quantizeMatrixInt8(W_ru);
@@ -1260,6 +1262,8 @@ function main() {
       finalLoss: Number(finalLoss.toFixed(4)),
       top1Accuracy,
       top3Accuracy,
+      evaluationNote:
+        'top1Accuracy/top3Accuracy are in-sample training index checks. Run `npm run ml:eval` for zero-leakage held-out Recall@1, BLEU-4, and chrF++.',
     },
     ruEncoder,
     lezEncoder,

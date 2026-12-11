@@ -57,8 +57,13 @@ export interface SerializedLezgiMlModel {
     epochs: number;
     emIterations: number;
     finalLoss: number;
+    /** In-sample retrieval memorization on indexed corpus (kept for backwards compatibility) */
     top1Accuracy: number;
     top3Accuracy: number;
+    /** Honest held-out retrieval accuracy computed on unseen document-grouped validation/test splits */
+    heldOutValRecallAt1?: number;
+    heldOutTestRecallAt1?: number;
+    evaluationNote?: string;
   };
   ruEncoder: SerializedEncoderSide;
   lezEncoder: SerializedEncoderSide;
@@ -90,6 +95,8 @@ export interface MlTranslationOutput {
   translatedText: string;
   transcriptionRu: string | null;
   confidence: number;
+  /** Distinguishes verified corpus/numeral lookups from heuristic compositional beam decoding */
+  confidenceCalibration?: 'verified_exact_corpus' | 'compositional_heuristic' | 'low_coverage_oov';
   mode: 'neural_retrieval' | 'statistical_neural_beam' | 'partial_unknown';
   unknownTokens: string[];
   alignments: MlTokenAlignment[];
