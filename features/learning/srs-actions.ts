@@ -18,6 +18,10 @@ import {
   type StoredSrsCardState,
 } from './fsrs';
 import {
+  releaseSrsReviewLock,
+  tryAcquireSrsReviewLock,
+} from './security-guards';
+import {
   GUEST_SRS_COOKIE,
   parseGuestSrsCookie,
   serializeGuestSrsCookie,
@@ -98,6 +102,15 @@ export async function reviewWordCardAction(
       };
     }
 
+    if (!tryAcquireSrsReviewLock(user.id, parsed.data.wordId)) {
+      return {
+        ok: false,
+        error: 'Оценка карточки уже обрабатывается. Подождите секунду.',
+        code: 'CONCURRENT_REQUEST',
+      };
+    }
+
+    try {
     const supabase = await createSupabaseServerClient();
     const { data: existingRow, error: readError } = await supabase
       .from('user_word_cards')
@@ -212,6 +225,9 @@ export async function reviewWordCardAction(
       ok: true,
       data: { nextState: authoritativeNext, savedToDb: true },
     };
+    } finally {
+      releaseSrsReviewLock(user.id, parsed.data.wordId);
+    }
   }
 
   // Guest path: validate word slug against published bundle and use server-read httpOnly cookie
@@ -235,6 +251,16 @@ export async function reviewWordCardAction(
     };
   }
 
+  const guestActor = `guest:${clientIp}`;
+  if (!tryAcquireSrsReviewLock(guestActor, parsed.data.slug)) {
+    return {
+      ok: false,
+      error: 'Оценка карточки уже обрабатывается. Подождите секунду.',
+      code: 'CONCURRENT_REQUEST',
+    };
+  }
+
+  try {
   const cookieStore = await cookies();
   const existing = parseGuestSrsCookie(
     cookieStore.get(GUEST_SRS_COOKIE)?.value
@@ -276,4 +302,7 @@ export async function reviewWordCardAction(
     ok: true,
     data: { nextState, savedToDb: false },
   };
+  } finally {
+    releaseSrsReviewLock(guestActor, parsed.data.slug);
+  }
 }

@@ -19,7 +19,11 @@ import {
   hasCompletedMilestonePrerequisites,
 } from '@/features/learning/milestones';
 import { resetLearningSecurityGuards } from '@/features/learning/security-guards';
-import { resetRateLimitBuckets } from '@/lib/rate-limit';
+import {
+  checkRateLimit,
+  getRateLimitBucketCount,
+  resetRateLimitBuckets,
+} from '@/lib/rate-limit';
 import { ACTIVITY_LOG_COOKIE, TZ_OFFSET_COOKIE } from '@/lib/daily-activity';
 import { GUEST_COMPLETED_COOKIE } from '@/features/learning/progression';
 
@@ -691,6 +695,94 @@ describe('CRITICAL-02 & HIGH-02: Authenticated mutations use verified RPCs & SQL
     }
   });
 
+  it('blocks concurrent FSRS reviews, invalid grades, unpublished guest words, and bounds rate-limit memory under IP rotation', async () => {
+    // 1. Concurrent authenticated FSRS reviews on the same card -> only 1 RPC call executes
+    mockSupabaseConfigured = true;
+    mockAuthUser = { id: 'user-srs-concurrent' };
+    let srsRpcCount = 0;
+    mockRpcHandler = async () => {
+      srsRpcCount++;
+      await new Promise((r) => setTimeout(r, 25));
+      return {
+        data: {
+          state: 2,
+          due: new Date(Date.now() + 86400_000).toISOString(),
+          stability: 3.1,
+          difficulty: 4.5,
+          elapsed_days: 0,
+          scheduled_days: 1,
+          reps: 1,
+          lapses: 0,
+          last_review: new Date().toISOString(),
+        },
+        error: null,
+      };
+    };
+
+    const [s1, s2] = await Promise.all([
+      reviewWordCardAction({
+        wordId: '00000000-0000-4000-8000-000000000002',
+        slug: 'salam',
+        grade: 3,
+      }),
+      reviewWordCardAction({
+        wordId: '00000000-0000-4000-8000-000000000002',
+        slug: 'salam',
+        grade: 3,
+      }),
+    ]);
+    expect(srsRpcCount).toBe(1);
+    expect([s1, s2].filter((r) => r.ok)).toHaveLength(1);
+    expect([s1, s2].filter((r) => !r.ok && r.code === 'CONCURRENT_REQUEST')).toHaveLength(1);
+
+    // 2. Invalid FSRS grades rejected
+    for (const badGrade of [0, 5, -1, 2.5]) {
+      const badRes = await reviewWordCardAction({
+        wordId: '00000000-0000-4000-8000-000000000002',
+        grade: badGrade as unknown as 1,
+      });
+      expect(badRes.ok).toBe(false);
+      if (!badRes.ok) expect(badRes.code).toBe('VALIDATION_ERROR');
+    }
+
+    // 3. Unpublished / nonexistent word slug rejected in guest mode
+    mockSupabaseConfigured = false;
+    mockAuthUser = null;
+    const unknownWordRes = await reviewWordCardAction({
+      slug: 'nonexistent-unpublished-word-xyz',
+      grade: 3,
+    });
+    expect(unknownWordRes.ok).toBe(false);
+    if (!unknownWordRes.ok) expect(unknownWordRes.code).toBe('NOT_FOUND');
+
+    // 4. Lesson DB failure leaves activity cookie untouched (no phantom XP recorded)
+    mockSupabaseConfigured = true;
+    mockAuthUser = { id: 'user-lesson-db-fail' };
+    mockRpcHandler = async () => ({
+      data: null,
+      error: { message: 'connection terminated unexpectedly' },
+    });
+    const bundle = loadAndValidateContentBundle();
+    const firstLesson = bundle.lessons
+      .filter((l) => l.unit_slug === 'unit-01-greetings' && l.status === 'published')
+      .sort((a, b) => a.order_index - b.order_index)[0]!;
+    const failLesson = await completeLessonAction({
+      lessonSlug: firstLesson.slug,
+      submissions: buildPerfectSubmissions(firstLesson.slug),
+    });
+    expect(failLesson.ok).toBe(false);
+    if (!failLesson.ok) expect(failLesson.code).toBe('DB_ERROR');
+    expect(mockCookieMap.get(ACTIVITY_LOG_COOKIE)).toBeUndefined();
+
+    // 5. Rate-limit map stays strictly bounded under >2,500 distinct IP flood
+    resetRateLimitBuckets();
+    const t0 = Date.now();
+    for (let i = 0; i < 2500; i++) {
+      checkRateLimit(`flood:${i}`, 5, 60_000, t0);
+    }
+    expect(getRateLimitBucketCount()).toBeLessThanOrEqual(2001);
+  });
+
   it('verifies migration 0005 fixes all CRITICAL-01, CRITICAL-02, and HIGH-02 SQL defects', () => {
     const sql = fs.readFileSync(
       path.join(
@@ -719,13 +811,14 @@ describe('CRITICAL-02 & HIGH-02: Authenticated mutations use verified RPCs & SQL
     );
     expect(reviewsBlock).not.toContain('on delete restrict');
 
-    // 3. protect_profile_role() allows postgres/supabase_admin & blocks direct xp/streak/last_active_date
+    // 3. protect_profile_role() uses session_user (NEVER SECURITY DEFINER current_user) & blocks direct xp/streak/last_active_date
     const triggerBlock = sql.slice(
       sql.indexOf('create or replace function public.protect_profile_role()'),
       sql.indexOf('create or replace function public.normalize_lezgi_answer')
     );
     expect(triggerBlock).toContain("set search_path = ''");
-    expect(triggerBlock).toContain("current_user in ('postgres', 'supabase_admin')");
+    expect(triggerBlock).toContain("session_user in ('postgres', 'supabase_admin') and jwt_role is null");
+    expect(triggerBlock).not.toContain("current_user in ('postgres'");
     expect(triggerBlock).toContain("current_setting('app.trusted_profile_mutation', true)");
     expect(triggerBlock).toContain('if new.xp is distinct from old.xp then');
     expect(triggerBlock).toContain('if new.streak_days is distinct from old.streak_days then');

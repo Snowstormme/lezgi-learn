@@ -26,6 +26,21 @@ function pruneStaleBuckets(now: number, maxAgeMs: number) {
       buckets.delete(k);
     }
   }
+  // Hard cap eviction: if IP rotation floods > MAX_BUCKETS within maxAgeMs,
+  // evict oldest entries unconditionally so isolate memory stays strictly bounded.
+  if (buckets.size > MAX_BUCKETS) {
+    const excess = buckets.size - MAX_BUCKETS;
+    let removed = 0;
+    for (const k of buckets.keys()) {
+      buckets.delete(k);
+      removed++;
+      if (removed >= excess) break;
+    }
+  }
+}
+
+export function getRateLimitBucketCount(): number {
+  return buckets.size;
 }
 
 export function checkRateLimit(

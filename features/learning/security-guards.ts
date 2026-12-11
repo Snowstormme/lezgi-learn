@@ -8,6 +8,7 @@ const dailyPracticeXpByActor = new Map<string, number>();
 const claimedGuestMilestones = new Set<string>();
 const inFlightLessonLocks = new Set<string>();
 const inFlightMilestoneLocks = new Set<string>();
+const inFlightSrsLocks = new Set<string>();
 
 function pruneMapIfOversized<V>(map: Map<string, V>) {
   if (map.size <= MAX_TRACKED_KEYS) return;
@@ -40,6 +41,17 @@ export function tryAcquireMilestoneLock(actorKey: string, chestKey: string): boo
 
 export function releaseMilestoneLock(actorKey: string, chestKey: string): void {
   inFlightMilestoneLocks.delete(`${actorKey}:${chestKey}`);
+}
+
+export function tryAcquireSrsReviewLock(actorKey: string, cardKey: string): boolean {
+  const key = `${actorKey}:${cardKey}`;
+  if (inFlightSrsLocks.has(key)) return false;
+  inFlightSrsLocks.add(key);
+  return true;
+}
+
+export function releaseSrsReviewLock(actorKey: string, cardKey: string): void {
+  inFlightSrsLocks.delete(`${actorKey}:${cardKey}`);
 }
 
 export function checkAndMarkLessonCooldown(
@@ -98,4 +110,5 @@ export function resetLearningSecurityGuards(): void {
   claimedGuestMilestones.clear();
   inFlightLessonLocks.clear();
   inFlightMilestoneLocks.clear();
+  inFlightSrsLocks.clear();
 }

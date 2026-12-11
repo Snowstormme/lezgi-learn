@@ -480,8 +480,18 @@ declare
   trusted_mutation text;
   is_admin boolean := false;
 begin
-  -- Allow DBA / migration / Supabase SQL Editor administrative roles
-  if current_user in ('postgres', 'supabase_admin') then
+  -- Resolve PostgREST JWT role across both legacy and modern PostgREST GUCs first
+  jwt_role := nullif(current_setting('request.jwt.claim.role', true), '');
+  if jwt_role is null then
+    claims_json := nullif(current_setting('request.jwt.claims', true), '');
+    if claims_json is not null then
+      jwt_role := claims_json::jsonb ->> 'role';
+    end if;
+  end if;
+
+  -- Allow DBA / migration / Supabase SQL Editor administrative sessions ONLY when
+  -- session_user (not SECURITY DEFINER current_user) is an admin role and no JWT is active.
+  if session_user in ('postgres', 'supabase_admin') and jwt_role is null then
     return new;
   end if;
 
@@ -489,15 +499,6 @@ begin
   trusted_mutation := current_setting('app.trusted_profile_mutation', true);
   if trusted_mutation = '1' then
     return new;
-  end if;
-
-  -- Resolve PostgREST JWT role across both legacy and modern PostgREST GUCs
-  jwt_role := nullif(current_setting('request.jwt.claim.role', true), '');
-  if jwt_role is null then
-    claims_json := nullif(current_setting('request.jwt.claims', true), '');
-    if claims_json is not null then
-      jwt_role := claims_json::jsonb ->> 'role';
-    end if;
   end if;
 
   if jwt_role = 'service_role' then
@@ -619,11 +620,11 @@ begin
     raise exception 'AUTH_REQUIRED: Authentication required.';
   end if;
 
-  if p_chest_key is null or p_chest_key !~ '^chest-u([1-9][0-9]*)-after-([1-9][0-9]*)$' then
+  if p_chest_key is null or p_chest_key !~ '^chest-u([1-9][0-9]{0,2})-after-([1-9][0-9]{0,2})$' then
     raise exception 'VALIDATION_ERROR: Invalid milestone chest key format.';
   end if;
 
-  v_match := regexp_match(p_chest_key, '^chest-u([1-9][0-9]*)-after-([1-9][0-9]*)$');
+  v_match := regexp_match(p_chest_key, '^chest-u([1-9][0-9]{0,2})-after-([1-9][0-9]{0,2})$');
   v_unit_order := v_match[1]::integer;
   v_required_count := v_match[2]::integer;
 
@@ -703,6 +704,8 @@ begin
       streak_days = v_next_streak,
       last_active_date = greatest(coalesce(last_active_date, v_today), v_today)
   where id = v_uid;
+
+  perform set_config('app.trusted_profile_mutation', '0', true);
 
   insert into public.user_daily_xp (user_id, activity_date, practice_xp, total_xp)
   values (v_uid, v_today, 0, v_reward)
@@ -837,11 +840,12 @@ begin
       v_all_word_ids := array_append(v_all_word_ids, v_ex.word_id);
     end if;
 
-    -- Take first submission matching this exercise slug
+    -- Take first valid object submission matching this exercise slug
     select elem
       into v_sub
     from jsonb_array_elements(p_submissions) with ordinality as t(elem, ord)
-    where elem->>'exerciseSlug' = v_ex.slug
+    where jsonb_typeof(elem) = 'object'
+      and elem->>'exerciseSlug' = v_ex.slug
     order by ord asc
     limit 1;
 
@@ -855,7 +859,7 @@ begin
       end;
 
       if v_ex.type = 'multiple_choice' then
-        if (v_sub->>'selectedIndex') ~ '^[0-9]+$' then
+        if (v_sub->>'selectedIndex') ~ '^[0-9]{1,2}$' then
           v_is_correct := ((v_sub->>'selectedIndex')::integer = (v_ex.payload->>'correct_index')::integer);
         end if;
 
@@ -875,14 +879,15 @@ begin
            and jsonb_typeof(v_ex.payload->'pairs') = 'array' then
           v_expected_pair_count := jsonb_array_length(v_ex.payload->'pairs');
           if jsonb_array_length(v_sub->'matchedPairs') = v_expected_pair_count then
-            select count(distinct trim(sp->>'left')),
+            select count(distinct trim(sp->>'left')) filter (where jsonb_typeof(sp) = 'object'),
                    count(*) filter (
-                     where exists (
-                       select 1
-                       from jsonb_array_elements(v_ex.payload->'pairs') as ep
-                       where trim(ep->>'left') = trim(sp->>'left')
-                         and trim(ep->>'right') = trim(sp->>'right')
-                     )
+                     where jsonb_typeof(sp) = 'object'
+                       and exists (
+                         select 1
+                         from jsonb_array_elements(v_ex.payload->'pairs') as ep
+                         where trim(ep->>'left') = trim(sp->>'left')
+                           and trim(ep->>'right') = trim(sp->>'right')
+                       )
                    )
               into v_distinct_left_count, v_matched_pair_count
             from jsonb_array_elements(v_sub->'matchedPairs') as sp;
@@ -916,9 +921,9 @@ begin
   for update;
 
   v_has_existing := found;
-  v_is_first := not v_has_existing;
+  v_is_first := (not v_has_existing) or (v_existing.status <> 'completed');
 
-  if v_has_existing and v_existing.updated_at is not null then
+  if v_has_existing and v_existing.status = 'completed' and v_existing.updated_at is not null then
     v_within_cooldown := (now() - v_existing.updated_at) < interval '60 seconds';
   end if;
 
@@ -970,8 +975,8 @@ begin
     end loop;
   end if;
 
-  -- Prioritize missed words for immediate FSRS review (Rating.Again)
-  if array_length(v_mistake_word_ids, 1) is not null then
+  -- Prioritize missed words for immediate FSRS review (Rating.Again) outside cooldown spam
+  if not v_within_cooldown and array_length(v_mistake_word_ids, 1) is not null then
     foreach v_wid in array v_mistake_word_ids loop
       insert into public.user_word_cards (
         user_id, word_id, state, due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, last_review
@@ -1006,6 +1011,8 @@ begin
         streak_days = v_next_streak,
         last_active_date = greatest(coalesce(last_active_date, v_today), v_today)
     where id = v_uid;
+
+    perform set_config('app.trusted_profile_mutation', '0', true);
 
     insert into public.user_daily_xp (user_id, activity_date, practice_xp, total_xp)
     values (
@@ -1086,6 +1093,11 @@ begin
     raise exception 'NOT_FOUND: Published word not found.';
   end if;
 
+  -- Serialize concurrent reviews (including brand-new cards where no row exists yet)
+  perform pg_advisory_xact_lock(
+    hashtextextended('srs:' || v_uid::text || ':' || p_word_id::text, 0)
+  );
+
   select *
     into v_existing
   from public.user_word_cards
@@ -1111,25 +1123,49 @@ begin
   v_next_lapses := coalesce(v_existing.lapses, 0) +
     case when p_grade = 1 and coalesce(v_existing.reps, 0) > 0 then 1 else 0 end;
 
-  -- Enforce strict mathematical bounds on FSRS parameters
+  -- Enforce strict grade-consistent mathematical bounds on FSRS parameters
   v_max_stability := case
     when not v_has_existing or coalesce(v_existing.stability, 0) <= 0 then 30.0
     else least(36500.0, greatest(30.0, v_existing.stability * 10.0))
   end;
 
-  v_safe_stability := greatest(0.0, least(v_max_stability, coalesce(p_stability, 0.0)));
   v_safe_difficulty := greatest(1.0, least(10.0, coalesce(p_difficulty, 5.0)));
-  v_safe_scheduled_days := greatest(0, least(3650, coalesce(p_scheduled_days, 0)));
 
-  if p_grade >= 3 then
-    v_safe_due := greatest(
-      v_now + interval '23 hours',
-      least(v_now + interval '3650 days', coalesce(p_due, v_now + interval '1 day'))
+  if p_grade = 1 then
+    v_safe_stability := greatest(
+      0.1,
+      least(coalesce(nullif(v_existing.stability, 0), 1.0), greatest(0.1, coalesce(p_stability, 0.5)))
     );
-  else
+    v_safe_scheduled_days := 0;
+    v_safe_due := v_now;
+  elsif p_grade = 2 then
+    v_safe_stability := greatest(0.1, least(v_max_stability, coalesce(p_stability, 0.5)));
+    v_safe_scheduled_days := greatest(
+      0,
+      least(greatest(7, ceil(v_safe_stability)::integer), coalesce(p_scheduled_days, 0))
+    );
     v_safe_due := greatest(
       v_now,
-      least(v_now + interval '30 days', coalesce(p_due, v_now))
+      least(
+        v_now + make_interval(days => greatest(1, v_safe_scheduled_days)),
+        coalesce(p_due, v_now)
+      )
+    );
+  else
+    v_safe_stability := greatest(0.1, least(v_max_stability, coalesce(p_stability, 1.0)));
+    v_safe_scheduled_days := greatest(
+      1,
+      least(
+        least(3650, greatest(1, ceil(v_safe_stability * 2.5)::integer)),
+        coalesce(p_scheduled_days, 1)
+      )
+    );
+    v_safe_due := greatest(
+      v_now + interval '23 hours',
+      least(
+        v_now + make_interval(days => greatest(1, v_safe_scheduled_days + 1)),
+        coalesce(p_due, v_now + interval '1 day')
+      )
     );
   end if;
 
