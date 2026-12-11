@@ -5,8 +5,8 @@ import { cookies, headers } from 'next/headers';
 import { z } from 'zod';
 import { extractClientIp } from '@/lib/rate-limit';
 import {
+  completeStrictAiQuota,
   consumeStrictAiQuota,
-  getUtcDayKey,
   refundStrictAiQuota,
 } from '@/lib/strict-ai-quota';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -134,18 +134,28 @@ export async function chatWithAiTutorAction(
       learnerContext,
     });
   } catch (err) {
-    // Release reserved slot if upstream LLM generation failed before producing a reply
+    // Release reserved slot against the exact dayKey reserved if upstream LLM failed
     if (!quota.deduplicated) {
-      await refundStrictAiQuota({ subjectKey: quotaSubject, requestId });
+      await refundStrictAiQuota({
+        subjectKey: quotaSubject,
+        dayKey: quota.dayKey,
+        requestId,
+      });
     }
     throw err;
   }
 
+  // Finalize reservation (reserved -> completed) against the exact reserved dayKey
+  await completeStrictAiQuota({
+    subjectKey: quotaSubject,
+    dayKey: quota.dayKey,
+    requestId,
+  });
+
   // Best-effort UI hint cookie only (never trusted as authoritative quota enforcement)
   try {
-    const today = getUtcDayKey();
     const cookieStore = await cookies();
-    cookieStore.set(AI_QUOTA_COOKIE, `${today}:${quota.used}`, {
+    cookieStore.set(AI_QUOTA_COOKIE, `${quota.dayKey}:${quota.used}`, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',

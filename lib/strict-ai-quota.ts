@@ -1,18 +1,15 @@
 /**
- * Strict AI Usage Quota Accounting Architecture
+ * Strict AI Usage Quota Accounting Architecture (Durable Objects + Lifecycle)
  *
  * Distinct from best-effort public API rate limiting:
  * - Cloudflare Workers Rate Limiting is approximate and per-location (PoP).
  * - Cloudflare Workers KV is eventually consistent and cannot perform atomic
  *   read-modify-write increments under concurrent requests.
  *
- * For strict per-subject AI quotas, this module defines:
- * 1. `AiQuotaDurableObject` — a single-threaded per-subject Durable Object actor
- *    providing linearizable atomic `/consume` (with requestId idempotency) and
- *    `/refund` (on upstream LLM failure) across UTC day boundaries.
- * 2. `consumeStrictAiQuota` / `refundStrictAiQuota` — fail-closed client helpers
- *    that NEVER silently allow unlimited AI requests when a configured Durable
- *    Object backend fails.
+ * Reservation lifecycle per `requestId`:
+ *   reserved (TTL-bounded) -> completed (permanent for UTC day, non-refundable)
+ *                          -> refunded  (slot freed once; duplicate refunds are no-ops)
+ *                          -> expired   (auto-reclaimed after TTL if server crashed mid-request)
  */
 
 export interface DurableObjectIdLike {
@@ -33,15 +30,30 @@ export interface DurableObjectStorageLike {
   put<T = unknown>(key: string, value: T): Promise<void>;
 }
 
+export interface DurableObjectStateLike {
+  storage: DurableObjectStorageLike;
+  blockConcurrencyWhile?<T>(callback: () => Promise<T>): Promise<T>;
+}
+
+export type QuotaReservationStatus = 'reserved' | 'completed' | 'refunded' | 'expired';
+
+export interface QuotaReservationRecord {
+  requestId: string;
+  status: QuotaReservationStatus;
+  reservedAtMs: number;
+  expiresAtMs: number;
+  updatedAtMs: number;
+}
+
 interface QuotaDayState {
   dayKey: string;
-  used: number;
-  consumedRequestIds: string[];
+  records: Record<string, QuotaReservationRecord>;
 }
 
 export interface StrictAiQuotaConsumeResult {
   allowed: boolean;
   deduplicated: boolean;
+  state: QuotaReservationStatus | 'denied';
   used: number;
   remaining: number;
   limit: number;
@@ -56,8 +68,19 @@ export interface StrictAiQuotaOptions {
   limit: number;
   now?: number;
   requestId?: string;
+  reservationTtlMs?: number;
   durableObjectNamespace?: StrictAiQuotaDurableObjectNamespace | null;
 }
+
+export interface StrictAiQuotaFinalizeOptions {
+  subjectKey: string;
+  dayKey: string;
+  requestId: string;
+  now?: number;
+  durableObjectNamespace?: StrictAiQuotaDurableObjectNamespace | null;
+}
+
+export const DEFAULT_RESERVATION_TTL_MS = 120_000; // 2 minutes max in-flight LLM reservation
 
 export function getUtcDayKey(nowMs: number = Date.now()): string {
   return new Date(nowMs).toISOString().slice(0, 10);
@@ -77,19 +100,54 @@ export function secondsUntilNextUtcDay(nowMs: number = Date.now()): number {
   return Math.max(1, Math.ceil((nextMidnightMs - nowMs) / 1000));
 }
 
-const STORAGE_KEY = 'daily_quota_state_v1';
-const MAX_TRACKED_REQUEST_IDS = 64;
+const STORAGE_KEY = 'daily_quota_lifecycle_v2';
+const MAX_TRACKED_RECORDS = 128;
+
+function expireStaleReservations(state: QuotaDayState, nowMs: number): void {
+  for (const rec of Object.values(state.records)) {
+    if (rec.status === 'reserved' && rec.expiresAtMs <= nowMs) {
+      rec.status = 'expired';
+      rec.updatedAtMs = nowMs;
+    }
+  }
+}
+
+function countActiveUsage(state: QuotaDayState): number {
+  let count = 0;
+  for (const rec of Object.values(state.records)) {
+    if (rec.status === 'reserved' || rec.status === 'completed') {
+      count++;
+    }
+  }
+  return count;
+}
+
+function trimOldNonActiveRecords(state: QuotaDayState): void {
+  const keys = Object.keys(state.records);
+  if (keys.length <= MAX_TRACKED_RECORDS) return;
+  for (const k of keys) {
+    const rec = state.records[k];
+    if (rec && (rec.status === 'refunded' || rec.status === 'expired')) {
+      delete state.records[k];
+      if (Object.keys(state.records).length <= MAX_TRACKED_RECORDS) break;
+    }
+  }
+}
 
 /**
- * Reference Cloudflare Durable Object class for strictly linearizable per-subject
- * AI quota accounting. Deploy by exporting this class from the Worker entrypoint
- * and binding `AI_QUOTA_DO` in `wrangler.jsonc`.
+ * Cloudflare Workers Durable Object class for strictly linearizable per-subject
+ * AI quota accounting with full `reserved -> completed | refunded | expired` lifecycle.
+ *
+ * OpenNext Cloudflare note: `.open-next/worker.js` does not auto-export custom Durable
+ * Object classes. To deploy on Cloudflare Workers, use a thin custom worker entrypoint
+ * that re-exports `default` from `./.open-next/worker.js` AND `export { AiQuotaDurableObject }`.
  */
 export class AiQuotaDurableObject {
   private readonly storage: DurableObjectStorageLike;
   private pendingChain: Promise<void> = Promise.resolve();
 
-  constructor(state: { storage: DurableObjectStorageLike }) {
+  constructor(state: DurableObjectStateLike, _env?: unknown) {
+    void _env;
     this.storage = state.storage;
   }
 
@@ -116,6 +174,7 @@ export class AiQuotaDurableObject {
       dayKey?: string;
       requestId?: string;
       nowMs?: number;
+      reservationTtlMs?: number;
     };
     try {
       body = (await request.json()) as typeof body;
@@ -126,7 +185,8 @@ export class AiQuotaDurableObject {
       });
     }
 
-    const nowMs = typeof body.nowMs === 'number' && Number.isFinite(body.nowMs) ? body.nowMs : Date.now();
+    const nowMs =
+      typeof body.nowMs === 'number' && Number.isFinite(body.nowMs) ? body.nowMs : Date.now();
     const dayKey =
       typeof body.dayKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.dayKey)
         ? body.dayKey
@@ -135,30 +195,37 @@ export class AiQuotaDurableObject {
       typeof body.limit === 'number' && Number.isInteger(body.limit) && body.limit > 0
         ? body.limit
         : 5;
+    const ttlMs =
+      typeof body.reservationTtlMs === 'number' &&
+      Number.isFinite(body.reservationTtlMs) &&
+      body.reservationTtlMs >= 1000
+        ? Math.min(body.reservationTtlMs, 600_000)
+        : DEFAULT_RESERVATION_TTL_MS;
     const requestId =
       typeof body.requestId === 'string' && body.requestId.trim().length > 0
         ? body.requestId.trim().slice(0, 128)
-        : undefined;
+        : `anon-${nowMs}-${Math.random().toString(36).slice(2, 10)}`;
 
     if (url.pathname === '/consume') {
       return this.runSerialized(async () => {
         const existing = await this.storage.get<QuotaDayState>(STORAGE_KEY);
         const state: QuotaDayState =
           existing && existing.dayKey === dayKey
-            ? {
-                dayKey: existing.dayKey,
-                used: existing.used,
-                consumedRequestIds: [...existing.consumedRequestIds],
-              }
-            : { dayKey, used: 0, consumedRequestIds: [] };
+            ? { dayKey: existing.dayKey, records: { ...existing.records } }
+            : { dayKey, records: {} };
 
-        if (requestId && state.consumedRequestIds.includes(requestId)) {
+        expireStaleReservations(state, nowMs);
+
+        const existingRec = state.records[requestId];
+        if (existingRec && (existingRec.status === 'reserved' || existingRec.status === 'completed')) {
+          const used = countActiveUsage(state);
           return new Response(
             JSON.stringify({
               allowed: true,
               deduplicated: true,
-              used: state.used,
-              remaining: Math.max(0, limit - state.used),
+              state: existingRec.status,
+              used,
+              remaining: Math.max(0, limit - used),
               limit,
               dayKey,
               retryAfterSec: 0,
@@ -167,12 +234,15 @@ export class AiQuotaDurableObject {
           );
         }
 
-        if (state.used >= limit) {
+        const usedBefore = countActiveUsage(state);
+        if (usedBefore >= limit) {
+          await this.storage.put(STORAGE_KEY, state);
           return new Response(
             JSON.stringify({
               allowed: false,
               deduplicated: false,
-              used: state.used,
+              state: 'denied',
+              used: usedBefore,
               remaining: 0,
               limit,
               dayKey,
@@ -182,21 +252,24 @@ export class AiQuotaDurableObject {
           );
         }
 
-        state.used += 1;
-        if (requestId) {
-          state.consumedRequestIds.push(requestId);
-          if (state.consumedRequestIds.length > MAX_TRACKED_REQUEST_IDS) {
-            state.consumedRequestIds.shift();
-          }
-        }
+        state.records[requestId] = {
+          requestId,
+          status: 'reserved',
+          reservedAtMs: nowMs,
+          expiresAtMs: nowMs + ttlMs,
+          updatedAtMs: nowMs,
+        };
+        trimOldNonActiveRecords(state);
         await this.storage.put(STORAGE_KEY, state);
 
+        const usedAfter = countActiveUsage(state);
         return new Response(
           JSON.stringify({
             allowed: true,
             deduplicated: false,
-            used: state.used,
-            remaining: Math.max(0, limit - state.used),
+            state: 'reserved',
+            used: usedAfter,
+            remaining: Math.max(0, limit - usedAfter),
             limit,
             dayKey,
             retryAfterSec: 0,
@@ -206,14 +279,52 @@ export class AiQuotaDurableObject {
       });
     }
 
-    if (url.pathname === '/refund') {
+    if (url.pathname === '/complete') {
       return this.runSerialized(async () => {
-        if (!requestId) {
-          return new Response(JSON.stringify({ refunded: false }), {
+        const existing = await this.storage.get<QuotaDayState>(STORAGE_KEY);
+        if (!existing || existing.dayKey !== dayKey) {
+          return new Response(JSON.stringify({ completed: false }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
           });
         }
+        const rec = existing.records[requestId];
+        if (!rec) {
+          return new Response(JSON.stringify({ completed: false }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        if (rec.status === 'completed') {
+          return new Response(JSON.stringify({ completed: true, alreadyCompleted: true }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        if (rec.status !== 'reserved') {
+          return new Response(JSON.stringify({ completed: false }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+
+        const updated: QuotaDayState = {
+          dayKey: existing.dayKey,
+          records: {
+            ...existing.records,
+            [requestId]: { ...rec, status: 'completed', updatedAtMs: nowMs },
+          },
+        };
+        await this.storage.put(STORAGE_KEY, updated);
+        return new Response(
+          JSON.stringify({ completed: true, used: countActiveUsage(updated) }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      });
+    }
+
+    if (url.pathname === '/refund') {
+      return this.runSerialized(async () => {
         const existing = await this.storage.get<QuotaDayState>(STORAGE_KEY);
         if (!existing || existing.dayKey !== dayKey) {
           return new Response(JSON.stringify({ refunded: false }), {
@@ -222,24 +333,28 @@ export class AiQuotaDurableObject {
           });
         }
 
-        const idx = existing.consumedRequestIds.indexOf(requestId);
-        if (idx === -1) {
-          return new Response(JSON.stringify({ refunded: false }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
+        const rec = existing.records[requestId];
+        // Only an active 'reserved' slot can be refunded. Duplicate refunds,
+        // already-completed requests, and expired reservations are safe no-ops.
+        if (!rec || rec.status !== 'reserved') {
+          return new Response(
+            JSON.stringify({ refunded: false, used: countActiveUsage(existing) }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
         }
 
         const updated: QuotaDayState = {
           dayKey: existing.dayKey,
-          used: Math.max(0, existing.used - 1),
-          consumedRequestIds: existing.consumedRequestIds.filter((id) => id !== requestId),
+          records: {
+            ...existing.records,
+            [requestId]: { ...rec, status: 'refunded', updatedAtMs: nowMs },
+          },
         };
         await this.storage.put(STORAGE_KEY, updated);
-        return new Response(JSON.stringify({ refunded: true, used: updated.used }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' },
-        });
+        return new Response(
+          JSON.stringify({ refunded: true, used: countActiveUsage(updated) }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
       });
     }
 
@@ -294,20 +409,19 @@ export async function resolveStrictAiQuotaDurableObject(): Promise<StrictAiQuota
 }
 
 /**
- * Reserves 1 AI quota unit strictly BEFORE invoking the LLM.
- * - When `AI_QUOTA_DO` is configured: executes atomically inside the per-subject
- *   Durable Object. On any DO error or unexpected status, FAILS CLOSED (`allowed: false`,
- *   `failClosed: true`) so backend outages cannot unlock unlimited AI consumption.
- * - When `AI_QUOTA_DO` is absent (local dev / Vitest / unconfigured staging):
- *   enforces the same atomic consume/idempotency/day-boundary rules in-process
- *   (single-isolate only).
+ * Reserves 1 AI quota unit (`status: 'reserved'`) strictly BEFORE invoking the LLM.
+ * Fails closed (`allowed: false, failClosed: true`) if a configured Durable Object errors.
  */
 export async function consumeStrictAiQuota(
   options: StrictAiQuotaOptions
 ): Promise<StrictAiQuotaConsumeResult> {
   const nowMs = options.now ?? Date.now();
   const dayKey = getUtcDayKey(nowMs);
-  const { subjectKey, limit, requestId } = options;
+  const { subjectKey, limit, reservationTtlMs } = options;
+  const requestId =
+    options.requestId && options.requestId.trim().length > 0
+      ? options.requestId.trim().slice(0, 128)
+      : `anon-${nowMs}-${Math.random().toString(36).slice(2, 10)}`;
 
   const doNamespace =
     options.durableObjectNamespace !== undefined
@@ -321,13 +435,14 @@ export async function consumeStrictAiQuota(
       const res = await stub.fetch('https://ai-quota.internal/consume', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ limit, dayKey, requestId, nowMs }),
+        body: JSON.stringify({ limit, dayKey, requestId, nowMs, reservationTtlMs }),
       });
 
       if (res.status !== 200 && res.status !== 429) {
         return {
           allowed: false,
           deduplicated: false,
+          state: 'denied',
           used: limit,
           remaining: 0,
           limit,
@@ -341,6 +456,7 @@ export async function consumeStrictAiQuota(
       const payload = (await res.json()) as {
         allowed: boolean;
         deduplicated?: boolean;
+        state?: QuotaReservationStatus | 'denied';
         used: number;
         remaining: number;
         limit: number;
@@ -351,6 +467,7 @@ export async function consumeStrictAiQuota(
       return {
         allowed: Boolean(payload.allowed),
         deduplicated: Boolean(payload.deduplicated),
+        state: payload.state ?? (payload.allowed ? 'reserved' : 'denied'),
         used: payload.used,
         remaining: payload.remaining,
         limit: payload.limit,
@@ -360,10 +477,10 @@ export async function consumeStrictAiQuota(
         failClosed: false,
       };
     } catch {
-      // Fail-closed: never silently allow unlimited expensive AI calls when strict DO fails
       return {
         allowed: false,
         deduplicated: false,
+        state: 'denied',
         used: limit,
         remaining: 0,
         limit,
@@ -375,20 +492,23 @@ export async function consumeStrictAiQuota(
     }
   }
 
-  // Single-isolate dev/test fallback (synchronous JS turn -> atomic within one isolate)
+  // Single-isolate dev/test fallback with identical reservation lifecycle
   pruneLocalQuotaStore(dayKey);
   const existing = localQuotaStore.get(subjectKey);
   const state: QuotaDayState =
-    existing && existing.dayKey === dayKey
-      ? existing
-      : { dayKey, used: 0, consumedRequestIds: [] };
+    existing && existing.dayKey === dayKey ? existing : { dayKey, records: {} };
 
-  if (requestId && state.consumedRequestIds.includes(requestId)) {
+  expireStaleReservations(state, nowMs);
+
+  const existingRec = state.records[requestId];
+  if (existingRec && (existingRec.status === 'reserved' || existingRec.status === 'completed')) {
+    const used = countActiveUsage(state);
     return {
       allowed: true,
       deduplicated: true,
-      used: state.used,
-      remaining: Math.max(0, limit - state.used),
+      state: existingRec.status,
+      used,
+      remaining: Math.max(0, limit - used),
       limit,
       dayKey,
       retryAfterSec: 0,
@@ -397,12 +517,14 @@ export async function consumeStrictAiQuota(
     };
   }
 
-  if (state.used >= limit) {
+  const usedBefore = countActiveUsage(state);
+  if (usedBefore >= limit) {
     localQuotaStore.set(subjectKey, state);
     return {
       allowed: false,
       deduplicated: false,
-      used: state.used,
+      state: 'denied',
+      used: usedBefore,
       remaining: 0,
       limit,
       dayKey,
@@ -412,20 +534,28 @@ export async function consumeStrictAiQuota(
     };
   }
 
-  state.used += 1;
-  if (requestId) {
-    state.consumedRequestIds.push(requestId);
-    if (state.consumedRequestIds.length > MAX_TRACKED_REQUEST_IDS) {
-      state.consumedRequestIds.shift();
-    }
-  }
+  const ttlMs =
+    typeof reservationTtlMs === 'number' && reservationTtlMs >= 1000
+      ? Math.min(reservationTtlMs, 600_000)
+      : DEFAULT_RESERVATION_TTL_MS;
+
+  state.records[requestId] = {
+    requestId,
+    status: 'reserved',
+    reservedAtMs: nowMs,
+    expiresAtMs: nowMs + ttlMs,
+    updatedAtMs: nowMs,
+  };
+  trimOldNonActiveRecords(state);
   localQuotaStore.set(subjectKey, state);
 
+  const usedAfter = countActiveUsage(state);
   return {
     allowed: true,
     deduplicated: false,
-    used: state.used,
-    remaining: Math.max(0, limit - state.used),
+    state: 'reserved',
+    used: usedAfter,
+    remaining: Math.max(0, limit - usedAfter),
     limit,
     dayKey,
     retryAfterSec: 0,
@@ -435,16 +565,59 @@ export async function consumeStrictAiQuota(
 }
 
 /**
- * Releases a previously reserved AI quota unit when an upstream LLM call fails
- * with an unhandled exception before returning a reply.
+ * Transitions a `reserved` slot to `completed` (permanent for `dayKey`, non-refundable).
+ */
+export async function completeStrictAiQuota(
+  options: StrictAiQuotaFinalizeOptions
+): Promise<boolean> {
+  const nowMs = options.now ?? Date.now();
+  const doNamespace =
+    options.durableObjectNamespace !== undefined
+      ? options.durableObjectNamespace
+      : await resolveStrictAiQuotaDurableObject();
+
+  if (doNamespace) {
+    try {
+      const id = doNamespace.idFromName(options.subjectKey);
+      const stub = doNamespace.get(id);
+      const res = await stub.fetch('https://ai-quota.internal/complete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          dayKey: options.dayKey,
+          requestId: options.requestId,
+          nowMs,
+        }),
+      });
+      if (!res.ok) return false;
+      const payload = (await res.json()) as { completed?: boolean };
+      return Boolean(payload.completed);
+    } catch {
+      return false;
+    }
+  }
+
+  const existing = localQuotaStore.get(options.subjectKey);
+  if (!existing || existing.dayKey !== options.dayKey) return false;
+  const rec = existing.records[options.requestId];
+  if (!rec) return false;
+  if (rec.status === 'completed') return true;
+  if (rec.status !== 'reserved') return false;
+
+  rec.status = 'completed';
+  rec.updatedAtMs = nowMs;
+  localQuotaStore.set(options.subjectKey, existing);
+  return true;
+}
+
+/**
+ * Transitions a `reserved` slot to `refunded` when an upstream LLM call fails.
+ * Duplicate refunds and refunds on already-completed requests are safe no-ops (`false`).
  */
 export async function refundStrictAiQuota(
-  options: Pick<StrictAiQuotaOptions, 'subjectKey' | 'now' | 'requestId' | 'durableObjectNamespace'>
+  options: StrictAiQuotaFinalizeOptions
 ): Promise<boolean> {
-  if (!options.requestId) return false;
   const nowMs = options.now ?? Date.now();
-  const dayKey = getUtcDayKey(nowMs);
-
   const doNamespace =
     options.durableObjectNamespace !== undefined
       ? options.durableObjectNamespace
@@ -457,7 +630,11 @@ export async function refundStrictAiQuota(
       const res = await stub.fetch('https://ai-quota.internal/refund', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dayKey, requestId: options.requestId, nowMs }),
+        body: JSON.stringify({
+          dayKey: options.dayKey,
+          requestId: options.requestId,
+          nowMs,
+        }),
       });
       if (!res.ok) return false;
       const payload = (await res.json()) as { refunded?: boolean };
@@ -468,12 +645,12 @@ export async function refundStrictAiQuota(
   }
 
   const existing = localQuotaStore.get(options.subjectKey);
-  if (!existing || existing.dayKey !== dayKey) return false;
-  const idx = existing.consumedRequestIds.indexOf(options.requestId);
-  if (idx === -1) return false;
+  if (!existing || existing.dayKey !== options.dayKey) return false;
+  const rec = existing.records[options.requestId];
+  if (!rec || rec.status !== 'reserved') return false;
 
-  existing.used = Math.max(0, existing.used - 1);
-  existing.consumedRequestIds.splice(idx, 1);
+  rec.status = 'refunded';
+  rec.updatedAtMs = nowMs;
   localQuotaStore.set(options.subjectKey, existing);
   return true;
 }
