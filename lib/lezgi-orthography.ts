@@ -76,15 +76,17 @@ export function inspectAndNormalizeLezgiText(input: string): NormalizedLezgiText
 
   for (const tok of tokens) {
     PALOCHKA_SUBSTITUTION_RE.lastIndex = 0;
-    const m = PALOCHKA_SUBSTITUTION_RE.exec(tok);
-    if (m) {
+    const suggestedToken = tok.replace(
+      PALOCHKA_SUBSTITUTION_RE,
+      `$1${CANONICAL_PALOCHKA}`
+    );
+    PALOCHKA_SUBSTITUTION_RE.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = PALOCHKA_SUBSTITUTION_RE.exec(tok)) !== null) {
       palochkaIssues.push({
         token: tok,
         foundChar: m[2] ?? '',
-        suggestedToken: tok.replace(
-          PALOCHKA_SUBSTITUTION_RE,
-          `$1${CANONICAL_PALOCHKA}`
-        ),
+        suggestedToken,
       });
     }
 

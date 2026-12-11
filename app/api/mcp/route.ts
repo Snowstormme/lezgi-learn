@@ -1,55 +1,120 @@
 import { NextResponse } from 'next/server';
 import {
-  handleMcpJsonRpcRequest,
+  dispatchMcpJsonRpcPayload,
   LEZGI_MCP_TOOLS,
   MCP_PROTOCOL_VERSION,
 } from '@/features/mcp/server';
-import { apiOptionsResponse, enforceApiRateLimit } from '@/lib/api-v1';
+import {
+  enforceApiRateLimit,
+  MAX_JSON_BODY_BYTES,
+  readBoundedJsonBody,
+} from '@/lib/api-v1';
+import type { RateLimitResult } from '@/lib/rate-limit';
 
-export function OPTIONS() {
-  return apiOptionsResponse();
+function mcpHeaders(rl?: RateLimitResult, extra?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = {
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers':
+      'Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version',
+    ...(extra ?? {}),
+  };
+  if (rl) {
+    headers['X-RateLimit-Limit'] = String(rl.limit);
+    headers['X-RateLimit-Remaining'] = String(rl.remaining);
+    if (!rl.allowed) {
+      headers['Retry-After'] = String(rl.retryAfterSec);
+    }
+  }
+  return headers;
 }
 
-export function GET() {
+export function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: mcpHeaders() });
+}
+
+export function GET(request: Request) {
+  // Per MCP 2025-03-26 Streamable HTTP spec, stateless servers that do not expose
+  // server-initiated SSE streams MUST return 405 Method Not Allowed for SSE requests.
+  const accept = request.headers.get('accept') ?? '';
+  if (accept.includes('text/event-stream')) {
+    return new NextResponse(null, {
+      status: 405,
+      headers: mcpHeaders(undefined, { Allow: 'POST, OPTIONS' }),
+    });
+  }
+
   return NextResponse.json(
     {
       name: 'lezgi-learn-mcp',
       protocolVersion: MCP_PROTOCOL_VERSION,
-      transport: 'streamable-http-jsonrpc',
+      transport: 'streamable-http',
+      sseSupported: false,
       tools: LEZGI_MCP_TOOLS.map((t) => t.name),
     },
-    {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-      },
-    }
+    { status: 200, headers: mcpHeaders() }
   );
 }
 
 export async function POST(request: Request) {
   const rate = enforceApiRateLimit(request, 'mcp', 90, 60_000);
-  if (!rate.ok) return rate.response;
+  if (!rate.ok) {
+    return NextResponse.json(
+      {
+        jsonrpc: '2.0',
+        id: null,
+        error: {
+          code: -32000,
+          message: 'Rate limit exceeded. Please retry later.',
+        },
+      },
+      { status: 429, headers: mcpHeaders(rate.response.headers.get('Retry-After') ? {
+        allowed: false,
+        limit: Number(rate.response.headers.get('X-RateLimit-Limit') ?? 90),
+        remaining: 0,
+        resetAtMs: Date.now(),
+        retryAfterSec: Number(rate.response.headers.get('Retry-After') ?? 60),
+      } : undefined) }
+    );
+  }
 
-  let body: unknown;
+  const readRes = await readBoundedJsonBody(request, MAX_JSON_BODY_BYTES);
+  if (!readRes.ok) {
+    const rpcCode =
+      readRes.code === 'INVALID_JSON' ? -32700 : -32600;
+    return NextResponse.json(
+      {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: rpcCode, message: readRes.message },
+      },
+      { status: readRes.status, headers: mcpHeaders(rate.rl) }
+    );
+  }
+
   try {
-    body = await request.json();
+    const dispatched = dispatchMcpJsonRpcPayload(readRes.data);
+    if (dispatched.kind === 'notification') {
+      return new NextResponse(null, {
+        status: 202,
+        headers: mcpHeaders(rate.rl),
+      });
+    }
+
+    return NextResponse.json(dispatched.payload, {
+      status: dispatched.httpStatus,
+      headers: mcpHeaders(rate.rl),
+    });
   } catch {
     return NextResponse.json(
       {
         jsonrpc: '2.0',
         id: null,
-        error: { code: -32700, message: 'Parse error: invalid JSON' },
+        error: { code: -32603, message: 'Internal JSON-RPC error' },
       },
-      { status: 400 }
+      { status: 500, headers: mcpHeaders(rate.rl) }
     );
   }
-
-  const rpcResponse = handleMcpJsonRpcRequest(body);
-  return NextResponse.json(rpcResponse, {
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'X-RateLimit-Limit': String(rate.rl.limit),
-      'X-RateLimit-Remaining': String(rate.rl.remaining),
-    },
-  });
 }

@@ -136,12 +136,24 @@ export const LEZGI_MCP_TOOLS: readonly McpToolDefinition[] = [
   },
 ];
 
-const jsonRpcSchema = z.object({
+const MAX_MCP_BATCH_SIZE = 20;
+
+const jsonRpcBaseSchema = z.object({
   jsonrpc: z.literal('2.0'),
   id: z.union([z.string(), z.number(), z.null()]).optional(),
-  method: z.string(),
-  params: z.record(z.unknown()).optional(),
+  method: z.string().min(1).max(120),
+  params: z.unknown().optional(),
 });
+
+function formatSanitizedError(err: unknown): string {
+  if (err instanceof z.ZodError) {
+    const first = err.issues[0];
+    if (!first) return 'Invalid tool arguments.';
+    const field = first.path.length ? first.path.join('.') : 'arguments';
+    return `${field}: ${first.message}`;
+  }
+  return 'Invalid tool arguments.';
+}
 
 export function executeMcpTool(
   toolName: string,
@@ -234,79 +246,235 @@ export function executeMcpTool(
     return {
       isError: true,
       data: {
-        error: err instanceof Error ? err.message : 'Invalid tool arguments',
+        error: formatSanitizedError(err),
       },
     };
   }
 }
 
-/**
- * Handles standard MCP JSON-RPC 2.0 requests (shared by HTTP `/api/mcp` and stdio CLI `scripts/mcp-stdio.ts`).
- */
-export function handleMcpJsonRpcRequest(rawBody: unknown): Record<string, unknown> {
-  const parsed = jsonRpcSchema.safeParse(rawBody);
+export type McpDispatchResult =
+  | { kind: 'notification' }
+  | {
+      kind: 'response';
+      httpStatus: 200 | 400;
+      payload: Record<string, unknown> | Array<Record<string, unknown>>;
+    };
+
+function handleSingleJsonRpcMessage(
+  rawItem: unknown
+): { isNotification: true } | { isNotification: false; isInvalidRequest: boolean; response: Record<string, unknown> } {
+  const hasIdKey =
+    rawItem !== null &&
+    typeof rawItem === 'object' &&
+    !Array.isArray(rawItem) &&
+    Object.prototype.hasOwnProperty.call(rawItem, 'id');
+
+  const parsed = jsonRpcBaseSchema.safeParse(rawItem);
   if (!parsed.success) {
     return {
-      jsonrpc: '2.0',
-      id: null,
-      error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
+      isNotification: false,
+      isInvalidRequest: true,
+      response: {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
+      },
     };
   }
 
-  const { id = null, method, params = {} } = parsed.data;
+  const { id, method, params } = parsed.data;
+
+  // JSON-RPC 2.0 notification (no `id` member): e.g. `notifications/initialized`, `notifications/cancelled`
+  if (!hasIdKey) {
+    return { isNotification: true };
+  }
+
+  const responseId = id === undefined ? null : id;
+
+  // Validate params if present (null or undefined is allowed; scalars/arrays are -32602)
+  if (
+    params !== undefined &&
+    params !== null &&
+    (typeof params !== 'object' || Array.isArray(params))
+  ) {
+    return {
+      isNotification: false,
+      isInvalidRequest: false,
+      response: {
+        jsonrpc: '2.0',
+        id: responseId,
+        error: { code: -32602, message: 'Invalid params: expected object or null' },
+      },
+    };
+  }
+
+  const safeParams =
+    params && typeof params === 'object' && !Array.isArray(params)
+      ? (params as Record<string, unknown>)
+      : {};
 
   if (method === 'initialize') {
     return {
-      jsonrpc: '2.0',
-      id,
-      result: {
-        protocolVersion: MCP_PROTOCOL_VERSION,
-        capabilities: { tools: {} },
-        serverInfo: {
-          name: 'lezgi-learn-mcp',
-          version: '1.0.0',
+      isNotification: false,
+      isInvalidRequest: false,
+      response: {
+        jsonrpc: '2.0',
+        id: responseId,
+        result: {
+          protocolVersion: MCP_PROTOCOL_VERSION,
+          capabilities: { tools: {} },
+          serverInfo: {
+            name: 'lezgi-learn-mcp',
+            version: '1.0.0',
+          },
         },
       },
     };
   }
 
   if (method === 'ping') {
-    return { jsonrpc: '2.0', id, result: {} };
+    return {
+      isNotification: false,
+      isInvalidRequest: false,
+      response: { jsonrpc: '2.0', id: responseId, result: {} },
+    };
   }
 
   if (method === 'tools/list') {
     return {
-      jsonrpc: '2.0',
-      id,
-      result: { tools: LEZGI_MCP_TOOLS },
+      isNotification: false,
+      isInvalidRequest: false,
+      response: {
+        jsonrpc: '2.0',
+        id: responseId,
+        result: { tools: LEZGI_MCP_TOOLS },
+      },
     };
   }
 
   if (method === 'tools/call') {
-    const toolName = typeof params.name === 'string' ? params.name : '';
+    if (typeof safeParams.name !== 'string' || !safeParams.name.trim()) {
+      return {
+        isNotification: false,
+        isInvalidRequest: false,
+        response: {
+          jsonrpc: '2.0',
+          id: responseId,
+          error: { code: -32602, message: 'Invalid params: tool name is required' },
+        },
+      };
+    }
+
+    if (
+      safeParams.arguments !== undefined &&
+      safeParams.arguments !== null &&
+      (typeof safeParams.arguments !== 'object' || Array.isArray(safeParams.arguments))
+    ) {
+      return {
+        isNotification: false,
+        isInvalidRequest: false,
+        response: {
+          jsonrpc: '2.0',
+          id: responseId,
+          error: { code: -32602, message: 'Invalid params: tool arguments must be an object' },
+        },
+      };
+    }
+
     const toolArgs =
-      params.arguments && typeof params.arguments === 'object'
-        ? (params.arguments as Record<string, unknown>)
+      safeParams.arguments && typeof safeParams.arguments === 'object'
+        ? (safeParams.arguments as Record<string, unknown>)
         : {};
-    const out = executeMcpTool(toolName, toolArgs);
+    const out = executeMcpTool(safeParams.name.trim(), toolArgs);
     return {
-      jsonrpc: '2.0',
-      id,
-      result: {
-        isError: out.isError,
-        content: [
-          {
-            type: 'text',
-            text: JSON.stringify(out.data, null, 2),
-          },
-        ],
+      isNotification: false,
+      isInvalidRequest: false,
+      response: {
+        jsonrpc: '2.0',
+        id: responseId,
+        result: {
+          isError: out.isError,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(out.data, null, 2),
+            },
+          ],
+        },
       },
     };
   }
 
   return {
-    jsonrpc: '2.0',
-    id,
-    error: { code: -32601, message: `Method not found: ${method}` },
+    isNotification: false,
+    isInvalidRequest: false,
+    response: {
+      jsonrpc: '2.0',
+      id: responseId,
+      error: { code: -32601, message: `Method not found: ${method}` },
+    },
   };
+}
+
+/**
+ * Full MCP 2025-03-26 JSON-RPC 2.0 dispatcher supporting single requests,
+ * notifications (`notifications/initialized`, etc.), and bounded JSON-RPC batches.
+ */
+export function dispatchMcpJsonRpcPayload(rawBody: unknown): McpDispatchResult {
+  if (Array.isArray(rawBody)) {
+    if (rawBody.length === 0 || rawBody.length > MAX_MCP_BATCH_SIZE) {
+      return {
+        kind: 'response',
+        httpStatus: 400,
+        payload: {
+          jsonrpc: '2.0',
+          id: null,
+          error: {
+            code: -32600,
+            message:
+              rawBody.length === 0
+                ? 'Invalid Request: empty JSON-RPC batch'
+                : `Invalid Request: batch exceeds maximum size (${MAX_MCP_BATCH_SIZE})`,
+          },
+        },
+      };
+    }
+
+    const responses: Array<Record<string, unknown>> = [];
+    for (const item of rawBody) {
+      const outcome = handleSingleJsonRpcMessage(item);
+      if (!outcome.isNotification) {
+        responses.push(outcome.response);
+      }
+    }
+
+    if (responses.length === 0) {
+      return { kind: 'notification' };
+    }
+    return { kind: 'response', httpStatus: 200, payload: responses };
+  }
+
+  const outcome = handleSingleJsonRpcMessage(rawBody);
+  if (outcome.isNotification) {
+    return { kind: 'notification' };
+  }
+  return {
+    kind: 'response',
+    httpStatus: outcome.isInvalidRequest ? 400 : 200,
+    payload: outcome.response,
+  };
+}
+
+/**
+ * Backwards-compatible single-request helper (used by direct callers/tests).
+ */
+export function handleMcpJsonRpcRequest(rawBody: unknown): Record<string, unknown> {
+  const res = dispatchMcpJsonRpcPayload(rawBody);
+  if (res.kind === 'notification') {
+    return { jsonrpc: '2.0', id: null, result: {} };
+  }
+  if (Array.isArray(res.payload)) {
+    return res.payload[0] ?? { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } };
+  }
+  return res.payload;
 }

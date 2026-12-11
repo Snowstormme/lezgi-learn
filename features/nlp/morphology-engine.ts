@@ -41,7 +41,11 @@ export interface TokenMorphologyAnalysis {
   interrogative?: boolean;
   governsSubjectCase?: SubjectCaseRequirement;
   affixes: MorphologicalAffix[];
-  sourceStatus: 'verified_dictionary_lemma' | 'verified_paradigm' | 'analyzed_inflected_form' | 'unknown_token';
+  sourceStatus:
+    | 'verified_dictionary_lemma'
+    | 'verified_paradigm'
+    | 'heuristic_inflected_candidate'
+    | 'unknown_token';
 }
 
 export interface GrammarDiagnostic {
@@ -50,6 +54,7 @@ export interface GrammarDiagnostic {
     | 'MIXED_SCRIPT_HOMOGLYPH'
     | 'ERGATIVE_SUBJECT_REQUIRED'
     | 'DATIVE_SUBJECT_REQUIRED'
+    | 'ABSOLUTIVE_SUBJECT_REQUIRED'
     | 'NUMERAL_PLURAL_AGREEMENT'
     | 'WORD_ORDER_SOV_HINT';
   severity: 'error' | 'warning' | 'hint';
@@ -116,52 +121,181 @@ const PRONOUN_PARADIGM: Record<string, PronounInfo> = {
   абурухъ: { lemma: 'абур', translationRu: 'у них (постэсс.)', person: '3pl', grammaticalCase: 'postessive', number: 'plural' },
 };
 
-const ABS_TO_ERG: Record<string, string> = {
-  зун: 'за',
-  вун: 'на',
-  ам: 'ада',
-  чун: 'чна',
-  куьн: 'куьне',
-  абур: 'абуру',
+const PRONOUN_BY_LEMMA_AND_CASE: Record<
+  string,
+  Record<SubjectCaseRequirement, string>
+> = {
+  зун: { absolutive: 'зун', ergative: 'за', dative: 'заз' },
+  вун: { absolutive: 'вун', ergative: 'на', dative: 'ваз' },
+  ам: { absolutive: 'ам', ergative: 'ада', dative: 'адаз' },
+  чун: { absolutive: 'чун', ergative: 'чна', dative: 'чаз' },
+  куьн: { absolutive: 'куьн', ergative: 'куьне', dative: 'квез' },
+  абур: { absolutive: 'абур', ergative: 'абуру', dative: 'абуруз' },
 };
 
-const ABS_TO_DAT: Record<string, string> = {
-  зун: 'заз',
-  вун: 'ваз',
-  ам: 'адаз',
-  чун: 'чаз',
-  куьн: 'квез',
-  абур: 'абуруз',
-};
-
-interface VerbStemRule {
-  stem: string;
+interface AttestedVerbForm {
+  root: string;
   masdar: string;
   translationRu: string;
   governsSubjectCase: SubjectCaseRequirement;
+  tenseAspect: string;
+  polarity: 'affirmative' | 'negative';
+  interrogative: boolean;
+  affix: string;
+  glossRu: string;
 }
 
-const VERIFIED_VERB_STEMS: readonly VerbStemRule[] = [
-  { stem: 'кӀан', masdar: 'кӀан хьун', translationRu: 'хотеть / любить', governsSubjectCase: 'dative' },
-  { stem: 'чи', masdar: 'чир хьун', translationRu: 'знать', governsSubjectCase: 'dative' },
-  { stem: 'аква', masdar: 'акун', translationRu: 'видеть', governsSubjectCase: 'dative' },
-  { stem: 'не', masdar: 'тӀуьн', translationRu: 'есть / кушать', governsSubjectCase: 'ergative' },
-  { stem: 'хъва', masdar: 'хъун', translationRu: 'пить', governsSubjectCase: 'ergative' },
-  { stem: 'кӀел', masdar: 'кӀелун', translationRu: 'читать / учиться', governsSubjectCase: 'ergative' },
-  { stem: 'кхьи', masdar: 'кхьин', translationRu: 'писать', governsSubjectCase: 'ergative' },
-  { stem: 'чир', masdar: 'чирун', translationRu: 'учить / изучать', governsSubjectCase: 'ergative' },
-  { stem: 'гу', masdar: 'гун', translationRu: 'давать', governsSubjectCase: 'ergative' },
-  { stem: 'къачу', masdar: 'къачун', translationRu: 'брать / покупать', governsSubjectCase: 'ergative' },
-  { stem: 'лугьу', masdar: 'лугьун', translationRu: 'говорить / сказать', governsSubjectCase: 'ergative' },
-  { stem: 'ийи', masdar: 'авун', translationRu: 'делать', governsSubjectCase: 'ergative' },
-  { stem: 'фи', masdar: 'фин', translationRu: 'идти / ехать', governsSubjectCase: 'absolutive' },
-  { stem: 'къве', masdar: 'атун', translationRu: 'приходить', governsSubjectCase: 'absolutive' },
-  { stem: 'ата', masdar: 'атун', translationRu: 'прийти (прош.)', governsSubjectCase: 'absolutive' },
-  { stem: 'же', masdar: 'хьун', translationRu: 'становиться / быть', governsSubjectCase: 'absolutive' },
-  { stem: 'ксу', masdar: 'ксун', translationRu: 'спать', governsSubjectCase: 'absolutive' },
-  { stem: 'раха', masdar: 'рахун', translationRu: 'разговаривать', governsSubjectCase: 'absolutive' },
-  { stem: 'акьа', masdar: 'гъавурда акьун', translationRu: 'понимать', governsSubjectCase: 'absolutive' },
-];
+function buildAttestedVerbParadigm(): Record<string, AttestedVerbForm> {
+  const table: Record<string, AttestedVerbForm> = {};
+
+  function addImperfective(
+    stem: string,
+    suffixBase: 'зава' | 'зва',
+    masdar: string,
+    translationRu: string,
+    governsSubjectCase: SubjectCaseRequirement
+  ) {
+    table[`${stem}${suffixBase}`] = {
+      root: stem,
+      masdar,
+      translationRu,
+      governsSubjectCase,
+      tenseAspect: 'present_imperfective',
+      polarity: 'affirmative',
+      interrogative: false,
+      affix: `-${suffixBase}`,
+      glossRu: `настоящее продолженное время (-${suffixBase})`,
+    };
+    table[`${stem}${suffixBase}ч`] = {
+      root: stem,
+      masdar,
+      translationRu,
+      governsSubjectCase,
+      tenseAspect: 'present_imperfective',
+      polarity: 'negative',
+      interrogative: false,
+      affix: `-${suffixBase}ч`,
+      glossRu: `настоящее время, отрицание (-${suffixBase}-ч)`,
+    };
+    table[`${stem}${suffixBase}ни`] = {
+      root: stem,
+      masdar,
+      translationRu,
+      governsSubjectCase,
+      tenseAspect: 'present_imperfective',
+      polarity: 'affirmative',
+      interrogative: true,
+      affix: `-${suffixBase}ни`,
+      glossRu: `настоящее время + вопрос (-${suffixBase}-ни)`,
+    };
+  }
+
+  function addAorist(
+    form: string,
+    root: string,
+    masdar: string,
+    translationRu: string,
+    governsSubjectCase: SubjectCaseRequirement
+  ) {
+    table[form] = {
+      root,
+      masdar,
+      translationRu,
+      governsSubjectCase,
+      tenseAspect: 'aorist_past',
+      polarity: 'affirmative',
+      interrogative: false,
+      affix: '-на',
+      glossRu: 'прошедшее время аорист',
+    };
+    table[`${form}ч`] = {
+      root,
+      masdar,
+      translationRu,
+      governsSubjectCase,
+      tenseAspect: 'aorist_past',
+      polarity: 'negative',
+      interrogative: false,
+      affix: '-нач',
+      glossRu: 'прошедшее время аорист, отрицание',
+    };
+  }
+
+  // Attested present imperfective forms (stem-specific -зава vs -зва; never cartesian cross-product)
+  addImperfective('кӀан', 'зава', 'кӀан хьун', 'хотеть / любить', 'dative');
+  addImperfective('аква', 'зва', 'акун', 'видеть', 'dative');
+  addImperfective('не', 'зва', 'тӀуьн', 'есть / кушать', 'ergative');
+  addImperfective('хъва', 'зва', 'хъун', 'пить', 'ergative');
+  addImperfective('кӀел', 'зава', 'кӀелун', 'читать / учиться', 'ergative');
+  addImperfective('кхьи', 'зва', 'кхьин', 'писать', 'ergative');
+  addImperfective('чир', 'зава', 'чирун', 'учить / изучать', 'ergative');
+  addImperfective('гу', 'зва', 'гун', 'давать', 'ergative');
+  addImperfective('къачу', 'зва', 'къачун', 'брать / покупать', 'ergative');
+  addImperfective('лугьу', 'зва', 'лугьун', 'говорить / сказать', 'ergative');
+  addImperfective('ийи', 'зва', 'авун', 'делать', 'ergative');
+  addImperfective('фи', 'зва', 'фин', 'идти / ехать', 'absolutive');
+  addImperfective('къве', 'зва', 'атун', 'приходить', 'absolutive');
+  addImperfective('же', 'зва', 'хьун', 'становиться / быть', 'absolutive');
+  addImperfective('ксу', 'зва', 'ксун', 'спать', 'absolutive');
+  addImperfective('раха', 'зва', 'рахун', 'разговаривать', 'absolutive');
+  addImperfective('акьа', 'зва', 'гъавурда акьун', 'понимать', 'absolutive');
+
+  // Attested stative/habitual forms of "чир хьун" (знать) — never *чизва
+  table['чида'] = {
+    root: 'чи',
+    masdar: 'чир хьун',
+    translationRu: 'знать',
+    governsSubjectCase: 'dative',
+    tenseAspect: 'present_stative',
+    polarity: 'affirmative',
+    interrogative: false,
+    affix: '-да',
+    glossRu: 'постоянное / стативное настоящее (-да)',
+  };
+  table['чидач'] = {
+    root: 'чи',
+    masdar: 'чир хьун',
+    translationRu: 'знать',
+    governsSubjectCase: 'dative',
+    tenseAspect: 'present_stative',
+    polarity: 'negative',
+    interrogative: false,
+    affix: '-дач',
+    glossRu: 'стативное настоящее, отрицание (-да-ч)',
+  };
+  table['чидани'] = {
+    root: 'чи',
+    masdar: 'чир хьун',
+    translationRu: 'знать',
+    governsSubjectCase: 'dative',
+    tenseAspect: 'present_stative',
+    polarity: 'affirmative',
+    interrogative: true,
+    affix: '-дани',
+    glossRu: 'стативное настоящее + вопрос (-да-ни)',
+  };
+
+  // Attested literary aorist past forms (handling suppletive/irregular past stems explicitly)
+  addAorist('фена', 'фе', 'фин', 'пойти / уйти (прош.)', 'absolutive');
+  addAorist('атана', 'ата', 'атун', 'прийти (прош.)', 'absolutive');
+  addAorist('хьана', 'хьа', 'хьун', 'стать / произойти (прош.)', 'absolutive');
+  addAorist('тӀуьна', 'тӀуь', 'тӀуьн', 'съесть (прош.)', 'ergative');
+  addAorist('хъвана', 'хъва', 'хъун', 'выпить (прош.)', 'ergative');
+  addAorist('авуна', 'аву', 'авун', 'сделать (прош.)', 'ergative');
+  addAorist('акуна', 'аку', 'акун', 'увидеть (прош.)', 'dative');
+  addAorist('лагьана', 'лагьа', 'лугьун', 'сказать (прош.)', 'ergative');
+  addAorist('кӀелна', 'кӀел', 'кӀелун', 'прочитать (прош.)', 'ergative');
+  addAorist('кхьена', 'кхье', 'кхьин', 'написать (прош.)', 'ergative');
+  addAorist('гана', 'га', 'гун', 'дать (прош.)', 'ergative');
+  addAorist('къачуна', 'къачу', 'къачун', 'взять / купить (прош.)', 'ergative');
+  addAorist('чирна', 'чир', 'чирун', 'выучить (прош.)', 'ergative');
+  addAorist('ксуна', 'ксу', 'ксун', 'поспать (прош.)', 'absolutive');
+  addAorist('рахана', 'раха', 'рахун', 'поговорить (прош.)', 'absolutive');
+
+  return table;
+}
+
+const ATTESTED_VERB_FORMS = buildAttestedVerbParadigm();
 
 const IRREGULAR_PLURALS: Record<string, string> = {
   хпер: 'хеб',
@@ -202,43 +336,40 @@ const SPECIAL_LOCATIVE_FORMS: Record<
   урусдалди: { lemma: 'урус', grammaticalCase: 'instrumental_adverbial', affix: '-далди', glossRu: 'наречие языка (по-русски)' },
 };
 
-const CASE_SUFFIX_RULES: Array<{
+// Heuristic-only suffix candidates (never stamped as `verified_literary` without oblique-stem attestation)
+const HEURISTIC_CASE_SUFFIX_RULES: Array<{
   suffix: string;
   grammaticalCase: LezgiCase;
   glossRu: string;
 }> = [
-  { suffix: 'далди', grammaticalCase: 'instrumental_adverbial', glossRu: 'способ действия / язык (-далди)' },
-  { suffix: 'диз', grammaticalCase: 'dative', glossRu: 'дательный падеж направления (-диз)' },
-  { suffix: 'дин', grammaticalCase: 'genitive', glossRu: 'родительный падеж (-дин)' },
-  { suffix: 'дай', grammaticalCase: 'elative', glossRu: 'исходный падеж (-дай)' },
-  { suffix: 'дал', grammaticalCase: 'superessive', glossRu: 'находительность на поверхности (-дал)' },
-  { suffix: 'див', grammaticalCase: 'adessive', glossRu: 'возле / при (-див)' },
-  { suffix: 'да', grammaticalCase: 'inessive', glossRu: 'местный падеж (-да)' },
-  { suffix: 'ди', grammaticalCase: 'ergative', glossRu: 'эргативный падеж (-ди)' },
-  { suffix: 'хъ', grammaticalCase: 'postessive', glossRu: 'постэссив / обладание (-хъ)' },
-  { suffix: 'из', grammaticalCase: 'dative', glossRu: 'дательный падеж (-из)' },
-  { suffix: 'ин', grammaticalCase: 'genitive', glossRu: 'родительный падеж (-ин)' },
-  { suffix: 'ун', grammaticalCase: 'genitive', glossRu: 'родительный падеж (-ун)' },
+  { suffix: 'далди', grammaticalCase: 'instrumental_adverbial', glossRu: 'возможный способ действия / язык (-далди) — эвристика' },
+  { suffix: 'диз', grammaticalCase: 'dative', glossRu: 'возможный дательный падеж (-диз) — эвристика' },
+  { suffix: 'дин', grammaticalCase: 'genitive', glossRu: 'возможный родительный падеж (-дин) — эвристика' },
+  { suffix: 'дай', grammaticalCase: 'elative', glossRu: 'возможный исходный падеж (-дай) — эвристика' },
+  { suffix: 'дал', grammaticalCase: 'superessive', glossRu: 'возможный суперэссив (-дал) — эвристика' },
+  { suffix: 'див', grammaticalCase: 'adessive', glossRu: 'возможный адэссив (-див) — эвристика' },
+  { suffix: 'да', grammaticalCase: 'inessive', glossRu: 'возможный местный падеж (-да) — эвристика' },
+  { suffix: 'ди', grammaticalCase: 'ergative', glossRu: 'возможный эргативный падеж (-ди) — эвристика' },
+  { suffix: 'хъ', grammaticalCase: 'postessive', glossRu: 'возможный постэссив (-хъ) — эвристика' },
+  { suffix: 'из', grammaticalCase: 'dative', glossRu: 'возможный дательный падеж (-из) — эвристика' },
+  { suffix: 'ин', grammaticalCase: 'genitive', glossRu: 'возможный родительный падеж (-ин) — эвристика' },
 ];
 
-const VERB_ENDINGS: Array<{
+const HEURISTIC_VERB_ENDINGS: Array<{
   suffix: string;
-  tenseAspect: string;
-  polarity: 'affirmative' | 'negative';
-  interrogative: boolean;
   glossRu: string;
 }> = [
-  { suffix: 'завани', tenseAspect: 'present_imperfective', polarity: 'affirmative', interrogative: true, glossRu: 'наст. время + вопрос (-зава-ни)' },
-  { suffix: 'звани', tenseAspect: 'present_imperfective', polarity: 'affirmative', interrogative: true, glossRu: 'наст. время + вопрос (-зва-ни)' },
-  { suffix: 'завач', tenseAspect: 'present_imperfective', polarity: 'negative', interrogative: false, glossRu: 'наст. время, отрицание (-зава-ч)' },
-  { suffix: 'звач', tenseAspect: 'present_imperfective', polarity: 'negative', interrogative: false, glossRu: 'наст. время, отрицание (-зва-ч)' },
-  { suffix: 'зава', tenseAspect: 'present_imperfective', polarity: 'affirmative', interrogative: false, glossRu: 'настоящее продолженное время (-зава)' },
-  { suffix: 'зва', tenseAspect: 'present_imperfective', polarity: 'affirmative', interrogative: false, glossRu: 'настоящее продолженное время (-зва)' },
-  { suffix: 'дани', tenseAspect: 'future_habitual', polarity: 'affirmative', interrogative: true, glossRu: 'будущее / постоянное + вопрос (-да-ни)' },
-  { suffix: 'дач', tenseAspect: 'future_habitual', polarity: 'negative', interrogative: false, glossRu: 'будущее / постоянное, отрицание (-да-ч)' },
-  { suffix: 'да', tenseAspect: 'future_habitual', polarity: 'affirmative', interrogative: false, glossRu: 'будущее / постоянное время (-да)' },
-  { suffix: 'нач', tenseAspect: 'aorist_past', polarity: 'negative', interrogative: false, glossRu: 'прошедшее время, отрицание (-на-ч)' },
-  { suffix: 'на', tenseAspect: 'aorist_past', polarity: 'affirmative', interrogative: false, glossRu: 'прошедшее время аорист (-на)' },
+  { suffix: 'завани', glossRu: 'наст. время + вопрос (-зава-ни)' },
+  { suffix: 'звани', glossRu: 'наст. время + вопрос (-зва-ни)' },
+  { suffix: 'завач', glossRu: 'наст. время, отрицание (-зава-ч)' },
+  { suffix: 'звач', glossRu: 'наст. время, отрицание (-зва-ч)' },
+  { suffix: 'зава', glossRu: 'настоящее продолженное (-зава)' },
+  { suffix: 'зва', glossRu: 'настоящее продолженное (-зва)' },
+  { suffix: 'дани', glossRu: 'будущее / постоянное + вопрос (-да-ни)' },
+  { suffix: 'дач', glossRu: 'будущее / постоянное, отрицание (-да-ч)' },
+  { suffix: 'да', glossRu: 'будущее / постоянное (-да)' },
+  { suffix: 'нач', glossRu: 'прошедшее аорист, отрицание (-на-ч)' },
+  { suffix: 'на', glossRu: 'прошедшее аорист (-на)' },
 ];
 
 interface LexiconEntry {
@@ -271,12 +402,13 @@ function getLexicon(): Map<string, LexiconEntry> {
 
 /**
  * Analyzes a single Lezgi word token for root, lemma, POS, case, number, verb TAM, and affixes.
+ * Strictly distinguishes attested literary paradigms from unverified heuristic suffix hypotheses.
  */
 export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
   const norm = inspectAndNormalizeLezgiText(surface).searchForm;
   const lexicon = getLexicon();
 
-  // 1. Personal pronoun paradigm (exact verified table)
+  // 1. Personal pronoun paradigm (exact attested literary table)
   const pron = PRONOUN_PARADIGM[norm];
   if (pron) {
     return {
@@ -304,7 +436,7 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     };
   }
 
-  // 2. Copula / existential predicates
+  // 2. Copula / existential predicates (attested)
   if (norm === 'ава' || norm === 'авач' || norm === 'авани') {
     return {
       surface,
@@ -346,7 +478,7 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     };
   }
 
-  // 3. Verified irregular/frequent locative & directional forms
+  // 3. Attested irregular/frequent locative & directional forms
   const specLoc = SPECIAL_LOCATIVE_FORMS[norm];
   if (specLoc) {
     const base = lexicon.get(specLoc.lemma);
@@ -371,35 +503,30 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     };
   }
 
-  // 4. Finite verb forms (TAM + negation + interrogative + subject case governance)
-  for (const ending of VERB_ENDINGS) {
-    if (norm.length > ending.suffix.length && norm.endsWith(ending.suffix)) {
-      const stem = norm.slice(0, -ending.suffix.length);
-      const vRule = VERIFIED_VERB_STEMS.find((v) => v.stem === stem);
-      if (vRule) {
-        return {
-          surface,
-          normalized: norm,
-          root: vRule.stem,
-          lemma: vRule.masdar,
-          translationRu: vRule.translationRu,
-          partOfSpeech: 'verb',
-          tenseAspect: ending.tenseAspect,
-          polarity: ending.polarity,
-          interrogative: ending.interrogative,
-          governsSubjectCase: vRule.governsSubjectCase,
-          affixes: [
-            {
-              affix: `-${ending.suffix}`,
-              category: 'verb_tam',
-              glossRu: ending.glossRu,
-              verificationStatus: 'verified_literary',
-            },
-          ],
-          sourceStatus: 'verified_paradigm',
-        };
-      }
-    }
+  // 4. Strictly attested finite verb forms (no unverified stem × suffix cross-product)
+  const attestedVerb = ATTESTED_VERB_FORMS[norm];
+  if (attestedVerb) {
+    return {
+      surface,
+      normalized: norm,
+      root: attestedVerb.root,
+      lemma: attestedVerb.masdar,
+      translationRu: attestedVerb.translationRu,
+      partOfSpeech: 'verb',
+      tenseAspect: attestedVerb.tenseAspect,
+      polarity: attestedVerb.polarity,
+      interrogative: attestedVerb.interrogative,
+      governsSubjectCase: attestedVerb.governsSubjectCase,
+      affixes: [
+        {
+          affix: attestedVerb.affix,
+          category: 'verb_tam',
+          glossRu: attestedVerb.glossRu,
+          verificationStatus: 'verified_literary',
+        },
+      ],
+      sourceStatus: 'verified_paradigm',
+    };
   }
 
   // 5. Direct dictionary lemma match
@@ -419,7 +546,7 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     };
   }
 
-  // 6. Irregular plurals
+  // 6. Attested irregular plurals
   const irregSing = IRREGULAR_PLURALS[norm];
   if (irregSing) {
     const base = lexicon.get(irregSing);
@@ -444,7 +571,8 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     };
   }
 
-  // 7. Regular plural noun (-яр / -ар / -ер / -лар) matched against dictionary stem
+  // 7. Heuristic plural noun suffix candidate (-лар / -яр / -ар / -ер) matched against dictionary stem.
+  // Explicitly marked `heuristic_unverified` because Lezgi plural allomorphs are lexically conditioned.
   for (const plSuf of ['лар', 'яр', 'ар', 'ер']) {
     if (norm.length > plSuf.length + 1 && norm.endsWith(plSuf)) {
       const stem = norm.slice(0, -plSuf.length);
@@ -462,19 +590,20 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
           affixes: [
             {
               affix: `-${plSuf}`,
-              category: 'number',
-              glossRu: `суффикс множественного числа (-${plSuf})`,
-              verificationStatus: 'verified_literary',
+              category: 'number_candidate',
+              glossRu: `возможный суффикс множественного числа (-${plSuf}) — эвристика, требует проверки`,
+              verificationStatus: 'heuristic_unverified',
             },
           ],
-          sourceStatus: 'analyzed_inflected_form',
+          sourceStatus: 'heuristic_inflected_candidate',
         };
       }
     }
   }
 
-  // 8. Productive noun case suffix matched against dictionary stem (or plural stem)
-  for (const rule of CASE_SUFFIX_RULES) {
+  // 8. Heuristic bare-stem case suffix candidate matched against dictionary stem.
+  // Explicitly marked `heuristic_unverified` because Lezgi oblique stems vary lexically.
+  for (const rule of HEURISTIC_CASE_SUFFIX_RULES) {
     if (norm.length > rule.suffix.length + 1 && norm.endsWith(rule.suffix)) {
       const stem = norm.slice(0, -rule.suffix.length);
       const base = lexicon.get(stem);
@@ -491,12 +620,12 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
           affixes: [
             {
               affix: `-${rule.suffix}`,
-              category: 'case',
+              category: 'case_candidate',
               glossRu: rule.glossRu,
-              verificationStatus: 'verified_literary',
+              verificationStatus: 'heuristic_unverified',
             },
           ],
-          sourceStatus: 'analyzed_inflected_form',
+          sourceStatus: 'heuristic_inflected_candidate',
         };
       }
     }
@@ -504,7 +633,7 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
 
   // 9. Unknown token — heuristic suffix hypothesis explicitly marked unverified
   const heuristicAffixes: MorphologicalAffix[] = [];
-  for (const ending of VERB_ENDINGS) {
+  for (const ending of HEURISTIC_VERB_ENDINGS) {
     if (norm.length > ending.suffix.length + 1 && norm.endsWith(ending.suffix)) {
       heuristicAffixes.push({
         affix: `-${ending.suffix}`,
@@ -516,7 +645,7 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
     }
   }
   if (heuristicAffixes.length === 0) {
-    for (const rule of CASE_SUFFIX_RULES) {
+    for (const rule of HEURISTIC_CASE_SUFFIX_RULES) {
       if (norm.length > rule.suffix.length + 2 && norm.endsWith(rule.suffix)) {
         heuristicAffixes.push({
           affix: `-${rule.suffix}`,
@@ -541,19 +670,59 @@ export function analyzeLezgiToken(surface: string): TokenMorphologyAnalysis {
   };
 }
 
+interface ParsedSurfaceToken {
+  leadingPunct: string;
+  core: string;
+  trailingPunct: string;
+  endsClause: boolean;
+}
+
+function parseSurfaceTokensPreservingPunctuation(canonical: string): ParsedSurfaceToken[] {
+  const parts = canonical.split(/\s+/).filter(Boolean);
+  const out: ParsedSurfaceToken[] = [];
+  for (const part of parts) {
+    const m = part.match(
+      /^([«»"“”„()[\]{}.,!?;:]*)([^«»"“”„()[\]{}.,!?;:]*(?:[^«»"“”„()[\]{}.,!?;:\s])?)([«»"“”„()[\]{}.,!?;:]*)$/
+    );
+    const leadingPunct = m?.[1] ?? '';
+    const core = m?.[2] ?? part;
+    const trailingPunct = m?.[3] ?? '';
+    if (!core) continue;
+    out.push({
+      leadingPunct,
+      core,
+      trailingPunct,
+      endsClause: /[,;.!?]/.test(trailingPunct),
+    });
+  }
+  return out;
+}
+
+function preserveInitialCase(original: string, replacement: string, isClauseStart: boolean): string {
+  const startsUpper =
+    original.length > 0 &&
+    original[0] === original[0]!.toUpperCase() &&
+    original[0] !== original[0]!.toLowerCase();
+  if (startsUpper || isClauseStart) {
+    return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+  }
+  return replacement;
+}
+
 /**
  * Full morphological + grammatical analysis & correction diagnostics for a Lezgi sentence.
+ * - Splits multi-clause inputs so clauses never corrupt each other.
+ * - Preserves valid OSV sentences (e.g., "Вун заз кӀанзава") when the required subject pronoun is present.
+ * - Preserves punctuation and Unicode characters in `suggestedCorrection`.
+ * - Never rewrites unknown tokens.
  */
 export function analyzeLezgiSentence(input: string): SentenceMorphologyReport {
   const norm = inspectAndNormalizeLezgiText(input);
-  const rawTokens = norm.canonical
-    .split(/\s+/)
-    .map((t) => t.replace(/^[«»"“”„()[\]{}.,!?;:]+|[«»"“”„()[\]{}.,!?;:]+$/g, ''))
-    .filter(Boolean);
+  const parsedTokens = parseSurfaceTokensPreservingPunctuation(norm.canonical);
 
-  const tokens = rawTokens.map((t) => analyzeLezgiToken(t));
+  const tokens = parsedTokens.map((pt) => analyzeLezgiToken(pt.core));
   const diagnostics: GrammarDiagnostic[] = [];
-  const correctedTokens = [...rawTokens];
+  const correctedCores = parsedTokens.map((pt) => pt.core);
   let madeCorrection = norm.hadPalochkaSubstitution;
 
   for (const pIssue of norm.palochkaIssues) {
@@ -577,95 +746,138 @@ export function analyzeLezgiSentence(input: string): SentenceMorphologyReport {
     });
   }
 
-  // Check subject-verb case governance (Ergative & Dative)
-  const governingVerbIdx = tokens.findIndex((t) => Boolean(t.governsSubjectCase));
-  const governingVerb = governingVerbIdx >= 0 ? tokens[governingVerbIdx] : undefined;
-  const subjectPronIdx = tokens.findIndex(
-    (t) =>
-      t.partOfSpeech === 'pronoun' &&
-      (t.grammaticalCase === 'absolutive' ||
-        t.grammaticalCase === 'ergative' ||
-        t.grammaticalCase === 'dative')
-  );
-  const subjectPron = subjectPronIdx >= 0 ? tokens[subjectPronIdx] : undefined;
-
-  if (governingVerb && subjectPron && subjectPron.grammaticalCase === 'absolutive') {
-    if (governingVerb.governsSubjectCase === 'ergative' && ABS_TO_ERG[subjectPron.normalized]) {
-      const expected = ABS_TO_ERG[subjectPron.normalized]!;
-      const casedExpected =
-        subjectPronIdx === 0
-          ? expected.charAt(0).toUpperCase() + expected.slice(1)
-          : expected;
-      correctedTokens[subjectPronIdx] = casedExpected;
-      madeCorrection = true;
-      diagnostics.push({
-        code: 'ERGATIVE_SUBJECT_REQUIRED',
-        severity: 'error',
-        token: subjectPron.surface,
-        messageRu: `Переходный глагол «${governingVerb.surface}» (${governingVerb.translationRu}) требует подлежащее в эргативном падеже: «${expected}» вместо абсолютива «${subjectPron.normalized}».`,
-        suggestion: casedExpected,
-        sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 15); Урок 9 (Эргативный строй)',
-      });
-    } else if (governingVerb.governsSubjectCase === 'dative' && ABS_TO_DAT[subjectPron.normalized]) {
-      const expected = ABS_TO_DAT[subjectPron.normalized]!;
-      const casedExpected =
-        subjectPronIdx === 0
-          ? expected.charAt(0).toUpperCase() + expected.slice(1)
-          : expected;
-      correctedTokens[subjectPronIdx] = casedExpected;
-      madeCorrection = true;
-      diagnostics.push({
-        code: 'DATIVE_SUBJECT_REQUIRED',
-        severity: 'error',
-        token: subjectPron.surface,
-        messageRu: `Глагол состояния/восприятия «${governingVerb.surface}» (${governingVerb.translationRu}) требует субъект в дательном падеже: «${expected}» вместо «${subjectPron.normalized}».`,
-        suggestion: casedExpected,
-        sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 15); Урок 7 (Заз / Ваз)',
-      });
+  // Partition token indices into clauses bounded by clause punctuation (`, ; . ! ?`)
+  const clauses: number[][] = [];
+  let currentClause: number[] = [];
+  for (let i = 0; i < parsedTokens.length; i++) {
+    currentClause.push(i);
+    if (parsedTokens[i]!.endsClause) {
+      clauses.push(currentClause);
+      currentClause = [];
     }
   }
-
-  // Check numeral + plural noun rule (in Lezgi, nouns after numerals stay singular)
-  for (let i = 0; i + 1 < tokens.length; i++) {
-    const cur = tokens[i]!;
-    const next = tokens[i + 1]!;
-    if (
-      cur.partOfSpeech === 'numeral' &&
-      next.number === 'plural' &&
-      next.lemma
-    ) {
-      correctedTokens[i + 1] = next.lemma;
-      madeCorrection = true;
-      diagnostics.push({
-        code: 'NUMERAL_PLURAL_AGREEMENT',
-        severity: 'error',
-        token: next.surface,
-        messageRu: `После числительного «${cur.surface}» существительное в лезгинском стоит в единственном числе: «${cur.surface} ${next.lemma}» вместо «${cur.surface} ${next.surface}».`,
-        suggestion: `${cur.surface} ${next.lemma}`,
-        sourceRef: 'Талибов и Гаджиев; Haspelmath (Ch. 13)',
-      });
-    }
+  if (currentClause.length > 0) {
+    clauses.push(currentClause);
   }
 
-  // Check SOV order hint if finite verb appears before object/locative in a 3+ word single clause
-  if (
-    governingVerbIdx >= 0 &&
-    governingVerbIdx < tokens.length - 1 &&
-    tokens.length >= 3 &&
-    !norm.canonical.includes(',')
-  ) {
-    diagnostics.push({
-      code: 'WORD_ORDER_SOV_HINT',
-      severity: 'hint',
-      token: governingVerb?.surface,
-      messageRu: `В нейтральном лезгинском предложении порядок слов SOV — глагол «${governingVerb?.surface}» обычно ставится в самом конце фразы.`,
-      sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 16)',
-    });
+  // Evaluate subject-verb case governance & numeral agreement independently per clause
+  for (const clauseIndices of clauses) {
+    const governingVerbIndices = clauseIndices.filter((idx) =>
+      Boolean(tokens[idx]?.governsSubjectCase)
+    );
+
+    if (governingVerbIndices.length === 1) {
+      const verbIdx = governingVerbIndices[0]!;
+      const governingVerb = tokens[verbIdx]!;
+      const requiredCase = governingVerb.governsSubjectCase!;
+
+      const clausePronIndices = clauseIndices.filter(
+        (idx) =>
+          tokens[idx]?.partOfSpeech === 'pronoun' &&
+          (tokens[idx]?.grammaticalCase === 'absolutive' ||
+            tokens[idx]?.grammaticalCase === 'ergative' ||
+            tokens[idx]?.grammaticalCase === 'dative')
+      );
+
+      // If the clause ALREADY contains a pronoun in the verb's required subject case
+      // (e.g. OSV "Вун заз кӀанзава" or "Ам за кӀелзава"), any absolutive pronoun is
+      // the grammatical object — never corrupt it!
+      const hasRequiredSubjectPronoun = clausePronIndices.some(
+        (idx) => tokens[idx]?.grammaticalCase === requiredCase
+      );
+
+      if (!hasRequiredSubjectPronoun && clausePronIndices.length === 1) {
+        const subjIdx = clausePronIndices[0]!;
+        const subjTok = tokens[subjIdx]!;
+        const paradigm = subjTok.lemma
+          ? PRONOUN_BY_LEMMA_AND_CASE[subjTok.lemma]
+          : undefined;
+        const expected = paradigm?.[requiredCase];
+
+        if (expected && subjTok.grammaticalCase !== requiredCase) {
+          const casedExpected = preserveInitialCase(
+            subjTok.surface,
+            expected,
+            subjIdx === clauseIndices[0] && clauseIndices[0] === 0
+          );
+          correctedCores[subjIdx] = casedExpected;
+          madeCorrection = true;
+
+          if (requiredCase === 'ergative') {
+            diagnostics.push({
+              code: 'ERGATIVE_SUBJECT_REQUIRED',
+              severity: 'error',
+              token: subjTok.surface,
+              messageRu: `Переходный глагол «${governingVerb.surface}» (${governingVerb.translationRu}) требует подлежащее в эргативном падеже: «${expected}» вместо «${subjTok.normalized}».`,
+              suggestion: casedExpected,
+              sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 15); Урок 9 (Эргативный строй)',
+            });
+          } else if (requiredCase === 'dative') {
+            diagnostics.push({
+              code: 'DATIVE_SUBJECT_REQUIRED',
+              severity: 'error',
+              token: subjTok.surface,
+              messageRu: `Глагол состояния/восприятия «${governingVerb.surface}» (${governingVerb.translationRu}) требует субъект в дательном падеже: «${expected}» вместо «${subjTok.normalized}».`,
+              suggestion: casedExpected,
+              sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 15); Урок 7 (Заз / Ваз)',
+            });
+          } else if (requiredCase === 'absolutive') {
+            diagnostics.push({
+              code: 'ABSOLUTIVE_SUBJECT_REQUIRED',
+              severity: 'error',
+              token: subjTok.surface,
+              messageRu: `Непереходный глагол «${governingVerb.surface}» (${governingVerb.translationRu}) требует подлежащее в абсолютном падеже: «${expected}» вместо «${subjTok.normalized}».`,
+              suggestion: casedExpected,
+              sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 15); Урок 8 (Глаголы движения)',
+            });
+          }
+        }
+      }
+
+      // SOV order hint only within a 3+ word single clause where the verb is not clause-final
+      const lastClauseIdx = clauseIndices[clauseIndices.length - 1]!;
+      if (clauseIndices.length >= 3 && verbIdx < lastClauseIdx) {
+        diagnostics.push({
+          code: 'WORD_ORDER_SOV_HINT',
+          severity: 'hint',
+          token: governingVerb.surface,
+          messageRu: `В нейтральном лезгинском предложении порядок слов SOV — глагол «${governingVerb.surface}» обычно ставится в самом конце фразы.`,
+          sourceRef: 'Haspelmath, A Grammar of Lezgian (Ch. 16)',
+        });
+      }
+    }
+
+    // Numeral + plural noun agreement within the clause (nouns after numerals stay singular)
+    for (let pos = 0; pos + 1 < clauseIndices.length; pos++) {
+      const i = clauseIndices[pos]!;
+      const nextIdx = clauseIndices[pos + 1]!;
+      const cur = tokens[i]!;
+      const next = tokens[nextIdx]!;
+      if (cur.partOfSpeech === 'numeral' && next.number === 'plural' && next.lemma) {
+        correctedCores[nextIdx] = next.lemma;
+        madeCorrection = true;
+        diagnostics.push({
+          code: 'NUMERAL_PLURAL_AGREEMENT',
+          severity: 'error',
+          token: next.surface,
+          messageRu: `После числительного «${cur.surface}» существительное в лезгинском стоит в единственном числе: «${cur.surface} ${next.lemma}» вместо «${cur.surface} ${next.surface}».`,
+          suggestion: `${cur.surface} ${next.lemma}`,
+          sourceRef: 'Талибов и Гаджиев; Haspelmath (Ch. 13)',
+        });
+      }
+    }
   }
 
   const unknownTokens = tokens
     .filter((t) => t.sourceStatus === 'unknown_token')
     .map((t) => t.surface);
+
+  const rebuiltSentence = parsedTokens
+    .map(
+      (pt, idx) =>
+        `${pt.leadingPunct}${correctedCores[idx] ?? pt.core}${pt.trailingPunct}`
+    )
+    .join(' ');
 
   return {
     raw: norm.raw,
@@ -674,7 +886,7 @@ export function analyzeLezgiSentence(input: string): SentenceMorphologyReport {
     palochkaIssues: norm.palochkaIssues,
     mixedScriptIssues: norm.mixedScriptIssues,
     diagnostics,
-    suggestedCorrection: madeCorrection ? correctedTokens.join(' ') : null,
+    suggestedCorrection: madeCorrection ? rebuiltSentence : null,
     unknownTokens,
   };
 }

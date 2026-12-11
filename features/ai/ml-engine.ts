@@ -587,9 +587,12 @@ export function runDatabaseMlTranslation(
     );
     const tokenDiff = Math.abs(rawQueryTokens.length - bestSrcTokens.length);
 
+    const isExactNormalizedMatch =
+      normalizeMlText(direction === 'ru_to_lez' ? bestEntry.ru : bestEntry.lez) === normQuery;
+
     if (
       (best.combined >= 0.91 && tokenDiff <= 1) ||
-      normalizeMlText(direction === 'ru_to_lez' ? bestEntry.ru : bestEntry.lez) === normQuery
+      isExactNormalizedMatch
     ) {
       const rawTarget = direction === 'ru_to_lez' ? bestEntry.lez : bestEntry.ru;
       const outText = formatSentenceCase([rawTarget], trimmed);
@@ -606,7 +609,9 @@ export function runDatabaseMlTranslation(
           bestEntry.transcriptionRu
         ),
         confidence: conf,
-        confidenceCalibration: 'verified_exact_corpus',
+        confidenceCalibration: isExactNormalizedMatch
+          ? 'verified_exact_corpus'
+          : 'compositional_heuristic',
         mode: 'neural_retrieval',
         unknownTokens: [],
         alignments: [

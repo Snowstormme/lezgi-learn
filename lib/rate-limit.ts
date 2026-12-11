@@ -90,17 +90,36 @@ export function resetRateLimitBuckets(): void {
   buckets.clear();
 }
 
+const VALID_IP_RE =
+  /^(?:(?:\d{1,3}\.){3}\d{1,3}|[0-9a-fA-F:]{2,45})$/;
+
+function sanitizeIpCandidate(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 45 || !VALID_IP_RE.test(trimmed)) {
+    return null;
+  }
+  return trimmed;
+}
+
 export function extractClientIp(headersLike: {
   get(name: string): string | null;
 }): string {
-  const cfIp = headersLike.get('cf-connecting-ip');
-  if (cfIp) return cfIp.trim();
+  // Always trust Cloudflare's edge-injected client IP first (cannot be spoofed behind CF)
+  const cfIp = sanitizeIpCandidate(headersLike.get('cf-connecting-ip'));
+  if (cfIp) return cfIp;
+
+  // Outside Cloudflare, validate IP syntax strictly to prevent arbitrary header-value
+  // injection or bucket-key rotation via malformed X-Forwarded-For / X-Real-IP headers.
   const forwarded = headersLike.get('x-forwarded-for');
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
+  if (forwarded && forwarded.length <= 256) {
+    const parts = forwarded.split(',');
+    const first = sanitizeIpCandidate(parts[0]);
     if (first) return first;
   }
-  const realIp = headersLike.get('x-real-ip');
-  if (realIp) return realIp.trim();
+
+  const realIp = sanitizeIpCandidate(headersLike.get('x-real-ip'));
+  if (realIp) return realIp;
+
   return 'anonymous';
 }

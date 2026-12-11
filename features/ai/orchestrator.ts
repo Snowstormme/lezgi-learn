@@ -74,6 +74,29 @@ export interface UnifiedAnswerEvaluation {
   feedbackRu: string;
 }
 
+interface CachedDictEntry {
+  word: ReturnType<typeof loadAndValidateContentBundle>['words'][number];
+  lezNorm: string;
+  ruNorm: string;
+  notesNorm: string;
+}
+
+let cachedDictEntries: CachedDictEntry[] | null = null;
+
+function getCachedPublishedDictEntries(): CachedDictEntry[] {
+  if (cachedDictEntries) return cachedDictEntries;
+  const bundle = loadAndValidateContentBundle();
+  cachedDictEntries = bundle.words
+    .filter((w) => w.status === 'published')
+    .map((w) => ({
+      word: w,
+      lezNorm: inspectAndNormalizeLezgiText(w.lemma_lez).searchForm,
+      ruNorm: normalizeMlText(w.translation_ru),
+      notesNorm: normalizeMlText(w.grammar_notes_ru ?? ''),
+    }));
+  return cachedDictEntries;
+}
+
 /**
  * Unified Dictionary Search used by Web UI, AI Tutor, Public API /v1, and MCP Server.
  */
@@ -83,14 +106,14 @@ export function searchDictionaryUnified(params: {
   startsWithLetter?: string;
   limit?: number;
 }): { total: number; items: UnifiedDictionaryHit[] } {
-  const bundle = loadAndValidateContentBundle();
+  const entries = getCachedPublishedDictEntries();
   const limit = Math.max(1, Math.min(100, params.limit ?? 20));
   const qNorm = params.query
     ? inspectAndNormalizeLezgiText(params.query).searchForm
     : '';
 
-  const matched = bundle.words.filter((w) => {
-    if (w.status !== 'published') return false;
+  const matched = entries.filter((entry) => {
+    const w = entry.word;
     if (params.partOfSpeech && w.part_of_speech !== params.partOfSpeech) {
       return false;
     }
@@ -101,36 +124,25 @@ export function searchDictionaryUnified(params: {
       return false;
     }
     if (!qNorm) return true;
-    const lezNorm = inspectAndNormalizeLezgiText(w.lemma_lez).searchForm;
-    const ruNorm = normalizeMlText(w.translation_ru);
-    const notesNorm = normalizeMlText(w.grammar_notes_ru ?? '');
     return (
-      lezNorm.includes(qNorm) ||
-      ruNorm.includes(qNorm) ||
-      notesNorm.includes(qNorm)
+      entry.lezNorm.includes(qNorm) ||
+      entry.ruNorm.includes(qNorm) ||
+      entry.notesNorm.includes(qNorm)
     );
   });
 
   // Rank exact lemma / translation matches first
   if (qNorm) {
     matched.sort((a, b) => {
-      const aExact =
-        inspectAndNormalizeLezgiText(a.lemma_lez).searchForm === qNorm ||
-        normalizeMlText(a.translation_ru) === qNorm
-          ? 0
-          : 1;
-      const bExact =
-        inspectAndNormalizeLezgiText(b.lemma_lez).searchForm === qNorm ||
-        normalizeMlText(b.translation_ru) === qNorm
-          ? 0
-          : 1;
+      const aExact = a.lezNorm === qNorm || a.ruNorm === qNorm ? 0 : 1;
+      const bExact = b.lezNorm === qNorm || b.ruNorm === qNorm ? 0 : 1;
       return aExact - bExact;
     });
   }
 
   return {
     total: matched.length,
-    items: matched.slice(0, limit).map((w) => ({
+    items: matched.slice(0, limit).map(({ word: w }) => ({
       slug: w.slug,
       lemmaLez: w.lemma_lez,
       translationRu: w.translation_ru,
@@ -382,19 +394,29 @@ export function evaluateAnswerUnified(params: {
     };
   }
 
-  // Compute token-level partial overlap for informative feedback
+  // Compute multiset token F1 (prevents token-repetition score inflation)
   const expToks = inspectAndNormalizeLezgiText(params.expectedAnswer)
     .searchForm.split(' ')
     .filter(Boolean);
   const subToks = inspectAndNormalizeLezgiText(params.submittedAnswer)
     .searchForm.split(' ')
     .filter(Boolean);
-  const expSet = new Set(expToks);
-  const overlap = subToks.filter((t) => expSet.has(t)).length;
-  const partialScore = Math.min(
-    80,
-    Math.round((overlap / Math.max(1, expToks.length)) * 80)
-  );
+  const expCounts = new Map<string, number>();
+  for (const t of expToks) {
+    expCounts.set(t, (expCounts.get(t) ?? 0) + 1);
+  }
+  let overlap = 0;
+  for (const t of subToks) {
+    const rem = expCounts.get(t) ?? 0;
+    if (rem > 0) {
+      overlap++;
+      expCounts.set(t, rem - 1);
+    }
+  }
+  const precision = subToks.length > 0 ? overlap / subToks.length : 0;
+  const recall = expToks.length > 0 ? overlap / expToks.length : 0;
+  const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
+  const partialScore = Math.min(80, Math.round(f1 * 80));
 
   const diagHints = morph.diagnostics.map((d) => d.messageRu).join(' ');
   const feedbackRu = diagHints

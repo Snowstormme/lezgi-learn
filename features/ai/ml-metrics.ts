@@ -30,10 +30,24 @@ export interface SplitLeakageReport {
   exactPairMatches: number;
   nearDuplicateCount: number;
   nearDuplicateSamples: Array<{
+    side: 'ru' | 'lez';
     testText: string;
     trainText: string;
     jaccard: number;
   }>;
+}
+
+/**
+ * Case-sensitive, punctuation-preserving surface tokenizer (SacreBLEU 13a-inspired).
+ * Preserves case, `?`, `!`, `,`, `.`, `;`, `:` as separate tokens and keeps Unicode NFC
+ * without silently lowercasing, folding `ё -> е`, or masking Latin lookalikes as `Ӏ`.
+ */
+export function tokenizeEvalSurface(input: string): string[] {
+  const nfc = input.normalize('NFC').trim();
+  if (!nfc) return [];
+  // Separate punctuation into standalone tokens while preserving internal apostrophes/hyphens and Lezgi palochka Ӏ
+  const spaced = nfc.replace(/([«»"“”„()[\]{}.,!?;:—–])/g, ' $1 ');
+  return spaced.split(/\s+/).filter((t) => t.length > 0);
 }
 
 function getNgrams(items: string[], n: number): Map<string, number> {
@@ -46,8 +60,9 @@ function getNgrams(items: string[], n: number): Map<string, number> {
   return counts;
 }
 
-function getCharNgrams(text: string, n: number): Map<string, number> {
-  const compact = text.replace(/\s+/g, ' ').trim();
+function getCharNgramsSurface(text: string, n: number): Map<string, number> {
+  // Case- & punctuation-preserving surface char n-grams (SacreBLEU `--chrf-whitespace` equivalent)
+  const compact = text.normalize('NFC').replace(/\s+/g, ' ').trim();
   const counts = new Map<string, number>();
   if (compact.length < n) return counts;
   for (let i = 0; i <= compact.length - n; i++) {
@@ -58,8 +73,17 @@ function getCharNgrams(text: string, n: number): Map<string, number> {
 }
 
 /**
- * Corpus-level smoothed BLEU-4 (Chen & Cherry add-1 smoothing for n>=2)
- * on normalized whitespace tokens. Returns 0..100.
+ * Corpus-level BLEU-4 (case- & punctuation-sensitive, SacreBLEU `exp`-equivalent smoothing).
+ *
+ * Fixes zero-count smoothing bug:
+ * - Never fabricates `p_n = (0+1)/(0+1) = 1.0` when `total[n] === 0`.
+ * - Computes geometric mean strictly over orders `1..effectiveMaxOrder` where `total[n] > 0`.
+ * - For orders with `total[n] > 0` and `clipped[n] === 0`, applies exponential floor
+ *   smoothing (`smoothVal /= 2; p = smoothVal / total[n]`).
+ *
+ * Documented difference vs Python `sacrebleu`: uses lightweight Unicode punctuation
+ * splitting (`tokenizeEvalSurface`) rather than full Perl/13a regex table; identical
+ * corpus clipping, brevity penalty, and exponential zero-match smoothing math.
  */
 export function computeCorpusBleu4(
   pairs: Array<{ reference: string; hypothesis: string }>
@@ -72,8 +96,8 @@ export function computeCorpusBleu4(
   let hypLen = 0;
 
   for (const { reference, hypothesis } of pairs) {
-    const refToks = tokenizeMlWords(reference);
-    const hypToks = tokenizeMlWords(hypothesis);
+    const refToks = tokenizeEvalSurface(reference);
+    const hypToks = tokenizeEvalSurface(hypothesis);
     refLen += refToks.length;
     hypLen += hypToks.length;
 
@@ -87,25 +111,38 @@ export function computeCorpusBleu4(
     }
   }
 
-  if (hypLen === 0) return 0;
+  if (hypLen === 0 || total[0] === 0) return 0;
+
+  // Determine highest n-gram order actually observed in hypotheses (prevents 1.0 fabrication on short phrases)
+  let effectiveMaxOrder = 0;
+  for (let n = 0; n < 4; n++) {
+    if (total[n] > 0) effectiveMaxOrder = n + 1;
+  }
+  if (effectiveMaxOrder === 0) return 0;
 
   let logPrecSum = 0;
-  for (let n = 0; n < 4; n++) {
-    const p =
-      n === 0
-        ? clipped[0] / Math.max(1, total[0])
-        : (clipped[n] + 1) / (total[n] + 1);
+  let smoothVal = 1.0;
+  for (let n = 0; n < effectiveMaxOrder; n++) {
+    if (total[n] === 0) continue;
+    let p: number;
+    if (clipped[n] === 0) {
+      if (n === 0) return 0;
+      smoothVal *= 0.5;
+      p = smoothVal / total[n];
+    } else {
+      p = clipped[n] / total[n];
+    }
     if (p <= 0) return 0;
-    logPrecSum += 0.25 * Math.log(p);
+    logPrecSum += (1 / effectiveMaxOrder) * Math.log(p);
   }
 
-  const bp = hypLen > refLen ? 1 : Math.exp(1 - refLen / Math.max(1, hypLen));
+  const bp = hypLen >= refLen ? 1 : Math.exp(1 - refLen / Math.max(1, hypLen));
   return Number((bp * Math.exp(logPrecSum) * 100).toFixed(2));
 }
 
 /**
- * Corpus-level chrF++ (Popovic 2017): character n-grams 1..6 + word n-grams 1..2, beta=2.
- * Preferred metric for morphologically rich languages like Lezgi. Returns 0..100.
+ * Corpus-level chrF++ (Popovic 2017): character n-grams 1..6 (whitespace=False, case & punct preserved)
+ * + word n-grams 1..2 (`tokenizeEvalSurface`), beta=2. Returns 0..100.
  */
 export function computeCorpusChrfPlusPlus(
   pairs: Array<{ reference: string; hypothesis: string }>,
@@ -118,14 +155,14 @@ export function computeCorpusChrfPlusPlus(
   let recSum = 0;
   let orderCount = 0;
 
-  // Character n-grams 1..6
+  // Character n-grams 1..6 (case & punctuation preserved, whitespace stripped)
   for (let n = 1; n <= 6; n++) {
     let matches = 0;
     let hypTotal = 0;
     let refTotal = 0;
     for (const { reference, hypothesis } of pairs) {
-      const refC = getCharNgrams(normalizeMlText(reference), n);
-      const hypC = getCharNgrams(normalizeMlText(hypothesis), n);
+      const refC = getCharNgramsSurface(reference, n);
+      const hypC = getCharNgramsSurface(hypothesis, n);
       for (const c of refC.values()) refTotal += c;
       for (const [g, c] of hypC.entries()) {
         hypTotal += c;
@@ -139,14 +176,14 @@ export function computeCorpusChrfPlusPlus(
     }
   }
 
-  // Word n-grams 1..2
+  // Word n-grams 1..2 (case & punctuation preserved)
   for (let n = 1; n <= 2; n++) {
     let matches = 0;
     let hypTotal = 0;
     let refTotal = 0;
     for (const { reference, hypothesis } of pairs) {
-      const refW = getNgrams(tokenizeMlWords(reference), n);
-      const hypW = getNgrams(tokenizeMlWords(hypothesis), n);
+      const refW = getNgrams(tokenizeEvalSurface(reference), n);
+      const hypW = getNgrams(tokenizeEvalSurface(hypothesis), n);
       for (const c of refW.values()) refTotal += c;
       for (const [g, c] of hypW.entries()) {
         hypTotal += c;
@@ -174,8 +211,8 @@ export function computeTokenF1(
   if (pairs.length === 0) return 0;
   let f1Sum = 0;
   for (const { reference, hypothesis } of pairs) {
-    const rToks = tokenizeMlWords(reference);
-    const hToks = tokenizeMlWords(hypothesis);
+    const rToks = tokenizeEvalSurface(reference);
+    const hToks = tokenizeEvalSurface(hypothesis);
     if (rToks.length === 0 && hToks.length === 0) {
       f1Sum += 1;
       continue;
@@ -229,9 +266,11 @@ export function evaluateDirectionSamples(
   let confWrongN = 0;
 
   for (const s of samples) {
-    const isExact = normalizeMlText(s.reference) === normalizeMlText(s.hypothesis);
+    // Case- & punctuation-sensitive exact surface match (NFC normalized)
+    const isExact =
+      s.reference.normalize('NFC').trim() === s.hypothesis.normalize('NFC').trim();
     if (isExact) exactCount++;
-    totalSrcTokens += Math.max(1, tokenizeMlWords(s.source).length);
+    totalSrcTokens += Math.max(1, tokenizeEvalSurface(s.source).length);
     totalUnknownTokens += s.unknownTokens?.length ?? 0;
 
     const c = s.confidence ?? 0;
@@ -264,7 +303,7 @@ export function evaluateDirectionSamples(
   };
 }
 
-function tokenJaccard(a: string, b: string): number {
+export function tokenJaccard(a: string, b: string): number {
   const sa = new Set(tokenizeMlWords(a));
   const sb = new Set(tokenizeMlWords(b));
   if (sa.size === 0 || sb.size === 0) return 0;
@@ -276,7 +315,9 @@ function tokenJaccard(a: string, b: string): number {
 }
 
 /**
- * Checks for exact and near-duplicate leakage between a training corpus and an evaluation split.
+ * Checks for exact AND bidirectional near-duplicate leakage (both RU and LEZ sides)
+ * between a training corpus and an evaluation split, catching phrase-order permutations
+ * such as "спокойная ночь" vs "ночь спокойная".
  */
 export function checkSplitLeakage(
   trainPairs: Array<{ ru: string; lez: string }>,
@@ -289,9 +330,11 @@ export function checkSplitLeakage(
     trainPairs.map((p) => `${normalizeMlText(p.ru)}|||${normalizeMlText(p.lez)}`)
   );
 
-  // Only compare multi-word train entries for near-duplicate Jaccard to keep check O(eval * multiWordTrain)
   const trainMultiRu = trainPairs
     .map((p) => normalizeMlText(p.ru))
+    .filter((s) => s.includes(' '));
+  const trainMultiLez = trainPairs
+    .map((p) => normalizeMlText(p.lez))
     .filter((s) => s.includes(' '));
 
   let exactSourceMatches = 0;
@@ -306,14 +349,33 @@ export function checkSplitLeakage(
     if (trainLezSet.has(nl)) exactTargetMatches++;
     if (trainPairSet.has(`${nr}|||${nl}`)) exactPairMatches++;
 
+    let foundNearDup = false;
     if (nr.includes(' ')) {
       for (const tr of trainMultiRu) {
         if (tr === nr) continue;
         const j = tokenJaccard(nr, tr);
         if (j >= nearDupThreshold) {
           nearDuplicateSamples.push({
+            side: 'ru',
             testText: ev.ru,
             trainText: tr,
+            jaccard: Number(j.toFixed(2)),
+          });
+          foundNearDup = true;
+          break;
+        }
+      }
+    }
+
+    if (!foundNearDup && nl.includes(' ')) {
+      for (const tl of trainMultiLez) {
+        if (tl === nl) continue;
+        const j = tokenJaccard(nl, tl);
+        if (j >= nearDupThreshold) {
+          nearDuplicateSamples.push({
+            side: 'lez',
+            testText: ev.lez,
+            trainText: tl,
             jaccard: Number(j.toFixed(2)),
           });
           break;

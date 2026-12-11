@@ -6,6 +6,7 @@ import {
   apiOptionsResponse,
   enforceApiRateLimit,
   parseValidatedJson,
+  runApiSafely,
 } from '@/lib/api-v1';
 
 const translateSchema = z.object({
@@ -22,13 +23,15 @@ export async function POST(request: Request) {
   const rate = enforceApiRateLimit(request, 'translate', 60, 60_000);
   if (!rate.ok) return rate.response;
 
-  const parsed = await parseValidatedJson(request, translateSchema, rate.rl);
-  if (!parsed.ok) return parsed.response;
+  return runApiSafely(rate.rl, async () => {
+    const parsed = await parseValidatedJson(request, translateSchema, rate.rl);
+    if (!parsed.ok) return parsed.response;
 
-  const out = translateUnified(parsed.data);
-  if (!out.supported) {
-    return apiError('UNSUPPORTED_DIRECTION', out.notice ?? 'Unsupported language direction', 422, rate.rl);
-  }
+    const out = translateUnified(parsed.data);
+    if (!out.supported) {
+      return apiError('UNSUPPORTED_DIRECTION', out.notice ?? 'Unsupported language direction', 422, rate.rl);
+    }
 
-  return apiOk(out, rate.rl);
+    return apiOk(out, rate.rl);
+  });
 }

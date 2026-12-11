@@ -5,6 +5,7 @@ import {
   apiOptionsResponse,
   enforceApiRateLimit,
   parseValidatedJson,
+  runApiSafely,
 } from '@/lib/api-v1';
 
 const generateSchema = z.object({
@@ -24,9 +25,11 @@ export async function POST(request: Request) {
   const rate = enforceApiRateLimit(request, 'generate', 60, 60_000);
   if (!rate.ok) return rate.response;
 
-  const parsed = await parseValidatedJson(request, generateSchema, rate.rl);
-  if (!parsed.ok) return parsed.response;
+  return runApiSafely(rate.rl, async () => {
+    const parsed = await parseValidatedJson(request, generateSchema, rate.rl);
+    if (!parsed.ok) return parsed.response;
 
-  const exercises = generateExercisesUnified(parsed.data);
-  return apiOk({ count: exercises.length, exercises }, rate.rl);
+    const exercises = generateExercisesUnified(parsed.data);
+    return apiOk({ count: exercises.length, exercises }, rate.rl);
+  });
 }

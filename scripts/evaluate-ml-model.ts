@@ -5,6 +5,7 @@ import { runDatabaseMlTranslation } from '../features/ai/ml-engine';
 import {
   checkSplitLeakage,
   evaluateDirectionSamples,
+  tokenJaccard,
   type DirectionBenchmarkMetrics,
   type SplitLeakageReport,
   type TranslationEvalSample,
@@ -49,8 +50,9 @@ function createRng(seed: number) {
 }
 
 /**
- * Trains an isolated dual-encoder strictly on `trainPairs` and evaluates retrieval Recall@1 / Recall@3
- * strictly on unseen `evalPairs` (zero overlap, split by source document).
+ * Trains an isolated 56-dim dual-encoder (matching production architecture) strictly on
+ * `trainPairs` and evaluates retrieval Recall@1 / Recall@3 on unseen `evalPairs` against
+ * the FULL gallery (`trainPairs + evalPairs`) so distractor difficulty reflects production.
  */
 function runZeroLeakageHeldOutRetrieval(
   trainPairs: Array<{ ru: string; lez: string }>,
@@ -58,6 +60,7 @@ function runZeroLeakageHeldOutRetrieval(
 ): {
   trainSize: number;
   evalSize: number;
+  gallerySize: number;
   recallAt1Pct: number;
   recallAt3Pct: number;
   leakage: SplitLeakageReport;
@@ -67,13 +70,14 @@ function runZeroLeakageHeldOutRetrieval(
     return {
       trainSize: trainPairs.length,
       evalSize: evalPairs.length,
+      gallerySize: trainPairs.length + evalPairs.length,
       recallAt1Pct: 0,
       recallAt3Pct: 0,
       leakage,
     };
   }
 
-  const DIM = 48;
+  const DIM = 56;
   const EPOCHS = 24;
   const BATCH = 64;
   const LR = 0.018;
@@ -262,13 +266,17 @@ function runZeroLeakageHeldOutRetrieval(
     }
   }
 
-  // Evaluate retrieval STRICTLY across the unseen evalPairs pool
+  // Evaluate retrieval against the FULL gallery (train + eval) for realistic distractor pressure
   const M = evalPairs.length;
+  const galleryPairs = [...trainPairs, ...evalPairs];
+  const G = galleryPairs.length;
   const evRu = new Float32Array(M * DIM);
-  const evLez = new Float32Array(M * DIM);
+  const galleryLez = new Float32Array(G * DIM);
   for (let i = 0; i < M; i++) {
     encode(vectorize(evalPairs[i].ru, ruV.vocabIndex, ruV.idf), Wru, evRu, i * DIM);
-    encode(vectorize(evalPairs[i].lez, lezV.vocabIndex, lezV.idf), Wlez, evLez, i * DIM);
+  }
+  for (let j = 0; j < G; j++) {
+    encode(vectorize(galleryPairs[j].lez, lezV.vocabIndex, lezV.idf), Wlez, galleryLez, j * DIM);
   }
 
   let hit1 = 0;
@@ -276,13 +284,13 @@ function runZeroLeakageHeldOutRetrieval(
   for (let i = 0; i < M; i++) {
     const tgt = normalizeMlText(evalPairs[i].lez);
     const scores: Array<{ j: number; s: number }> = [];
-    for (let j = 0; j < M; j++) {
+    for (let j = 0; j < G; j++) {
       let dot = 0;
-      for (let d = 0; d < DIM; d++) dot += evRu[i * DIM + d] * evLez[j * DIM + d];
+      for (let d = 0; d < DIM; d++) dot += evRu[i * DIM + d] * galleryLez[j * DIM + d];
       scores.push({ j, s: dot });
     }
     scores.sort((a, b) => b.s - a.s);
-    const top3 = scores.slice(0, 3).map((x) => normalizeMlText(evalPairs[x.j].lez));
+    const top3 = scores.slice(0, 3).map((x) => normalizeMlText(galleryPairs[x.j].lez));
     if (top3[0] === tgt) hit1++;
     if (top3.includes(tgt)) hit3++;
   }
@@ -290,6 +298,7 @@ function runZeroLeakageHeldOutRetrieval(
   return {
     trainSize: trainPairs.length,
     evalSize: evalPairs.length,
+    gallerySize: G,
     recallAt1Pct: Number(((hit1 / M) * 100).toFixed(1)),
     recallAt3Pct: Number(((hit3 / M) * 100).toFixed(1)),
     leakage,
@@ -353,27 +362,53 @@ function main() {
     evaluateDirectionSamples('lez_to_en', [], false),
   ];
 
-  // 3. Document-grouped zero-leakage train / val / test split on multi-word sentences
-  // Split deterministically by source bucket:
-  //   - train: dictionary + phrasebook + examples (deduped against held-out)
-  //   - validation: first half of held-out lesson sentences
-  //   - test: second half of held-out lesson sentences
+  // 3. Document-grouped zero-leakage Train / Dev / Test split on multi-word sentences
+  // Strictly filters out BOTH exact overlaps AND bidirectional phrase-order near-duplicates
+  // (Jaccard >= 0.85 on RU or LEZ, eliminating leaks like "спокойная ночь" vs "ночь спокойная").
   const lessonOnly = model.corpus.filter((c) => c.source === 'lesson' && c.ru.includes(' '));
   const nonLesson = model.corpus.filter((c) => c.source !== 'lesson');
   const nonLessonRu = new Set(nonLesson.map((c) => normalizeMlText(c.ru)));
   const nonLessonLez = new Set(nonLesson.map((c) => normalizeMlText(c.lez)));
-  const unseenLesson = lessonOnly.filter(
-    (c) => !nonLessonRu.has(normalizeMlText(c.ru)) && !nonLessonLez.has(normalizeMlText(c.lez))
-  );
-  const mid = Math.floor(unseenLesson.length / 2);
-  const valSplit = unseenLesson.slice(0, mid);
-  const testSplit = unseenLesson.slice(mid);
+  const nonLessonMultiRu = nonLesson
+    .map((c) => normalizeMlText(c.ru))
+    .filter((s) => s.includes(' '));
+  const nonLessonMultiLez = nonLesson
+    .map((c) => normalizeMlText(c.lez))
+    .filter((s) => s.includes(' '));
 
-  const heldOutVal = runZeroLeakageHeldOutRetrieval(nonLesson, valSplit);
+  const unseenLesson = lessonOnly.filter((c) => {
+    const nr = normalizeMlText(c.ru);
+    const nl = normalizeMlText(c.lez);
+    if (nonLessonRu.has(nr) || nonLessonLez.has(nl)) return false;
+    if (nonLessonMultiRu.some((tr) => tokenJaccard(nr, tr) >= 0.85)) return false;
+    if (nonLessonMultiLez.some((tl) => tokenJaccard(nl, tl) >= 0.85)) return false;
+    return true;
+  });
+
+  // Deduplicate Dev vs Test as well so no near-duplicate straddles Dev and Test
+  const dedupedUnseen: typeof unseenLesson = [];
+  for (const item of unseenLesson) {
+    const nr = normalizeMlText(item.ru);
+    const nl = normalizeMlText(item.lez);
+    const isNearExisting = dedupedUnseen.some(
+      (prev) =>
+        tokenJaccard(nr, normalizeMlText(prev.ru)) >= 0.85 ||
+        tokenJaccard(nl, normalizeMlText(prev.lez)) >= 0.85
+    );
+    if (!isNearExisting) dedupedUnseen.push(item);
+  }
+
+  const mid = Math.floor(dedupedUnseen.length / 2);
+  const devSplit = dedupedUnseen.slice(0, mid);
+  const testSplit = dedupedUnseen.slice(mid);
+
+  const heldOutDev = runZeroLeakageHeldOutRetrieval(nonLesson, devSplit);
   const heldOutTest = runZeroLeakageHeldOutRetrieval(nonLesson, testSplit);
 
   const ruToLezFailures = ruToLezSamples
-    .filter((s) => normalizeMlText(s.reference) !== normalizeMlText(s.hypothesis))
+    .filter(
+      (s) => s.reference.normalize('NFC').trim() !== s.hypothesis.normalize('NFC').trim()
+    )
     .map((s) => ({
       id: s.id,
       source: s.source,
@@ -383,7 +418,9 @@ function main() {
     }));
 
   const lezToRuFailures = lezToRuSamples
-    .filter((s) => normalizeMlText(s.reference) !== normalizeMlText(s.hypothesis))
+    .filter(
+      (s) => s.reference.normalize('NFC').trim() !== s.hypothesis.normalize('NFC').trim()
+    )
     .map((s) => ({
       id: s.id,
       source: s.source,
@@ -396,6 +433,16 @@ function main() {
     evaluatedAt: new Date().toISOString(),
     modelVersion: model.version,
     modelTrainedAt: model.trainedAt,
+    evaluationProtocol: {
+      bleu4:
+        'Case- & punctuation-sensitive corpus BLEU-4 (`tokenizeEvalSurface`) with SacreBLEU exp-equivalent smoothing strictly over observed n-gram orders (never fabricates 1.0 precision when total[n]===0).',
+      chrfPlusPlus:
+        'Case- & punctuation-sensitive Popovic (2017) chrF++ (char 1..6 whitespace=True + word 1..2, beta=2; SacreBLEU `--chrf-word-order 2 --chrf-whitespace` equivalent).',
+      sacreBleuDifference:
+        'Uses lightweight Unicode punctuation splitting (`tokenizeEvalSurface`) instead of full Python SacreBLEU 13a regex table; clipping, brevity penalty, and exponential zero-match smoothing math match SacreBLEU.',
+      qualityDisclaimer:
+        'independent-test-set.json (n=40 RU->LEZ, n=20 LEZ->RU, status=pending_native_review) is a small, self-authored compositional smoke set and MUST NOT be treated as evidence of production open-domain translation quality.',
+    },
     inSampleWarning:
       'model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.',
     inSampleArtifactStats: {
@@ -409,8 +456,9 @@ function main() {
       independentLezToRu: leakageLezToRu,
     },
     documentGroupedHeldOutRetrieval: {
-      splitStrategy: 'Train = dictionary + examples + phrasebook; Val/Test = unseen multi-word lesson sentences (strictly disjoint normalized RU & LEZ)',
-      validation: heldOutVal,
+      splitStrategy:
+        'Train = dictionary + examples + phrasebook; Dev & Test = unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (Jaccard < 0.85), evaluated against full (Train + Eval) gallery with production 56-dim architecture.',
+      dev: heldOutDev,
       test: heldOutTest,
     },
     independentCompositionalBenchmark: {
@@ -429,9 +477,9 @@ function main() {
   console.log('RU->LEZ exact pair matches:', leakageRuToLez.exactPairMatches, '| near-dups:', leakageRuToLez.nearDuplicateCount);
   console.log('LEZ->RU exact pair matches:', leakageLezToRu.exactPairMatches, '| near-dups:', leakageLezToRu.nearDuplicateCount);
 
-  console.log('\n--- Document-Grouped Held-Out Retrieval (Zero Leakage) ---');
-  console.log(`Validation (n=${heldOutVal.evalSize}, train=${heldOutVal.trainSize}): Recall@1 = ${heldOutVal.recallAt1Pct}%, Recall@3 = ${heldOutVal.recallAt3Pct}%`);
-  console.log(`Test       (n=${heldOutTest.evalSize}, train=${heldOutTest.trainSize}): Recall@1 = ${heldOutTest.recallAt1Pct}%, Recall@3 = ${heldOutTest.recallAt3Pct}%`);
+  console.log('\n--- Document-Grouped Held-Out Retrieval (Zero Leakage, Full Gallery) ---');
+  console.log(`Dev  (n=${heldOutDev.evalSize}, train=${heldOutDev.trainSize}, gallery=${heldOutDev.gallerySize}): Recall@1 = ${heldOutDev.recallAt1Pct}%, Recall@3 = ${heldOutDev.recallAt3Pct}%, nearDups=${heldOutDev.leakage.nearDuplicateCount}`);
+  console.log(`Test (n=${heldOutTest.evalSize}, train=${heldOutTest.trainSize}, gallery=${heldOutTest.gallerySize}): Recall@1 = ${heldOutTest.recallAt1Pct}%, Recall@3 = ${heldOutTest.recallAt3Pct}%, nearDups=${heldOutTest.leakage.nearDuplicateCount}`);
 
   console.log('\n--- Independent Compositional Translation Benchmark ---');
   for (const dm of directionMetrics) {

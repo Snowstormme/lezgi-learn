@@ -17,22 +17,23 @@ Previously, `scripts/train-ml-model.ts` reported `top1Accuracy = 94.7%` evaluate
 
 `npm run ml:eval` (`scripts/evaluate-ml-model.ts`) now enforces strict **zero-leakage evaluation**:
 
-1. **Document-Grouped Held-Out Retrieval Split**:
+1. **Document-Grouped Held-Out Retrieval Split (56-dim, Full Gallery)**:
    - **Train (`n = 1,844`)**: dictionary + examples + phrasebook.
-   - **Validation (`n = 93`) & Test (`n = 94`)**: unseen multi-word lesson sentences strictly disjoint from train on both normalized RU and LEZ (`0` exact overlaps).
-   - **Actual Measured Results**: Validation Recall@1 = **92.5%** (Recall@3 = 100.0%); Test Recall@1 = **94.7%** (Recall@3 = 97.9%).
-2. **Independent Compositional Translation Benchmark (`content/ml/benchmarks/independent-test-set.json`)**:
-   - Verified `0` exact pair matches and `0` near-duplicates (`Jaccard >= 0.85`) against the training index.
-   - **`ru → lez` (`n = 40`)**: BLEU-4 = **96.38**, chrF++ = **97.91**, Exact Match = **95.0%**, Token F1 = **98.1%**, OOV = **0.7%**.
-   - **`lez → ru` (`n = 20`)**: BLEU-4 = **57.23** (up from 46.84 after SVO + Russian person conjugation), chrF++ = **70.53**, Exact Match = **30.0%**, Token F1 = **63.6%**, OOV = **0.0%**.
-   - **Status**: `pending_native_review` — independent evaluation by native Lezgi speakers is required before claiming general open-domain fluency.
+   - **Dev (`n = 92`) & Test (`n = 93`)**: unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (`Jaccard < 0.85`, `nearDuplicateCount = 0`), retrieved against the **full gallery (`1,936` / `1,937` candidates)**.
+   - **Actual Measured Results**: Dev Recall@1 = **83.7%** (Recall@3 = **88.0%**); Test Recall@1 = **78.5%** (Recall@3 = **86.0%**).
+2. **Independent Compositional Smoke Set (`content/ml/benchmarks/independent-test-set.json`)**:
+   - **Evaluation Protocol**: Case- and punctuation-sensitive surface tokenization (`tokenizeEvalSurface`), SacreBLEU `exp`-equivalent BLEU-4 (no zero-count `1.0` fabrication on short phrases), Popović (2017) chrF++ (`nc=6, nw=2, beta=2, whitespace=True` — SacreBLEU `--chrf-word-order 2 --chrf-whitespace` equivalent). Documented difference vs Python `sacrebleu`: lightweight Unicode punctuation splitting rather than Perl/13a regex table.
+   - Verified `0` exact pair matches and `0` bidirectional near-duplicates (`Jaccard >= 0.85`) against the training index.
+   - **`ru → lez` (`n = 40`)**: BLEU-4 = **92.65**, chrF++ = **97.78**, Exact Match = **95.0%**, Token F1 = **97.8%**, OOV = **0.7%**.
+   - **`lez → ru` (`n = 20`)**: BLEU-4 = **23.87**, chrF++ = **60.36**, Exact Match = **0.0%** (case-sensitive + Russian gender/case inflection gaps), Token F1 = **48.3%**, OOV = **0.0%**.
+   - **Important Limitation (`pending_native_review`)**: This small, self-authored compositional dataset (`n=40` / `n=20`) has **not** been validated by native Lezgi speakers and **must not** be presented as evidence of production open-domain translation quality.
 
 ### Known Baseline Limitations
 
 - Limited to curriculum vocabulary (`1,732` published items); open-domain news/literature has high OOV.
 - `lez → ru` lacks full Russian target-side adjective gender/case inflection (`"Маленький утка"`, `"Сладкий яблоко"`).
 - No `az ↔ lez` or `en ↔ lez` parallel corpora yet (`0` published AZ/EN translations in the JSON bundle).
-- Confidence scores for compositional decoding are empirical heuristics (capped at `<= 84%` RU→LEZ and `<= 78%` LEZ→RU), **not** calibrated statistical probabilities.
+- Confidence scores for compositional decoding are empirical heuristics (capped at `<= 86%` RU→LEZ and `<= 78%` LEZ→RU), **not** calibrated statistical probabilities.
 
 ---
 

@@ -1,5 +1,5 @@
 import readline from 'node:readline';
-import { handleMcpJsonRpcRequest } from '../features/mcp/server';
+import { dispatchMcpJsonRpcPayload } from '../features/mcp/server';
 
 /**
  * Local stdio MCP server entrypoint for Claude Desktop, Cursor, and CLI MCP clients.
@@ -17,12 +17,11 @@ rl.on('line', (line) => {
   if (!trimmed) return;
   try {
     const parsed = JSON.parse(trimmed);
-    // Notifications (no id) do not require a JSON-RPC response
-    if (parsed && typeof parsed === 'object' && !('id' in parsed)) {
+    const dispatched = dispatchMcpJsonRpcPayload(parsed);
+    if (dispatched.kind === 'notification') {
       return;
     }
-    const response = handleMcpJsonRpcRequest(parsed);
-    process.stdout.write(`${JSON.stringify(response)}\n`);
+    process.stdout.write(`${JSON.stringify(dispatched.payload)}\n`);
   } catch {
     process.stdout.write(
       `${JSON.stringify({

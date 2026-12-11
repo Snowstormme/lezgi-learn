@@ -1,7 +1,13 @@
 {
-  "evaluatedAt": "2026-12-11T20:06:29.955Z",
+  "evaluatedAt": "2026-12-11T21:40:53.444Z",
   "modelVersion": "lezgi-mt-db-1.0",
   "modelTrainedAt": "2026-12-07",
+  "evaluationProtocol": {
+    "bleu4": "Case- & punctuation-sensitive corpus BLEU-4 (`tokenizeEvalSurface`) with SacreBLEU exp-equivalent smoothing strictly over observed n-gram orders (never fabricates 1.0 precision when total[n]===0).",
+    "chrfPlusPlus": "Case- & punctuation-sensitive Popovic (2017) chrF++ (char 1..6 whitespace=True + word 1..2, beta=2; SacreBLEU `--chrf-word-order 2 --chrf-whitespace` equivalent).",
+    "sacreBleuDifference": "Uses lightweight Unicode punctuation splitting (`tokenizeEvalSurface`) instead of full Python SacreBLEU 13a regex table; clipping, brevity penalty, and exponential zero-match smoothing math match SacreBLEU.",
+    "qualityDisclaimer": "independent-test-set.json (n=40 RU->LEZ, n=20 LEZ->RU, status=pending_native_review) is a small, self-authored compositional smoke set and MUST NOT be treated as evidence of production open-domain translation quality."
+  },
   "inSampleWarning": "model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.",
   "inSampleArtifactStats": {
     "top1AccuracyInSample": 94.7,
@@ -26,12 +32,13 @@
     }
   },
   "documentGroupedHeldOutRetrieval": {
-    "splitStrategy": "Train = dictionary + examples + phrasebook; Val/Test = unseen multi-word lesson sentences (strictly disjoint normalized RU & LEZ)",
-    "validation": {
+    "splitStrategy": "Train = dictionary + examples + phrasebook; Dev & Test = unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (Jaccard < 0.85), evaluated against full (Train + Eval) gallery with production 56-dim architecture.",
+    "dev": {
       "trainSize": 1844,
-      "evalSize": 93,
-      "recallAt1Pct": 92.5,
-      "recallAt3Pct": 100,
+      "evalSize": 92,
+      "gallerySize": 1936,
+      "recallAt1Pct": 83.7,
+      "recallAt3Pct": 88,
       "leakage": {
         "exactSourceMatches": 0,
         "exactTargetMatches": 0,
@@ -42,21 +49,16 @@
     },
     "test": {
       "trainSize": 1844,
-      "evalSize": 94,
-      "recallAt1Pct": 94.7,
-      "recallAt3Pct": 97.9,
+      "evalSize": 93,
+      "gallerySize": 1937,
+      "recallAt1Pct": 78.5,
+      "recallAt3Pct": 86,
       "leakage": {
         "exactSourceMatches": 0,
         "exactTargetMatches": 0,
         "exactPairMatches": 0,
-        "nearDuplicateCount": 1,
-        "nearDuplicateSamples": [
-          {
-            "testText": "спокойная ночь",
-            "trainText": "ночь спокойная",
-            "jaccard": 1
-          }
-        ]
+        "nearDuplicateCount": 0,
+        "nearDuplicateSamples": []
       }
     }
   },
@@ -68,11 +70,11 @@
         "direction": "ru_to_lez",
         "sampleCount": 40,
         "supportedByModel": true,
-        "bleu4": 96.38,
-        "chrfPlusPlus": 97.91,
+        "bleu4": 92.65,
+        "chrfPlusPlus": 97.78,
         "exactMatchPct": 95,
-        "tokenF1": 98.13,
-        "oovTokenRatePct": 0.72,
+        "tokenF1": 97.75,
+        "oovTokenRatePct": 0.7,
         "meanConfidence": 83.2,
         "meanConfidenceExact": 84.4,
         "meanConfidenceNonExact": 60.5
@@ -81,14 +83,14 @@
         "direction": "lez_to_ru",
         "sampleCount": 20,
         "supportedByModel": true,
-        "bleu4": 57.23,
-        "chrfPlusPlus": 70.53,
-        "exactMatchPct": 30,
-        "tokenF1": 63.58,
+        "bleu4": 23.87,
+        "chrfPlusPlus": 60.36,
+        "exactMatchPct": 0,
+        "tokenF1": 48.25,
         "oovTokenRatePct": 0,
         "meanConfidence": 75.7,
-        "meanConfidenceExact": 76.7,
-        "meanConfidenceNonExact": 75.2
+        "meanConfidenceExact": null,
+        "meanConfidenceNonExact": 75.7
       },
       {
         "direction": "az_to_lez",
@@ -175,6 +177,13 @@
         "confidence": 78
       },
       {
+        "id": "lez-ru-03",
+        "source": "лацу лиф",
+        "reference": "белый голубь",
+        "hypothesis": "Белый голубь",
+        "confidence": 78
+      },
+      {
         "id": "lez-ru-04",
         "source": "къайи нек",
         "reference": "холодное молоко",
@@ -217,6 +226,13 @@
         "confidence": 78
       },
       {
+        "id": "lez-ru-10",
+        "source": "чи чӀехи кӀвал",
+        "reference": "наш большой дом",
+        "hypothesis": "Наш большой дом",
+        "confidence": 78
+      },
+      {
         "id": "lez-ru-11",
         "source": "за ширин чуьхвер незва",
         "reference": "я ем сладкую грушу",
@@ -229,20 +245,6 @@
         "reference": "мы пьём холодную воду",
         "hypothesis": "Мы пьём холодная вода",
         "confidence": 73
-      },
-      {
-        "id": "lez-ru-14",
-        "source": "адаз лезги ктабар чида",
-        "reference": "он знает лезгинские книги",
-        "hypothesis": "Он знает лезгинский книги",
-        "confidence": 69
-      },
-      {
-        "id": "lez-ru-18",
-        "source": "тама чӀехи сикӀ ава",
-        "reference": "в лесу есть большая лиса",
-        "hypothesis": "В лесу есть большой лиса",
-        "confidence": 78
       }
     ]
   }

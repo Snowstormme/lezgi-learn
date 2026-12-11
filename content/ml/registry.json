@@ -17,12 +17,14 @@
       "metricsSnapshot": {
         "inSampleIndexTop1Pct": 94.7,
         "inSampleWarning": "Memorization on training index only — never treat as generalization accuracy.",
-        "heldOutDocValRecallAt1Pct": 92.5,
-        "heldOutDocTestRecallAt1Pct": 94.7,
-        "independentRuToLezBleu4": 96.38,
-        "independentRuToLezChrfPP": 97.91,
-        "independentLezToRuBleu4": 57.23,
-        "independentLezToRuChrfPP": 70.53
+        "heldOutDocDevRecallAt1Pct": 83.7,
+        "heldOutDocTestRecallAt1Pct": 78.5,
+        "heldOutGallerySize": 1937,
+        "independentRuToLezBleu4": 92.65,
+        "independentRuToLezChrfPP": 97.78,
+        "independentLezToRuBleu4": 23.87,
+        "independentLezToRuChrfPP": 60.36,
+        "evaluationLimitation": "Small unreviewed compositional smoke set (n=40 RU->LEZ, n=20 LEZ->RU, pending_native_review); not evidence of production open-domain translation quality."
       }
     },
     {
