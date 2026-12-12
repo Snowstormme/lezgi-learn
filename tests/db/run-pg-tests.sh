@@ -46,7 +46,8 @@ else
   TMPDIR_PG=$(mktemp -d /tmp/lezgi-pg-isolated.XXXXXX)
   mkdir -p "$TMPDIR_PG/sock"
   echo "[pg-test] Initializing disposable isolated local PostgreSQL cluster in $TMPDIR_PG..."
-  initdb -D "$TMPDIR_PG/data" -U postgres --auth=trust --no-locale --encoding=UTF8 >/dev/null
+  initdb -D "$TMPDIR_PG/data" -U postgres --auth=trust --locale=en_US.UTF-8 --encoding=UTF8 >/dev/null 2>&1 \
+    || initdb -D "$TMPDIR_PG/data" -U postgres --auth=trust --locale=C.UTF-8 --encoding=UTF8 >/dev/null
   pg_ctl -D "$TMPDIR_PG/data" -l "$TMPDIR_PG/pg.log" -o "-h 127.0.0.1 -p 55432 -k $TMPDIR_PG/sock" start >/dev/null
   createdb -h 127.0.0.1 -p 55432 -U postgres lezgi_test
 fi
@@ -57,17 +58,38 @@ psql "$PG_URL" -v ON_ERROR_STOP=1 -tAc "SELECT version();"
 echo "[pg-test] Applying Supabase role & auth shims..."
 psql "$PG_URL" -v ON_ERROR_STOP=1 -q -f "${SCRIPT_DIR}/bootstrap-supabase-shims.sql"
 
-echo "[pg-test] Applying migrations 0001..0005..."
+echo "[pg-test] Applying migrations 0001..0006..."
 for m in \
   "${REPO_ROOT}/supabase/migrations/0001_initial_v0.sql" \
   "${REPO_ROOT}/supabase/migrations/0002_stage4_srs_translator.sql" \
   "${REPO_ROOT}/supabase/migrations/0003_profile_pinned_medal.sql" \
   "${REPO_ROOT}/supabase/migrations/0004_profile_avatar.sql" \
-  "${REPO_ROOT}/supabase/migrations/0005_multilingual_nlp_platform.sql"
+  "${REPO_ROOT}/supabase/migrations/0005_multilingual_nlp_platform.sql" \
+  "${REPO_ROOT}/supabase/migrations/0006_unicode_normalization_fix.sql"
 do
   echo "  -> $(basename "$m")"
   psql "$PG_URL" -v ON_ERROR_STOP=1 -q -f "$m" 2>/dev/null
 done
+
+echo "[pg-test] Verifying SQL normalize_lezgi_answer NFC & context-aware palochka parity (0006)..."
+psql "$PG_URL" -v ON_ERROR_STOP=1 -q <<'SQL'
+do $$
+begin
+  if public.normalize_lezgi_answer('К1ВАЛ') <> 'кӀвал' then
+    raise exception 'FAIL [0006]: expected canonical U+04C0 кӀвал, got %', public.normalize_lezgi_answer('К1ВАЛ');
+  end if;
+  if public.normalize_lezgi_answer('10') <> '10' then
+    raise exception 'FAIL [0006]: numeric 10 was corrupted to %', public.normalize_lezgi_answer('10');
+  end if;
+  if public.normalize_lezgi_answer('Hello') <> 'hello' then
+    raise exception 'FAIL [0006]: English Hello was corrupted to %', public.normalize_lezgi_answer('Hello');
+  end if;
+  if public.normalize_lezgi_answer(normalize('йиф', NFD)) <> 'йиф' then
+    raise exception 'FAIL [0006]: NFD йиф failed NFC normalization: %', public.normalize_lezgi_answer(normalize('йиф', NFD));
+  end if;
+  raise notice 'PASS [0006]: SQL normalize_lezgi_answer NFC + context-aware palochka parity verified';
+end $$;
+SQL
 
 echo "[pg-test] Seeding deterministic test fixtures..."
 psql "$PG_URL" -v ON_ERROR_STOP=1 -q -f "${SCRIPT_DIR}/seed-fixtures.sql"

@@ -1,0 +1,1528 @@
+{
+  "generatedAt": "2026-12-11",
+  "branch": "feat/p3-2-unicode-case-audit",
+  "palochkaLowerDriftInJs": true,
+  "capitalizationChecks": [
+    {
+      "dir": "lez_to_ru",
+      "base": "кӀвал",
+      "lower": "Дом",
+      "upper": "Дом",
+      "title": "Дом",
+      "consistent": true
+    },
+    {
+      "dir": "lez_to_ru",
+      "base": "йиф",
+      "lower": "Ночь",
+      "upper": "Ночь",
+      "title": "Ночь",
+      "consistent": true
+    },
+    {
+      "dir": "lez_to_ru",
+      "base": "чӀехи",
+      "lower": "Большой",
+      "upper": "Большой",
+      "title": "Большой",
+      "consistent": true
+    },
+    {
+      "dir": "lez_to_ru",
+      "base": "Вун заз кӀанзава",
+      "lower": "Я хочу тебя",
+      "upper": "Я хочу тебя",
+      "title": "Я хочу тебя",
+      "consistent": true
+    },
+    {
+      "dir": "ru_to_lez",
+      "base": "привет",
+      "lower": "Салам",
+      "upper": "Салам",
+      "title": "Салам",
+      "consistent": true
+    },
+    {
+      "dir": "ru_to_lez",
+      "base": "тёмная ночь",
+      "lower": "МичӀи йиф.",
+      "upper": "МичӀи йиф.",
+      "title": "МичӀи йиф.",
+      "consistent": true
+    }
+  ],
+  "nfcNfdChecks": [
+    {
+      "sample": "йиф",
+      "differsInNfd": true,
+      "mlEqual": false,
+      "mlNfc": "йиф",
+      "mlNfd": "йиф",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": false,
+      "trNfc": "Ночь",
+      "trNfd": "[йиф]"
+    },
+    {
+      "sample": "Йиф",
+      "differsInNfd": true,
+      "mlEqual": false,
+      "mlNfc": "йиф",
+      "mlNfd": "йиф",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": false,
+      "trNfc": "Ночь",
+      "trNfd": "[йиф]"
+    },
+    {
+      "sample": "тёмная ночь",
+      "differsInNfd": true,
+      "mlEqual": false,
+      "mlNfc": "темная ночь",
+      "mlNfd": "тёмная ночь",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": true,
+      "trNfc": "МичӀи йиф.",
+      "trNfd": "МичӀи йиф."
+    },
+    {
+      "sample": "Тёмная ночь",
+      "differsInNfd": true,
+      "mlEqual": false,
+      "mlNfc": "темная ночь",
+      "mlNfd": "тёмная ночь",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": true,
+      "trNfc": "МичӀи йиф.",
+      "trNfd": "МичӀи йиф."
+    },
+    {
+      "sample": "кӀвал",
+      "differsInNfd": false,
+      "mlEqual": true,
+      "mlNfc": "кӀвал",
+      "mlNfd": "кӀвал",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": true,
+      "trNfc": "Дом",
+      "trNfd": "Дом"
+    },
+    {
+      "sample": "кьве",
+      "differsInNfd": false,
+      "mlEqual": true,
+      "mlNfc": "кьве",
+      "mlNfd": "кьве",
+      "orthoEqual": true,
+      "cmpEqual": true,
+      "trEqual": true,
+      "trNfc": "Два",
+      "trNfd": "Два"
+    }
+  ],
+  "mixedScriptChecks": [
+    {
+      "input": "к1вал",
+      "desc": "digit 1 palochka substitution",
+      "codePoints": [
+        "к (U+043A)",
+        "1 (U+0031)",
+        "в (U+0432)",
+        "а (U+0430)",
+        "л (U+043B)"
+      ],
+      "mlNorm": "кӀвал",
+      "ortho": {
+        "canonical": "кӀвал",
+        "palochkaIssues": 1,
+        "mixedScriptIssues": []
+      },
+      "searchHits": 3
+    },
+    {
+      "input": "кIвал",
+      "desc": "Latin I palochka substitution",
+      "codePoints": [
+        "к (U+043A)",
+        "I (U+0049)",
+        "в (U+0432)",
+        "а (U+0430)",
+        "л (U+043B)"
+      ],
+      "mlNorm": "кӀвал",
+      "ortho": {
+        "canonical": "кӀвал",
+        "palochkaIssues": 1,
+        "mixedScriptIssues": []
+      },
+      "searchHits": 3
+    },
+    {
+      "input": "кlвал",
+      "desc": "Latin l palochka substitution",
+      "codePoints": [
+        "к (U+043A)",
+        "l (U+006C)",
+        "в (U+0432)",
+        "а (U+0430)",
+        "л (U+043B)"
+      ],
+      "mlNorm": "кӀвал",
+      "ortho": {
+        "canonical": "кӀвал",
+        "palochkaIssues": 1,
+        "mixedScriptIssues": []
+      },
+      "searchHits": 3
+    },
+    {
+      "input": "сaлам",
+      "desc": "Latin a (U+0061) inside Cyrillic салам",
+      "codePoints": [
+        "с (U+0441)",
+        "a (U+0061)",
+        "л (U+043B)",
+        "а (U+0430)",
+        "м (U+043C)"
+      ],
+      "mlNorm": "сaлам",
+      "ortho": {
+        "canonical": "сaлам",
+        "palochkaIssues": 0,
+        "mixedScriptIssues": [
+          {
+            "token": "сaлам",
+            "latinChars": [
+              "a"
+            ],
+            "cyrillicChars": [
+              "с",
+              "л",
+              "а",
+              "м"
+            ]
+          }
+        ]
+      },
+      "searchHits": 0
+    },
+    {
+      "input": "Hello",
+      "desc": "Pure English Latin input through normalizeMlText",
+      "codePoints": [
+        "H (U+0048)",
+        "e (U+0065)",
+        "l (U+006C)",
+        "l (U+006C)",
+        "o (U+006F)"
+      ],
+      "mlNorm": "heӀӀo",
+      "ortho": {
+        "canonical": "Hello",
+        "palochkaIssues": 0,
+        "mixedScriptIssues": []
+      },
+      "searchHits": 0
+    }
+  ],
+  "collisions": {
+    "lezgiNormalizeMlText": [
+      {
+        "normalizedKey": "рахун",
+        "normalizedCodePoints": [
+          "р (U+0440)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "raxun",
+            "status": "published",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить / разговаривать",
+            "part_of_speech": "verb"
+          },
+          {
+            "slug": "v-rahun",
+            "status": "archived",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить",
+            "part_of_speech": "verb"
+          }
+        ]
+      }
+    ],
+    "lezgiOrthoSearchForm": [
+      {
+        "normalizedKey": "рахун",
+        "normalizedCodePoints": [
+          "р (U+0440)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "raxun",
+            "status": "published",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить / разговаривать",
+            "part_of_speech": "verb"
+          },
+          {
+            "slug": "v-rahun",
+            "status": "archived",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить",
+            "part_of_speech": "verb"
+          }
+        ]
+      }
+    ],
+    "lezgiComparisonNorm": [
+      {
+        "normalizedKey": "рахун",
+        "normalizedCodePoints": [
+          "р (U+0440)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "raxun",
+            "status": "published",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить / разговаривать",
+            "part_of_speech": "verb"
+          },
+          {
+            "slug": "v-rahun",
+            "status": "archived",
+            "lemma_lez": "рахун",
+            "lemmaCodePoints": [
+              "р (U+0440)",
+              "а (U+0430)",
+              "х (U+0445)",
+              "у (U+0443)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "говорить",
+            "part_of_speech": "verb"
+          }
+        ]
+      }
+    ],
+    "russianLookupNorm": [
+      {
+        "normalizedKey": "гость",
+        "normalizedCodePoints": [
+          "г (U+0433)",
+          "о (U+043E)",
+          "с (U+0441)",
+          "т (U+0442)",
+          "ь (U+044C)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "muhman",
+            "status": "published",
+            "lemma_lez": "мугьман",
+            "lemmaCodePoints": [
+              "м (U+043C)",
+              "у (U+0443)",
+              "г (U+0433)",
+              "ь (U+044C)",
+              "м (U+043C)",
+              "а (U+0430)",
+              "н (U+043D)"
+            ],
+            "translation_ru": "гость",
+            "part_of_speech": "noun"
+          },
+          {
+            "slug": "qunagh",
+            "status": "published",
+            "lemma_lez": "къунагъ",
+            "lemmaCodePoints": [
+              "к (U+043A)",
+              "ъ (U+044A)",
+              "у (U+0443)",
+              "н (U+043D)",
+              "а (U+0430)",
+              "г (U+0433)",
+              "ъ (U+044A)"
+            ],
+            "translation_ru": "гость",
+            "part_of_speech": "noun"
+          }
+        ]
+      },
+      {
+        "normalizedKey": "женщина",
+        "normalizedCodePoints": [
+          "ж (U+0436)",
+          "е (U+0435)",
+          "н (U+043D)",
+          "щ (U+0449)",
+          "и (U+0438)",
+          "н (U+043D)",
+          "а (U+0430)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "dishegli",
+            "status": "published",
+            "lemma_lez": "дишегьли",
+            "lemmaCodePoints": [
+              "д (U+0434)",
+              "и (U+0438)",
+              "ш (U+0448)",
+              "е (U+0435)",
+              "г (U+0433)",
+              "ь (U+044C)",
+              "л (U+043B)",
+              "и (U+0438)"
+            ],
+            "translation_ru": "женщина",
+            "part_of_speech": "noun"
+          },
+          {
+            "slug": "pab",
+            "status": "published",
+            "lemma_lez": "паб",
+            "lemmaCodePoints": [
+              "п (U+043F)",
+              "а (U+0430)",
+              "б (U+0431)"
+            ],
+            "translation_ru": "женщина",
+            "part_of_speech": "noun"
+          }
+        ]
+      },
+      {
+        "normalizedKey": "бабушка",
+        "normalizedCodePoints": [
+          "б (U+0431)",
+          "а (U+0430)",
+          "б (U+0431)",
+          "у (U+0443)",
+          "ш (U+0448)",
+          "к (U+043A)",
+          "а (U+0430)"
+        ],
+        "count": 2,
+        "distinctOriginalForms": 1,
+        "entries": [
+          {
+            "slug": "bade",
+            "status": "published",
+            "lemma_lez": "баде",
+            "lemmaCodePoints": [
+              "б (U+0431)",
+              "а (U+0430)",
+              "д (U+0434)",
+              "е (U+0435)"
+            ],
+            "translation_ru": "бабушка",
+            "part_of_speech": "noun"
+          },
+          {
+            "slug": "chexi-dide",
+            "status": "published",
+            "lemma_lez": "чӀехи диде",
+            "lemmaCodePoints": [
+              "ч (U+0447)",
+              "Ӏ (U+04C0)",
+              "е (U+0435)",
+              "х (U+0445)",
+              "и (U+0438)",
+              "  (U+0020)",
+              "д (U+0434)",
+              "и (U+0438)",
+              "д (U+0434)",
+              "е (U+0435)"
+            ],
+            "translation_ru": "бабушка",
+            "part_of_speech": "phrase"
+          }
+        ]
+      }
+    ]
+  },
+  "minimalPairsCount": 105,
+  "minimalPairsSample": [
+    {
+      "wordA": {
+        "slug": "vax",
+        "lemma_lez": "вах",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сестра"
+      },
+      "wordB": {
+        "slug": "vaz",
+        "lemma_lez": "ваз",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "з (U+0437)"
+        ],
+        "translation_ru": "тебе (дательный падеж)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vax",
+        "lemma_lez": "вах",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сестра"
+      },
+      "wordB": {
+        "slug": "pron-vax",
+        "lemma_lez": "вахъ",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "ъ (U+044A)"
+        ],
+        "translation_ru": "у тебя"
+      },
+      "contrastType": "Lezgi modifier/palochka contrast (ъ)",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vax",
+        "lemma_lez": "вах",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сестра"
+      },
+      "wordB": {
+        "slug": "vaa",
+        "lemma_lez": "ваъ",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "ъ (U+044A)"
+        ],
+        "translation_ru": "нет"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vax",
+        "lemma_lez": "вах",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сестра"
+      },
+      "wordB": {
+        "slug": "max",
+        "lemma_lez": "мах",
+        "codePoints": [
+          "м (U+043C)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сказка"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vax",
+        "lemma_lez": "вах",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)"
+        ],
+        "translation_ru": "сестра"
+      },
+      "wordB": {
+        "slug": "van",
+        "lemma_lez": "ван",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "голос / звук / шум / звон"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "xalu",
+        "lemma_lez": "халу",
+        "codePoints": [
+          "х (U+0445)",
+          "а (U+0430)",
+          "л (U+043B)",
+          "у (U+0443)"
+        ],
+        "translation_ru": "дядя (по матери) / уважительное обращение к старшему мужчине"
+      },
+      "wordB": {
+        "slug": "xala",
+        "lemma_lez": "хала",
+        "codePoints": [
+          "х (U+0445)",
+          "а (U+0430)",
+          "л (U+043B)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "тётя (по матери) / уважительное обращение к старшей женщине"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "yif",
+        "lemma_lez": "йиф",
+        "codePoints": [
+          "й (U+0439)",
+          "и (U+0438)",
+          "ф (U+0444)"
+        ],
+        "translation_ru": "ночь"
+      },
+      "wordB": {
+        "slug": "yis",
+        "lemma_lez": "йис",
+        "codePoints": [
+          "й (U+0439)",
+          "и (U+0438)",
+          "с (U+0441)"
+        ],
+        "translation_ru": "год"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "yif",
+        "lemma_lez": "йиф",
+        "codePoints": [
+          "й (U+0439)",
+          "и (U+0438)",
+          "ф (U+0444)"
+        ],
+        "translation_ru": "ночь"
+      },
+      "wordB": {
+        "slug": "animal-lif",
+        "lemma_lez": "лиф",
+        "codePoints": [
+          "л (U+043B)",
+          "и (U+0438)",
+          "ф (U+0444)"
+        ],
+        "translation_ru": "голубь"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "paka",
+        "lemma_lez": "пака",
+        "codePoints": [
+          "п (U+043F)",
+          "а (U+0430)",
+          "к (U+043A)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "завтра"
+      },
+      "wordB": {
+        "slug": "para",
+        "lemma_lez": "пара",
+        "codePoints": [
+          "п (U+043F)",
+          "а (U+0430)",
+          "р (U+0440)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "очень / много / весьма"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vaxt",
+        "lemma_lez": "вахт",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "т (U+0442)"
+        ],
+        "translation_ru": "время"
+      },
+      "wordB": {
+        "slug": "pron-vax",
+        "lemma_lez": "вахъ",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "ъ (U+044A)"
+        ],
+        "translation_ru": "у тебя"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "vaxt",
+        "lemma_lez": "вахт",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "т (U+0442)"
+        ],
+        "translation_ru": "время"
+      },
+      "wordB": {
+        "slug": "baxt",
+        "lemma_lez": "бахт",
+        "codePoints": [
+          "б (U+0431)",
+          "а (U+0430)",
+          "х (U+0445)",
+          "т (U+0442)"
+        ],
+        "translation_ru": "счастье"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "itim",
+        "lemma_lez": "итим",
+        "codePoints": [
+          "и (U+0438)",
+          "т (U+0442)",
+          "и (U+0438)",
+          "м (U+043C)"
+        ],
+        "translation_ru": "мужчина / муж"
+      },
+      "wordB": {
+        "slug": "yetim",
+        "lemma_lez": "етим",
+        "codePoints": [
+          "е (U+0435)",
+          "т (U+0442)",
+          "и (U+0438)",
+          "м (U+043C)"
+        ],
+        "translation_ru": "сирота"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "pab",
+        "lemma_lez": "паб",
+        "codePoints": [
+          "п (U+043F)",
+          "а (U+0430)",
+          "б (U+0431)"
+        ],
+        "translation_ru": "женщина"
+      },
+      "wordB": {
+        "slug": "pay",
+        "lemma_lez": "пай",
+        "codePoints": [
+          "п (U+043F)",
+          "а (U+0430)",
+          "й (U+0439)"
+        ],
+        "translation_ru": "часть / доля"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "ghul",
+        "lemma_lez": "гъуьл",
+        "codePoints": [
+          "г (U+0433)",
+          "ъ (U+044A)",
+          "у (U+0443)",
+          "ь (U+044C)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "муж"
+      },
+      "wordB": {
+        "slug": "hul",
+        "lemma_lez": "гьуьл",
+        "codePoints": [
+          "г (U+0433)",
+          "ь (U+044C)",
+          "у (U+0443)",
+          "ь (U+044C)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "море"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "qari",
+        "lemma_lez": "къари",
+        "codePoints": [
+          "к (U+043A)",
+          "ъ (U+044A)",
+          "а (U+0430)",
+          "р (U+0440)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "старушка / пожилая женщина"
+      },
+      "wordB": {
+        "slug": "adj-kayi",
+        "lemma_lez": "къайи",
+        "codePoints": [
+          "к (U+043A)",
+          "ъ (U+044A)",
+          "а (U+0430)",
+          "й (U+0439)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "холодный (о воде, предмете)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "kas",
+        "lemma_lez": "кас",
+        "codePoints": [
+          "к (U+043A)",
+          "а (U+0430)",
+          "с (U+0441)"
+        ],
+        "translation_ru": "человек / личность"
+      },
+      "wordB": {
+        "slug": "animal-kats",
+        "lemma_lez": "кац",
+        "codePoints": [
+          "к (U+043A)",
+          "а (U+0430)",
+          "ц (U+0446)"
+        ],
+        "translation_ru": "кошка / кот"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "kas",
+        "lemma_lez": "кас",
+        "codePoints": [
+          "к (U+043A)",
+          "а (U+0430)",
+          "с (U+0441)"
+        ],
+        "translation_ru": "человек / личность"
+      },
+      "wordB": {
+        "slug": "animal-kal",
+        "lemma_lez": "кал",
+        "codePoints": [
+          "к (U+043A)",
+          "а (U+0430)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "корова"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "gad",
+        "lemma_lez": "гад",
+        "codePoints": [
+          "г (U+0433)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "лето"
+      },
+      "wordB": {
+        "slug": "shad",
+        "lemma_lez": "шад",
+        "codePoints": [
+          "ш (U+0448)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "радостный / рад"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "gad",
+        "lemma_lez": "гад",
+        "codePoints": [
+          "г (U+0433)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "лето"
+      },
+      "wordB": {
+        "slug": "gaf",
+        "lemma_lez": "гаф",
+        "codePoints": [
+          "г (U+0433)",
+          "а (U+0430)",
+          "ф (U+0444)"
+        ],
+        "translation_ru": "слово"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "gad",
+        "lemma_lez": "гад",
+        "codePoints": [
+          "г (U+0433)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "лето"
+      },
+      "wordB": {
+        "slug": "fad",
+        "lemma_lez": "фад",
+        "codePoints": [
+          "ф (U+0444)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "рано / быстро / скоро"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "gad",
+        "lemma_lez": "гад",
+        "codePoints": [
+          "г (U+0433)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "лето"
+      },
+      "wordB": {
+        "slug": "mad",
+        "lemma_lez": "мад",
+        "codePoints": [
+          "м (U+043C)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "ещё / снова / опять"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zul",
+        "lemma_lez": "зул",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "осень"
+      },
+      "wordB": {
+        "slug": "zun",
+        "lemma_lez": "зун",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "я (абсолютный падеж)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zul",
+        "lemma_lez": "зул",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "осень"
+      },
+      "wordB": {
+        "slug": "zur",
+        "lemma_lez": "зур",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "р (U+0440)"
+        ],
+        "translation_ru": "сила / мощь"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "v-akun",
+        "lemma_lez": "акун",
+        "codePoints": [
+          "а (U+0430)",
+          "к (U+043A)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "видеть"
+      },
+      "wordB": {
+        "slug": "v-atun",
+        "lemma_lez": "атун",
+        "codePoints": [
+          "а (U+0430)",
+          "т (U+0442)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "приходить"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "v-akun",
+        "lemma_lez": "акун",
+        "codePoints": [
+          "а (U+0430)",
+          "к (U+043A)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "видеть"
+      },
+      "wordB": {
+        "slug": "v-avun",
+        "lemma_lez": "авун",
+        "codePoints": [
+          "а (U+0430)",
+          "в (U+0432)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "делать / совершать"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "v-atun",
+        "lemma_lez": "атун",
+        "codePoints": [
+          "а (U+0430)",
+          "т (U+0442)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "приходить"
+      },
+      "wordB": {
+        "slug": "v-avun",
+        "lemma_lez": "авун",
+        "codePoints": [
+          "а (U+0430)",
+          "в (U+0432)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "делать / совершать"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "v-fin",
+        "lemma_lez": "фин",
+        "codePoints": [
+          "ф (U+0444)",
+          "и (U+0438)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "идти / ехать / уходить"
+      },
+      "wordB": {
+        "slug": "animal-fil",
+        "lemma_lez": "фил",
+        "codePoints": [
+          "ф (U+0444)",
+          "и (U+0438)",
+          "л (U+043B)"
+        ],
+        "translation_ru": "слон"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "pis",
+        "lemma_lez": "пис",
+        "codePoints": [
+          "п (U+043F)",
+          "и (U+0438)",
+          "с (U+0441)"
+        ],
+        "translation_ru": "плохо / плохой"
+      },
+      "wordB": {
+        "slug": "yis",
+        "lemma_lez": "йис",
+        "codePoints": [
+          "й (U+0439)",
+          "и (U+0438)",
+          "с (U+0441)"
+        ],
+        "translation_ru": "год"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "shad",
+        "lemma_lez": "шад",
+        "codePoints": [
+          "ш (U+0448)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "радостный / рад"
+      },
+      "wordB": {
+        "slug": "fad",
+        "lemma_lez": "фад",
+        "codePoints": [
+          "ф (U+0444)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "рано / быстро / скоро"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "shad",
+        "lemma_lez": "шад",
+        "codePoints": [
+          "ш (U+0448)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "радостный / рад"
+      },
+      "wordB": {
+        "slug": "mad",
+        "lemma_lez": "мад",
+        "codePoints": [
+          "м (U+043C)",
+          "а (U+0430)",
+          "д (U+0434)"
+        ],
+        "translation_ru": "ещё / снова / опять"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zun",
+        "lemma_lez": "зун",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "я (абсолютный падеж)"
+      },
+      "wordB": {
+        "slug": "vun",
+        "lemma_lez": "вун",
+        "codePoints": [
+          "в (U+0432)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "ты (абсолютный падеж)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zun",
+        "lemma_lez": "зун",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "я (абсолютный падеж)"
+      },
+      "wordB": {
+        "slug": "chun",
+        "lemma_lez": "чун",
+        "codePoints": [
+          "ч (U+0447)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "мы"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zun",
+        "lemma_lez": "зун",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "я (абсолютный падеж)"
+      },
+      "wordB": {
+        "slug": "v-gun",
+        "lemma_lez": "гун",
+        "codePoints": [
+          "г (U+0433)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "давать"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zun",
+        "lemma_lez": "зун",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "н (U+043D)"
+        ],
+        "translation_ru": "я (абсолютный падеж)"
+      },
+      "wordB": {
+        "slug": "zur",
+        "lemma_lez": "зур",
+        "codePoints": [
+          "з (U+0437)",
+          "у (U+0443)",
+          "р (U+0440)"
+        ],
+        "translation_ru": "сила / мощь"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "za",
+        "lemma_lez": "за",
+        "codePoints": [
+          "з (U+0437)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "я (эргативный падеж)"
+      },
+      "wordB": {
+        "slug": "zi",
+        "lemma_lez": "зи",
+        "codePoints": [
+          "з (U+0437)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "мой / моя / моё / мои"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "za",
+        "lemma_lez": "за",
+        "codePoints": [
+          "з (U+0437)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "я (эргативный падеж)"
+      },
+      "wordB": {
+        "slug": "na",
+        "lemma_lez": "на",
+        "codePoints": [
+          "н (U+043D)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "ты (эргативный падеж)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "za",
+        "lemma_lez": "за",
+        "codePoints": [
+          "з (U+0437)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "я (эргативный падеж)"
+      },
+      "wordB": {
+        "slug": "particle-sha",
+        "lemma_lez": "ша",
+        "codePoints": [
+          "ш (U+0448)",
+          "а (U+0430)"
+        ],
+        "translation_ru": "давай / давай-ка"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zi",
+        "lemma_lez": "зи",
+        "codePoints": [
+          "з (U+0437)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "мой / моя / моё / мои"
+      },
+      "wordB": {
+        "slug": "vi",
+        "lemma_lez": "ви",
+        "codePoints": [
+          "в (U+0432)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "твой / твоя / твоё / твои"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zi",
+        "lemma_lez": "зи",
+        "codePoints": [
+          "з (U+0437)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "мой / моя / моё / мои"
+      },
+      "wordB": {
+        "slug": "chi",
+        "lemma_lez": "чи",
+        "codePoints": [
+          "ч (U+0447)",
+          "и (U+0438)"
+        ],
+        "translation_ru": "наш / наша / наше / наши"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    },
+    {
+      "wordA": {
+        "slug": "zaz",
+        "lemma_lez": "заз",
+        "codePoints": [
+          "з (U+0437)",
+          "а (U+0430)",
+          "з (U+0437)"
+        ],
+        "translation_ru": "мне (дательный падеж)"
+      },
+      "wordB": {
+        "slug": "vaz",
+        "lemma_lez": "ваз",
+        "codePoints": [
+          "в (U+0432)",
+          "а (U+0430)",
+          "з (U+0437)"
+        ],
+        "translation_ru": "тебе (дательный падеж)"
+      },
+      "contrastType": "1-char substitution",
+      "collidesInMlNorm": false,
+      "collidesInCmpNorm": false
+    }
+  ],
+  "minimalPairsColliding": []
+}

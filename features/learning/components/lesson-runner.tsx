@@ -18,7 +18,10 @@ import type {
 import type { TeachWordItem } from '@/content/schema';
 import { completeLessonAction } from '@/features/learning/actions';
 import type { ExerciseSubmissionInput } from '@/features/learning/grading';
-import { isLezgiAnswerCorrect } from '@/lib/lezgi-utils';
+import {
+  isLezgiAnswerCorrect,
+  toCanonicalLezgiSearchForm,
+} from '@/lib/lezgi-utils';
 import { LessonProgressBar } from '@/components/ui/progress-bar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -111,14 +114,14 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
     const map = new Map<string, string>();
 
     for (const pw of lesson.practice_words) {
-      map.set(pw.lemma_lez.toLowerCase(), pw.translation_ru);
+      map.set(toCanonicalLezgiSearchForm(pw.lemma_lez), pw.translation_ru);
     }
 
     for (const ex of exercises) {
       for (const tw of ex.payload.teach_words ?? []) {
-        map.set(tw.lez.toLowerCase(), tw.ru);
+        map.set(toCanonicalLezgiSearchForm(tw.lez), tw.ru);
         for (const part of tw.lez.split(/\s+/)) {
-          const cleaned = cleanTokenForLookup(part).toLowerCase();
+          const cleaned = toCanonicalLezgiSearchForm(cleanTokenForLookup(part));
           if (cleaned.length >= 2 && !map.has(cleaned)) {
             map.set(cleaned, `${tw.lez} — ${tw.ru}`);
           }
@@ -350,9 +353,10 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             if (/^\s+$/.test(part)) {
               return <span key={idx}> </span>;
             }
-            const lookupKey = cleanTokenForLookup(part).toLowerCase();
+            const lookupKey = toCanonicalLezgiSearchForm(cleanTokenForLookup(part));
             const hint =
-              hintMap.get(lookupKey) ?? hintMap.get(text.trim().toLowerCase());
+              hintMap.get(lookupKey) ??
+              hintMap.get(toCanonicalLezgiSearchForm(text.trim()));
 
             if (!hint) {
               return <span key={idx}>{part}</span>;
@@ -446,7 +450,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
               {currentTeachWords.map((item) => {
                 const imgSrc =
                   item.image_path ??
-                  lesson.word_images?.[item.lez.toLowerCase().trim()];
+                  lesson.word_images?.[toCanonicalLezgiSearchForm(item.lez)];
                 return (
                 <div
                   key={item.lez}
@@ -588,7 +592,9 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                     const resolvedOptionImages =
                       currentExercise.payload.options.map(
                         (opt) =>
-                          lesson.word_images?.[opt.toLowerCase().trim()] ?? null
+                          lesson.word_images?.[toCanonicalLezgiSearchForm(opt)] ??
+                          lesson.word_images?.[opt.toLowerCase().trim()] ??
+                          null
                       );
                     const isVisualGrid =
                       currentExercise.payload.options.length === 4 &&
