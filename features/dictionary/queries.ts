@@ -1,4 +1,6 @@
 import { loadAndValidateContentBundle } from '@/content/loader';
+import { loadAiDictionaryEntries } from '@/content/ai-dictionary/loader';
+import type { AiDictionaryEntry } from '@/content/ai-dictionary/schema';
 import type { ContentStatus } from '@/features/shared/types';
 
 export interface DictionaryWordItem {
@@ -58,4 +60,12 @@ export async function getPublishedDictionaryWords(): Promise<
     }));
 
   return cachedDictionaryWords;
+}
+
+/**
+ * Returns AI-collected lexical candidates from the separate `content/ai-dictionary/`
+ * dataset. Kept strictly separate from `getPublishedDictionaryWords()`.
+ */
+export async function getAiDictionaryEntries(): Promise<AiDictionaryEntry[]> {
+  return loadAiDictionaryEntries();
 }

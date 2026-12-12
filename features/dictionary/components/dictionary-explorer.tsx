@@ -1,14 +1,16 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { BookOpen, Search, Sparkles, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
+import type { AiDictionaryEntry } from '@/content/ai-dictionary/schema';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ReportMistakeTrigger } from '@/features/shared/components/report-mistake-trigger';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { AlphabetSection } from '@/features/dictionary/components/alphabet-section';
+import { AiDictionarySection } from '@/features/dictionary/components/ai-dictionary-section';
 import { wordStartsWithAlphabetKey } from '@/features/dictionary/lezgi-alphabet';
 import {
   normalizeLezgiForSearch,
@@ -39,10 +41,15 @@ function getAnimalSubGroup(word: DictionaryWordItem): AnimalSubFilter {
 
 interface DictionaryExplorerProps {
   words: DictionaryWordItem[];
+  aiEntries?: AiDictionaryEntry[];
 }
 
-export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
+export function DictionaryExplorer({
+  words,
+  aiEntries = [],
+}: DictionaryExplorerProps) {
   const t = useTranslations('dictionary');
+  const [activeSection, setActiveSection] = useState<'main' | 'ai'>('main');
   const [query, setQuery] = useState('');
   const [posFilter, setPosFilter] = useState<string>('all');
   const [letterFilter, setLetterFilter] = useState<string | null>(null);
@@ -122,7 +129,41 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
   return (
     <div className="space-y-4">
-      {/* Search bar */}
+      {/* Top-level section switcher: Main Dictionary vs AI — Новые слова */}
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-card/70 p-1">
+        <button
+          type="button"
+          onClick={() => setActiveSection('main')}
+          className={cn(
+            'inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-bold transition-colors',
+            activeSection === 'main'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          )}
+        >
+          <BookOpen className="h-3.5 w-3.5" />
+          <span>Основной словарь ({words.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveSection('ai')}
+          className={cn(
+            'inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-bold transition-colors',
+            activeSection === 'ai'
+              ? 'bg-primary text-primary-foreground shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          )}
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>AI — Новые слова ({aiEntries.length})</span>
+        </button>
+      </div>
+
+      {activeSection === 'ai' ? (
+        <AiDictionarySection entries={aiEntries} />
+      ) : (
+        <>
+          {/* Search bar */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -308,6 +349,8 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
             </Card>
           ))}
         </div>
+      )}
+        </>
       )}
         </>
       )}
