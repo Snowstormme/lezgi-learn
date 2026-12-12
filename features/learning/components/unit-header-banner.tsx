@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown, NotebookText, X } from 'lucide-react';
 import type { UnitWithLessons } from '@/features/learning/queries';
+import { toCanonicalLezgiSearchForm } from '@/lib/lezgi-utils';
 import { cn } from '@/lib/utils';
 
 interface GuidebookPhrase {
@@ -205,7 +206,7 @@ function countUnitWords(u: UnitWithLessons): number {
   const seen = new Set<string>();
   for (const lesson of u.lessons) {
     for (const w of lesson.words ?? []) {
-      seen.add(w.lez.toLowerCase());
+      seen.add(toCanonicalLezgiSearchForm(w.lez));
     }
   }
   return seen.size;
@@ -472,8 +473,8 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
                               {lessonWords.map((w) => {
                                 const showTranscription =
                                   Boolean(w.transcription_ru) &&
-                                  w.transcription_ru!.toLowerCase() !==
-                                    w.lez.toLowerCase();
+                                  toCanonicalLezgiSearchForm(w.transcription_ru!) !==
+                                    toCanonicalLezgiSearchForm(w.lez);
 
                                 return (
                                   <div

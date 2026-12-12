@@ -11,8 +11,8 @@ import { AudioPlayerButton } from '@/features/shared/components/audio-player-but
 import { AlphabetSection } from '@/features/dictionary/components/alphabet-section';
 import { wordStartsWithAlphabetKey } from '@/features/dictionary/lezgi-alphabet';
 import {
+  normalizeLezgiForSearch,
   normalizeRussianForLookup,
-  toCanonicalLezgiSearchForm,
 } from '@/lib/lezgi-utils';
 import { cn } from '@/lib/utils';
 
@@ -65,7 +65,7 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
   const filteredWords = useMemo(() => {
     const trimmedQuery = query.trim();
-    const lezgiQuery = trimmedQuery ? toCanonicalLezgiSearchForm(trimmedQuery) : '';
+    const lezgiQuery = trimmedQuery ? normalizeLezgiForSearch(trimmedQuery) : '';
     const russianQuery = trimmedQuery ? normalizeRussianForLookup(trimmedQuery) : '';
 
     const list = words.filter((word) => {
@@ -93,14 +93,14 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
 
       const matchesLezgi =
         lezgiQuery.length > 0 &&
-        toCanonicalLezgiSearchForm(word.lemma_lez).includes(lezgiQuery);
+        normalizeLezgiForSearch(word.lemma_lez).includes(lezgiQuery);
       const matchesRussian =
         russianQuery.length > 0 &&
         normalizeRussianForLookup(word.translation_ru).includes(russianQuery);
       const matchesExamples = word.examples.some(
         (ex) =>
           (lezgiQuery.length > 0 &&
-            toCanonicalLezgiSearchForm(ex.sentence_lez).includes(lezgiQuery)) ||
+            normalizeLezgiForSearch(ex.sentence_lez).includes(lezgiQuery)) ||
           (russianQuery.length > 0 &&
             normalizeRussianForLookup(ex.translation_ru).includes(russianQuery))
       );
