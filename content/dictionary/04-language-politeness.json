@@ -752,11 +752,14 @@
     "slug": "v-rahun",
     "lemma_lez": "рахун",
     "translation_ru": "говорить",
+    "transcription_ru": "раху́н",
     "part_of_speech": "verb",
-    "status": "published",
-    "verified": true,
+    "status": "archived",
+    "verified": false,
     "examples": [],
-    "grammar_notes_ru": "Повелит.: рахух."
+    "grammar_notes_ru": "Повелит.: рахух.",
+    "validationStatus": "supported_by_corpus",
+    "validationNotes": "Genuine duplicate of canonical slug 'raxun' (which holds 3 exercise references and usage example); archived to prevent duplicate published/ML indexing while preserving slug history. Transcription recovered verbatim from 'raxun'."
   },
   {
     "slug": "v-khin",

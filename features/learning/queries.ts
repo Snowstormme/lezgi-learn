@@ -8,6 +8,10 @@ import {
 import { loadAndValidateContentBundle } from '@/content/loader';
 import { type ExerciseSeed } from '@/content/schema';
 import {
+  normalizeLezgiForSearch,
+  toCanonicalLezgiSearchForm,
+} from '@/lib/lezgi-utils';
+import {
   applySequentialUnlockAcrossUnits,
   GUEST_COMPLETED_COOKIE,
   parseGuestProgressCookie,
@@ -168,10 +172,7 @@ export const getPublishedUnitsWithLessons = cache(
     const publishedWordByLemma = new Map(
       bundle.words
         .filter((w) => w.status === 'published')
-        .map((w) => [
-          w.lemma_lez.toLowerCase().replace(/[!?.,]/g, '').trim(),
-          w,
-        ])
+        .map((w) => [normalizeLezgiForSearch(w.lemma_lez), w])
     );
 
     const publishedUnits = [...bundle.units]
@@ -196,10 +197,7 @@ export const getPublishedUnitsWithLessons = cache(
             const seenWordKeys = new Set<string>();
             for (const ex of publishedExercises) {
               for (const tw of ex.payload.teach_words ?? []) {
-                const normKey = tw.lez
-                  .toLowerCase()
-                  .replace(/[!?.,]/g, '')
-                  .trim();
+                const normKey = normalizeLezgiForSearch(tw.lez);
                 if (!normKey || seenWordKeys.has(normKey)) continue;
                 seenWordKeys.add(normKey);
                 const fallbackDict = publishedWordByLemma.get(normKey);
@@ -304,7 +302,7 @@ export async function getPublishedLessonDetail(
     const globalWordImages: Record<string, string> = {};
     const globalWordTranscriptions: Record<string, string> = {};
     for (const w of publishedWords) {
-      const lezKey = w.lemma_lez.toLowerCase().trim();
+      const lezKey = toCanonicalLezgiSearchForm(w.lemma_lez);
       if (w.transcription_ru) {
         globalWordTranscriptions[lezKey] = w.transcription_ru;
       }
