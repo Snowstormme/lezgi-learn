@@ -1,16 +1,21 @@
 const PALOCHKA = 'Ӏ';
 
 /**
- * Normalizes text for ML tokenization while preserving Lezgi palochka (Ӏ) and digraphs.
+ * Normalizes text for ML tokenization:
+ * - Applies Unicode NFC normalization (handles macOS/iOS NFD decomposed Cyrillic й/ё)
+ * - Context-aware Lezgi palochka normalization ONLY after ejective bases [КкПпТтЦцЧч]
+ * - Preserves digits ("10"), English ("Hello"), and Azerbaijani Latin letters
+ * - Keeps canonical U+04C0 Palochka (Ӏ) after `.toLowerCase()`
  */
 export function normalizeMlText(input: string): string {
   return input
+    .normalize('NFC')
     .trim()
     .replace(/\u0301/g, '') // strip combining acute accent marks
-    .replace(/[IІl|ӏ]/g, PALOCHKA)
-    .replace(/([кптцчКПТЦЧ])1/g, `$1${PALOCHKA}`)
+    .replace(/\u04CF/g, PALOCHKA)
+    .replace(/([КкПпТтЦцЧч])[1Iil|Іі]/g, `$1${PALOCHKA}`)
     .toLowerCase()
-    .replace(/ӏ/g, PALOCHKA) // keep canonical U+04C0 palochka after toLowerCase()
+    .replace(/\u04CF/g, PALOCHKA) // keep canonical U+04C0 palochka after toLowerCase()
     .replace(/ё/g, 'е')
     .replace(/[«»"“”„()[\]{}.,!?;:—–-]+/g, ' ')
     .replace(/\s+/g, ' ')

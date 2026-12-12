@@ -65,9 +65,9 @@ describe('P3.2: Unicode, Case Sensitivity & Lexical Collision Audit Regressions'
       normalizeLezgiInputForComparison(nfcYif)
     );
 
-    // Confirmed BUG-01 (read-only audit): normalizeMlText lacks .normalize('NFC'), causing NFD 'йиф' to miss
+    // Fixed in P3.3 (BUG-01): normalizeMlText now normalizes NFD -> NFC consistently
     expect(normalizeMlText(nfcYif)).toBe('йиф');
-    expect(normalizeMlText(nfdYif)).not.toBe(normalizeMlText(nfcYif));
+    expect(normalizeMlText(nfdYif)).toBe(normalizeMlText(nfcYif));
   });
 
   it('detects mixed Cyrillic/Latin homoglyphs without silently conflating them in dictionary search', () => {

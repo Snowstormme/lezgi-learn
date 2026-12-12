@@ -32,16 +32,27 @@ export function normalizeLezgiOrthography(input: string): string {
 }
 
 /**
+ * Builds a canonical lowercased lookup/search form for Lezgi text:
+ * - NFC-normalized
+ * - Context-aware palochka normalization ONLY after ejective bases [КкПпТтЦцЧч]
+ * - Preserves digits (e.g. "10"), English Latin ("Hello"), and Azerbaijani Latin
+ * - Preserves canonical U+04C0 Palochka `Ӏ` after `.toLowerCase()` (prevents U+04CF drift)
+ * - Does not mutate the caller's original string
+ */
+export function toCanonicalLezgiSearchForm(input: string): string {
+  return normalizeLezgiOrthography(input)
+    .replace(/\u0301/g, '')
+    .toLowerCase()
+    .replace(/\u04CF/g, CANONICAL_PALOCHKA);
+}
+
+/**
  * Normalizes a learner's answer in `word_input` exercises so they aren't penalized
- * for typing `1`, `I`, `l`, or `|` instead of `Ӏ`, or for casing/punctuation differences.
+ * for typing `1`, `I`, `l`, or `|` after ejective consonants instead of `Ӏ`,
+ * or for casing/NFC-NFD/punctuation differences — while preserving digits and non-Lezgi Latin.
  */
 export function normalizeLezgiInputForComparison(input: string): string {
-  const normalizedPalochka = normalizeLezgiOrthography(input)
-    .replace(/[1Iil|Іі\u04C0\u04CF]/g, CANONICAL_PALOCHKA);
-
-  return normalizedPalochka
-    .toLowerCase()
-    .replace(/\u04cf/g, CANONICAL_PALOCHKA.toLowerCase())
+  return toCanonicalLezgiSearchForm(input)
     .replace(/[.,!?;:"'«»()[\]]/g, '')
     .replace(/\s+/g, ' ')
     .trim();

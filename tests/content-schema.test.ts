@@ -41,7 +41,7 @@ describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
     expect(inputCount).toBe(176);
   });
 
-  it('normalizes palochka automatically when parsing a word via wordSeedSchema', () => {
+  it('preserves original raw Lezgi text on Zod parse without silent mutation (BUG-06)', () => {
     const parsed = wordSeedSchema.parse({
       slug: 'kval-test',
       lemma_lez: 'к1вал',
@@ -49,7 +49,7 @@ describe('Content JSON bundle & Zod schema integrity (Stage 3)', () => {
       status: 'draft',
     });
 
-    expect(parsed.lemma_lez).toBe('кӀвал');
+    expect(parsed.lemma_lez).toBe('к1вал');
   });
 
   it('rejects dangling word_slug references in exercises', () => {

@@ -10,6 +10,10 @@ import { ReportMistakeTrigger } from '@/features/shared/components/report-mistak
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { AlphabetSection } from '@/features/dictionary/components/alphabet-section';
 import { wordStartsWithAlphabetKey } from '@/features/dictionary/lezgi-alphabet';
+import {
+  normalizeRussianForLookup,
+  toCanonicalLezgiSearchForm,
+} from '@/lib/lezgi-utils';
 import { cn } from '@/lib/utils';
 
 const POS_LABELS: Record<string, string> = {
@@ -60,7 +64,9 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
   ];
 
   const filteredWords = useMemo(() => {
-    const rawLowerQuery = query.trim().toLowerCase();
+    const trimmedQuery = query.trim();
+    const lezgiQuery = trimmedQuery ? toCanonicalLezgiSearchForm(trimmedQuery) : '';
+    const russianQuery = trimmedQuery ? normalizeRussianForLookup(trimmedQuery) : '';
 
     const list = words.filter((word) => {
       if (posFilter === 'alphabet') {
@@ -83,16 +89,20 @@ export function DictionaryExplorer({ words }: DictionaryExplorerProps) {
         return false;
       }
 
-      if (!rawLowerQuery) return true;
+      if (!trimmedQuery) return true;
 
-      const matchesLezgi = word.lemma_lez.toLowerCase().includes(rawLowerQuery);
-      const matchesRussian = word.translation_ru
-        .toLowerCase()
-        .includes(rawLowerQuery);
+      const matchesLezgi =
+        lezgiQuery.length > 0 &&
+        toCanonicalLezgiSearchForm(word.lemma_lez).includes(lezgiQuery);
+      const matchesRussian =
+        russianQuery.length > 0 &&
+        normalizeRussianForLookup(word.translation_ru).includes(russianQuery);
       const matchesExamples = word.examples.some(
         (ex) =>
-          ex.sentence_lez.toLowerCase().includes(rawLowerQuery) ||
-          ex.translation_ru.toLowerCase().includes(rawLowerQuery)
+          (lezgiQuery.length > 0 &&
+            toCanonicalLezgiSearchForm(ex.sentence_lez).includes(lezgiQuery)) ||
+          (russianQuery.length > 0 &&
+            normalizeRussianForLookup(ex.translation_ru).includes(russianQuery))
       );
 
       return matchesLezgi || matchesRussian || matchesExamples;
