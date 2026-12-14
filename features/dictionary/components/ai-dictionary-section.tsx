@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Search, Sparkles, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import {
   AI_DICTIONARY_POS_LABELS,
   AI_DICTIONARY_THEME_LABELS,
@@ -71,21 +71,17 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
 
   return (
     <div className="space-y-4">
-      {/* Info banner */}
-      <div className="rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2 font-semibold text-foreground">
-          <Sparkles className="h-4 w-4 text-primary" />
-          <span>AI — Новые слова ({entries.length})</span>
-        </div>
-        <p className="mt-1 leading-relaxed">
-          Отдельный раздел новых лексических кандидатов для ручной проверки
-          владельцем проекта и носителем лезгинского языка. Слова не добавляются
-          в основной словарь автоматически. Источник первой партии: Русский
-          Викисловарь (CC BY-SA 4.0).
-        </p>
+      {/* Compact info strip */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-2.5 text-xs">
+        <span className="font-semibold text-foreground">
+          Новые слова ({entries.length})
+        </span>
+        <span className="text-right text-[11px] text-muted-foreground">
+          На проверке носителей языка
+        </span>
       </div>
 
-      {/* Dedicated AI section search */}
+      {/* Dedicated section search */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -94,7 +90,7 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
             setQuery(e.target.value);
             setVisibleCount(PAGE_SIZE);
           }}
-          placeholder="Поиск в «AI — Новые слова» по-лезгински или по-русски..."
+          placeholder="Поиск в «Новых словах» по-лезгински или по-русски..."
           className="h-12 pl-10 pr-10 text-sm"
         />
         {query && (
@@ -104,7 +100,7 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
               setQuery('');
               setVisibleCount(PAGE_SIZE);
             }}
-            aria-label="Очистить поиск в разделе AI — Новые слова"
+            aria-label="Очистить поиск в разделе «Новые слова»"
             className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" />

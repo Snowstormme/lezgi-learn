@@ -34,12 +34,24 @@ function getTodayDateKey(): string {
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
 
-function getTimeGreeting(hour: number): string {
-  if (hour >= 5 && hour < 12) return 'Доброе утро';
-  if (hour >= 12 && hour < 18) return 'Добрый день';
-  if (hour >= 18 && hour < 23) return 'Добрый вечер';
-  return 'Доброй ночи';
+function getTimeGreeting(hour: number): { lez: string; ru: string } {
+  if (hour >= 5 && hour < 12) {
+    return { lez: 'Пакаман хийирар!', ru: 'Доброе утро · Репетитор лезгинского' };
+  }
+  if (hour >= 12 && hour < 18) {
+    return { lez: 'Салам алейкум!', ru: 'Добрый день · Репетитор лезгинского' };
+  }
+  if (hour >= 18 && hour < 23) {
+    return { lez: 'Нянин хийирар!', ru: 'Добрый вечер · Репетитор лезгинского' };
+  }
+  return { lez: 'Салам!', ru: 'Репетитор лезгинского языка' };
 }
+
+const QUICK_STARTERS = [
+  'Как сказать «доброе утро» и «спасибо»?',
+  'Объясни эргатив «за / на» на примерах',
+  'Давай короткий диалог на лезгинском',
+] as const;
 
 interface ChatMessage {
   id: string;
@@ -134,15 +146,16 @@ const TUTOR_MODES: ReadonlyArray<{ id: TutorMode; label: string }> = [
   { id: 'tutor', label: 'Учитель' },
   { id: 'dialogue', label: 'Диалог' },
   { id: 'check', label: 'Проверка' },
-  { id: 'practice', label: 'Практика' },
-  { id: 'assessment', label: 'Оценка' },
 ];
 
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [mode, setMode] = useState<TutorMode>('tutor');
   const [hydrated, setHydrated] = useState(false);
-  const [greeting, setGreeting] = useState('Добрый день');
+  const [greeting, setGreeting] = useState<{ lez: string; ru: string }>({
+    lez: 'Салам алейкум!',
+    ru: 'Репетитор лезгинского языка',
+  });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [usedToday, setUsedToday] = useState(0);
@@ -414,7 +427,7 @@ export function AiTutorWorkspace() {
           placeholder={
             limitReached
               ? 'Лимит 5 сообщений на сегодня исчерпан'
-              : 'Чем я могу помочь?'
+              : 'Спроси слово, правило или напиши фразу…'
           }
           aria-label="Сообщение репетитору"
           className="block max-h-36 min-h-[24px] flex-1 resize-none overflow-hidden bg-transparent py-1.5 text-[15px] leading-6 text-foreground placeholder:text-muted-foreground/65 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -471,18 +484,44 @@ export function AiTutorWorkspace() {
     </div>
   );
 
-  // Empty State: Claude-style time greeting with icon on the right + centered composer
+  // Empty State: warm Lezgi greeting with 3D medallion, quick starters & centered composer
   if (isEmpty) {
     return (
       <div className="flex min-h-[calc(100dvh-11rem)] flex-col items-center justify-center px-1 py-6">
         <div className="w-full max-w-xl space-y-5">
-          <div className="flex items-center justify-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-              {greeting}
+          <div className="flex flex-col items-center gap-2 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nav/nav-ai.png"
+              alt=""
+              width={56}
+              height={56}
+              className="h-14 w-14 object-contain drop-shadow-[0_6px_12px_rgba(240,78,55,0.28)]"
+            />
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              {greeting.lez}
             </h1>
-            <LezgiBrandIcon className="h-6 w-6 shrink-0" />
+            <p className="text-xs font-medium text-muted-foreground">
+              {greeting.ru}
+            </p>
           </div>
+
           {composerElement}
+
+          {!limitReached && (
+            <div className="flex flex-wrap justify-center gap-1.5 pt-1">
+              {QUICK_STARTERS.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => void sendMessage(prompt)}
+                  className="rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-secondary hover:text-foreground"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );

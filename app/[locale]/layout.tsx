@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -9,10 +9,10 @@ import { ThemeProvider } from '@/components/theme/theme-provider';
 import '@/app/globals.css';
 import '@/app/path-decor.css';
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-mono',
+const inter = Inter({
+  subsets: ['cyrillic', 'cyrillic-ext', 'latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -120,13 +120,13 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={jetbrainsMono.variable}
+      className={inter.variable}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-dvh bg-background font-mono text-foreground transition-colors duration-200">
+      <body className="min-h-dvh bg-background font-sans text-foreground transition-colors duration-200">
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             {children}

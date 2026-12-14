@@ -48,7 +48,7 @@ function LetterTile3D({
       onClick={onSelect}
       aria-pressed={isSelected}
       className={cn(
-        'duo-card-3d relative flex flex-col items-center justify-center rounded-xl border-2 border-b-[4px] px-1.5 py-2 font-mono transition-all active:translate-y-[2px] active:border-b-2',
+        'duo-card-3d relative flex flex-col items-center justify-center rounded-xl border-2 border-b-[4px] px-1.5 py-2 transition-all active:translate-y-[2px] active:border-b-2',
         isSelected
           ? 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
           : letter.isLezgiSpecial
@@ -228,7 +228,7 @@ export function AlphabetSection({
           <CardHeader className="pb-2.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-14 min-w-[3.5rem] items-center justify-center rounded-xl border-2 border-b-4 border-[#B92B1C] bg-primary px-2.5 font-mono text-2xl font-black text-[#F8FAFC]">
+                <div className="flex h-14 min-w-[3.5rem] items-center justify-center rounded-xl border-2 border-b-4 border-[#B92B1C] bg-primary px-2.5 text-2xl font-black text-[#F8FAFC]">
                   {activeLetter.upper} {activeLetter.lower}
                 </div>
                 <div className="space-y-1">

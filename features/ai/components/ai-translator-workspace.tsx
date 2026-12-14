@@ -28,10 +28,12 @@ const SAMPLE_QUERIES: Record<MlDirection, string[]> = {
 };
 
 interface AiTranslatorWorkspaceProps {
-  stats: SerializedLezgiMlModel['stats'];
+  stats?: SerializedLezgiMlModel['stats'];
 }
 
-export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
+export function AiTranslatorWorkspace({
+  stats: _stats,
+}: AiTranslatorWorkspaceProps) {
   const [direction, setDirection] = useState<MlDirection>('ru_to_lez');
   const [queryText, setQueryText] = useState('');
   const [result, setResult] = useState<MlTranslationOutput | null>(null);
@@ -186,19 +188,10 @@ export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-semibold text-primary">
-                  {targetLabel} · ML
+                  {targetLabel}
                 </span>
-                {result && !loading && (
-                  <span
-                    className={cn(
-                      'rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums',
-                      result.confidence >= 80
-                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                        : result.confidence >= 55
-                          ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                          : 'bg-secondary text-muted-foreground'
-                    )}
-                  >
+                {result && !loading && result.confidence >= 80 && (
+                  <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
                     {result.confidence}%
                   </span>
                 )}
@@ -223,7 +216,7 @@ export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
 
             {loading && !result ? (
               <p className="text-sm font-medium text-muted-foreground">
-                Расчёт модели...
+                Переводим...
               </p>
             ) : result && result.translatedText ? (
               <div className="space-y-2">
@@ -255,7 +248,7 @@ export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
                 {result.alignments.length > 1 && (
                   <div className="mt-2 border-t border-border/60 pt-2.5">
                     <p className="mb-1.5 text-[11px] font-semibold text-muted-foreground">
-                      Выравнивание токенов
+                      По словам
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {result.alignments.map((item, idx) => (
@@ -304,10 +297,7 @@ export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
                       {tgt}
                     </span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-[11px] tabular-nums text-muted-foreground">
-                      {ex.similarity}%
-                    </span>
+                  <div className="flex shrink-0 items-center">
                     <ArrowUpLeft className="h-3.5 w-3.5 text-muted-foreground/70" />
                   </div>
                 </button>
@@ -339,11 +329,9 @@ export function AiTranslatorWorkspace({ stats }: AiTranslatorWorkspaceProps) {
         </div>
       )}
 
-      {/* Compact Factual Model Info */}
+      {/* Compact Factual Info */}
       <p className="px-1 text-[11px] leading-relaxed text-muted-foreground">
-        Модель обучена только на базе курса ({stats.totalPairs} пар,{' '}
-        {stats.dictionaryWords} слов словаря, эмбеддинги {stats.embeddingDim}d +
-        IBM Model 1). Слова вне базы не выдумываются.
+        Перевод по проверенному словарю и фразам курса.
       </p>
     </div>
   );

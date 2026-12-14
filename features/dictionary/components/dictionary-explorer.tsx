@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BookOpen, Search, Sparkles, X } from 'lucide-react';
+import { BookOpen, Layers, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
 import type { AiDictionaryEntry } from '@/content/ai-dictionary/schema';
@@ -154,8 +154,8 @@ export function DictionaryExplorer({
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>AI — Новые слова ({aiEntries.length})</span>
+          <Layers className="h-3.5 w-3.5" />
+          <span>Новые слова ({aiEntries.length})</span>
         </button>
       </div>
 
