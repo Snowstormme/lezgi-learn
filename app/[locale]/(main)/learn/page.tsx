@@ -40,11 +40,12 @@ export default async function UnitMapPage() {
   };
 
   return (
-    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] overflow-hidden bg-[#EEF3FA] px-4 pt-2 pb-28 dark:bg-[#080C1E]">
+    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] px-4 pt-2 pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
+      <LearnTwilightBackdrop />
       <div className="relative z-10 space-y-10">
         {units.map((unit) => (
           <section
@@ -52,9 +53,6 @@ export default async function UnitMapPage() {
             key={unit.slug}
             className="relative scroll-mt-20"
           >
-            <div className="pointer-events-none absolute -inset-x-4 -top-4 -bottom-5 z-0 overflow-hidden">
-              <LearnTwilightBackdrop />
-            </div>
             <div className="relative z-10 space-y-6">
               <UnitHeaderBanner unit={unit} allUnits={units} />
 
