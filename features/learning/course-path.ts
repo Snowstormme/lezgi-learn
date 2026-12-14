@@ -56,7 +56,19 @@ export type LandmarkKind =
   | 'watchtower'
   | 'bridge'
   | 'samovar'
-  | 'shalbuzdag';
+  | 'shalbuzdag'
+  | 'carpet_loom'
+  | 'cradle_hearth'
+  | 'tandoor_bread'
+  | 'sundial_clock'
+  | 'pomegranate_tree'
+  | 'hot_spring'
+  | 'beehive_apiary'
+  | 'eagle_nest'
+  | 'lezginka_drum'
+  | 'mountain_horse'
+  | 'shepherd_flock'
+  | 'lantern_gazebo';
 
 export interface MountainDecor {
   key: string;
@@ -200,21 +212,46 @@ export function getMapHeight(items: PathItem[]): number {
   return MAP_TOP + (items.length - 1) * ROW_HEIGHT + MAP_BOTTOM_PAD;
 }
 
+export const UNIT_LANDMARK_SETS: Record<
+  number,
+  readonly [LandmarkKind, LandmarkKind, LandmarkKind, LandmarkKind]
+> = {
+  1: ['campfire', 'watchtower', 'bridge', 'samovar'],
+  2: ['carpet_loom', 'cradle_hearth', 'lantern_gazebo', 'samovar'],
+  3: ['sundial_clock', 'watchtower', 'lantern_gazebo', 'campfire'],
+  4: ['carpet_loom', 'pomegranate_tree', 'hot_spring', 'beehive_apiary'],
+  5: ['watchtower', 'bridge', 'shepherd_flock', 'eagle_nest'],
+  6: ['tandoor_bread', 'samovar', 'pomegranate_tree', 'beehive_apiary'],
+  7: ['lezginka_drum', 'carpet_loom', 'lantern_gazebo', 'sundial_clock'],
+  8: ['mountain_horse', 'bridge', 'lantern_gazebo', 'campfire'],
+  9: ['tandoor_bread', 'carpet_loom', 'cradle_hearth', 'mountain_horse'],
+  10: ['hot_spring', 'pomegranate_tree', 'lezginka_drum', 'cradle_hearth'],
+  11: ['eagle_nest', 'beehive_apiary', 'shepherd_flock', 'mountain_horse'],
+};
+
 /**
- * Places 5 animated 3D Dagestan cultural landmarks (campfire beacon, watchtower,
- * Samur bridge, hospitality samovar, and Mount Shalbuzdag with sun & soaring eagle)
- * in the vertical gaps (`cy + ROW_HEIGHT / 2`) on the open side opposite the road bend,
- * guaranteeing zero overlap with any lesson node or text label.
+ * Places animated 3D Caucasian/Lezgi cultural floating-island dioramas
+ * tailored to each unit's theme in the vertical gaps (`cy + ROW_HEIGHT / 2`)
+ * alternating left and right along the mountain path, with zero overlap
+ * with any lesson node or road segment.
  */
-export function getMountainDecor(items: PathItem[]): MountainDecor[] {
+export function getMountainDecor(
+  items: PathItem[],
+  unitOrderIndex: number = 1
+): MountainDecor[] {
+  const normalizedUnit =
+    ((Math.max(1, Math.trunc(unitOrderIndex)) - 1) % 11) + 1;
+  const quartet =
+    UNIT_LANDMARK_SETS[normalizedUnit] ?? UNIT_LANDMARK_SETS[1];
+
   const specs: Array<{
     afterIndex: number;
     kind: LandmarkKind;
   }> = [
-    { afterIndex: 0, kind: 'campfire' },
-    { afterIndex: 2, kind: 'watchtower' },
-    { afterIndex: 4, kind: 'bridge' },
-    { afterIndex: 6, kind: 'samovar' },
+    { afterIndex: 0, kind: quartet[0] },
+    { afterIndex: 2, kind: quartet[1] },
+    { afterIndex: 4, kind: quartet[2] },
+    { afterIndex: 6, kind: quartet[3] },
     { afterIndex: 9, kind: 'shalbuzdag' },
   ];
 
@@ -231,7 +268,7 @@ export function getMountainDecor(items: PathItem[]): MountainDecor[] {
     const y = Math.round((a.cy + b.cy) / 2);
 
     decors.push({
-      key: `landmark-${spec.kind}-${spec.afterIndex}`,
+      key: `landmark-u${normalizedUnit}-${spec.kind}-${spec.afterIndex}`,
       kind: spec.kind,
       x,
       y,

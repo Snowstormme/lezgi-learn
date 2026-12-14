@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildCoursePathItems,
@@ -7,6 +9,7 @@ import {
   LABEL_WIDTH,
   MAP_WIDTH,
   ROW_HEIGHT,
+  UNIT_LANDMARK_SETS,
 } from '@/features/learning/course-path';
 
 function makeLessons(count: number, completedCount: number) {
@@ -124,5 +127,41 @@ describe('course path layout geometry and milestones', () => {
         expect(Math.abs(lm.y - item.cy)).toBeGreaterThanOrEqual(60);
       }
     }
+  });
+
+  it('assigns 4 thematic 3D dioramas to each of Units 1..11 using all 16 verified WebP diorama assets', () => {
+    const eightLessonItems = buildCoursePathItems([
+      ...makeLessons(7, 2),
+      { slug: 'u1-l8-unit-exam', is_completed: false },
+    ]);
+    expect(eightLessonItems).toHaveLength(9);
+
+    const seenKinds = new Set<string>();
+    for (let unitIdx = 1; unitIdx <= 11; unitIdx++) {
+      const decors = getMountainDecor(eightLessonItems, unitIdx);
+      expect(decors).toHaveLength(4);
+      expect(decors.map((d) => d.kind)).toEqual([...UNIT_LANDMARK_SETS[unitIdx]]);
+      expect(new Set(decors.map((d) => d.kind)).size).toBe(4);
+      expect(decors.map((d) => d.x)).toEqual([
+        46,
+        MAP_WIDTH - 46,
+        46,
+        MAP_WIDTH - 46,
+      ]);
+
+      for (const d of decors) {
+        seenKinds.add(d.kind);
+        const assetPath = path.join(
+          process.cwd(),
+          'public',
+          'images',
+          'dioramas',
+          `${d.kind}.webp`
+        );
+        expect(fs.existsSync(assetPath)).toBe(true);
+      }
+    }
+
+    expect(seenKinds.size).toBe(16);
   });
 });

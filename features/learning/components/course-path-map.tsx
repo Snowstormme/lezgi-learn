@@ -135,7 +135,7 @@ export function CoursePathMap({
 
   const items = buildCoursePathItems(lessons);
   const segments = buildRoadSegments(items);
-  const mountains = getMountainDecor(items);
+  const mountains = getMountainDecor(items, unitOrderIndex);
   const height = getMapHeight(items);
 
   if (items.length === 0) {
