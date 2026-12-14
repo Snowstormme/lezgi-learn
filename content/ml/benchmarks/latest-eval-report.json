@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-12-14T15:45:26.264Z",
+  "evaluatedAt": "2026-12-14T20:18:48.485Z",
   "modelVersion": "lezgi-mt-db-1.0",
   "modelTrainedAt": "2026-12-14",
   "evaluationProtocol": {
@@ -10,10 +10,10 @@
   },
   "inSampleWarning": "model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.",
   "inSampleArtifactStats": {
-    "top1AccuracyInSample": 92.7,
-    "top3AccuracyInSample": 98,
-    "totalPairs": 2594,
-    "dictionaryWords": 1856
+    "top1AccuracyInSample": 91.4,
+    "top3AccuracyInSample": 97.9,
+    "totalPairs": 2650,
+    "dictionaryWords": 1892
   },
   "leakageAudit": {
     "independentRuToLez": {
@@ -34,10 +34,10 @@
   "documentGroupedHeldOutRetrieval": {
     "splitStrategy": "Train = dictionary + examples + phrasebook; Dev & Test = unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (Jaccard < 0.85), evaluated against full (Train + Eval) gallery with production 56-dim architecture.",
     "dev": {
-      "trainSize": 2026,
+      "trainSize": 2082,
       "evalSize": 92,
-      "gallerySize": 2118,
-      "recallAt1Pct": 78.3,
+      "gallerySize": 2174,
+      "recallAt1Pct": 79.3,
       "recallAt3Pct": 88,
       "leakage": {
         "exactSourceMatches": 0,
@@ -48,11 +48,11 @@
       }
     },
     "test": {
-      "trainSize": 2026,
+      "trainSize": 2082,
       "evalSize": 93,
-      "gallerySize": 2119,
-      "recallAt1Pct": 76.3,
-      "recallAt3Pct": 88.2,
+      "gallerySize": 2175,
+      "recallAt1Pct": 75.3,
+      "recallAt3Pct": 87.1,
       "leakage": {
         "exactSourceMatches": 0,
         "exactTargetMatches": 0,
@@ -75,7 +75,7 @@
         "exactMatchPct": 92.5,
         "tokenF1": 96.92,
         "oovTokenRatePct": 0.7,
-        "meanConfidence": 83.5,
+        "meanConfidence": 83.6,
         "meanConfidenceExact": 84.6,
         "meanConfidenceNonExact": 71
       },

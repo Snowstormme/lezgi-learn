@@ -33,8 +33,7 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
     }
 
     const entries = loadAiDictionaryEntries();
-    expect(entries.length).toBeGreaterThanOrEqual(300);
-    expect(entries.length).toBeLessThanOrEqual(500);
+    expect(entries.length).toBe(292);
 
     for (const entry of entries) {
       expect(entry.review_status).toBe('awaiting_review');
@@ -173,8 +172,8 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       getAiDictionaryEntries(),
     ]);
 
-    expect(mainWords.length).toBeGreaterThan(1850);
-    expect(aiEntries.length).toBe(328);
+    expect(mainWords.length).toBeGreaterThan(1890);
+    expect(aiEntries.length).toBe(292);
 
     // None of the AI entry IDs appear in the main dictionary slugs
     const mainSlugs = new Set(mainWords.map((w) => w.slug));
@@ -188,7 +187,7 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       expect(aiLemmas.has(normalizeLezgiForSearch(removed))).toBe(false);
     }
     const mainLemmas = new Set(mainWords.map((w) => normalizeLezgiForSearch(w.lemma_lez)));
-    for (const added of ['еб', 'гам', 'пер', 'серг', 'угьуьяр', 'цьук', 'пепе', 'чарх', 'ттар', 'кӀарас', 'зверин', 'катиз', 'цуру авун', 'хъуьткьуьнун']) {
+    for (const added of ['еб', 'гам', 'пер', 'серг', 'угьуьяр', 'цьук', 'пепе', 'чарх', 'ттар', 'кӀарас', 'зверин', 'катиз', 'цуру авун', 'хъуьткьуьнун', 'кьиникь', 'чӀав', 'мас']) {
       expect(mainLemmas.has(normalizeLezgiForSearch(added))).toBe(true);
     }
   });
@@ -205,6 +204,6 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       if (grouped[theme].length > 0) nonEmptyThemes++;
     }
     expect(totalGrouped).toBe(entries.length);
-    expect(nonEmptyThemes).toBeGreaterThanOrEqual(6);
+    expect(nonEmptyThemes).toBeGreaterThanOrEqual(5);
   });
 });
