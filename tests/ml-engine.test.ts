@@ -10,11 +10,16 @@ import {
 import { buildTutorGroundingContext } from '@/features/ai/tutor-llm';
 
 describe('Database-trained Lezgi ML translation model', () => {
-  it('loads trained weights exclusively derived from the 1732-word database corpus', () => {
+  it('loads trained weights exclusively derived from the 1856-word database corpus', () => {
     const meta = getMlModelMetadata();
-    expect(meta.stats.dictionaryWords).toBe(1732);
-    expect(meta.stats.totalPairs).toBeGreaterThan(1000);
+    expect(meta.stats.dictionaryWords).toBe(1856);
+    expect(meta.stats.totalPairs).toBeGreaterThan(2500);
     expect(meta.stats.top1Accuracy).toBeGreaterThan(90);
+
+    // Newly promoted verified vocabulary works in both directions
+    expect(runDatabaseMlTranslation('ттар', 'lez_to_ru').translatedText.toLowerCase()).toContain('дерево');
+    expect(runDatabaseMlTranslation('серг', 'lez_to_ru').translatedText.toLowerCase()).toContain('чеснок');
+    expect(runDatabaseMlTranslation('гам', 'lez_to_ru').translatedText.toLowerCase()).toContain('ковёр');
   });
 
   it('recognizes both numeric digits and spelled-out Russian numerals 1–1000', () => {

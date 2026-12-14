@@ -1,7 +1,7 @@
 {
-  "evaluatedAt": "2026-12-11T21:40:53.444Z",
+  "evaluatedAt": "2026-12-14T15:45:26.264Z",
   "modelVersion": "lezgi-mt-db-1.0",
-  "modelTrainedAt": "2026-12-07",
+  "modelTrainedAt": "2026-12-14",
   "evaluationProtocol": {
     "bleu4": "Case- & punctuation-sensitive corpus BLEU-4 (`tokenizeEvalSurface`) with SacreBLEU exp-equivalent smoothing strictly over observed n-gram orders (never fabricates 1.0 precision when total[n]===0).",
     "chrfPlusPlus": "Case- & punctuation-sensitive Popovic (2017) chrF++ (char 1..6 whitespace=True + word 1..2, beta=2; SacreBLEU `--chrf-word-order 2 --chrf-whitespace` equivalent).",
@@ -10,10 +10,10 @@
   },
   "inSampleWarning": "model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.",
   "inSampleArtifactStats": {
-    "top1AccuracyInSample": 94.7,
-    "top3AccuracyInSample": 98.5,
-    "totalPairs": 2404,
-    "dictionaryWords": 1732
+    "top1AccuracyInSample": 92.7,
+    "top3AccuracyInSample": 98,
+    "totalPairs": 2594,
+    "dictionaryWords": 1856
   },
   "leakageAudit": {
     "independentRuToLez": {
@@ -34,10 +34,10 @@
   "documentGroupedHeldOutRetrieval": {
     "splitStrategy": "Train = dictionary + examples + phrasebook; Dev & Test = unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (Jaccard < 0.85), evaluated against full (Train + Eval) gallery with production 56-dim architecture.",
     "dev": {
-      "trainSize": 1844,
+      "trainSize": 2026,
       "evalSize": 92,
-      "gallerySize": 1936,
-      "recallAt1Pct": 83.7,
+      "gallerySize": 2118,
+      "recallAt1Pct": 78.3,
       "recallAt3Pct": 88,
       "leakage": {
         "exactSourceMatches": 0,
@@ -48,11 +48,11 @@
       }
     },
     "test": {
-      "trainSize": 1844,
+      "trainSize": 2026,
       "evalSize": 93,
-      "gallerySize": 1937,
-      "recallAt1Pct": 78.5,
-      "recallAt3Pct": 86,
+      "gallerySize": 2119,
+      "recallAt1Pct": 76.3,
+      "recallAt3Pct": 88.2,
       "leakage": {
         "exactSourceMatches": 0,
         "exactTargetMatches": 0,
@@ -70,14 +70,14 @@
         "direction": "ru_to_lez",
         "sampleCount": 40,
         "supportedByModel": true,
-        "bleu4": 92.65,
-        "chrfPlusPlus": 97.78,
-        "exactMatchPct": 95,
-        "tokenF1": 97.75,
+        "bleu4": 92.63,
+        "chrfPlusPlus": 97.1,
+        "exactMatchPct": 92.5,
+        "tokenF1": 96.92,
         "oovTokenRatePct": 0.7,
-        "meanConfidence": 83.2,
-        "meanConfidenceExact": 84.4,
-        "meanConfidenceNonExact": 60.5
+        "meanConfidence": 83.5,
+        "meanConfidenceExact": 84.6,
+        "meanConfidenceNonExact": 71
       },
       {
         "direction": "lez_to_ru",
@@ -146,6 +146,13 @@
       }
     ],
     "ruToLezErrorsSample": [
+      {
+        "id": "ru-lez-09",
+        "source": "четыре орла",
+        "reference": "Кьуд лекь",
+        "hypothesis": "Кьуд",
+        "confidence": 92
+      },
       {
         "id": "ru-lez-17",
         "source": "я не вижу тёмную ночь",
