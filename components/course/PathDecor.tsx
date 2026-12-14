@@ -85,7 +85,7 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
   if (!DIORAMA_ASSETS.has(kind)) {
     return (
       <g
-        transform={`translate(${x}, ${y}) scale(1.33)`}
+        transform={`translate(${x}, ${y}) scale(2)`}
         className="ld-scene"
         data-time={night ? "night" : "day"}
         aria-hidden="true"
@@ -97,7 +97,7 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
 
   return (
     <g
-      transform={`translate(${x}, ${y})`}
+      transform={`translate(${x}, ${y}) scale(1.5)`}
       className="ld-scene"
       data-time={night ? "night" : "day"}
       aria-hidden="true"
