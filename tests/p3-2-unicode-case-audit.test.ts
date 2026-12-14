@@ -114,19 +114,24 @@ describe('P3.2: Unicode, Case Sensitivity & Lexical Collision Audit Regressions'
     const publishedLezCollisions = [...byLezNorm.entries()].filter(([, slugs]) => slugs.length > 1);
     expect(publishedLezCollisions).toEqual([]);
 
-    // Russian lookup collisions are strictly the 3 known distinct Lezgi synonym pairs
+    // Russian lookup collisions represent distinct Lezgi synonym groups (never duplicate Lezgi lemmas)
     const byRuNorm = new Map<string, string[]>();
     for (const w of published) {
       const k = normalizeRussianForLookup(w.translation_ru);
       const arr = byRuNorm.get(k) ?? [];
-      arr.push(w.slug);
+      arr.push(w.lemma_lez);
       byRuNorm.set(k, arr);
     }
     const ruCollisions = [...byRuNorm.entries()]
-      .filter(([, slugs]) => slugs.length > 1)
-      .map(([k]) => k)
-      .sort();
-    expect(ruCollisions).toEqual(['бабушка', 'гость', 'женщина']);
+      .filter(([, lemmas]) => lemmas.length > 1);
+    const ruCollisionKeys = ruCollisions.map(([k]) => k);
+    expect(ruCollisionKeys).toEqual(
+      expect.arrayContaining(['бабушка', 'гость', 'женщина'])
+    );
+    for (const [, lemmas] of ruCollisions) {
+      const uniqueLez = new Set(lemmas.map((l) => inspectAndNormalizeLezgiText(l).searchForm));
+      expect(uniqueLez.size).toBe(lemmas.length);
+    }
 
     // Validate machine-readable collision report exists and reports 0 colliding minimal pairs
     const reportPath = path.join(

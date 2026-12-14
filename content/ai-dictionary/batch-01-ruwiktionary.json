@@ -337,28 +337,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0016",
-      "lemma_lez": "айгъур",
-      "translation_ru": "жеребец",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "айгъур",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:айгъур",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B0%D0%B9%D0%B3%D1%8A%D1%83%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0017",
       "lemma_lez": "акахьай",
       "translation_ru": "хаотический, хаотичный; беспорядочный",
@@ -418,28 +396,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:акустикадин",
         "url": "https://ru.wiktionary.org/wiki/%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0020",
-      "lemma_lez": "акъатун",
-      "translation_ru": "выбывать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "акъатун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:акъатун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B0%D0%BA%D1%8A%D0%B0%D1%82%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -638,28 +594,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:алучаяр",
         "url": "https://ru.wiktionary.org/wiki/%D0%B0%D0%BB%D1%83%D1%87%D0%B0%D1%8F%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0030",
-      "lemma_lez": "алчудрун",
-      "translation_ru": "вращать, крутить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "алчудрун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:алчудрун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B0%D0%BB%D1%87%D1%83%D0%B4%D1%80%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -999,50 +933,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0046",
-      "lemma_lez": "ашпаз",
-      "translation_ru": "повар",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "ашпаз",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ашпаз",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B0%D1%88%D0%BF%D0%B0%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0047",
-      "lemma_lez": "багъбан",
-      "translation_ru": "садовник",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "багъбан",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:багъбан",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B0%D0%B3%D1%8A%D0%B1%D0%B0%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0048",
       "lemma_lez": "багьа",
       "translation_ru": "дорогой, дорогостоящий",
@@ -1080,28 +970,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:бакъкъал",
         "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B0%D0%BA%D1%8A%D0%BA%D1%8A%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0050",
-      "lemma_lez": "бальзамламишун",
-      "translation_ru": "бальзамировать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "бальзамламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:бальзамламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B0%D0%BB%D1%8C%D0%B7%D0%B0%D0%BC%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -1351,28 +1219,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0062",
-      "lemma_lez": "беневша",
-      "translation_ru": "фиалка",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "беневша",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:беневша",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B5%D0%BD%D0%B5%D0%B2%D1%88%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0063",
       "lemma_lez": "бешерият",
       "translation_ru": "человечество",
@@ -1410,50 +1256,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:беябурчивал",
         "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B5%D1%8F%D0%B1%D1%83%D1%80%D1%87%D0%B8%D0%B2%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0065",
-      "lemma_lez": "библиотекар",
-      "translation_ru": "библиотекарь",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "библиотекар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:библиотекар",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0066",
-      "lemma_lez": "бинеламишун",
-      "translation_ru": "базировать, основывать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "бинеламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:бинеламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D0%B8%D0%BD%D0%B5%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -1615,28 +1417,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0074",
-      "lemma_lez": "буксоватун",
-      "translation_ru": "буксовать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "буксоватун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:буксоватун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B1%D1%83%D0%BA%D1%81%D0%BE%D0%B2%D0%B0%D1%82%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0075",
       "lemma_lez": "бурж",
       "translation_ru": "долг",
@@ -1681,28 +1461,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0077",
-      "lemma_lez": "вак",
-      "translation_ru": "свинья",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "вак",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:вак",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B2%D0%B0%D0%BA",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0078",
       "lemma_lez": "вакцинация",
       "translation_ru": "вакцинация; вакцинирование, прививка",
@@ -1740,28 +1498,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:валерьяна",
         "url": "https://ru.wiktionary.org/wiki/%D0%B2%D0%B0%D0%BB%D0%B5%D1%80%D1%8C%D1%8F%D0%BD%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0080",
-      "lemma_lez": "вахкун",
-      "translation_ru": "вручать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "вахкун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:вахкун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B2%D0%B0%D1%85%D0%BA%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -1923,28 +1659,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0088",
-      "lemma_lez": "вугун",
-      "translation_ru": "вручать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "вугун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:вугун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B2%D1%83%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0089",
       "lemma_lez": "вяде",
       "translation_ru": "время",
@@ -1960,28 +1674,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:вяде",
         "url": "https://ru.wiktionary.org/wiki/%D0%B2%D1%8F%D0%B4%D0%B5",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0090",
-      "lemma_lez": "гадрун",
-      "translation_ru": "бросать, кидать, метать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гадрун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гадрун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D0%B0%D0%B4%D1%80%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -2026,28 +1718,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:галтадун",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D0%B0%D0%BB%D1%82%D0%B0%D0%B4%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0093",
-      "lemma_lez": "гар",
-      "translation_ru": "ветер",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гар",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D0%B0%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -2561,50 +2231,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0117",
-      "lemma_lez": "гурар",
-      "translation_ru": "лестница",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гурар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гурар",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%80%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0118",
-      "lemma_lez": "гургум",
-      "translation_ru": "гром",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гургум",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гургум",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%80%D0%B3%D1%83%D0%BC",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0119",
       "lemma_lez": "гурлувал",
       "translation_ru": "великолепие",
@@ -2648,28 +2274,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:гурцIул",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%80%D1%86I%D1%83%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0121",
-      "lemma_lez": "гуьзгуь",
-      "translation_ru": "зеркало",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гуьзгуь",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гуьзгуь",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%8C%D0%B7%D0%B3%D1%83%D1%8C",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -2721,72 +2325,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0124",
-      "lemma_lez": "гуьл",
-      "translation_ru": "цветок",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гуьл",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гуьл",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%8C%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0125",
-      "lemma_lez": "гуьлуьт",
-      "translation_ru": "чулок",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гуьлуьт",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гуьлуьт",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%8C%D0%BB%D1%83%D1%8C%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0126",
-      "lemma_lez": "гуьндуьз",
-      "translation_ru": "игла, иголка (швейная)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гуьндуьз",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гуьндуьз",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%8C%D0%BD%D0%B4%D1%83%D1%8C%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0127",
       "lemma_lez": "гуьрз",
       "translation_ru": "меч",
@@ -2802,28 +2340,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:гуьрз",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%83%D1%8C%D1%80%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0128",
-      "lemma_lez": "гъал",
-      "translation_ru": "нитка, нить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гъал",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гъал",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8A%D0%B0%D0%BB",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -2919,28 +2435,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0133",
-      "lemma_lez": "гьава",
-      "translation_ru": "погода",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гьава",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гьава",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D0%B2%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0134",
       "lemma_lez": "гьаваян",
       "translation_ru": "бесплатный",
@@ -2956,28 +2450,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:гьаваян",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D0%B2%D0%B0%D1%8F%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0135",
-      "lemma_lez": "гьаваяр",
-      "translation_ru": "погода",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гьаваяр",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гьаваяр",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D0%B2%D0%B0%D1%8F%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -3073,28 +2545,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0140",
-      "lemma_lez": "гьалчун",
-      "translation_ru": "бросать, кидать, метать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гьалчун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гьалчун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D0%BB%D1%87%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0141",
       "lemma_lez": "гьарам",
       "translation_ru": "запретный, запрещённый",
@@ -3154,28 +2604,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:гьахъсуз",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D1%85%D1%8A%D1%81%D1%83%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0144",
-      "lemma_lez": "гьашарат",
-      "translation_ru": "насекомое",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "гьашарат",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:гьашарат",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D0%B0%D1%88%D0%B0%D1%80%D0%B0%D1%82",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -3308,28 +2736,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:гьуьрият",
         "url": "https://ru.wiktionary.org/wiki/%D0%B3%D1%8C%D1%83%D1%8C%D1%80%D0%B8%D1%8F%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0151",
-      "lemma_lez": "дабан",
-      "translation_ru": "каблук",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "дабан",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дабан",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D0%B0%D0%B1%D0%B0%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -3579,72 +2985,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0163",
-      "lemma_lez": "демократияламишун",
-      "translation_ru": "демократизировать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "демократияламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:демократияламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D0%B5%D0%BC%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%B8%D1%8F%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0164",
-      "lemma_lez": "дергес",
-      "translation_ru": "коса (инструмент)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "дергес",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дергес",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D0%B5%D1%80%D0%B3%D0%B5%D1%81",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0165",
-      "lemma_lez": "дерзи",
-      "translation_ru": "портной",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "дерзи",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дерзи",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D0%B5%D1%80%D0%B7%D0%B8",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0166",
       "lemma_lez": "деринар",
       "translation_ru": "глубина",
@@ -3843,52 +3183,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0175",
-      "lemma_lez": "дувул",
-      "translation_ru": "корень",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "дувул",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дувул",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D1%83%D0%B2%D1%83%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0176",
-      "lemma_lez": "дугун",
-      "translation_ru": "поливать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [
-        "яд гун"
-      ],
-      "dialect": null,
-      "original_spelling": "дугун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дугун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D1%83%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0177",
       "lemma_lez": "дулдурма",
       "translation_ru": "колбаса",
@@ -4021,28 +3315,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0183",
-      "lemma_lez": "дуьнья",
-      "translation_ru": "вселенная, мир, земля, свет",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "дуьнья",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:дуьнья",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B4%D1%83%D1%8C%D0%BD%D1%8C%D1%8F",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0184",
       "lemma_lez": "дяве",
       "translation_ru": "война",
@@ -4168,28 +3440,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:жигъир",
         "url": "https://ru.wiktionary.org/wiki/%D0%B6%D0%B8%D0%B3%D1%8A%D0%B8%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0190",
-      "lemma_lez": "жинсвилин алакъа",
-      "translation_ru": "половой акт",
-      "alternative_translations_ru": [],
-      "part_of_speech": "phrase",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "жинсвилин алакъа",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:жинсвилин алакъа",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B6%D0%B8%D0%BD%D1%81%D0%B2%D0%B8%D0%BB%D0%B8%D0%BD_%D0%B0%D0%BB%D0%B0%D0%BA%D1%8A%D0%B0",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -4439,28 +3689,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0202",
-      "lemma_lez": "залзала",
-      "translation_ru": "землетрясение",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "залзала",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:залзала",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B7%D0%B0%D0%BB%D0%B7%D0%B0%D0%BB%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0203",
       "lemma_lez": "замана",
       "translation_ru": "время",
@@ -4498,28 +3726,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:заминвал",
         "url": "https://ru.wiktionary.org/wiki/%D0%B7%D0%B0%D0%BC%D0%B8%D0%BD%D0%B2%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0205",
-      "lemma_lez": "запун",
-      "translation_ru": "мыло",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "запун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:запун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%B7%D0%B0%D0%BF%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -5209,31 +4415,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0237",
-      "lemma_lez": "катун",
-      "translation_ru": "бежать, бегать; убегать; сбегать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [
-        "зверун",
-        "чукурун"
-      ],
-      "dialect": null,
-      "original_spelling": "катун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:катун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D0%B0%D1%82%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0238",
       "lemma_lez": "каф",
       "translation_ru": "пена",
@@ -5505,30 +4686,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0250",
-      "lemma_lez": "ккал",
-      "translation_ru": "корова",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [
-        "кал"
-      ],
-      "dialect": null,
-      "original_spelling": "ккал",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ккал",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D0%BA%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0251",
       "lemma_lez": "корреспондент",
       "translation_ru": "корреспондент, репортёр",
@@ -5600,50 +4757,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0254",
-      "lemma_lez": "куьзун",
-      "translation_ru": "фильтровать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "куьзун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:куьзун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%83%D1%8C%D0%B7%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0255",
-      "lemma_lez": "куьлег",
-      "translation_ru": "ключ",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "куьлег",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:куьлег",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%83%D1%8C%D0%BB%D0%B5%D0%B3",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0256",
       "lemma_lez": "къазанжисуз",
       "translation_ru": "бесприбыльный",
@@ -5659,50 +4772,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:къазанжисуз",
         "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B6%D0%B8%D1%81%D1%83%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0257",
-      "lemma_lez": "къай",
-      "translation_ru": "ветер",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къай",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къай",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B0%D0%B9",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0258",
-      "lemma_lez": "къапанар",
-      "translation_ru": "весы",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къапанар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къапанар",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B0%D0%BF%D0%B0%D0%BD%D0%B0%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -5776,50 +4845,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0262",
-      "lemma_lez": "къвал",
-      "translation_ru": "дождь",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къвал",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къвал",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B2%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0263",
-      "lemma_lez": "къван",
-      "translation_ru": "камень",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къван",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къван",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B2%D0%B0%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0264",
       "lemma_lez": "къетне",
       "translation_ru": "сегодня",
@@ -5886,28 +4911,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0267",
-      "lemma_lez": "къийигъ",
-      "translation_ru": "игла, иголка (швейная)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къийигъ",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къийигъ",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B8%D0%B9%D0%B8%D0%B3%D1%8A",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0268",
       "lemma_lez": "къимет",
       "translation_ru": "цена, стоимость",
@@ -5923,28 +4926,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:къимет",
         "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B8%D0%BC%D0%B5%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0269",
-      "lemma_lez": "къуларбан",
-      "translation_ru": "домосед",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "къуларбан",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:къуларбан",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8A%D1%83%D0%BB%D0%B0%D1%80%D0%B1%D0%B0%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -6089,28 +5070,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0276",
-      "lemma_lez": "кьуланфер",
-      "translation_ru": "полночь",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "кьуланфер",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:кьуланфер",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D1%8C%D1%83%D0%BB%D0%B0%D0%BD%D1%84%D0%B5%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0277",
       "lemma_lez": "кӀарасдин",
       "translation_ru": "деревянный",
@@ -6126,50 +5085,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:кӀарасдин",
         "url": "https://ru.wiktionary.org/wiki/%D0%BA%D3%80%D0%B0%D1%80%D0%B0%D1%81%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0278",
-      "lemma_lez": "кӀватӀун",
-      "translation_ru": "суммировать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "кӏватӏун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:кӏватӏун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D3%8F%D0%B2%D0%B0%D1%82%D3%8F%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0279",
-      "lemma_lez": "кӀвачер",
-      "translation_ru": "четвертовать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "кӏвачер",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:кӏвачер",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BA%D3%8F%D0%B2%D0%B0%D1%87%D0%B5%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -6214,72 +5129,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:кӀезри",
         "url": "https://ru.wiktionary.org/wiki/%D0%BA%D3%80%D0%B5%D0%B7%D1%80%D0%B8",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0282",
-      "lemma_lez": "лавар",
-      "translation_ru": "верблюд",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "лавар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:лавар",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BB%D0%B0%D0%B2%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0283",
-      "lemma_lez": "лагун",
-      "translation_ru": "лагуна",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "лагун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:лагун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BB%D0%B0%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0284",
-      "lemma_lez": "лелев",
-      "translation_ru": "шакал (Canis aureus)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "лелев",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:лелев",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BB%D0%B5%D0%BB%D0%B5%D0%B2",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -6423,28 +5272,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0291",
-      "lemma_lez": "магнитламишун",
-      "translation_ru": "намагничивать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "магнитламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:магнитламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0292",
       "lemma_lez": "мал",
       "translation_ru": "скот, скотина",
@@ -6560,50 +5387,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0297",
-      "lemma_lez": "мез",
-      "translation_ru": "язык (мышечный орган)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "мез",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:мез",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%B5%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0298",
-      "lemma_lez": "мезре",
-      "translation_ru": "поле, пашня",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "мезре",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:мезре",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%B5%D0%B7%D1%80%D0%B5",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0299",
       "lemma_lez": "мекьивал",
       "translation_ru": "простуда",
@@ -6670,28 +5453,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0302",
-      "lemma_lez": "мерез",
-      "translation_ru": "верёвка",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "мерез",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:мерез",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%B5%D1%80%D0%B5%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0303",
       "lemma_lez": "меслятрун",
       "translation_ru": "примирение",
@@ -6714,74 +5475,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0304",
-      "lemma_lez": "микьнатӀисламишун",
-      "translation_ru": "намагничивать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "микьнатӏисламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:микьнатӏисламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%B8%D0%BA%D1%8C%D0%BD%D0%B0%D1%82%D3%8F%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0305",
-      "lemma_lez": "моторизоватун",
-      "translation_ru": "моторизовать, моторизировать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "моторизоватун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:моторизоватун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%BE%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0306",
-      "lemma_lez": "муг",
-      "translation_ru": "гнездо",
-      "alternative_translations_ru": [
-        "дом, семья, домашний очаг"
-      ],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "муг",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:муг",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D0%B3",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0307",
       "lemma_lez": "музыкадин",
       "translation_ru": "музыкальный",
@@ -6797,50 +5490,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:музыкадин",
         "url": "https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0308",
-      "lemma_lez": "мукӀратӀ",
-      "translation_ru": "ножницы",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "мукӀратӀ",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:мукӀратӀ",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D0%BA%D3%80%D1%80%D0%B0%D1%82%D3%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0309",
-      "lemma_lez": "мускул",
-      "translation_ru": "мускул; мышца",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "мускул",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:мускул",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D1%81%D0%BA%D1%83%D0%BB",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -6885,72 +5534,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:муьжуьд",
         "url": "https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D1%8C%D0%B6%D1%83%D1%8C%D0%B4",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0312",
-      "lemma_lez": "набатат",
-      "translation_ru": "растение",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "набатат",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:набатат",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BD%D0%B0%D0%B1%D0%B0%D1%82%D0%B0%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0313",
-      "lemma_lez": "нажах",
-      "translation_ru": "топор",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "нажах",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:нажах",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BD%D0%B0%D0%B6%D0%B0%D1%85",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0314",
-      "lemma_lez": "наргимиш",
-      "translation_ru": "мышьяк",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "наргимиш",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:наргимиш",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BD%D0%B0%D1%80%D0%B3%D0%B8%D0%BC%D0%B8%D1%88",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7051,50 +5634,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:нугъатдин",
         "url": "https://ru.wiktionary.org/wiki/%D0%BD%D1%83%D0%B3%D1%8A%D0%B0%D1%82%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0319",
-      "lemma_lez": "нуькӀ",
-      "translation_ru": "маленькая птица",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "нуькӏ",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:нуькӏ",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BD%D1%83%D1%8C%D0%BA%D3%8F",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0320",
-      "lemma_lez": "окисламишун",
-      "translation_ru": "окислять",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "окисламишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:окисламишун",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D0%B0%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7234,28 +5773,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0327",
-      "lemma_lez": "паюн",
-      "translation_ru": "делить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "паюн",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:паюн",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B0%D1%8E%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0328",
       "lemma_lez": "педагогикадин",
       "translation_ru": "педагогический",
@@ -7271,74 +5788,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:педагогикадин",
         "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3%D0%B8%D0%BA%D0%B0%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0329",
-      "lemma_lez": "пек",
-      "translation_ru": "тряпка",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "пек",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:пек",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B5%D0%BA",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0330",
-      "lemma_lez": "пенжер",
-      "translation_ru": "окно",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [
-        "дакӀар"
-      ],
-      "dialect": null,
-      "original_spelling": "пенжер",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:пенжер",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B5%D0%BD%D0%B6%D0%B5%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0331",
-      "lemma_lez": "перем",
-      "translation_ru": "рубаха, рубашка",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "перем",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:перем",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B5%D1%80%D0%B5%D0%BC",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7366,55 +5815,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:Пермдин край",
         "url": "https://ru.wiktionary.org/wiki/%D0%9F%D0%B5%D1%80%D0%BC%D0%B4%D0%B8%D0%BD_%D0%BA%D1%80%D0%B0%D0%B9",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0333",
-      "lemma_lez": "пеш",
-      "translation_ru": "лист",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "пеш",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:пеш",
-        "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B5%D1%88",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0334",
-      "lemma_lez": "Пиреней зуростров",
-      "translation_ru": "Пиренейский полуостров, Иберийский полуостров",
-      "alternative_translations_ru": [],
-      "part_of_speech": "phrase",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [
-        {
-          "sentence_lez": "текст=",
-          "translation_ru": null
-        }
-      ],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "Пиреней зуростров",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:Пиреней зуростров",
-        "url": "https://ru.wiktionary.org/wiki/%D0%9F%D0%B8%D1%80%D0%B5%D0%BD%D0%B5%D0%B9_%D0%B7%D1%83%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7510,50 +5910,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0339",
-      "lemma_lez": "раб",
-      "translation_ru": "игла, иголка (швейная)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "раб",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:раб",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D0%B1",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0340",
-      "lemma_lez": "раг",
-      "translation_ru": "скала",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "раг",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:раг",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D0%B3",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0341",
       "lemma_lez": "рагъв",
       "translation_ru": "муть, мутность",
@@ -7571,28 +5927,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:рагъв",
         "url": "https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D0%B3%D1%8A%D0%B2",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0342",
-      "lemma_lez": "ракӀар",
-      "translation_ru": "дверь",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "ракӀар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ракӀар",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D0%BA%D3%80%D0%B0%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7622,81 +5956,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0344",
-      "lemma_lez": "ругун",
-      "translation_ru": "кипятить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "ругун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ругун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D1%83%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0345",
-      "lemma_lez": "рук",
-      "translation_ru": "лес",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [
-        {
-          "sentence_lez": "жугъура ваз са кӀеви рук, гьалт тавурай вал чинерук",
-          "translation_ru": null
-        }
-      ],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "рук",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:рук",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D1%83%D0%BA",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0346",
-      "lemma_lez": "рум гун",
-      "translation_ru": "толкать",
-      "alternative_translations_ru": [
-        "эцягъун"
-      ],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [
-        "эцягъун"
-      ],
-      "dialect": null,
-      "original_spelling": "рум гун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:рум гун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%80%D1%83%D0%BC_%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0347",
       "lemma_lez": "сагъвал",
       "translation_ru": "здоровье",
@@ -7712,28 +5971,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:сагъвал",
         "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B0%D0%B3%D1%8A%D0%B2%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0348",
-      "lemma_lez": "сайга",
-      "translation_ru": "сайга, сайгак (Saiga tatarica)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "сайга",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:сайга",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B0%D0%B9%D0%B3%D0%B0",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7783,74 +6020,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:свах",
         "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B2%D0%B0%D1%85",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0351",
-      "lemma_lez": "серг",
-      "translation_ru": "чеснок (Allium sativum)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "food_drink",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "серг",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:серг",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B5%D1%80%D0%B3",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0352",
-      "lemma_lez": "серкер",
-      "translation_ru": "чеснок (Allium sativum)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "food_drink",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "серкер",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:серкер",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B5%D1%80%D0%BA%D0%B5%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0353",
-      "lemma_lez": "сив",
-      "translation_ru": "рот",
-      "alternative_translations_ru": [
-        "устье (реки)"
-      ],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "сив",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:сив",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D0%B8%D0%B2",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -7990,28 +6159,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0360",
-      "lemma_lez": "сув",
-      "translation_ru": "гора",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "сув",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:сув",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D1%83%D0%B2",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0361",
       "lemma_lez": "сурпа",
       "translation_ru": "суп",
@@ -8027,50 +6174,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:сурпа",
         "url": "https://ru.wiktionary.org/wiki/%D1%81%D1%83%D1%80%D0%BF%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0362",
-      "lemma_lez": "суьзмишун",
-      "translation_ru": "фильтровать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "суьзмишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:суьзмишун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%81%D1%83%D1%8C%D0%B7%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0363",
-      "lemma_lez": "тава",
-      "translation_ru": "сковорода",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "тава",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:тава",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B0%D0%B2%D0%B0",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -8122,50 +6225,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0366",
-      "lemma_lez": "тапшурмишун",
-      "translation_ru": "вручать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "тапшурмишун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:тапшурмишун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B0%D0%BF%D1%88%D1%83%D1%80%D0%BC%D0%B8%D1%88%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0367",
-      "lemma_lez": "тар",
-      "translation_ru": "дерево",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "тар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:тар",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0368",
       "lemma_lez": "тарифрин",
       "translation_ru": "хвалебный",
@@ -8203,50 +6262,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:тарих",
         "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B0%D1%80%D0%B8%D1%85",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0370",
-      "lemma_lez": "терез",
-      "translation_ru": "весы",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "терез",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:терез",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B5%D1%80%D0%B5%D0%B7",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0371",
-      "lemma_lez": "терезар",
-      "translation_ru": "весы",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "терезар",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:терезар",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D0%B5%D1%80%D0%B5%D0%B7%D0%B0%D1%80",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -8342,50 +6357,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0376",
-      "lemma_lez": "ттун",
-      "translation_ru": "брить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "ттун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ттун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D1%82%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0377",
-      "lemma_lez": "туькьуьнун",
-      "translation_ru": "глотать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "туькьуьнун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:туькьуьнун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D1%83%D1%8C%D0%BA%D1%8C%D1%83%D1%8C%D0%BD%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0378",
       "lemma_lez": "туькӀуьрдай",
       "translation_ru": "изобретательный",
@@ -8452,72 +6423,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0381",
-      "lemma_lez": "тӀебиат",
-      "translation_ru": "природа",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "тӀебиат",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:тӀебиат",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D3%80%D0%B5%D0%B1%D0%B8%D0%B0%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0382",
-      "lemma_lez": "тӀиш",
-      "translation_ru": "устье (реки)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "тӀиш",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:тӀиш",
-        "url": "https://ru.wiktionary.org/wiki/%D1%82%D3%80%D0%B8%D1%88",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0383",
-      "lemma_lez": "угьуьяр",
-      "translation_ru": "кашель",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "food_drink",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "угьуьяр",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:угьуьяр",
-        "url": "https://ru.wiktionary.org/wiki/%D1%83%D0%B3%D1%8C%D1%83%D1%8C%D1%8F%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0384",
       "lemma_lez": "улуб",
       "translation_ru": "книга",
@@ -8562,28 +6467,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0386",
-      "lemma_lez": "уьгьуь",
-      "translation_ru": "кашель",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "food_drink",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "уьгьуь",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:уьгьуь",
-        "url": "https://ru.wiktionary.org/wiki/%D1%83%D1%8C%D0%B3%D1%8C%D1%83%D1%8C",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0387",
       "lemma_lez": "фикир",
       "translation_ru": "мысль",
@@ -8606,50 +6489,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0388",
-      "lemma_lez": "финансироватун",
-      "translation_ru": "финансировать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "финансироватун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:финансироватун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%84%D0%B8%D0%BD%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0389",
-      "lemma_lez": "фортепиано",
-      "translation_ru": "фортепиано (фортепьяно)",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "фортепиано",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:фортепиано",
-        "url": "https://ru.wiktionary.org/wiki/%D1%84%D0%BE%D1%80%D1%82%D0%B5%D0%BF%D0%B8%D0%B0%D0%BD%D0%BE",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0390",
       "lemma_lez": "хабарар",
       "translation_ru": "информация",
@@ -8665,28 +6504,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:хабарар",
         "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%B0%D0%B1%D0%B0%D1%80%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0391",
-      "lemma_lez": "халича",
-      "translation_ru": "ковёр",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "халича",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:халича",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%B0%D0%BB%D0%B8%D1%87%D0%B0",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -8736,52 +6553,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:хват",
         "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%B2%D0%B0%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0394",
-      "lemma_lez": "хел",
-      "translation_ru": "рукав (деталь одежды)",
-      "alternative_translations_ru": [
-        "ветка"
-      ],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хел",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хел",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%B5%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0395",
-      "lemma_lez": "хзан",
-      "translation_ru": "семья",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хзан",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хзан",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%B7%D0%B0%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -8855,28 +6626,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0399",
-      "lemma_lez": "хкягъун",
-      "translation_ru": "выбирать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хкягъун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хкягъун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D0%BA%D1%8F%D0%B3%D1%8A%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0400",
       "lemma_lez": "хордин",
       "translation_ru": "хоровой",
@@ -8914,140 +6663,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:хронологиядин",
         "url": "https://ru.wiktionary.org/wiki/%D1%85%D1%80%D0%BE%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%D0%B4%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0402",
-      "lemma_lez": "хуьруьн майишат",
-      "translation_ru": "сельское хозяйство",
-      "alternative_translations_ru": [],
-      "part_of_speech": "phrase",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хуьруьн майишат",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хуьруьн майишат",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D1%83%D1%8C%D1%80%D1%83%D1%8C%D0%BD_%D0%BC%D0%B0%D0%B9%D0%B8%D1%88%D0%B0%D1%82",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0403",
-      "lemma_lez": "хъуьруьн",
-      "translation_ru": "смеяться",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хъуьруьн",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хъуьруьн",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D1%8A%D1%83%D1%8C%D1%80%D1%83%D1%8C%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0404",
-      "lemma_lez": "хъчин",
-      "translation_ru": "брызгать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "хъчин",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:хъчин",
-        "url": "https://ru.wiktionary.org/wiki/%D1%85%D1%8A%D1%87%D0%B8%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0405",
-      "lemma_lez": "цал",
-      "translation_ru": "стена",
-      "alternative_translations_ru": [
-        "забор"
-      ],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "цал",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:цал",
-        "url": "https://ru.wiktionary.org/wiki/%D1%86%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0406",
-      "lemma_lez": "циф",
-      "translation_ru": "облако",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "циф",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:циф",
-        "url": "https://ru.wiktionary.org/wiki/%D1%86%D0%B8%D1%84",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0407",
-      "lemma_lez": "цӀай",
-      "translation_ru": "огонь",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "цӏай",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:цӏай",
-        "url": "https://ru.wiktionary.org/wiki/%D1%86%D3%8F%D0%B0%D0%B9",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9168,28 +6783,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0413",
-      "lemma_lez": "чукӀул",
-      "translation_ru": "нож",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чукӏул",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чукӏул",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D1%83%D0%BA%D3%8F%D1%83%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0414",
       "lemma_lez": "чуплах",
       "translation_ru": "голый, нагой",
@@ -9212,28 +6805,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0415",
-      "lemma_lez": "чухва",
-      "translation_ru": "черкеска",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чухва",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чухва",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D1%83%D1%85%D0%B2%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0416",
       "lemma_lez": "чуьнуьхай",
       "translation_ru": "краденый, ворованный",
@@ -9249,50 +6820,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:чуьнуьхай",
         "url": "https://ru.wiktionary.org/wiki/%D1%87%D1%83%D1%8C%D0%BD%D1%83%D1%8C%D1%85%D0%B0%D0%B9",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0417",
-      "lemma_lez": "чуьнуьхун",
-      "translation_ru": "воровать, красть",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чуьнуьхун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чуьнуьхун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D1%83%D1%8C%D0%BD%D1%83%D1%8C%D1%85%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0418",
-      "lemma_lez": "чуьхуьн",
-      "translation_ru": "мыть",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чуьхуьн",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чуьхуьн",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D1%83%D1%8C%D1%85%D1%83%D1%8C%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9359,72 +6886,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:чӀав",
         "url": "https://ru.wiktionary.org/wiki/%D1%87%D3%80%D0%B0%D0%B2",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0422",
-      "lemma_lez": "чӀугун",
-      "translation_ru": "курить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чӀугун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чӀугун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D3%80%D1%83%D0%B3%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0423",
-      "lemma_lez": "ЧӀулав гьуьл",
-      "translation_ru": "Чёрное море",
-      "alternative_translations_ru": [],
-      "part_of_speech": "phrase",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "ЧӀулав гьуьл",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:ЧӀулав гьуьл",
-        "url": "https://ru.wiktionary.org/wiki/%D0%A7%D3%80%D1%83%D0%BB%D0%B0%D0%B2_%D0%B3%D1%8C%D1%83%D1%8C%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0424",
-      "lemma_lez": "чӀурун",
-      "translation_ru": "вычёркивать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "чӀурун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:чӀурун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%87%D3%80%D1%83%D1%80%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9546,28 +7007,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0430",
-      "lemma_lez": "эгъуьнун",
-      "translation_ru": "&#32;бурить; сверлить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "эгъуьнун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:эгъуьнун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%B3%D1%8A%D1%83%D1%8C%D0%BD%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0431",
       "lemma_lez": "экуьнин зарбвал",
       "translation_ru": "скорость света",
@@ -9583,28 +7022,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:экуьнин зарбвал",
         "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%BA%D1%83%D1%8C%D0%BD%D0%B8%D0%BD_%D0%B7%D0%B0%D1%80%D0%B1%D0%B2%D0%B0%D0%BB",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0432",
-      "lemma_lez": "экъечӀун",
-      "translation_ru": "выбывать",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "экъечӀун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:экъечӀун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%BA%D1%8A%D0%B5%D1%87%D3%80%D1%83%D0%BD",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9678,50 +7095,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0436",
-      "lemma_lez": "элкъуьн",
-      "translation_ru": "вращаться, вертеться, крутиться",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "элкъуьн",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:элкъуьн",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%BB%D0%BA%D1%8A%D1%83%D1%8C%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0437",
-      "lemma_lez": "элкъуьрун",
-      "translation_ru": "вращать, крутить",
-      "alternative_translations_ru": [],
-      "part_of_speech": "verb",
-      "theme": "actions_verbs",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "элкъуьрун",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:элкъуьрун",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%BB%D0%BA%D1%8A%D1%83%D1%8C%D1%80%D1%83%D0%BD",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0438",
       "lemma_lez": "энтикъа",
       "translation_ru": "антикварный",
@@ -9737,28 +7110,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:энтикъа",
         "url": "https://ru.wiktionary.org/wiki/%D1%8D%D0%BD%D1%82%D0%B8%D0%BA%D1%8A%D0%B0",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0439",
-      "lemma_lez": "эркек",
-      "translation_ru": "мужчина, муж",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "family_people",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "эркек",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:эркек",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8D%D1%80%D0%BA%D0%B5%D0%BA",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9803,28 +7154,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:эхиримжиди",
         "url": "https://ru.wiktionary.org/wiki/%D1%8D%D1%85%D0%B8%D1%80%D0%B8%D0%BC%D0%B6%D0%B8%D0%B4%D0%B8",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0442",
-      "lemma_lez": "юрф",
-      "translation_ru": "лопатка",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "юрф",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:юрф",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8E%D1%80%D1%84",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
@@ -9912,28 +7241,6 @@
       "review_status": "awaiting_review"
     },
     {
-      "id": "ai-ruwikt-0446",
-      "lemma_lez": "якӀв",
-      "translation_ru": "топор",
-      "alternative_translations_ru": [],
-      "part_of_speech": "noun",
-      "theme": "household_everyday",
-      "definition_ru": null,
-      "examples": [],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "якӀв",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:якӀв",
-        "url": "https://ru.wiktionary.org/wiki/%D1%8F%D0%BA%D3%80%D0%B2",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
       "id": "ai-ruwikt-0447",
       "lemma_lez": "ярар",
       "translation_ru": "корь",
@@ -9949,33 +7256,6 @@
         "name": "Russian Wiktionary (ru.wiktionary.org)",
         "id": "ruwikt:ярар",
         "url": "https://ru.wiktionary.org/wiki/%D1%8F%D1%80%D0%B0%D1%80",
-        "license": "CC BY-SA 4.0",
-        "retrieved_at": "2026-12-12",
-        "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."
-      },
-      "review_status": "awaiting_review"
-    },
-    {
-      "id": "ai-ruwikt-0448",
-      "lemma_lez": "Яру гьуьл",
-      "translation_ru": "Красное море",
-      "alternative_translations_ru": [],
-      "part_of_speech": "phrase",
-      "theme": "nature_animals",
-      "definition_ru": null,
-      "examples": [
-        {
-          "sentence_lez": "текст=",
-          "translation_ru": null
-        }
-      ],
-      "synonyms": [],
-      "dialect": null,
-      "original_spelling": "Яру гьуьл",
-      "source": {
-        "name": "Russian Wiktionary (ru.wiktionary.org)",
-        "id": "ruwikt:Яру гьуьл",
-        "url": "https://ru.wiktionary.org/wiki/%D0%AF%D1%80%D1%83_%D0%B3%D1%8C%D1%83%D1%8C%D0%BB",
         "license": "CC BY-SA 4.0",
         "retrieved_at": "2026-12-12",
         "notes": "Extracted via official MediaWiki Action API from {{-lez-}} section; awaiting manual native-speaker review."

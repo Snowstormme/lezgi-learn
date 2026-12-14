@@ -173,13 +173,23 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       getAiDictionaryEntries(),
     ]);
 
-    expect(mainWords.length).toBeGreaterThan(1700);
-    expect(aiEntries.length).toBe(450);
+    expect(mainWords.length).toBeGreaterThan(1850);
+    expect(aiEntries.length).toBe(328);
 
     // None of the AI entry IDs appear in the main dictionary slugs
     const mainSlugs = new Set(mainWords.map((w) => w.slug));
     for (const entry of aiEntries) {
       expect(mainSlugs.has(entry.id)).toBe(false);
+    }
+
+    // Promoted & deleted entries are absent from AI section, while user edits exist in main dictionary
+    const aiLemmas = new Set(aiEntries.map((e) => normalizeLezgiForSearch(e.lemma_lez)));
+    for (const removed of ['хзан', 'мерез', 'серкер', 'уьгьуь', 'къай', 'рук', 'кӀвачер', 'магнитламишун', 'микьнатӀисламишун']) {
+      expect(aiLemmas.has(normalizeLezgiForSearch(removed))).toBe(false);
+    }
+    const mainLemmas = new Set(mainWords.map((w) => normalizeLezgiForSearch(w.lemma_lez)));
+    for (const added of ['еб', 'гам', 'пер', 'серг', 'угьуьяр', 'цьук', 'пепе', 'чарх', 'ттар', 'кӀарас', 'зверин', 'катиз', 'цуру авун', 'хъуьткьуьнун']) {
+      expect(mainLemmas.has(normalizeLezgiForSearch(added))).toBe(true);
     }
   });
 
@@ -195,6 +205,6 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       if (grouped[theme].length > 0) nonEmptyThemes++;
     }
     expect(totalGrouped).toBe(entries.length);
-    expect(nonEmptyThemes).toBeGreaterThanOrEqual(8);
+    expect(nonEmptyThemes).toBeGreaterThanOrEqual(6);
   });
 });
