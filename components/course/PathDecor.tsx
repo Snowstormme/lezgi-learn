@@ -69,35 +69,146 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
 
 /* ------------------------------------------------------------------ shared */
 
-function Platform({ u, w = 54, night }: { u: string; w?: number; night: boolean }) {
+function Platform({
+  u,
+  w = 56,
+  night,
+  variant = "turf",
+}: {
+  u: string;
+  w?: number;
+  night: boolean;
+  variant?: "turf" | "hearth" | "rug" | "paved";
+}) {
   const h = w / 2;
   return (
     <g>
       <defs>
-        <linearGradient id={`${u}-slab`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={night ? "#26395F" : "#34507F"} />
-          <stop offset="1" stopColor={night ? "#141E3A" : "#1D2D52"} />
+        <linearGradient id={`${u}-rock-l`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={night ? "#2D4068" : "#6479A6"} />
+          <stop offset="1" stopColor={night ? "#15203B" : "#384B75"} />
+        </linearGradient>
+        <linearGradient id={`${u}-rock-m`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={night ? "#223154" : "#4E6391"} />
+          <stop offset="1" stopColor={night ? "#0E162B" : "#28385E"} />
+        </linearGradient>
+        <linearGradient id={`${u}-rock-r`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={night ? "#182340" : "#3B4D78"} />
+          <stop offset="1" stopColor={night ? "#090F20" : "#1D2A4A"} />
+        </linearGradient>
+        <linearGradient id={`${u}-soil`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={night ? "#3B2C28" : "#7A553A"} />
+          <stop offset="1" stopColor={night ? "#211819" : "#4F3522"} />
+        </linearGradient>
+        <linearGradient id={`${u}-turf`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={night ? "#24524E" : "#56AB72"} />
+          <stop offset="0.65" stopColor={night ? "#193B3E" : "#3B8657"} />
+          <stop offset="1" stopColor={night ? "#122B31" : "#2A6843"} />
         </linearGradient>
       </defs>
-      <ellipse cx="0" cy="26" rx={h + 1} ry="3" fill="#000" opacity="0.35" />
-      <rect x={-h} y="16" width={w} height="10" rx="5" fill={night ? "#0E1730" : "#14213F"} />
-      <rect
-        x={-h}
-        y="12.5"
-        width={w}
-        height="9.5"
-        rx="4.75"
-        fill={`url(#${u}-slab)`}
-        stroke={night ? "#2C406B" : "#45619A"}
-        strokeWidth="1.2"
+
+      {/* Soft ambient drop shadow below floating mountain cliff */}
+      <ellipse cx="0" cy="33.5" rx={h * 0.72} ry="3.2" fill="#000" opacity={night ? 0.42 : 0.22} />
+
+      {/* 3D faceted rocky cliff underside */}
+      <polygon
+        points={`${-h + 1.5},16.5 ${-h * 0.72},27.5 -4,31.5 -8,17`}
+        fill={`url(#${u}-rock-l)`}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points={`-8,17 -4,31.5 5,32.5 ${h * 0.36},28 9,17`}
+        fill={`url(#${u}-rock-m)`}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points={`9,17 ${h * 0.36},28 ${h * 0.78},25.5 ${h - 1.5},16.5`}
+        fill={`url(#${u}-rock-r)`}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+      {/* Subtle rock strata cracks */}
+      <path
+        d={`M${-h * 0.48} 21.5 L${-h * 0.32} 25.5 M2 21 L4.5 27.5 M${h * 0.46} 20.5 L${h * 0.58} 23.5`}
+        stroke={night ? "#3D5588" : "#8DA2CC"}
+        strokeWidth="0.65"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+
+      {/* Warm earth/soil rim */}
+      <path
+        d={`M${-h} 14.8 C${-h} 18.8 ${-h * 0.45} 20.2 0 20.2 C${h * 0.45} 20.2 ${h} 18.8 ${h} 14.8 L${h - 1.2} 17.5 C${h * 0.45} 21.2 ${-h * 0.45} 21.2 ${-h + 1.2} 17.5 Z`}
+        fill={`url(#${u}-soil)`}
+      />
+
+      {/* Organic grassy mountain turf top surface */}
+      <ellipse
+        cx="0"
+        cy="14.2"
+        rx={h + 0.8}
+        ry="5.6"
+        fill={`url(#${u}-turf)`}
+        stroke={night ? "#2F6B66" : "#6BC286"}
+        strokeWidth="0.9"
+      />
+
+      {/* Overhanging grass tufts & small mountain pebbles */}
+      <path
+        d={`M${-h + 3} 16.4 Q${-h + 5} 19 ${-h + 7.5} 17.1 M-9 19.2 Q-6.5 21.4 -4 19.4 M10 19 Q12.5 21.1 15 18.8`}
+        stroke={night ? "#1C4647" : "#357B4F"}
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        fill="none"
       />
       <path
-        d={`M${-h + 5} 14.2 H${h - 5}`}
-        stroke={night ? "#4A639A" : "#7C98D2"}
-        strokeWidth="0.8"
+        d={`M${-h + 4.5} 13.2 L${-h + 3.2} 10.6 M${-h + 6} 13.4 L${-h + 6.4} 11.1 M${h - 5.5} 13.4 L${h - 4.5} 10.9 M${h - 7.2} 13.6 L${h - 7.6} 11.5`}
+        stroke={night ? "#3B827A" : "#7AD396"}
+        strokeWidth="0.85"
         strokeLinecap="round"
-        opacity="0.6"
       />
+      <ellipse cx={-h + 8.5} cy="15.8" rx="1.9" ry="1.05" fill={night ? "#3B4F7A" : "#8B9DC2"} />
+      <ellipse cx={h - 9.5} cy="16.1" rx="1.5" ry="0.9" fill={night ? "#2D3E63" : "#7689B0"} />
+
+      {/* Scene-specific ground details */}
+      {variant === "hearth" && (
+        <ellipse
+          cx="0"
+          cy="14.2"
+          rx="18.5"
+          ry="3.9"
+          fill={night ? "#2A2123" : "#6E5039"}
+          opacity="0.85"
+        />
+      )}
+      {variant === "paved" && (
+        <>
+          <ellipse cx="-1.5" cy="15.2" rx="6.2" ry="1.9" fill={night ? "#384B75" : "#8FA2C9"} opacity="0.85" />
+          <ellipse cx="3.5" cy="17.1" rx="4.2" ry="1.3" fill={night ? "#2E3F66" : "#7D91BA"} opacity="0.8" />
+        </>
+      )}
+      {variant === "rug" && (
+        <g>
+          <polygon
+            points="-18,14.8 -3,11.2 19,13.6 5,17.8"
+            fill={night ? "#8C261D" : "#C93B2B"}
+            stroke={night ? "#D99B26" : "#F5B841"}
+            strokeWidth="0.75"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="-7,14.5 0.5,12.8 8,14.3 0.5,16.1"
+            fill={night ? "#1D3557" : "#274C77"}
+            stroke="#FBBF24"
+            strokeWidth="0.55"
+          />
+        </g>
+      )}
     </g>
   );
 }
@@ -255,7 +366,7 @@ function Campfire({ night }: SceneProps) {
       </defs>
 
       <SkyCue u={u} night={night} x={-21} y={-22} />
-      <Platform u={u} w={56} night={night} />
+      <Platform u={u} w={58} night={night} variant="hearth" />
       {/* firelight on the ground is much weaker in daylight */}
       <g opacity={night ? 1 : 0.45}>
         <ellipse cx="0" cy="15" rx="25" ry="6" fill={`url(#${u}-glow)`} className="ld-flicker" />
@@ -411,7 +522,7 @@ function Watchtower({ night }: SceneProps) {
         />
       </g>
 
-      <Platform u={u} w={58} night={night} />
+      <Platform u={u} w={60} night={night} variant="paved" />
 
       {/* neighbouring house (saklya) */}
       <rect x="11" y="3" width="16" height="11" fill={`url(#${u}-house)`} />
@@ -512,8 +623,52 @@ function Bridge({ night }: SceneProps) {
         </filter>
       </defs>
 
-      <ellipse cx="0" cy="26" rx="31" ry="2.6" fill="#000" opacity="0.35" />
-      <rect x="-31" y="11" width="62" height="14" rx="7" fill={`url(#${u}-water)`} stroke={night ? "#1E3A66" : "#2A5A92"} strokeWidth="1.2" />
+      <ellipse cx="0" cy="33.5" rx="25" ry="3.1" fill="#000" opacity={night ? 0.42 : 0.22} />
+
+      {/* 3D rocky gorge cliff underside holding the river channel */}
+      <polygon
+        points="-32,16 -24,27.5 -5,31.5 -10,17"
+        fill={night ? "#223257" : "#566C99"}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="-10,17 -5,31.5 7,32 13,17"
+        fill={night ? "#172342" : "#415582"}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+      <polygon
+        points="13,17 7,32 25,27 32,16"
+        fill={night ? "#101830" : "#2F4069"}
+        stroke={night ? "#0B1226" : "#243357"}
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+      />
+
+      <rect x="-31" y="11" width="62" height="13.5" rx="6.75" fill={`url(#${u}-water)`} stroke={night ? "#1E3A66" : "#2A5A92"} strokeWidth="1.1" />
+
+      {/* Grassy rocky riverbanks framing left and right bridge abutments */}
+      <path
+        d="M-33.5 14.5 C-33.5 11.8 -28.5 10.8 -21 11.8 L-18.5 16.5 C-25 18.2 -32 17.6 -33.5 14.5 Z"
+        fill={night ? "#1F4B48" : "#4BA168"}
+        stroke={night ? "#2F6B66" : "#6BC286"}
+        strokeWidth="0.8"
+      />
+      <path
+        d="M33.5 14.5 C33.5 11.8 28.5 10.8 21 11.8 L18.5 16.5 C25 18.2 32 17.6 33.5 14.5 Z"
+        fill={night ? "#1B4241" : "#3E8E59"}
+        stroke={night ? "#2F6B66" : "#6BC286"}
+        strokeWidth="0.8"
+      />
+      <path
+        d="M-30.5 12.2 L-31.3 9.8 M-28.8 12.4 L-28.4 10.2 M30.2 12.2 L31.1 9.9 M28.5 12.4 L28.1 10.3"
+        stroke={night ? "#3B827A" : "#7AD396"}
+        strokeWidth="0.8"
+        strokeLinecap="round"
+      />
       <g clipPath={`url(#${u}-clip)`}>
         <path d="M-17 13 C-17 24 17 24 17 13" stroke={night ? "#5B73A6" : "#8FA8DA"} strokeWidth="2.6" fill="none" opacity="0.35" className="ld-reflect" />
         {night && (
@@ -658,7 +813,7 @@ function Samovar({ night }: SceneProps) {
       <SkyCue u={u} night={night} x={-23} y={-24} />
       {/* at night the samovar gives off a soft warm glow */}
       {night && <ellipse cx="-2" cy="-2" rx="22" ry="18" fill={`url(#${u}-warm)`} className="ld-moon-glow" />}
-      <Platform u={u} w={56} night={night} />
+      <Platform u={u} w={58} night={night} variant="rug" />
 
       {/* coal glow at the base */}
       <g opacity={night ? 1 : 0.55}>
