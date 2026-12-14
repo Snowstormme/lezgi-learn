@@ -1,15 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  BookOpen,
-  Brain,
-  Cpu,
-  Flame,
-  GraduationCap,
-  Languages,
-  User,
-} from 'lucide-react';
+import { Flame, User } from 'lucide-react';
 import { Link, usePathname, useRouter } from '@/lib/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
@@ -107,11 +99,11 @@ export function MobileShell({
     pathname.startsWith('/profile/');
 
   const navItems = [
-    { href: '/learn', label: tNav('learn'), icon: GraduationCap, prefetch: true },
-    { href: '/review', label: tNav('review'), icon: Brain, prefetch: true },
-    { href: '/dictionary', label: tNav('dictionary'), icon: BookOpen, prefetch: true },
-    { href: '/translate', label: tNav('translate'), icon: Languages, prefetch: true },
-    { href: '/ai', label: tNav('ai'), icon: Cpu, prefetch: true },
+    { href: '/learn', label: tNav('learn'), iconSrc: '/images/nav/nav-learn.png', prefetch: true },
+    { href: '/review', label: tNav('review'), iconSrc: '/images/nav/nav-review.png', prefetch: true },
+    { href: '/dictionary', label: tNav('dictionary'), iconSrc: '/images/nav/nav-dictionary.png', prefetch: true },
+    { href: '/translate', label: tNav('translate'), iconSrc: '/images/nav/nav-translate.png', prefetch: true },
+    { href: '/ai', label: tNav('ai'), iconSrc: '/images/nav/nav-ai.png', prefetch: true },
   ];
 
   if (isFullWidthStandalone) {
@@ -272,7 +264,6 @@ export function MobileShell({
           )}
 
           {navItems.map((item) => {
-            const Icon = item.icon;
             const isActive =
               activePath === item.href || activePath.startsWith(`${item.href}/`);
             return (
@@ -282,16 +273,24 @@ export function MobileShell({
                 prefetch={item.prefetch}
                 onClick={() => handleTabSelect(item.href)}
                 className={cn(
-                  'relative z-10 flex h-14 w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 text-[10px] font-extrabold uppercase tracking-wide transition-all duration-200 active:scale-95',
+                  'relative z-10 flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-extrabold uppercase tracking-wide transition-all duration-200 active:scale-95',
                   isActive
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <Icon
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.iconSrc}
+                  alt=""
+                  width={26}
+                  height={26}
+                  aria-hidden="true"
                   className={cn(
-                    'h-5 w-5 shrink-0 stroke-[2.2] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                    isActive && '-translate-y-[1px] scale-110'
+                    'h-[26px] w-[26px] shrink-0 object-contain transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                    isActive
+                      ? '-translate-y-[1px] scale-110 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.28)]'
+                      : 'opacity-80 hover:opacity-100'
                   )}
                 />
                 <span className="max-w-full truncate">{item.label}</span>
