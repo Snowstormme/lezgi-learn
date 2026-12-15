@@ -184,16 +184,16 @@ export function MobileShell({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/profile/medals/fire.webp"
+              src="/images/nav/icon-streak.webp"
               alt=""
-              width={22}
-              height={22}
+              width={20}
+              height={20}
               aria-hidden="true"
               className={cn(
-                'h-[22px] w-[22px] shrink-0 object-contain transition-all',
+                'h-5 w-5 shrink-0 object-contain transition-all',
                 activeHeaderCard === 'streak' || streakDays > 0
-                  ? 'drop-shadow-[0_1px_3px_rgba(0,0,0,0.28)]'
-                  : 'grayscale opacity-65'
+                  ? 'drop-shadow-[0_1px_3px_rgba(240,78,55,0.38)]'
+                  : 'grayscale opacity-55'
               )}
             />
             <span className="tabular-nums">{streakDays}</span>

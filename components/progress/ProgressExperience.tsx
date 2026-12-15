@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Check, Flame, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { Link } from "@/lib/i18n/routing";
 import {
   buildCurrentWeekDays,
@@ -47,24 +47,20 @@ export function AnimatedNumber({ value }: { value: number }) {
 
 export function LivingFlame({ active = true }: { active?: boolean }) {
   return (
-    <svg
-      className={`duo-streak-flame ${active ? "is-lit" : "is-dim"}`}
-      viewBox="0 0 112 128"
+    <div
+      className={`streak-flame-stage ${active ? "is-lit" : "is-dim"}`}
       aria-hidden="true"
     >
-      <path
-        className="duo-flame-outer"
-        d="M58 6C62 28 84 36 92 58C99 78 90 105 68 115C58 119 45 119 35 113C17 103 11 81 18 61C22 49 30 39 36 30C35 42 41 47 45 43C48 39 46 21 58 6Z"
+      <span className="streak-flame-glow" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/nav/icon-streak.webp"
+        alt=""
+        width={96}
+        height={96}
+        className="streak-flame-img"
       />
-      <path
-        className="duo-flame-mid"
-        d="M57 38C63 53 77 61 77 79C77 96 64 109 49 108C35 107 27 94 30 79C32 69 39 62 44 55C45 63 50 65 53 60C56 55 55 46 57 38Z"
-      />
-      <path
-        className="duo-flame-core"
-        d="M55 68C59 77 65 82 64 92C63 101 55 106 48 104C41 102 38 94 41 86C43 79 51 74 55 68Z"
-      />
-    </svg>
+    </div>
   );
 }
 
@@ -203,7 +199,15 @@ export function StreakWeekRow({
                   {day.isDone ? (
                     <Check className="h-4 w-4 stroke-[3]" />
                   ) : day.isToday ? (
-                    <Flame className="h-4 w-4 stroke-[2.2]" />
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src="/images/nav/icon-streak.webp"
+                      alt=""
+                      width={18}
+                      height={18}
+                      aria-hidden="true"
+                      className="h-[18px] w-[18px] object-contain opacity-90"
+                    />
                   ) : null}
                 </span>
               </div>
@@ -233,29 +237,36 @@ export function ProgressStatDialogs({
 
   return (
     <ProgressDialog title="Ударный режим" onClose={onClose}>
-      <div className={`duo-streak-hero ${isLit ? "is-lit" : "is-pending"}`}>
-        <div className="duo-streak-hero-row">
-          <div className="duo-streak-hero-text">
-            <span className="duo-streak-kicker">УДАРНЫЙ РЕЖИМ</span>
-            <div className="duo-streak-count">
+      <div className={`streak-hero ${isLit ? "is-lit" : "is-pending"}`}>
+        <LivingFlame active={isLit || progress.streak > 0} />
+
+        <div className="streak-hero-meta">
+          <div className="streak-count-row">
+            <span className="streak-count-num">
               <AnimatedNumber value={progress.streak} />
-            </div>
-            <p className="duo-streak-unit">
+            </span>
+            <span className="streak-count-unit">
               {pluralizeDays(progress.streak)} подряд
-            </p>
+            </span>
           </div>
-          <LivingFlame active={isLit || progress.streak > 0} />
+
+          <span className={`streak-pill ${isLit ? "is-lit" : "is-pending"}`}>
+            {isLit
+              ? "Сегодня занятие засчитано"
+              : progress.streak > 0
+                ? "Урок сегодня продлит серию"
+                : "Пройдите первый урок сегодня"}
+          </span>
         </div>
       </div>
 
       <div className="duo-streak-body">
-        <p className="duo-streak-status">
-          {isLit
-            ? "Сегодня занятие засчитано."
-            : progress.streak > 0
-              ? "Пройдите один урок сегодня, чтобы продлить серию."
-              : "Пройдите первый урок сегодня, чтобы начать серию."}
-        </p>
+        <div className="streak-section-head">
+          <span className="streak-section-title">Эта неделя</span>
+          {progress.todayXp > 0 && (
+            <span className="streak-today-xp">+{progress.todayXp} XP сегодня</span>
+          )}
+        </div>
 
         <StreakWeekRow
           streak={progress.streak}
@@ -278,7 +289,7 @@ export function ProgressStatDialogs({
             onClick={onClose}
             className="duo-streak-cta"
           >
-            К урокам
+            Начать урок
           </Link>
         )}
       </div>

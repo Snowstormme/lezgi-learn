@@ -2,8 +2,8 @@
   position: fixed;
   inset: 0;
   z-index: 95;
-  background: rgba(11, 19, 43, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(11, 19, 43, 0.62);
+  backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   padding: 1rem;
@@ -11,14 +11,14 @@
 
 .duo-streak-modal {
   position: relative;
-  width: min(100%, 24rem);
+  width: min(100%, 23.5rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   border-radius: 1.5rem;
-  border: 2px solid hsl(var(--border));
+  border: 1.5px solid hsl(var(--border));
   background: hsl(var(--card));
   color: hsl(var(--foreground));
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
   animation: duo-streak-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -32,126 +32,187 @@
   width: 2rem;
   height: 2rem;
   border-radius: 9999px;
-  border: 0;
-  background: rgba(255, 255, 255, 0.16);
-  color: #f8fafc;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.85);
+  color: hsl(var(--muted-foreground));
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .duo-streak-close:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
 }
 
-/* Site-matched Hero Header (Vermillion #F04E37 when lit, Midnight Navy when pending) */
-.duo-streak-hero {
+/* Clean Centered 3D Flame Hero Stage (Light & Dark adaptive) */
+.streak-hero {
   position: relative;
-  padding: 1.45rem 1.4rem 1.3rem;
-  color: #f8fafc;
-}
-
-.duo-streak-hero.is-lit {
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, #c93322 100%);
-}
-
-.duo-streak-hero.is-pending {
-  background: linear-gradient(135deg, #1b2845 0%, #0b132b 100%);
-}
-
-.duo-streak-hero-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-right: 1.5rem;
-}
-
-.duo-streak-hero-text {
-  text-align: left;
-}
-
-.duo-streak-kicker {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
-}
-
-.duo-streak-count {
-  font-size: 3.5rem;
-  font-weight: 900;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  margin-top: 0.2rem;
-}
-
-.duo-streak-unit {
-  margin-top: 0.25rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  opacity: 0.95;
-}
-
-/* Flame in warm Sumakh gold/amber tones */
-.duo-streak-flame {
-  width: 5rem;
-  height: 5.75rem;
-  flex-shrink: 0;
-  overflow: visible;
-}
-
-.duo-streak-flame.is-lit .duo-flame-outer {
-  fill: #f59e0b;
-  transform-origin: 56px 112px;
-  animation: duo-flame-sway 2.3s ease-in-out infinite alternate;
-}
-
-.duo-streak-flame.is-lit .duo-flame-mid {
-  fill: #fbbf24;
-  transform-origin: 56px 112px;
-  animation: duo-flame-sway 1.7s ease-in-out infinite alternate-reverse;
-}
-
-.duo-streak-flame.is-lit .duo-flame-core {
-  fill: #fef3c7;
-}
-
-.duo-streak-flame.is-dim .duo-flame-outer {
-  fill: #475569;
-}
-
-.duo-streak-flame.is-dim .duo-flame-mid {
-  fill: #64748b;
-}
-
-.duo-streak-flame.is-dim .duo-flame-core {
-  fill: #94a3b8;
-}
-
-/* Solid Modal Body */
-.duo-streak-body {
-  padding: 1.2rem 1.2rem 1.3rem;
-  background: hsl(var(--card));
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  text-align: center;
+  padding: 1.65rem 1.35rem 1.25rem;
+  border-bottom: 1px solid hsl(var(--border));
+  overflow: hidden;
 }
 
-.duo-streak-status {
-  text-align: center;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.45;
+.streak-hero.is-lit {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 18%,
+    rgba(240, 78, 55, 0.14) 0%,
+    rgba(255, 168, 0, 0.06) 48%,
+    transparent 80%
+  );
+}
+
+.streak-hero.is-pending {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 18%,
+    hsl(var(--muted-foreground) / 0.09) 0%,
+    transparent 75%
+  );
+}
+
+.streak-flame-stage {
+  position: relative;
+  width: 6.25rem;
+  height: 6.25rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.streak-flame-glow {
+  position: absolute;
+  inset: 0.35rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.streak-flame-stage.is-lit .streak-flame-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 149, 0, 0.38) 0%,
+    rgba(240, 78, 55, 0.16) 52%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  animation: streak-glow-pulse 2.6s ease-in-out infinite alternate;
+}
+
+.streak-flame-stage.is-dim .streak-flame-glow {
+  opacity: 0;
+}
+
+.streak-flame-img {
+  position: relative;
+  z-index: 1;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.streak-flame-stage.is-lit .streak-flame-img {
+  filter: drop-shadow(0 8px 16px rgba(240, 78, 55, 0.34));
+  animation: streak-flame-float 2.8s ease-in-out infinite alternate;
+}
+
+.streak-flame-stage.is-dim .streak-flame-img {
+  filter: grayscale(0.92) opacity(0.5);
+}
+
+.streak-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.streak-count-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.streak-count-num {
+  font-size: 2.85rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground));
+}
+
+.streak-count-unit {
+  font-size: 1rem;
+  font-weight: 700;
   color: hsl(var(--muted-foreground));
 }
 
-/* Connected Week Card in site palette */
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.streak-pill.is-lit {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.25);
+}
+
+.streak-pill.is-pending {
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Modal Body */
+.duo-streak-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: hsl(var(--card));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.streak-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.15rem;
+}
+
+.streak-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: hsl(var(--muted-foreground));
+}
+
+.streak-today-xp {
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--primary));
+}
+
+/* Connected Week Card */
 .duo-week-card {
   border-radius: 1rem;
   border: 1.5px solid hsl(var(--border));
   background: hsl(var(--background));
-  padding: 0.85rem 0.55rem;
+  padding: 0.85rem 0.45rem;
 }
 
 .duo-week-grid {
@@ -167,7 +228,7 @@
 }
 
 .duo-week-label {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));
@@ -180,7 +241,7 @@
 .duo-week-node-wrap {
   position: relative;
   width: 100%;
-  height: 2.1rem;
+  height: 2.15rem;
   display: grid;
   place-items: center;
 }
@@ -188,10 +249,10 @@
 .duo-week-connector {
   position: absolute;
   top: 50%;
-  height: 0.8rem;
-  width: 52%;
+  height: 0.65rem;
+  width: 54%;
   transform: translateY(-50%);
-  background: hsl(var(--primary) / 0.24);
+  background: hsl(var(--primary) / 0.22);
   z-index: 0;
 }
 
@@ -211,7 +272,7 @@
   border-radius: 9999px;
   display: grid;
   place-items: center;
-  border: 2px solid hsl(var(--border));
+  border: 1.5px solid hsl(var(--border));
   background: hsl(var(--secondary));
   color: hsl(var(--muted-foreground));
 }
@@ -220,32 +281,33 @@
   border-color: hsl(var(--primary));
   background: hsl(var(--primary));
   color: #f8fafc;
+  box-shadow: 0 2px 8px hsl(var(--primary) / 0.28);
 }
 
 .duo-week-col.is-today:not(.is-done) .duo-week-circle {
-  border: 2px dashed hsl(var(--primary));
-  background: hsl(var(--primary) / 0.14);
-  color: hsl(var(--primary));
+  border: 1.5px dashed hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
 }
 
 .duo-week-col.is-today.is-done .duo-week-circle {
-  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.3);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.28);
 }
 
-/* Primary 3D Tactile Button in site Vermillion */
+/* Primary 3D Tactile Button */
 .duo-streak-cta {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 2.85rem;
+  margin-top: 0.15rem;
   border-radius: 0.95rem;
   border: 0;
   background: hsl(var(--primary));
   color: #f8fafc;
   font-size: 0.85rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 3px 0 #b92b1c;
@@ -272,12 +334,23 @@
   }
 }
 
-@keyframes duo-flame-sway {
+@keyframes streak-flame-float {
   from {
-    transform: scale(0.97, 1.02) rotate(-2deg);
+    transform: translateY(0px) scale(0.98);
   }
   to {
-    transform: scale(1.03, 0.97) rotate(2deg);
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@keyframes streak-glow-pulse {
+  from {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
