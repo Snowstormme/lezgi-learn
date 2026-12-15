@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/lib/i18n/routing';
 import { AuthForm } from '@/features/auth/components/auth-form';
-import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
+import { ThemeToggleButton } from '@/components/theme/theme-provider';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -15,26 +15,58 @@ export default async function LoginPage() {
   const tAuth = await getTranslations('auth');
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center border-x-2 border-border bg-background px-5 py-10">
-      <div className="mb-6 space-y-2 text-center">
-        <LezgiBrandIcon size="md" className="mx-auto mb-3" />
-        <h1 className="text-2xl font-black tracking-tight text-foreground">
-          {tAuth('title')}
-        </h1>
-        <p className="text-sm font-bold text-muted-foreground">
-          {tAuth('subtitle')}
-        </p>
-      </div>
+    <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center overflow-hidden border-x-2 border-border bg-background px-5 py-12">
+      {/* Full-bleed Lezgica mountain artwork backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/brand/lezgica-hero.jpg')",
+        }}
+      />
+      {/* Light/Dark adaptive frosted scrim so artwork glows softly while keeping high contrast */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/88 via-[#F5F7FA]/80 to-[#F1F5F9]/94 dark:from-[#080E22]/86 dark:via-[#0B132B]/78 dark:to-[#080E22]/94"
+      />
 
-      <AuthForm />
+      <ThemeToggleButton className="absolute right-4 top-4 z-20" />
 
-      <div className="mt-5">
-        <Link
-          href="/learn"
-          className="flex min-h-[48px] w-full items-center justify-center rounded-2xl border-2 border-b-4 border-border bg-card px-4 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-foreground transition-all hover:bg-secondary active:translate-y-[2px] active:border-b-2"
-        >
-          {tAuth('continueAsGuest')}
-        </Link>
+      <div className="relative z-10">
+        <div className="mb-6 flex flex-col items-center space-y-2.5 text-center">
+          <div className="relative flex h-[76px] w-[76px] items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-2 rounded-[26px] bg-gradient-to-tr from-primary/30 via-amber-400/30 to-transparent blur-xl"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/brand/lezgica-icon.webp"
+              alt="Lezgica"
+              width={72}
+              height={72}
+              className="relative z-10 h-[72px] w-[72px] rounded-[20px] shadow-[0_12px_28px_rgba(0,0,0,0.28)] ring-1 ring-white/30 dark:ring-white/20"
+            />
+          </div>
+
+          <h1 className="text-2xl font-black tracking-tight text-foreground">
+            {tAuth('title')}
+          </h1>
+          <p className="max-w-xs text-sm font-medium text-muted-foreground">
+            {tAuth('subtitle')}
+          </p>
+        </div>
+
+        <AuthForm />
+
+        <div className="mt-4">
+          <Link
+            href="/learn"
+            className="flex min-h-[48px] w-full items-center justify-center rounded-2xl border-2 border-b-4 border-border bg-card/90 px-4 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-foreground backdrop-blur-md transition-all hover:bg-card active:translate-y-[2px] active:border-b-2"
+          >
+            {tAuth('continueAsGuest')}
+          </Link>
+        </div>
       </div>
     </div>
   );

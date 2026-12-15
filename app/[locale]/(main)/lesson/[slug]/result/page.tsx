@@ -1,8 +1,5 @@
 import { notFound } from 'next/navigation';
-import {
-  RotateCcw,
-  Trophy,
-} from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { getPublishedLessonDetail } from '@/features/learning/queries';
 import { AnimatedResultStats } from '@/features/learning/components/animated-result-stats';
@@ -53,13 +50,22 @@ export default async function LessonResultScreenPage({
 
   return (
     <div className="space-y-6 py-4">
-      {/* Vermillion & Cloud White Trophy Celebration */}
+      {/* 3D Golden Trophy Celebration (1A) */}
       <div className="space-y-3 text-center">
-        <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
+        <div className="relative mx-auto flex h-28 w-28 items-center justify-center">
           {score >= 70 && <ConfettiBurst />}
-          <div className="animate-duo-pop relative z-10 flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-b-[6px] border-[#B92B1C] bg-primary text-[#F8FAFC]">
-            <Trophy className="h-12 w-12 stroke-[2.5]" />
-          </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-tr from-primary/30 via-amber-400/35 to-amber-200/20 blur-xl"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ui/lesson-trophy.webp"
+            alt="Урок пройден"
+            width={108}
+            height={108}
+            className="animate-duo-pop relative z-10 h-[108px] w-[108px] object-contain drop-shadow-[0_12px_20px_rgba(240,78,55,0.28)]"
+          />
         </div>
 
         <h1 className="text-3xl font-black tracking-tight text-foreground">

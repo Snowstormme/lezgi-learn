@@ -462,3 +462,35 @@
     animation: none;
   }
 }
+
+/* 3D Flip Flashcard for Review Deck */
+.review-flip-scene {
+  perspective: 1100px;
+}
+
+.review-flip-card {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.review-flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.review-flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-flip-card {
+    transition: none;
+  }
+}

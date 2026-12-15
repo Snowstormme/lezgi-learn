@@ -89,8 +89,23 @@ export function SrsReviewDeck({
   if (totalLearnedWords === 0) {
     return (
       <Card className="border border-border bg-card">
-        <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-base font-bold text-foreground">
+        <CardHeader className="space-y-2.5 pt-8 text-center">
+          <div className="relative mx-auto mb-1 flex h-24 w-24 items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 rounded-full bg-primary/15 blur-xl"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/ui/review-cards.webp"
+              alt=""
+              width={92}
+              height={92}
+              aria-hidden="true"
+              className="relative z-10 h-[92px] w-[92px] object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)]"
+            />
+          </div>
+          <CardTitle className="text-lg font-extrabold text-foreground">
             Пока нет пройденных слов
           </CardTitle>
           <p className="mx-auto max-w-xs text-xs leading-relaxed text-muted-foreground">
@@ -98,7 +113,7 @@ export function SrsReviewDeck({
             Завершите первый урок, чтобы открыть карточки.
           </p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pb-6">
           <Link
             href={`/lesson/${nextLessonSlug}`}
             className="flex h-11 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-[#F8FAFC] transition-opacity hover:opacity-90"
@@ -117,8 +132,23 @@ export function SrsReviewDeck({
     return (
       <Card className="relative overflow-visible border border-border bg-card">
         {justFinished && <ConfettiBurst />}
-        <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-base font-bold text-foreground">
+        <CardHeader className="space-y-2.5 pt-8 text-center">
+          <div className="relative mx-auto mb-1 flex h-24 w-24 items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-1 rounded-full bg-emerald-500/25 blur-xl"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/ui/review-done-shield.webp"
+              alt=""
+              width={92}
+              height={92}
+              aria-hidden="true"
+              className="animate-duo-pop relative z-10 h-[92px] w-[92px] object-contain drop-shadow-[0_10px_18px_rgba(16,185,129,0.28)]"
+            />
+          </div>
+          <CardTitle className="text-lg font-extrabold text-foreground">
             {justFinished
               ? 'Повторение на сегодня завершено'
               : 'На сегодня всё повторено'}
@@ -172,59 +202,100 @@ export function SrsReviewDeck({
 
       <LessonProgressBar current={currentIndex} total={queue.length} />
 
-      {/* Interactive Flashcard — clean full-focus card */}
-      <Card className="flex min-h-[420px] flex-col justify-between border border-border bg-card">
-        <CardHeader className="flex flex-1 flex-col justify-between space-y-4 pb-4">
-          <div className="flex items-center justify-end">
-            <AudioPlayerButton
-              textLez={currentCard.lemma_lez}
-              transcriptionRu={currentCard.transcription_ru}
-              audioPath={currentCard.audio_path}
-              audioStatus={currentCard.audio_status}
-            />
-          </div>
+      {/* Interactive 3D Flip Flashcard */}
+      <div className="review-flip-scene">
+        <div
+          key={`${currentCard.slug}-${currentIndex}`}
+          className={`review-flip-card ${isRevealed ? 'is-flipped' : ''}`}
+        >
+          {/* Front Face — Lezgi prompt */}
+          <Card
+            onClick={() => {
+              if (!isRevealed) setIsRevealed(true);
+            }}
+            className="review-flip-face flex min-h-[420px] cursor-pointer flex-col justify-between border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+          >
+            <CardHeader className="flex flex-1 flex-col justify-between space-y-4 pb-4">
+              <div
+                className="flex items-center justify-end"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <AudioPlayerButton
+                  textLez={currentCard.lemma_lez}
+                  transcriptionRu={currentCard.transcription_ru}
+                  audioPath={currentCard.audio_path}
+                  audioStatus={currentCard.audio_status}
+                />
+              </div>
 
-          <div className="my-auto py-10 text-center">
-            <p className="text-4xl font-bold tracking-tight text-foreground">
-              {currentCard.lemma_lez}
-            </p>
-            {currentCard.transcription_ru && (
-              <p className="mt-2.5 text-sm text-muted-foreground">
-                [{currentCard.transcription_ru}]
-              </p>
-            )}
-          </div>
-        </CardHeader>
+              <div className="my-auto py-8 text-center">
+                <p className="text-4xl font-bold tracking-tight text-foreground">
+                  {currentCard.lemma_lez}
+                </p>
+                {currentCard.transcription_ru && (
+                  <p className="mt-2.5 text-sm text-muted-foreground">
+                    [{currentCard.transcription_ru}]
+                  </p>
+                )}
+              </div>
+            </CardHeader>
 
-        <CardContent className="space-y-4 pb-6">
-          {!isRevealed ? (
-            <button
-              type="button"
-              onClick={() => setIsRevealed(true)}
-              className="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-border bg-secondary px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/80"
-            >
-              Показать перевод
-            </button>
-          ) : (
-            <div className="animate-duo-popover space-y-4">
-              {/* Revealed Answer Panel */}
-              <div className="space-y-2.5 rounded-xl border border-border bg-secondary/40 p-4 text-center">
+            <CardContent className="pb-6">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsRevealed(true);
+                }}
+                className="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-border bg-secondary px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/80"
+              >
+                Показать перевод
+              </button>
+            </CardContent>
+          </Card>
+
+          {/* Back Face — Revealed translation, example & grading */}
+          <Card className="review-flip-face review-flip-back flex min-h-[420px] flex-col justify-between border border-primary/40 bg-card shadow-md">
+            <CardHeader className="flex flex-1 flex-col justify-between space-y-3 pb-3">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsRevealed(false)}
+                  className="rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  ↺ Слово
+                </button>
+                <AudioPlayerButton
+                  textLez={currentCard.lemma_lez}
+                  transcriptionRu={currentCard.transcription_ru}
+                  audioPath={currentCard.audio_path}
+                  audioStatus={currentCard.audio_status}
+                />
+              </div>
+
+              <div className="my-auto space-y-3 py-2 text-center">
                 {currentCard.image_path && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={currentCard.image_path}
                     alt={currentCard.translation_ru}
-                    width={80}
-                    height={80}
+                    width={84}
+                    height={84}
                     loading="lazy"
-                    className="mx-auto h-20 w-20 rounded-2xl border border-border/80 bg-[#131D33] object-cover"
+                    className="mx-auto h-[84px] w-[84px] rounded-2xl border border-border/80 bg-[#131D33] object-cover shadow-sm"
                   />
                 )}
-                <p className="text-xl font-bold text-primary">
-                  {currentCard.translation_ru}
-                </p>
+                <div>
+                  <p className="text-sm font-semibold text-muted-foreground">
+                    {currentCard.lemma_lez}
+                  </p>
+                  <p className="mt-1 text-2xl font-extrabold tracking-tight text-primary">
+                    {currentCard.translation_ru}
+                  </p>
+                </div>
+
                 {currentCard.example_lez && (
-                  <div className="border-t border-border/70 pt-2.5 text-sm">
+                  <div className="mx-auto max-w-xs rounded-xl border border-border/70 bg-secondary/45 px-3.5 py-2.5 text-sm">
                     <p className="font-semibold text-foreground">
                       «{currentCard.example_lez}»
                     </p>
@@ -236,7 +307,9 @@ export function SrsReviewDeck({
                   </div>
                 )}
               </div>
+            </CardHeader>
 
+            <CardContent className="pb-6">
               {/* Simple 2-button grading: Didn't remember / Remembered */}
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -259,10 +332,10 @@ export function SrsReviewDeck({
                   <span>Помню</span>
                 </button>
               </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

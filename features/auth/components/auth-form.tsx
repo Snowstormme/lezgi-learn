@@ -41,7 +41,7 @@ export function AuthForm() {
   }
 
   return (
-    <Card className="w-full max-w-md border-border/80 bg-card/90">
+    <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-2xl backdrop-blur-xl">
       <CardHeader className="space-y-1">
         <div className="grid grid-cols-2 gap-2.5 pb-2">
           <Button
