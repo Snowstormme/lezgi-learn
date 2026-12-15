@@ -7,7 +7,6 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type SiteTheme = 'light' | 'dark';
@@ -109,9 +108,25 @@ export function ThemeToggleButton({ className }: { className?: string }) {
       )}
     >
       {isDark ? (
-        <Sun className="h-[17px] w-[17px] text-[#FFC800]" aria-hidden="true" />
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src="/images/nav/icon-sun.webp"
+          alt=""
+          width={22}
+          height={22}
+          aria-hidden="true"
+          className="h-[22px] w-[22px] shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
+        />
       ) : (
-        <Moon className="h-[17px] w-[17px] text-foreground" aria-hidden="true" />
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src="/images/nav/icon-moon.webp"
+          alt=""
+          width={20}
+          height={20}
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
+        />
       )}
     </button>
   );

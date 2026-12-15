@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronDown, NotebookText, X } from 'lucide-react';
+import { Check, ChevronDown, X } from 'lucide-react';
 import type { UnitWithLessons } from '@/features/learning/queries';
 import { toCanonicalLezgiSearchForm } from '@/lib/lezgi-utils';
 import { cn } from '@/lib/utils';
@@ -315,7 +315,15 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
             title="Справочник: слова уроков и программа"
             className="duo-card-3d flex h-11 w-11 items-center justify-center rounded-xl border-2 border-b-4 border-[#B92B1C] bg-[#D93D26] text-[#F8FAFC] transition-colors hover:bg-[#C8351F] active:translate-y-[2px] active:border-b-2"
           >
-            <NotebookText className="h-5 w-5 stroke-[2.3]" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/medals/first.webp"
+              alt=""
+              width={28}
+              height={28}
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+            />
           </button>
         </div>
       </div>

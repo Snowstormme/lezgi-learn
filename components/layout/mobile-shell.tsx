@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Flame, User } from 'lucide-react';
 import { Link, usePathname, useRouter } from '@/lib/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
@@ -183,14 +182,18 @@ export function MobileShell({
             )}
             title="Ударный режим (дней подряд)"
           >
-            <Flame
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/medals/fire.webp"
+              alt=""
+              width={22}
+              height={22}
+              aria-hidden="true"
               className={cn(
-                'h-[16px] w-[16px] -translate-y-[0.5px]',
-                activeHeaderCard === 'streak'
-                  ? 'fill-[#F8FAFC] text-[#F8FAFC]'
-                  : streakDays > 0
-                    ? 'fill-primary text-primary'
-                    : 'text-muted-foreground'
+                'h-[22px] w-[22px] shrink-0 object-contain transition-all',
+                activeHeaderCard === 'streak' || streakDays > 0
+                  ? 'drop-shadow-[0_1px_3px_rgba(0,0,0,0.28)]'
+                  : 'grayscale opacity-65'
               )}
             />
             <span className="tabular-nums">{streakDays}</span>
@@ -209,7 +212,15 @@ export function MobileShell({
               : 'border-border bg-card text-foreground dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]'
           )}
         >
-          <User className="h-4 w-4 shrink-0 -translate-y-[0.5px]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/profile/avatars/peaks.webp"
+            alt=""
+            width={22}
+            height={22}
+            aria-hidden="true"
+            className="h-[22px] w-[22px] shrink-0 rounded-md object-cover shadow-sm"
+          />
           <span className="max-w-[76px] truncate">
             {isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
           </span>
