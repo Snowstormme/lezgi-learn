@@ -3,9 +3,9 @@ import { SrsReviewDeck } from '@/features/learning/components/srs-review-deck';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Повторение пройденных лезгинских слов (SRS)',
+  title: 'Повторение пройденных лезгинских слов',
   description:
-    'Ежедневная очередь интервального повторения только из тех лезгинских слов, которые вы уже прошли в уроках.',
+    'Ежедневное повторение лезгинских слов, которые вы уже прошли в уроках.',
   path: '/review',
   noIndex: true,
 });

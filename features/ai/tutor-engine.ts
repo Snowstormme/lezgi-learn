@@ -538,8 +538,8 @@ export function respondAsAiTutor(input: {
 
   const textRu =
     direction === 'ru_to_lez'
-      ? `Перевод и разбор фразы «${targetQuery}» (уверенность модели ${ml.confidence}%):${unknownNotice}`
-      : `Перевод с лезгинского: «${ml.translatedText}» (уверенность ${ml.confidence}%).${unknownNotice}`;
+      ? `Перевод и разбор фразы «${targetQuery}» (точность ${ml.confidence}%):${unknownNotice}`
+      : `Перевод с лезгинского: «${ml.translatedText}» (точность ${ml.confidence}%).${unknownNotice}`;
 
   const extraNote = exactDict?.grammarNoteRu ? `\n\nПримечание: ${exactDict.grammarNoteRu}` : '';
 
