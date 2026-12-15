@@ -1,0 +1,40 @@
+Copyright (c) 2026 Snowstormme (Lezgi Learn). All Rights Reserved.
+
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
+
+Permission to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of this software, its source code, course curriculum,
+visual assets, UI design, and original content, in whole or in part, is
+STRICTLY PROHIBITED without prior explicit written permission from the
+copyright holder (@Snowstormme).
+
+Viewing the public repository on GitHub (and submitting contributions
+strictly for inclusion in this repository via Pull Requests under
+CONTRIBUTING.md) does not grant any license to reuse, redistribute,
+deploy, or create derivative works from this codebase or its original
+materials.
+
+---
+
+ПРОПРИЕТАРНАЯ ЛИЦЕНЗИЯ — ВСЕ ПРАВА ЗАЩИЩЕНЫ
+
+Copyright (c) 2026 Snowstormme (Lezgi Learn). Все права защищены.
+
+Любое использование, копирование, изменение, публикация, распространение,
+сублицензирование, развёртывание и коммерческое или некоммерческое
+применение данного программного обеспечения, исходного кода, учебных
+материалов, графики, дизайна интерфейса и оригинального контента (целиком
+или частично) СТРОГО ЗАПРЕЩЕНО без предварительного письменного
+разрешения правообладателя (@Snowstormme).
+
+---
+
+THIRD-PARTY ATTRIBUTION NOTICE (СТОРОННИЕ МАТЕРИАЛЫ)
+
+1. Open-source software dependencies listed in `package.json` remain
+   governed by their respective open-source licenses.
+2. Specific lexical entries explicitly tagged with `"license": "CC-BY-SA-4.0"`
+   and `"sourceId": "ruwiktionary-cc-by-sa-4"` in `content/dictionary/`
+   originate from Russian Wiktionary (https://ru.wiktionary.org) and remain
+   subject to the Creative Commons Attribution-ShareAlike 4.0 International
+   License (https://creativecommons.org/licenses/by-sa/4.0/).

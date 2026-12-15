@@ -2,6 +2,7 @@
   "name": "lezgi-learn",
   "version": "0.4.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Mobile-first PWA platform for learning the Lezgi language from Russian",
   "scripts": {
     "dev": "next dev",
