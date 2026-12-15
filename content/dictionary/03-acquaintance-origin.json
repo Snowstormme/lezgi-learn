@@ -493,7 +493,8 @@
     "grammar_notes_ru": "Родственники, ведущие происхождение от общих предков. Близко к «сихил».",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "туху́м"
   },
   {
     "slug": "xalq",
@@ -503,7 +504,8 @@
     "grammar_notes_ru": "Мн. ч.: халкьар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "халкь"
   },
   {
     "slug": "millet",
@@ -513,7 +515,8 @@
     "grammar_notes_ru": "Мн. ч.: миллетар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "милле́т"
   },
   {
     "slug": "ahali",
@@ -523,7 +526,8 @@
     "grammar_notes_ru": "Мн. ч.: агьалияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "агьали́"
   },
   {
     "slug": "ulkve",
@@ -533,7 +537,8 @@
     "grammar_notes_ru": "Мн. ч.: уьлквеяр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "уьлкве́"
   },
   {
     "slug": "bulax",
@@ -543,7 +548,8 @@
     "grammar_notes_ru": "Мн. ч.: булахар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "була́х"
   },
   {
     "slug": "tam",
@@ -553,7 +559,8 @@
     "grammar_notes_ru": "Мн. ч.: тамар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "там"
   },
   {
     "slug": "hul",
@@ -563,7 +570,8 @@
     "grammar_notes_ru": "Мн. ч.: гьуьлер.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гьуьл"
   },
   {
     "slug": "hayat",
@@ -573,7 +581,8 @@
     "grammar_notes_ru": "Мн. ч.: гьаятар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гьая́т"
   },
   {
     "slug": "rak",
@@ -583,7 +592,8 @@
     "grammar_notes_ru": "Рак ахъаюн — открыть дверь; рак акьалун — закрыть дверь.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "рак"
   },
   {
     "slug": "dakar",
@@ -593,7 +603,8 @@
     "grammar_notes_ru": "Мн. ч.: дакӀарар. Синоним: пенжер.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "дакӀа́р"
   },
   {
     "slug": "qav",
@@ -603,7 +614,8 @@
     "grammar_notes_ru": "КӀвалин къав — крыша дома.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къав"
   },
   {
     "slug": "mekteb",
@@ -613,7 +625,8 @@
     "grammar_notes_ru": "Синоним: школа (из русского).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мекте́б"
   },
   {
     "slug": "tukven",
@@ -623,7 +636,8 @@
     "grammar_notes_ru": "Мн. ч.: туьквенар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "туькве́н"
   },
   {
     "slug": "bazar",
@@ -633,7 +647,8 @@
     "grammar_notes_ru": "Мн. ч.: базарар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "база́р"
   },
   {
     "slug": "miskin",
@@ -643,7 +658,8 @@
     "grammar_notes_ru": "Мн. ч.: мискӀинар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мискӀи́н"
   },
   {
     "slug": "yaylax",
@@ -653,7 +669,8 @@
     "grammar_notes_ru": "Мн. ч.: яйлахар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "яйла́х"
   },
   {
     "slug": "vatandash",
@@ -663,7 +680,8 @@
     "grammar_notes_ru": "Мн. ч.: ватандашар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ватанда́ш"
   },
   {
     "slug": "kespi",
@@ -673,7 +691,8 @@
     "grammar_notes_ru": "Мн. ч.: кеспияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "кеспи́"
   },
   {
     "slug": "duxtur",
@@ -683,7 +702,8 @@
     "grammar_notes_ru": "Вариант: духтир. Мн. ч.: духтурар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "духту́р"
   },
   {
     "slug": "chuban",
@@ -693,7 +713,8 @@
     "grammar_notes_ru": "Мн. ч.: чубанар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чуба́н"
   },
   {
     "slug": "muqvadi",
@@ -703,7 +724,8 @@
     "grammar_notes_ru": "Мн. ч.: мукьвабур.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мукьвади́"
   },
   {
     "slug": "daghvi",
@@ -713,7 +735,8 @@
     "grammar_notes_ru": "Мн. ч.: дагъвияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "дагъви́"
   },
   {
     "slug": "v-yashamish-xhun",

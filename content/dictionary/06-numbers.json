@@ -11119,7 +11119,8 @@
     "grammar_notes_ru": "Зур йис — полгода.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "зур"
   },
   {
     "slug": "pay",
@@ -11129,6 +11130,7 @@
     "grammar_notes_ru": "Мн. ч.: паяр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "пай"
   }
 ]

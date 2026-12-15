@@ -604,7 +604,8 @@
     "grammar_notes_ru": "Косвенная основа: якӀ-. Гьерен як — баранина; къушран як — мясо птицы.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "як"
   },
   {
     "slug": "nek",
@@ -614,7 +615,8 @@
     "grammar_notes_ru": "Косвенная основа: некӀе-.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "нек"
   },
   {
     "slug": "nisi",
@@ -624,7 +626,8 @@
     "grammar_notes_ru": "Таза ниси — свежий сыр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ниси́"
   },
   {
     "slug": "qel",
@@ -633,7 +636,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "кьел"
   },
   {
     "slug": "chem",
@@ -643,7 +647,8 @@
     "grammar_notes_ru": "Из молока или растений.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чӏем"
   },
   {
     "slug": "virt",
@@ -652,7 +657,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "вирт"
   },
   {
     "slug": "ich",
@@ -662,7 +668,8 @@
     "grammar_notes_ru": "Мн. ч.: ичер.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ич"
   },
   {
     "slug": "chuxver",
@@ -672,7 +679,8 @@
     "grammar_notes_ru": "Мн. ч.: чуьхверар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чуьхве́р"
   },
   {
     "slug": "xink",
@@ -682,7 +690,8 @@
     "grammar_notes_ru": "Мн. ч.: хинкӀар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "хинкӏ"
   },
   {
     "slug": "xurek",
@@ -699,7 +708,8 @@
         "translation_ru": "Разве сегодня не тот день, когда дают обед?",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "хуьре́к"
   },
   {
     "slug": "tyam",
@@ -709,7 +719,8 @@
     "grammar_notes_ru": "ТӀямлу — вкусный.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "тӏям"
   },
   {
     "slug": "qab",
@@ -719,7 +730,8 @@
     "grammar_notes_ru": "Мн. ч.: къапар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къаб"
   },
   {
     "slug": "istikan",
@@ -729,7 +741,8 @@
     "grammar_notes_ru": "Истикандиз чай цун — налить чай в стакан.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "истика́н"
   },
   {
     "slug": "tur",
@@ -739,7 +752,8 @@
     "grammar_notes_ru": "Мн. ч.: тӀурар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "тӏур"
   },
   {
     "slug": "chaydan",
@@ -748,7 +762,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чайда́н"
   },
   {
     "slug": "qahve",
@@ -757,7 +772,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къагьве́"
   },
   {
     "slug": "mexer",
@@ -766,7 +782,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мехъе́р"
   },
   {
     "slug": "mezhlis",
@@ -776,7 +793,8 @@
     "grammar_notes_ru": "Мн. ч.: межлисар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "межли́с"
   },
   {
     "slug": "qunagh",
@@ -793,7 +811,8 @@
         "translation_ru": "Однажды у нас было семь гостей.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "къуна́гъ"
   },
   {
     "slug": "muhmanval",
@@ -803,7 +822,8 @@
     "grammar_notes_ru": "От «мугьман» (гость).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мугьманпересва́л"
   },
   {
     "slug": "v-xun",
@@ -813,7 +833,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "grammar_notes_ru": "Наст. вр.: хъвазва."
+    "grammar_notes_ru": "Наст. вр.: хъвазва.",
+    "transcription_ru": "хъун"
   },
   {
     "slug": "v-gun",
@@ -822,7 +843,8 @@
     "part_of_speech": "verb",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гун"
   },
   {
     "slug": "v-kachun",
@@ -831,7 +853,8 @@
     "part_of_speech": "verb",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къачу́н"
   },
   {
     "slug": "v-tun",

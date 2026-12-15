@@ -547,7 +547,8 @@
     "grammar_notes_ru": "Мн. ч.: итимар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ити́м"
   },
   {
     "slug": "dishegli",
@@ -557,7 +558,8 @@
     "grammar_notes_ru": "Мн. ч.: дишегьлияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "дишегьли́"
   },
   {
     "slug": "pab",
@@ -567,7 +569,8 @@
     "grammar_notes_ru": "Паб-гъуьл — супруги (жена и муж).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "паб"
   },
   {
     "slug": "ghul",
@@ -577,7 +580,8 @@
     "grammar_notes_ru": "Мн. ч.: гъуьлер. Гъуьлуьз фин — выйти замуж.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гъуьл"
   },
   {
     "slug": "ayal",
@@ -587,7 +591,8 @@
     "grammar_notes_ru": "Мн. ч.: аялар (дети).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ая́л"
   },
   {
     "slug": "xtul",
@@ -597,7 +602,8 @@
     "grammar_notes_ru": "Мн. ч.: хтулар. В словаре также: ребёнок брата или сестры (племянник).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "хтул"
   },
   {
     "slug": "bade",
@@ -607,7 +613,8 @@
     "grammar_notes_ru": "Мать отца или матери. Синоним: чӀехи диде.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "баде́"
   },
   {
     "slug": "svas",
@@ -624,7 +631,8 @@
         "translation_ru": "Отец привёл сыну невесту.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "свас"
   },
   {
     "slug": "yezne",
@@ -634,7 +642,8 @@
     "grammar_notes_ru": "Мн. ч.: езнеяр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "езне́"
   },
   {
     "slug": "qari",
@@ -644,7 +653,8 @@
     "grammar_notes_ru": "Мн. ч.: къарияр. Къари-къужа — старик со старухой.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къари́"
   },
   {
     "slug": "quzha",
@@ -654,7 +664,8 @@
     "grammar_notes_ru": "Мн. ч.: къужаяр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "къужа́"
   },
   {
     "slug": "kas",
@@ -671,7 +682,8 @@
         "translation_ru": "Шли рядами по одиннадцать человек.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "кас"
   },
   {
     "slug": "zhemyat",
@@ -681,7 +693,8 @@
     "grammar_notes_ru": "Вариант: жемият. Мн. ч.: жемятар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "жемя́т"
   },
   {
     "slug": "yetim",
@@ -691,7 +704,8 @@
     "grammar_notes_ru": "Мн. ч.: етимар. Етим аял — ребёнок-сирота.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ети́м"
   },
   {
     "slug": "yuldash",
@@ -701,7 +715,8 @@
     "grammar_notes_ru": "Мн. ч.: юлдашар. Уьмуьрдин юлдаш — спутник жизни (супруг, супруга).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "юлда́ш"
   },
   {
     "slug": "suvar",
@@ -711,7 +726,8 @@
     "grammar_notes_ru": "Мн. ч.: суварар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "сува́р"
   },
   {
     "slug": "gatfar",
@@ -721,7 +737,8 @@
     "grammar_notes_ru": "Мн. ч.: гатфарар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гатфа́р"
   },
   {
     "slug": "gad",
@@ -731,7 +748,8 @@
     "grammar_notes_ru": "Косвенная основа: гат-. Гатун — летний (гатун рагъ — летнее солнце).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гад"
   },
   {
     "slug": "zul",
@@ -741,7 +759,8 @@
     "grammar_notes_ru": "Мн. ч.: зулар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "зул"
   },
   {
     "slug": "qud",
@@ -751,7 +770,8 @@
     "grammar_notes_ru": "Косвенная основа: хъуьтӀуь-. ХъуьтӀуьз — зимой; хъуьтӀуьн йифер — зимние ночи.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "кьуьд"
   },
   {
     "slug": "hafte",
@@ -761,7 +781,8 @@
     "grammar_notes_ru": "Мн. ч.: гьафтеяр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гьафте́"
   },
   {
     "slug": "islen",
@@ -771,7 +792,8 @@
     "grammar_notes_ru": "Устар. вариант: иснейи.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "исле́н"
   },
   {
     "slug": "salasa",
@@ -780,7 +802,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "саласа́"
   },
   {
     "slug": "arbe",
@@ -796,7 +819,8 @@
         "translation_ru": "В следующую среду я поеду домой в село.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "арбе́"
   },
   {
     "slug": "xemis",
@@ -805,7 +829,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "хеми́с"
   },
   {
     "slug": "zhumya",
@@ -821,7 +846,8 @@
         "translation_ru": "В эту пятницу к нам придут гости.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "жуьмя́"
   },
   {
     "slug": "kish",
@@ -831,7 +857,8 @@
     "grammar_notes_ru": "Киш югъ — суббота (субботний день).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "киш"
   },
   {
     "slug": "gyad",
@@ -840,7 +867,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гьяд"
   },
   {
     "slug": "varz",
@@ -850,7 +878,8 @@
     "grammar_notes_ru": "Мн. ч.: варцар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "варз"
   },
   {
     "slug": "v-akun",
@@ -860,7 +889,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "grammar_notes_ru": "Основа: ва-/вад-. Ахьтин глагол — см. словарь: «акун»."
+    "grammar_notes_ru": "Основа: ва-/вад-. Ахьтин глагол — см. словарь: «акун».",
+    "transcription_ru": "аку́н"
   },
   {
     "slug": "v-ksun",
@@ -869,7 +899,8 @@
     "part_of_speech": "verb",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ксун"
   },
   {
     "slug": "v-acukhun",
@@ -878,7 +909,8 @@
     "part_of_speech": "verb",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ацукьу́н"
   },
   {
     "slug": "v-atun",
@@ -888,7 +920,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "grammar_notes_ru": "Буд. вр.: къведа; прош.: атана; повелит.: ша."
+    "grammar_notes_ru": "Буд. вр.: къведа; прош.: атана; повелит.: ша.",
+    "transcription_ru": "ату́н"
   },
   {
     "slug": "v-fin",

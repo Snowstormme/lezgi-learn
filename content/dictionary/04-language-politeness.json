@@ -553,7 +553,8 @@
     "grammar_notes_ru": "Мн. ч.: гафарганар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гафарга́н"
   },
   {
     "slug": "misal",
@@ -563,7 +564,8 @@
     "grammar_notes_ru": "Мн. ч.: мисалар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "миса́л"
   },
   {
     "slug": "max",
@@ -573,7 +575,8 @@
     "grammar_notes_ru": "Мн. ч.: махар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "мах"
   },
   {
     "slug": "sual",
@@ -583,7 +586,8 @@
     "grammar_notes_ru": "Мн. ч.: суалар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "суа́л"
   },
   {
     "slug": "zhavab",
@@ -593,7 +597,8 @@
     "grammar_notes_ru": "Мн. ч.: жавабар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "жава́б"
   },
   {
     "slug": "harf",
@@ -610,7 +615,8 @@
         "translation_ru": "Прочитай-ка по буквам.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "гьарф"
   },
   {
     "slug": "alfavit",
@@ -619,7 +625,8 @@
     "part_of_speech": "noun",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "алфави́т"
   },
   {
     "slug": "van",
@@ -629,7 +636,8 @@
     "grammar_notes_ru": "Ван хьун — слышать. Заз ван хьанач — я не услышал.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ван"
   },
   {
     "slug": "yab",
@@ -639,7 +647,8 @@
     "grammar_notes_ru": "Мн. ч.: япар. Яб гун — слушать.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "яб"
   },
   {
     "slug": "chirval",
@@ -649,7 +658,8 @@
     "grammar_notes_ru": "Мн. ч.: чирвилер (знания).",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чирва́л"
   },
   {
     "slug": "muallim",
@@ -659,7 +669,8 @@
     "grammar_notes_ru": "Мн. ч.: муаллимар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "муалли́м"
   },
   {
     "slug": "tetrad",
@@ -669,7 +680,8 @@
     "grammar_notes_ru": "Заимствование из русского.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "тетра́дь"
   },
   {
     "slug": "char",
@@ -679,7 +691,8 @@
     "grammar_notes_ru": "Мн. ч.: чарар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "чар"
   },
   {
     "slug": "tarzhuma",
@@ -689,7 +702,8 @@
     "grammar_notes_ru": "Таржума авун — переводить.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "таржума́"
   },
   {
     "slug": "tarzhumachi",
@@ -699,7 +713,8 @@
     "grammar_notes_ru": "Мн. ч.: таржумачияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "таржумачи́"
   },
   {
     "slug": "ghalat",
@@ -716,7 +731,8 @@
         "translation_ru": "Он делает много ошибок.",
         "status": "pending_review"
       }
-    ]
+    ],
+    "transcription_ru": "гъала́тӀ"
   },
   {
     "slug": "suhbet",
@@ -726,7 +742,8 @@
     "grammar_notes_ru": "Мн. ч.: суьгьбетар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "суьгьбе́т"
   },
   {
     "slug": "ixtilat",
@@ -736,7 +753,8 @@
     "grammar_notes_ru": "Мн. ч.: ихтилатар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "ихтила́т"
   },
   {
     "slug": "izin",
@@ -746,7 +764,8 @@
     "grammar_notes_ru": "Синоним: ихтияр.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "изи́н"
   },
   {
     "slug": "v-rahun",
@@ -776,7 +795,8 @@
         "status": "pending_review"
       }
     ],
-    "grammar_notes_ru": "Буд. вр.: кхьида."
+    "grammar_notes_ru": "Буд. вр.: кхьида.",
+    "transcription_ru": "кхьин"
   },
   {
     "slug": "v-kelun",
@@ -785,7 +805,8 @@
     "part_of_speech": "verb",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "кӀелу́н"
   },
   {
     "slug": "v-lugun",

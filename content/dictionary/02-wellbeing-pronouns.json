@@ -547,7 +547,8 @@
     "grammar_notes_ru": "Мн. ч.: азарар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "аза́р"
   },
   {
     "slug": "bizar",
@@ -557,7 +558,8 @@
     "grammar_notes_ru": "Бизар хьун — надоесть, наскучить; бизар авун — надоедать кому-то.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "биза́р"
   },
   {
     "slug": "xel",
@@ -567,7 +569,8 @@
     "grammar_notes_ru": "Хъел атун — рассердиться, обидеться.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "хъел"
   },
   {
     "slug": "shadval",
@@ -577,7 +580,8 @@
     "grammar_notes_ru": "Образовано от «шад» (радостный) с суффиксом -вал.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "шадва́л"
   },
   {
     "slug": "rik",
@@ -587,7 +591,8 @@
     "grammar_notes_ru": "Мн. ч.: рикӀер. Входит во множество выражений о чувствах.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "рикӏ"
   },
   {
     "slug": "tal",
@@ -597,7 +602,8 @@
     "grammar_notes_ru": "Мн. ч.: тӀалар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "тӏал"
   },
   {
     "slug": "gham",
@@ -607,7 +613,8 @@
     "grammar_notes_ru": "Мн. ч.: гъамар.",
     "status": "published",
     "verified": true,
-    "examples": []
+    "examples": [],
+    "transcription_ru": "гъам"
   },
   {
     "slug": "v-kan-xhun",
