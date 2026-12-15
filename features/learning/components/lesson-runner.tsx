@@ -348,7 +348,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
 
     return (
       <div className="space-y-2">
-        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-xl font-black leading-snug">
+        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-lg font-bold leading-snug text-foreground">
           {tokens.map((part, idx) => {
             if (/^\s+$/.test(part)) {
               return <span key={idx}> </span>;
@@ -373,12 +373,12 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                     prev?.token === part ? null : { token: part, meaning: hint }
                   )
                 }
-                title={`Нажмите для подсказки: ${hint}`}
+                title={hint}
                 className={cn(
-                  'cursor-pointer border-b-2 border-dotted transition-colors',
+                  'cursor-pointer border-b-2 border-dotted pb-[1px] transition-colors',
                   isActive
-                    ? 'border-primary text-primary'
-                    : 'border-[#0B132B]/55 text-[#0B132B] hover:border-primary hover:text-primary'
+                    ? 'border-sky-500 text-sky-600 dark:text-sky-400'
+                    : 'border-muted-foreground/45 text-foreground hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-400'
                 )}
               >
                 {part}
@@ -388,10 +388,11 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
         </div>
 
         {activeHintToken && (
-          <div className="animate-duo-pop inline-flex items-center gap-2 rounded-xl border-2 border-[#0B132B] bg-[#0B132B] px-3 py-1.5 text-xs font-bold text-[#F8FAFC]">
-            <span className="text-primary">
-              {cleanTokenForLookup(activeHintToken.token)}:
+          <div className="animate-duo-pop inline-flex items-center gap-1.5 rounded-xl border border-border bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+            <span className="font-bold text-primary">
+              {cleanTokenForLookup(activeHintToken.token)}
             </span>
+            <span className="text-muted-foreground">—</span>
             <span>{activeHintToken.meaning}</span>
           </div>
         )}
@@ -401,13 +402,13 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
 
   return (
     <div className="flex min-h-[calc(100dvh-2rem)] flex-col justify-between">
-      {/* Top Bar: X + Chunky Progress Bar + Combo Streak + Step Counter */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2.5">
+      {/* Top Bar: Clean X + Duolingo Progress Bar + Step Counter */}
+      <div className="space-y-5">
+        <div className="flex items-center gap-3 pt-1">
           <Link
             href="/learn"
             aria-label={t('exitToMap')}
-            className="duo-card-3d flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-border bg-card text-muted-foreground hover:text-foreground"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <X className="h-5 w-5 stroke-[2.5]" />
           </Link>
@@ -424,9 +425,8 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             className="flex-1"
           />
 
-          <span className="shrink-0 rounded-xl border-2 border-border bg-card px-2.5 py-1 text-xs font-black tabular-nums text-foreground">
-            {Math.min(queueCursor + 1, exerciseQueue.length)} /{' '}
-            {exerciseQueue.length}
+          <span className="shrink-0 text-xs font-bold tabular-nums text-muted-foreground">
+            {Math.min(queueCursor + 1, exerciseQueue.length)}/{exerciseQueue.length}
           </span>
         </div>
 
@@ -523,7 +523,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
               )}
 
               <div className="flex items-start justify-between gap-2.5">
-                <h1 className="text-balance text-2xl font-black leading-tight text-foreground">
+                <h1 className="text-balance text-[21px] font-extrabold leading-snug tracking-tight text-foreground">
                   {currentExercise.prompt_ru}
                 </h1>
 
@@ -535,9 +535,9 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                       onClick={() => setShowGrammarTip((v) => !v)}
                       title="Показать подсказку к уроку"
                       className={cn(
-                        'flex h-9 shrink-0 items-center rounded-lg border px-3 text-xs font-semibold transition-colors',
+                        'flex h-8 shrink-0 items-center rounded-xl border px-3 text-xs font-semibold transition-colors',
                         showGrammarTip
-                          ? 'border-foreground bg-foreground text-background'
+                          ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300'
                           : 'border-border bg-card text-muted-foreground hover:text-foreground'
                       )}
                     >
@@ -547,19 +547,23 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
               </div>
 
               {showGrammarTip && !isUnitExam && (
-                <div className="animate-duo-popover space-y-2 rounded-2xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] p-4 text-sm font-bold leading-relaxed text-[#0B132B]">
-                  {lesson.grammar_tip_ru && <p>{lesson.grammar_tip_ru}</p>}
+                <div className="animate-duo-popover space-y-2 rounded-2xl border-2 border-border bg-card p-4 text-sm leading-relaxed text-foreground shadow-sm">
+                  {lesson.grammar_tip_ru && (
+                    <p className="font-medium text-foreground/90">
+                      {lesson.grammar_tip_ru}
+                    </p>
+                  )}
                   {currentTeachWords.length > 0 && (
-                    <div className="grid grid-cols-1 gap-1.5 border-t border-[#CBD5E1] pt-2 text-xs">
+                    <div className="grid grid-cols-1 gap-1.5 border-t border-border pt-2.5 text-xs">
                       {currentTeachWords.map((tw) => (
                         <div
                           key={tw.lez}
                           className="flex items-baseline justify-between gap-2"
                         >
-                          <span className="font-black text-[#0B132B]">
+                          <span className="font-bold text-foreground">
                             {tw.lez}
                           </span>
-                          <span className="text-[#334155]">{tw.ru}</span>
+                          <span className="text-muted-foreground">{tw.ru}</span>
                         </div>
                       ))}
                     </div>
@@ -569,21 +573,23 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             </div>
 
             {/* Exercise Workspace */}
-            <div className="pt-2">
+            <div className="pt-1">
               {/* 1. MULTIPLE CHOICE */}
               {currentExercise.type === 'multiple_choice' && (
                 <div className="space-y-5">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-3">
-                      <LezgiBrandIcon size="lg" />
-                      <div className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3.5 text-[#0B132B]">
-                        {renderInteractiveBubbleText(
-                          currentExercise.payload.question
-                        )}
-                        <AudioPlayerButton
-                          textLez={currentExercise.payload.question}
-                        />
-                      </div>
+                  <div className="flex items-center gap-3.5">
+                    <LezgiBrandIcon size="md" />
+                    <div className="relative flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border-2 border-border bg-card px-4 py-3.5 shadow-sm">
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[7px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-b-2 border-l-2 border-border bg-card"
+                      />
+                      {renderInteractiveBubbleText(
+                        currentExercise.payload.question
+                      )}
+                      <AudioPlayerButton
+                        textLez={currentExercise.payload.question}
+                      />
                     </div>
                   </div>
 
@@ -630,12 +636,12 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                                     'border-border bg-card text-foreground hover:bg-secondary/60',
                                   checkResult === null &&
                                     isSelected &&
-                                    'border-primary bg-primary/10 text-foreground ring-1 ring-primary/40',
+                                    'border-sky-500 border-b-sky-600 bg-sky-50 text-sky-700 dark:border-sky-400 dark:border-b-sky-500 dark:bg-sky-500/15 dark:text-sky-300',
                                   checkResult !== null &&
                                     isCorrectOption &&
-                                    'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
+                                    'border-emerald-500 border-b-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
                                   isWrongSelected &&
-                                    'border-primary bg-primary/15 text-primary dark:bg-primary/20'
+                                    'border-primary border-b-[#B92B1C] bg-primary/10 text-primary dark:bg-primary/20'
                                 )}
                               >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -679,27 +685,27 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                               disabled={checkResult !== null}
                               onClick={() => setSelectedOption(idx)}
                               className={cn(
-                                'duo-card-3d flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-base font-extrabold',
+                                'duo-card-3d flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-[15px] font-bold transition-colors',
                                 isWrongSelected && 'animate-duo-shake',
                                 checkResult === null &&
                                   !isSelected &&
-                                  'border-border bg-card text-foreground hover:bg-secondary',
+                                  'border-border bg-card text-foreground hover:bg-secondary/70',
                                 checkResult === null &&
                                   isSelected &&
-                                  'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]',
+                                  'border-sky-500 border-b-sky-600 bg-sky-50 text-sky-700 dark:border-sky-400 dark:border-b-sky-500 dark:bg-sky-500/15 dark:text-sky-300',
                                 checkResult !== null &&
                                   isCorrectOption &&
-                                  'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
+                                  'border-emerald-500 border-b-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200',
                                 isWrongSelected &&
-                                  'border-primary bg-primary/15 text-primary dark:bg-primary/20'
+                                  'border-primary border-b-[#B92B1C] bg-primary/10 text-primary dark:bg-primary/20'
                               )}
                             >
                               <span className="leading-snug">{option}</span>
                               <span
                                 className={cn(
-                                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-xs font-black',
+                                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-bold',
                                   isSelected && checkResult === null
-                                    ? 'border-background/30 text-background dark:border-[#0B132B]/30 dark:text-[#0B132B]'
+                                    ? 'border-sky-400 bg-sky-500/10 text-sky-700 dark:text-sky-300'
                                     : 'border-border text-muted-foreground'
                                 )}
                               >
@@ -740,7 +746,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                                 'border-border/40 bg-card/30 text-muted-foreground/40',
                               !isMatched &&
                                 isSelected &&
-                                'border-foreground bg-foreground text-background dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]',
+                                'border-sky-500 border-b-sky-600 bg-sky-50 text-sky-700 dark:border-sky-400 dark:border-b-sky-500 dark:bg-sky-500/15 dark:text-sky-300',
                               !isMatched &&
                                 !isSelected &&
                                 'border-border bg-card text-foreground hover:bg-secondary'
@@ -794,33 +800,32 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
               {currentExercise.type === 'word_input' && (
                 <div className="space-y-5">
                   {currentExercise.payload.question_ru && (
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-3">
-                        <LezgiBrandIcon size="lg" />
-                        <div className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3.5 text-[#0B132B]">
-                          {renderInteractiveBubbleText(
-                            currentExercise.payload.question_ru
-                          )}
-                        </div>
+                    <div className="flex items-center gap-3.5">
+                      <LezgiBrandIcon size="md" />
+                      <div className="relative flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border-2 border-border bg-card px-4 py-3.5 shadow-sm">
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-[7px] top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-b-2 border-l-2 border-border bg-card"
+                        />
+                        {renderInteractiveBubbleText(
+                          currentExercise.payload.question_ru
+                        )}
                       </div>
-                      <p className="pl-[68px] text-[11px] font-bold text-[#94A3B8]">
-                        Нажмите на слово в облачке, чтобы подсмотреть подсказку
-                      </p>
                     </div>
                   )}
 
                   {isWordBankMode ? (
-                    <div className="space-y-4">
-                      {/* Assembly Tray */}
+                    <div className="space-y-5">
+                      {/* Duolingo-style Horizontal Ruled Answer Lines */}
                       <div
                         className={cn(
-                          'min-h-[68px] rounded-2xl border-2 border-dashed border-border bg-card/60 p-3',
+                          'min-h-[68px] border-y-2 border-border/80 py-3',
                           checkResult === 'wrong' && 'animate-duo-shake'
                         )}
                       >
                         {selectedBankIndices.length === 0 ? (
-                          <p className="py-2 text-center text-xs font-bold text-[#94A3B8]">
-                            Нажимайте на плашки со словами ниже, чтобы собрать ответ
+                          <p className="py-2 text-center text-xs font-medium text-muted-foreground">
+                            Выберите слова ниже, чтобы собрать перевод
                           </p>
                         ) : (
                           <div className="flex flex-wrap gap-2">
@@ -830,7 +835,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                                 type="button"
                                 disabled={checkResult !== null}
                                 onClick={() => handleToggleBankTile(tileIdx)}
-                                className="animate-duo-pop duo-card-3d flex h-11 items-center justify-center rounded-xl border-2 border-b-4 border-[#CBD5E1] bg-[#F8FAFC] px-3.5 pt-[1px] text-base font-extrabold text-[#0B132B]"
+                                className="animate-duo-pop duo-card-3d flex h-11 items-center justify-center rounded-xl border-2 border-b-4 border-sky-500 border-b-sky-600 bg-sky-50 px-3.5 pt-[1px] text-[15px] font-bold text-sky-800 dark:border-sky-400 dark:border-b-sky-500 dark:bg-sky-500/15 dark:text-sky-200"
                               >
                                 {wordBankTiles[tileIdx]}
                               </button>
