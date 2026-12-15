@@ -200,31 +200,25 @@ export function MobileShell({
           </button>
 
           <ThemeToggleButton />
-        </div>
 
-        <Link
-          href={isAuthenticated ? '/profile' : '/login'}
-          prefetch
-          className={cn(
-            'duo-card-3d flex h-9 shrink-0 items-center gap-1.5 rounded-xl border-2 border-b-[3px] px-2.5 pt-[1px] text-xs font-extrabold uppercase tracking-wide',
-            isAuthenticated
-              ? 'border-border bg-card text-foreground'
-              : 'border-border bg-card text-foreground dark:border-[#CBD5E1] dark:bg-[#F8FAFC] dark:text-[#0B132B]'
-          )}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/profile/avatars/peaks.webp"
-            alt=""
-            width={22}
-            height={22}
-            aria-hidden="true"
-            className="h-[22px] w-[22px] shrink-0 rounded-md object-cover shadow-sm"
-          />
-          <span className="max-w-[76px] truncate">
-            {isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
-          </span>
-        </Link>
+          <Link
+            href={isAuthenticated ? '/profile' : '/login'}
+            prefetch
+            aria-label={isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
+            title={isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
+            className="duo-card-3d flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-[3px] border-border bg-card transition-colors hover:border-primary/60"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/avatars/peaks.webp"
+              alt=""
+              width={24}
+              height={24}
+              aria-hidden="true"
+              className="h-6 w-6 shrink-0 rounded-lg object-cover shadow-sm"
+            />
+          </Link>
+        </div>
 
         {/* Living Flame Streak Modal Window */}
         <ProgressStatDialogs
