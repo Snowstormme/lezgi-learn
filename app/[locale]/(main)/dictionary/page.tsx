@@ -21,7 +21,7 @@ export default async function DictionaryScreenPage() {
   const dictionaryJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
-    name: 'Лезгинско-русский словарь Lezgi Learn',
+    name: 'Лезгинско-русский словарь Lezgica',
     description:
       'Словарь лезгинского языка с транскрипцией, переводом на русский и примерами употребления.',
     url: getAbsoluteUrl('/dictionary'),

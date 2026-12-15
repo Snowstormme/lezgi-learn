@@ -290,7 +290,7 @@ export function explainGrammarUnified(query: string): UnifiedGrammarExplanation 
     morphologyAnalysis,
     verificationNotice:
       matchedTopics.length > 0
-        ? 'Правила извлечены из проверенных грамматических заметок курса Lezgi Learn (литературная норма).'
+        ? 'Правила извлечены из проверенных грамматических заметок курса Lezgica (литературная норма).'
         : 'Прямых проверенных грамматических заметок по этому запросу в базе курса не найдено; неподтверждённые правила не генерируются.',
   };
 }

@@ -32,7 +32,7 @@ export default async function UnitMapPage() {
       'Пошаговые уроки лезгинского языка с нуля: 11 модулей и 88 уроков для русскоязычных учеников.',
     provider: {
       '@type': 'Organization',
-      name: 'Lezgi Learn',
+      name: 'Lezgica',
       url: getAbsoluteUrl('/'),
     },
     inLanguage: ['ru', 'lez'],

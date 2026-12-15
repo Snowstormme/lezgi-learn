@@ -44,7 +44,7 @@ export function buildPageMetadata({
     openGraph: {
       type: 'website',
       locale: 'ru_RU',
-      siteName: 'Lezgi Learn',
+      siteName: 'Lezgica',
       title,
       description,
       url,
@@ -53,7 +53,7 @@ export function buildPageMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: 'Lezgi Learn — Изучение лезгинского языка',
+          alt: 'Lezgica — Экосистема лезгинского языка',
         },
       ],
     },

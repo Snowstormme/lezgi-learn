@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Профиль и достижения ученика",
-  description: "Коллекция наград, серия занятий и личный прогресс в Lezgi Learn.",
+  description: "Коллекция наград, серия занятий и личный прогресс в Lezgica.",
   path: "/profile",
   noIndex: true,
 });

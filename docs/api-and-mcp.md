@@ -1,4 +1,4 @@
-# Lezgi Learn — Public REST API (`v1`) & MCP Server Documentation
+# Lezgica — Public REST API (`v1`) & MCP Server Documentation
 
 All Public API routes and MCP tools share **one unified backend orchestrator** (`features/ai/orchestrator.ts`) backed by the same verified dictionary, Unicode orthography normalizer, morphology engine, and ML model. There is **no duplicate database copy** for MCP.
 

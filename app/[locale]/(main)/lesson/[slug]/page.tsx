@@ -28,7 +28,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `Урок ${lesson.order_index}: ${lesson.title_ru}`,
-    description: `Интерактивный урок лезгинского языка «${lesson.title_ru}» (${lesson.unit_title_ru}) на Lezgi Learn.`,
+    description: `Интерактивный урок лезгинского языка «${lesson.title_ru}» (${lesson.unit_title_ru}) на Lezgica.`,
     path: `/lesson/${slug}`,
     noIndex: true,
   });

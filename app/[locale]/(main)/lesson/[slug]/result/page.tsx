@@ -14,7 +14,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'Результаты урока',
-  description: 'Итоги прохождения урока лезгинского языка на Lezgi Learn.',
+  description: 'Итоги прохождения урока лезгинского языка на Lezgica.',
   path: '/learn',
   noIndex: true,
 });

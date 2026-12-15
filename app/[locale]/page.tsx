@@ -3,7 +3,7 @@ import { ThemeToggleButton } from '@/components/theme/theme-provider';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Lezgi Learn — Изучение лезгинского языка онлайн бесплатно',
+  title: 'Lezgica — Изучение лезгинского языка онлайн бесплатно',
   description:
     'Изучайте лезгинский язык с русского шаг за шагом: 10 модулей, 80 уроков, 327 слов словаря, интервальное повторение и переводчик.',
   path: '/',
@@ -227,7 +227,7 @@ export default function StartScreenPage() {
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Lezgi Learn',
+    name: 'Lezgica',
     url: siteUrl,
     inLanguage: 'ru',
     description:
@@ -249,14 +249,14 @@ export default function StartScreenPage() {
           ДРЕВНИЙ ЯЗЫК КАВКАЗА
         </p>
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Lezgi Learn
+          Lezgica
         </h1>
       </div>
 
       {/* Central Authentic Densely-Woven Stepped Sumag Carpet Medallion Portal */}
       <Link
         href="/learn"
-        aria-label="Lezgi Learn — Перейти к курсу"
+        aria-label="Lezgica — Перейти к курсу"
         className="group relative my-4 flex items-center justify-center rounded-full focus:outline-none"
       >
         <svg

@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'Вход и сохранение прогресса',
-  description: 'Войдите в аккаунт Lezgi Learn, чтобы сохранять прогресс изучения лезгинского языка.',
+  description: 'Войдите в аккаунт Lezgica, чтобы сохранять прогресс изучения лезгинского языка.',
   path: '/login',
   noIndex: true,
 });

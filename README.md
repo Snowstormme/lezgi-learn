@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-showcase.png" alt="Lezgi Learn — Interactive Lezgi Language Learning Platform" width="100%">
+  <img src="docs/screenshots/hero-showcase.png" alt="Lezgica — Interactive Lezgi Language Learning Platform" width="100%">
 </p>
 
-# Lezgi Learn
+# Lezgica
 
 <p align="center">
   <strong>Интерактивная образовательная и AI/NLP-платформа для изучения, сохранения и технологического развития лезгинского языка.</strong>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://lezgi-learn.notsnowstorm.workers.dev"><img src="https://img.shields.io/badge/Live_App-lezgi--learn.workers.dev-f04e37?style=flat-square" alt="Live App"></a>
-  <a href="https://github.com/Snowstormme/lezgi-learn"><img src="https://img.shields.io/badge/GitHub-Repository-111827?style=flat-square&logo=github&logoColor=white" alt="GitHub Repository"></a>
+  <a href="https://github.com/Snowstormme/lezgica"><img src="https://img.shields.io/badge/GitHub-Repository-111827?style=flat-square&logo=github&logoColor=white" alt="GitHub Repository"></a>
   <img src="https://img.shields.io/badge/version-0.4.0-f04e37?style=flat-square" alt="Version 0.4.0">
   <img src="https://img.shields.io/badge/dictionary-2%2C188_words-2563eb?style=flat-square" alt="2,188 Words">
   <img src="https://img.shields.io/badge/course-11_units_%C2%B7_88_lessons-10b981?style=flat-square" alt="11 Units 88 Lessons">
@@ -45,7 +45,7 @@
 
 ## Обзор
 
-**Lezgi Learn** — это мобильная PWA-платформа, объединяющая структурированный курс лезгинского языка, проверенный словарь, фонетический алфавит, интервальное повторение FSRS, собственный ML-переводчик и AI-репетитора на базе единой языковой базы:
+**Lezgica** — это мобильная PWA-платформа, объединяющая структурированный курс лезгинского языка, проверенный словарь, фонетический алфавит, интервальное повторение FSRS, собственный ML-переводчик и AI-репетитора на базе единой языковой базы:
 
 - **11 тематических модулей и 88 уроков (528 упражнений):** от приветствий, семьи и чисел `1–1000` до эргативного строя (`за / на`), гостеприимства и фауны гор.
 - **2 188 опубликованных слов и фраз:** с транскрипциями, грамматическими пометами, примерами употребления, 61 иллюстрированным животным и интерактивным 45-буквенным алфавитом.
@@ -62,7 +62,7 @@
 Обучение выстроено в виде пошагового подъёма по горной тропе с последовательным открытием уроков, промежуточными сундуками этапов и экзаменом в конце каждого модуля.
 
 <p align="center">
-  <img src="docs/screenshots/course-path.png" alt="Курс Lezgi Learn — Светлая и тёмная темы с живыми 3D-диорамами" width="95%">
+  <img src="docs/screenshots/course-path.png" alt="Курс Lezgica — Светлая и тёмная темы с живыми 3D-диорамами" width="95%">
 </p>
 
 - **11 модулей · 88 уроков · 528 упражнений:** приветствия, семья, числа `1–1000`, прилагательные, родина и природа, гостеприимство, язык, движение, эргативный строй, самочувствие и животные.
@@ -177,7 +177,7 @@ flowchart TD
 ## Структура репозитория
 
 ```text
-lezgi-learn/
+lezgica/
 ├── app/
 │   ├── [locale]/(main)/           # Основные вкладки: learn, review, dictionary, translate, ai, profile, lesson
 │   ├── api/
@@ -234,8 +234,8 @@ lezgi-learn/
 ### Установка и запуск
 
 ```bash
-git clone https://github.com/Snowstormme/lezgi-learn.git
-cd lezgi-learn
+git clone https://github.com/Snowstormme/lezgica.git
+cd lezgica
 npm install
 npm run dev
 ```

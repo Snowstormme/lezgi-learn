@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Lezgi Learn — Изучение лезгинского языка',
-    short_name: 'Lezgi Learn',
+    name: 'Lezgica — Экосистема лезгинского языка',
+    short_name: 'Lezgica',
     description:
-      'Изучение лезгинского языка с русского: 10 модулей, 80 уроков, словарь и переводчик.',
+      'Единая платформа лезгинского языка: 11 модулей, 88 уроков, словарь на 2 188 слов, ML-переводчик и AI-репетитор.',
     start_url: '/learn',
     display: 'standalone',
     background_color: '#0B132B',
@@ -21,11 +21,6 @@ export default function manifest(): MetadataRoute.Manifest {
         src: '/icon-512.png',
         sizes: '512x512',
         type: 'image/png',
-      },
-      {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
       },
     ],
   };

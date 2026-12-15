@@ -1,6 +1,6 @@
 # Руководство по участию в проекте (Contributing Guide)
 
-Спасибо за интерес к **Lezgi Learn** (`Snowstormme/lezgi-learn`)! Мы рады любому вкладу — от исправления одной буквы в словаре до улучшений интерфейса, NLP/ML-переводчика, уроков и документации.
+Спасибо за интерес к **Lezgica** (`Snowstormme/lezgica`)! Мы рады любому вкладу — от исправления одной буквы в словаре до улучшений интерфейса, NLP/ML-переводчика, уроков и документации.
 
 Перед началом работы ознакомьтесь с [Кодексом поведения](CODE_OF_CONDUCT.md) и [Политикой безопасности](SECURITY.md).
 
@@ -22,8 +22,8 @@
 Требуется **Node.js 20+** и **npm**.
 
 ```bash
-git clone https://github.com/Snowstormme/lezgi-learn.git
-cd lezgi-learn
+git clone https://github.com/Snowstormme/lezgica.git
+cd lezgica
 npm install
 npm run dev
 ```

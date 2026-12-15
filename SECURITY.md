@@ -1,6 +1,6 @@
 # Политика безопасности (Security Policy)
 
-Проект **Lezgi Learn** (`Snowstormme/lezgi-learn`) серьёзно относится к безопасности пользовательских данных, серверной проверки прогресса, API и инфраструктуры.
+Проект **Lezgica** (`Snowstormme/lezgica`) серьёзно относится к безопасности пользовательских данных, серверной проверки прогресса, API и инфраструктуры.
 
 ## Поддерживаемые версии
 
@@ -15,7 +15,7 @@
 
 **Пожалуйста, не создавайте публичные GitHub Issues для сообщений об уязвимостях.**
 
-1. Отправьте приватный отчёт через вкладку **Security → Report a vulnerability** (GitHub Private Vulnerability Reporting) в репозитории [`Snowstormme/lezgi-learn`](https://github.com/Snowstormme/lezgi-learn/security/advisories/new).
+1. Отправьте приватный отчёт через вкладку **Security → Report a vulnerability** (GitHub Private Vulnerability Reporting) в репозитории [`Snowstormme/lezgica`](https://github.com/Snowstormme/lezgica/security/advisories/new).
 2. Если форма недоступна, свяжитесь напрямую с сопровождающим проекта [`@Snowstormme`](https://github.com/Snowstormme) (указав, что речь идёт о безопасности, без публикации деталей эксплойта в открытом доступе).
 
 ## Что указать в отчёте
@@ -35,7 +35,7 @@
 
 В область проверки входят:
 
-- Веб-приложение Lezgi Learn (`https://lezgi-learn.notsnowstorm.workers.dev`).
+- Веб-приложение Lezgica (`https://lezgi-learn.notsnowstorm.workers.dev`).
 - Публичный REST API (`/api/v1/*`) и MCP-сервер (`/api/mcp`).
 - Логика аутентификации, авторизации, RLS-политики и `SECURITY DEFINER` RPC в Supabase.
 - Защита начисления XP, прохождения уроков, сундуков и состояния FSRS.

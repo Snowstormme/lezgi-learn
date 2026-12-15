@@ -17,7 +17,7 @@ const SIZE_CLASSES: Record<NonNullable<LezgiBrandIconProps['size']>, string> = {
 };
 
 /**
- * Authentic South Dagestan Lezgi «Сумаг» Carpet Medallion brand icon.
+ * Lezgica — 3D Sumakh & Mount Shalbuzdag brand emblem.
  */
 export function LezgiBrandIcon({
   size = 'md',
@@ -34,9 +34,9 @@ export function LezgiBrandIcon({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/icon.svg?v=2"
+        src="/images/brand/lezgica-icon.webp"
         alt=""
-        className="h-full w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+        className="h-full w-full rounded-[22%] object-contain drop-shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
       />
     </div>
   );

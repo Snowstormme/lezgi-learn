@@ -21,7 +21,7 @@ export const LEZGI_MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: 'translate_to_lezgi',
     description:
-      'Translate text from Russian (or AZ/EN when corpora are added) into literary Lezgi using the verified Lezgi Learn ML backend.',
+      'Translate text from Russian (or AZ/EN when corpora are added) into literary Lezgi using the verified Lezgica ML backend.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -67,7 +67,7 @@ export const LEZGI_MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: 'search_lezgi_dictionary',
     description:
-      'Search the unified verified Lezgi Learn dictionary by Lezgi lemma, Russian gloss, part of speech, or starting alphabet digraph.',
+      'Search the unified verified Lezgica dictionary by Lezgi lemma, Russian gloss, part of speech, or starting alphabet digraph.',
     inputSchema: {
       type: 'object',
       properties: {

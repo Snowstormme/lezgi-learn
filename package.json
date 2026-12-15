@@ -1,9 +1,9 @@
 {
-  "name": "lezgi-learn",
+  "name": "lezgica",
   "version": "0.4.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Mobile-first PWA platform for learning the Lezgi language from Russian",
+  "description": "Lezgica — Lezgi language ecosystem: interactive course, 2,188-word dictionary, ML translator, AI tutor, and public API/MCP",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

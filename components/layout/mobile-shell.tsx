@@ -161,7 +161,7 @@ export function MobileShell({
         >
           <LezgiBrandIcon size="sm" />
           <span className="text-sm font-extrabold uppercase tracking-wider text-foreground">
-            Лезги
+            Lezgica
           </span>
         </Link>
 
