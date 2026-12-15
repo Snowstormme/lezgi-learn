@@ -23,7 +23,7 @@ elif command -v initdb >/dev/null 2>&1 && command -v pg_ctl >/dev/null 2>&1 && c
   PG_URL="postgresql://postgres@127.0.0.1:55432/lezgi_test"
 else
   echo "ERROR: Neither (docker + psql) nor local (initdb + pg_ctl + psql) is available."
-  echo "See docs/database-verification-runbook.md for installation instructions."
+  echo "Install PostgreSQL 15+ or Docker to run database security tests."
   exit 1
 fi
 
