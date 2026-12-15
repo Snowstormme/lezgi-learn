@@ -32,7 +32,7 @@ export function buildPageMetadata({
   noIndex = false,
 }: BuildPageMetadataOptions): Metadata {
   const url = getAbsoluteUrl(path);
-  const ogImage = getAbsoluteUrl('/og-image.png');
+  const ogImage = getAbsoluteUrl('/og-image.png?v=3');
 
   return {
     title,

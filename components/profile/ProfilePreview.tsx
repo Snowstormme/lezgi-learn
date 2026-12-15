@@ -3,15 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
-  BookOpen,
   Camera,
   Check,
   ChevronRight,
-  Flame,
   ImagePlus,
   LockKeyhole,
   Pin,
-  Trophy,
   X,
 } from "lucide-react";
 
@@ -314,13 +311,21 @@ export function ProfilePreview({
           </div>
         </section>
 
-        {/* Clean 3-Column Bento Stats */}
+        {/* Clean 3-Column Bento Stats with 3D Nano Banana Emblems */}
         <section
           aria-label="Статистика обучения"
           className="grid grid-cols-3 gap-2.5"
         >
           <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
-            <Flame className="h-5 w-5 text-primary" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/medals/fire.webp"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain drop-shadow-[0_4px_8px_rgba(240,78,55,0.28)]"
+            />
             <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
               {streakNumber}
             </strong>
@@ -330,7 +335,15 @@ export function ProfilePreview({
           </div>
 
           <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
-            <BookOpen className="h-5 w-5 text-emerald-500" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/medals/first.webp"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain drop-shadow-[0_4px_8px_rgba(16,185,129,0.22)]"
+            />
             <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
               {completedLessonsCount.toLocaleString("ru-RU")}
             </strong>
@@ -340,7 +353,15 @@ export function ProfilePreview({
           </div>
 
           <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
-            <Trophy className="h-5 w-5 text-amber-500" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/profile/medals/words.webp"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain drop-shadow-[0_4px_8px_rgba(245,158,11,0.26)]"
+            />
             <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
               {wordsLearned.toLocaleString("ru-RU")}
             </strong>

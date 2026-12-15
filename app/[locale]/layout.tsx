@@ -46,7 +46,7 @@ export const metadata: Metadata = {
       'Единая платформа лезгинского языка: 11 модулей, 88 уроков, словарь на 2 188 слов, алфавит, повторение FSRS, ML-переводчик и AI-репетитор.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png?v=3',
         width: 1200,
         height: 630,
         alt: 'Lezgica — Экосистема лезгинского языка',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: 'Lezgica — Экосистема лезгинского языка',
     description:
       'Единая платформа лезгинского языка: 11 модулей, 88 уроков, словарь на 2 188 слов, алфавит, ML-переводчик и AI-репетитор.',
-    images: ['/og-image.png'],
+    images: ['/og-image.png?v=3'],
   },
   robots: {
     index: true,
@@ -79,13 +79,13 @@ export const metadata: Metadata = {
     : {}),
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48 32x32' },
-      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico?v=3', sizes: '48x48 32x32' },
+      { url: '/favicon-48.png?v=3', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png?v=3', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico',
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon.ico?v=3',
+    apple: [{ url: '/apple-touch-icon.png?v=3', sizes: '180x180', type: 'image/png' }],
   },
 };
 
