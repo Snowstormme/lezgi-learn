@@ -6,6 +6,7 @@ import {
   BookOpen,
   Camera,
   Check,
+  ChevronRight,
   Flame,
   ImagePlus,
   LockKeyhole,
@@ -15,10 +16,13 @@ import {
 } from "lucide-react";
 
 import { Link } from "@/lib/i18n/routing";
+import { ThemeToggleButton } from "@/components/theme/theme-provider";
+import { LezgiBrandIcon } from "@/components/ui/lezgi-brand-icon";
 import {
   pinProfileMedalAction,
   updateProfileAvatarAction,
 } from "@/features/profile/actions";
+import { cn } from "@/lib/utils";
 import { AchievementBadge } from "./AchievementBadge";
 import {
   AVATAR_PRESETS,
@@ -55,7 +59,7 @@ interface ProfilePreviewProps {
 
 export function ProfilePreview({
   homeHref = "/learn",
-  profileHref = "/profile",
+  profileHref: _profileHref = "/profile",
   sampleLabel,
   items = defaultAchievements,
   initialShowcase,
@@ -93,7 +97,6 @@ export function ProfilePreview({
   const avatarCloseRef = useRef<HTMLButtonElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Hydrate saved custom photo data URL from localStorage if user previously uploaded one
   useEffect(() => {
     try {
       const savedCustom = window.localStorage.getItem(CUSTOM_AVATAR_STORAGE_KEY);
@@ -115,7 +118,10 @@ export function ProfilePreview({
   const progressPercent =
     items.length > 0 ? Math.round((earned.length / items.length) * 100) : 0;
 
-  // The achievement window: focus the close button, close on Escape, keep the page still behind it.
+  const streakNumberMatch = streakLabel.match(/\d+/);
+  const streakNumber = streakNumberMatch ? streakNumberMatch[0] : "0";
+  const isGuest = learnerName === "Гость";
+
   useEffect(() => {
     if (!selected) return;
     closeRef.current?.focus();
@@ -131,7 +137,6 @@ export function ProfilePreview({
     };
   }, [selected]);
 
-  // The avatar picker window: focus close button, close on Escape, lock body scroll.
   useEffect(() => {
     if (!avatarDialogOpen) return;
     avatarCloseRef.current?.focus();
@@ -190,264 +195,474 @@ export function ProfilePreview({
   const activePreset = AVATAR_PRESETS.find((preset) => preset.id === avatarId);
 
   return (
-    <div className="achievement-page">
-      <nav className="profile-nav" aria-label="Основная навигация">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background text-foreground">
+      {/* Clean Sticky Header */}
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b-2 border-border bg-background/95 px-3 backdrop-blur">
         <Link
           href={homeHref}
-          className="profile-brand"
-          aria-label="Вернуться на главную"
-          title="Вернуться на главную"
+          className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 text-sm font-bold text-foreground transition-colors hover:bg-secondary active:scale-95"
+          aria-label="Вернуться к курсу"
         >
-          <ArrowLeft className="brand-back-icon" aria-hidden="true" />
-          ЛЕЗГИ<span className="brand-divider">/</span>
-          <span className="brand-section">ПРОФИЛЬ</span>
+          <ArrowLeft className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+          <LezgiBrandIcon size="sm" className="h-7 w-7" />
+          <span className="text-sm font-extrabold tracking-tight">Профиль</span>
         </Link>
-      </nav>
 
-      <main className="profile-content">
+        <ThemeToggleButton />
+      </header>
+
+      <main className="flex-1 space-y-5 px-4 py-5 pb-12">
         {sampleLabel && (
-          <div className="profile-heading">
-            <span className="sample-label">{sampleLabel}</span>
+          <div className="inline-flex rounded-full border border-border bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            {sampleLabel}
           </div>
         )}
 
-        <section className="learner-section" aria-label="Профиль ученика">
-          <div className="learner-info">
-            <button
-              type="button"
-              className="learner-avatar"
-              onClick={() => {
-                setUploadError(null);
-                setAvatarDialogOpen(true);
-              }}
-              aria-label="Изменить фото профиля"
-              title="Изменить фото профиля"
-            >
-              <ProfileAvatarGraphic
-                avatarId={avatarId}
-                customDataUrl={customAvatarUrl}
-              />
-              <span className="learner-avatar-edit-badge" aria-hidden="true">
-                <Camera />
-              </span>
-            </button>
-            <div>
-              <div className="learner-name-line">
-                <h1>{learnerName}</h1>
-                <span className="level-chip">УРОВЕНЬ {level}</span>
-              </div>
-              {subtitle && <p className="learner-subtitle">{subtitle}</p>}
-              <div className="learner-meta">
-                <span>
-                  <Flame aria-hidden="true" />
-                  {streakLabel}
-                </span>
-                <span>{joinedLabel}</span>
-              </div>
-            </div>
+        {/* Hero Identity Card */}
+        <section
+          aria-label="Профиль ученика"
+          className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+        >
+          {/* Subtle Shalbuzdag Cover Strip */}
+          <div className="relative h-24 w-full overflow-hidden bg-[#0B132B]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: "url('/images/brand/lezgica-hero.jpg')" }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#080E22]/25 via-transparent to-[#080E22]/70"
+            />
+            <span className="absolute right-3 top-3 rounded-lg border border-white/20 bg-[#0B132B]/70 px-2.5 py-1 text-[11px] font-bold text-amber-200 backdrop-blur-md">
+              Уровень {level}
+            </span>
           </div>
 
-          {featured && (
-            <div className="profile-showcase">
-              <AchievementBadge achievement={featured} />
-              <div>
-                <strong>{featured.name}</strong>
-                <span className="showcase-caption">{featured.subtitle}</span>
-              </div>
-              <Pin size={14} aria-hidden="true" />
+          <div className="px-4 pb-4">
+            {/* Avatar overlapping banner + Name */}
+            <div className="-mt-10 flex items-end justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setUploadError(null);
+                  setAvatarDialogOpen(true);
+                }}
+                aria-label="Изменить фото профиля"
+                title="Изменить фото профиля"
+                className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-[3px] border-card bg-secondary shadow-md transition-transform active:scale-95"
+              >
+                <div className="h-full w-full [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>svg]:h-full [&>svg]:w-full">
+                  <ProfileAvatarGraphic
+                    avatarId={avatarId}
+                    customDataUrl={customAvatarUrl}
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105"
+                >
+                  <Camera className="h-3.5 w-3.5" />
+                </span>
+              </button>
+
+              <span className="pb-1 text-[11px] font-medium text-muted-foreground">
+                {joinedLabel}
+              </span>
             </div>
-          )}
+
+            <div className="mt-3 space-y-1">
+              <h1 className="truncate text-xl font-extrabold tracking-tight text-foreground">
+                {learnerName}
+              </h1>
+              {subtitle && (
+                <p className="text-xs text-muted-foreground">{subtitle}</p>
+              )}
+            </div>
+
+            {/* Pinned Medal Bar (if user earned at least 1 medal) */}
+            {featured && (
+              <button
+                type="button"
+                onClick={() => setSelected(featured)}
+                className="mt-3.5 flex w-full items-center gap-3 rounded-xl border border-border bg-secondary/50 px-3 py-2 text-left transition-colors hover:bg-secondary"
+              >
+                <div className="h-10 w-10 shrink-0 [&>svg]:h-full [&>svg]:w-full">
+                  <AchievementBadge achievement={featured} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-bold text-foreground">
+                    {featured.name}
+                  </p>
+                  <p className="truncate text-[11px] text-muted-foreground">
+                    {featured.subtitle}
+                  </p>
+                </div>
+                <Pin className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+              </button>
+            )}
+
+            {isGuest && (
+              <Link
+                href="/login"
+                className="mt-3.5 flex items-center justify-between rounded-xl border border-primary/25 bg-primary/8 px-3.5 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
+              >
+                <span>Войти для синхронизации прогресса</span>
+                <ChevronRight className="h-4 w-4 shrink-0" />
+              </Link>
+            )}
+          </div>
         </section>
 
-        <div className="profile-stats">
-          <div>
-            <BookOpen aria-hidden="true" />
-            <strong>{wordsLearned.toLocaleString("ru-RU")}</strong>
-            <span>слов выучено</span>
-          </div>
-          <div>
-            <Check aria-hidden="true" />
-            <strong>{completedLessonsCount.toLocaleString("ru-RU")}</strong>
-            <span>уроков пройдено</span>
-          </div>
-          <div>
-            <Trophy aria-hidden="true" />
-            <strong>
-              {earned.length}
-              <span className="stat-total"> / {items.length}</span>
+        {/* Clean 3-Column Bento Stats */}
+        <section
+          aria-label="Статистика обучения"
+          className="grid grid-cols-3 gap-2.5"
+        >
+          <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
+            <Flame className="h-5 w-5 text-primary" aria-hidden="true" />
+            <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
+              {streakNumber}
             </strong>
-            <span>наград открыто</span>
-          </div>
-        </div>
-
-        <section className="collection-section">
-          <div className="collection-heading">
-            <div>
-              <h2>Достижения</h2>
-            </div>
-            <div className="collection-count">
-              <span>{earned.length}</span> / {items.length}
-              <span className="collection-caption">открыто</span>
-            </div>
+            <span className="mt-0.5 text-[11px] font-medium text-muted-foreground">
+              серия дней
+            </span>
           </div>
 
+          <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
+            <BookOpen className="h-5 w-5 text-emerald-500" aria-hidden="true" />
+            <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
+              {completedLessonsCount.toLocaleString("ru-RU")}
+            </strong>
+            <span className="mt-0.5 text-[11px] font-medium text-muted-foreground">
+              уроков
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center rounded-2xl border border-border bg-card px-2.5 py-3.5 text-center">
+            <Trophy className="h-5 w-5 text-amber-500" aria-hidden="true" />
+            <strong className="mt-1.5 text-lg font-extrabold tabular-nums text-foreground">
+              {wordsLearned.toLocaleString("ru-RU")}
+            </strong>
+            <span className="mt-0.5 text-[11px] font-medium text-muted-foreground">
+              слов изучено
+            </span>
+          </div>
+        </section>
+
+        {/* Achievements Collection */}
+        <section className="space-y-3.5" aria-label="Достижения">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-base font-extrabold tracking-tight text-foreground">
+              Достижения
+            </h2>
+            <span className="text-xs font-bold tabular-nums text-muted-foreground">
+              <span className="text-foreground">{earned.length}</span> / {items.length}
+            </span>
+          </div>
+
+          {/* Slim collection progress bar */}
           <div
-            className="collection-track"
+            className="h-2 w-full overflow-hidden rounded-full bg-secondary"
             role="progressbar"
             aria-label="Открытые достижения"
             aria-valuenow={earned.length}
             aria-valuemin={0}
             aria-valuemax={items.length}
           >
-            <span style={{ width: `${progressPercent}%` }} />
+            <div
+              className="h-full rounded-full bg-primary transition-all duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
           </div>
 
-          <div className="collection-tools">
-            <div className="category-tabs" role="group" aria-label="Категория достижений">
-              {CATEGORIES.map((tab) => (
+          {/* Compact Filter Chips */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {CATEGORIES.map((tab) => {
+              const active = category === tab;
+              return (
                 <button
                   key={tab}
                   type="button"
-                  className={`btn category-tab ${category === tab ? "category-active" : ""}`}
-                  aria-pressed={category === tab}
+                  aria-pressed={active}
                   onClick={() => setCategory(tab)}
+                  className={cn(
+                    "h-8 rounded-lg border px-2.5 text-xs font-semibold transition-colors",
+                    active
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-card text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {tab}
                 </button>
-              ))}
-            </div>
+              );
+            })}
+
             <button
               type="button"
-              className={`btn earned-filter ${earnedOnly ? "filter-active" : ""}`}
               aria-pressed={earnedOnly}
               onClick={() => setEarnedOnly((current) => !current)}
+              className={cn(
+                "ml-auto inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors",
+                earnedOnly
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground",
+              )}
             >
-              <Check aria-hidden="true" />
-              Только открытые
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Открытые</span>
             </button>
           </div>
 
-          <div className="achievement-grid">
-            {filtered.map((item) => (
+          {/* 2-Column Clean Achievement Cards */}
+          {filtered.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border bg-card/50 px-4 py-8 text-center">
+              <LockKeyhole className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <p className="text-xs font-medium text-muted-foreground">
+                В этой категории пока нет открытых наград.
+              </p>
               <button
                 type="button"
-                key={item.id}
-                className={`btn achievement-card ${item.earned ? "earned-card" : "locked-card"}`}
-                onClick={() => setSelected(item)}
-                aria-label={`Открыть достижение «${item.name}»`}
+                onClick={() => {
+                  setCategory("Все");
+                  setEarnedOnly(false);
+                }}
+                className="mt-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary"
               >
-                <span className="card-topline">
-                  <span>{item.category}</span>
-                  {featured?.id === item.id ? (
-                    <Pin aria-label="Выбрано для профиля" />
-                  ) : item.earned ? (
-                    <Check aria-label="Получено" />
-                  ) : (
-                    <LockKeyhole aria-label="Не открыто" />
-                  )}
-                </span>
-                <AchievementBadge achievement={item} />
-                <strong className="achievement-name">{item.name}</strong>
-                <span className="achievement-subtitle">{item.subtitle}</span>
-                <span className="card-bottom">
-                  {item.earned ? (
-                    <span className="earned-label">
-                      <span />
-                      Получено
-                    </span>
-                  ) : (
-                    <>
-                      <span
-                        className="badge-progress"
-                        role="progressbar"
-                        aria-label={`Прогресс: ${item.name}`}
-                        aria-valuenow={item.current}
-                        aria-valuemin={0}
-                        aria-valuemax={item.target}
-                      >
-                        <progress max={item.target} value={item.current} />
-                      </span>
-                      <span className="progress-caption">
-                        {item.current} / {item.target} {item.unit}
-                      </span>
-                    </>
-                  )}
-                </span>
+                Показать все
               </button>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2.5">
+              {filtered.map((item) => {
+                const pct =
+                  item.target > 0
+                    ? Math.min(100, Math.round((item.current / item.target) * 100))
+                    : 0;
+                const isPinned = item.earned && item.id === featured?.id;
 
-          {filtered.length === 0 && (
-            <div className="collection-empty">
-              <LockKeyhole aria-hidden="true" />
-              <h3>Открытых наград пока нет</h3>
-              <button type="button" className="btn outline-button" onClick={() => setEarnedOnly(false)}>
-                Показать все награды
-              </button>
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelected(item)}
+                    aria-label={`Открыть достижение «${item.name}»`}
+                    className={cn(
+                      "group flex flex-col items-center rounded-2xl border bg-card p-3.5 text-center transition-all hover:border-primary/40 active:scale-[0.98]",
+                      item.earned
+                        ? "border-border"
+                        : "border-border/70 bg-card/60",
+                    )}
+                  >
+                    <div className="flex w-full items-center justify-between text-[10px] font-semibold text-muted-foreground">
+                      <span>{item.category}</span>
+                      {isPinned ? (
+                        <Pin className="h-3 w-3 text-primary" aria-hidden="true" />
+                      ) : !item.earned ? (
+                        <LockKeyhole className="h-3 w-3 opacity-60" aria-hidden="true" />
+                      ) : null}
+                    </div>
+
+                    <div className="my-2.5 h-16 w-16 transition-transform duration-200 group-hover:scale-105 [&>svg]:h-full [&>svg]:w-full">
+                      <AchievementBadge achievement={item} />
+                    </div>
+
+                    <p className="text-xs font-bold leading-snug text-foreground">
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
+                      {item.subtitle}
+                    </p>
+
+                    <div className="mt-auto w-full pt-3">
+                      {item.earned ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <Check className="h-3 w-3" aria-hidden="true" />
+                          Получено
+                        </span>
+                      ) : (
+                        <div className="space-y-1">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                            <div
+                              className="h-full rounded-full bg-emerald-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <p className="text-[10px] font-medium tabular-nums text-muted-foreground">
+                            {item.current} / {item.target} {item.unit}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </section>
       </main>
 
+      {/* Achievement Detail Modal */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="achievement-dialog-title"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-2xl"
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Закрыть окно"
+              className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <span className="inline-block rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+              {selected.category}
+            </span>
+
+            <div className="badge-arrive mx-auto my-4 h-28 w-28 [&>svg]:h-full [&>svg]:w-full">
+              <AchievementBadge achievement={selected} />
+            </div>
+
+            <h3
+              id="achievement-dialog-title"
+              className="text-lg font-extrabold tracking-tight text-foreground"
+            >
+              {selected.name}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {selected.description}
+            </p>
+
+            {selected.earned ? (
+              <div className="mt-5 space-y-3">
+                {selected.date && (
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    Получено {selected.date}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  disabled={selected.id === featured?.id}
+                  onClick={() => handlePinMedal(selected.id)}
+                  className={cn(
+                    "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-bold transition-colors",
+                    selected.id === featured?.id
+                      ? "bg-secondary text-muted-foreground"
+                      : "bg-primary text-primary-foreground hover:opacity-90",
+                  )}
+                >
+                  <Pin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {selected.id === featured?.id
+                      ? "Закреплено в профиле"
+                      : "Закрепить в профиле"}
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <div className="mt-5 space-y-1.5 rounded-xl border border-border bg-secondary/40 p-3">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-muted-foreground">Прогресс</span>
+                  <span className="tabular-nums text-foreground">
+                    {selected.current} / {selected.target} {selected.unit}
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+                  <div
+                    className="h-full rounded-full bg-emerald-500"
+                    style={{
+                      width: `${
+                        selected.target > 0
+                          ? Math.min(100, Math.round((selected.current / selected.target) * 100))
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Avatar Picker Modal */}
       {avatarDialogOpen && (
-        <>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          onClick={() => setAvatarDialogOpen(false)}
+        >
           <div
-            className="achievement-dialog-overlay"
-            onClick={() => setAvatarDialogOpen(false)}
-          />
-          <div
-            className="achievement-dialog avatar-picker-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="avatar-dialog-title"
-            aria-describedby="avatar-dialog-description"
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-border bg-card p-5 text-center shadow-2xl"
           >
             <button
-              type="button"
               ref={avatarCloseRef}
-              className="btn dialog-close"
-              aria-label="Закрыть"
+              type="button"
               onClick={() => setAvatarDialogOpen(false)}
+              aria-label="Закрыть окно выбора аватара"
+              className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
-              <X aria-hidden="true" />
+              <X className="h-4 w-4" />
             </button>
-            <div className="avatar-preview-hero">
+
+            <h3
+              id="avatar-dialog-title"
+              className="text-base font-extrabold text-foreground"
+            >
+              Фото профиля
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {avatarId === "custom"
+                ? "Собственное фото"
+                : (activePreset?.name ?? "Выберите аватар")}
+            </p>
+
+            <div className="mx-auto my-4 h-20 w-20 overflow-hidden rounded-2xl border-2 border-primary bg-secondary shadow-md [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>svg]:h-full [&>svg]:w-full">
               <ProfileAvatarGraphic
                 avatarId={avatarId}
                 customDataUrl={customAvatarUrl}
               />
             </div>
-            <h2 id="avatar-dialog-title" className="dialog-title">
-              Фото профиля
-            </h2>
-            <p id="avatar-dialog-description" className="dialog-description">
-              {avatarId === "custom" && customAvatarUrl
-                ? "Загружено ваше собственное фото"
-                : `${activePreset?.name ?? "Горные вершины"} — ${activePreset?.subtitle ?? "Изумрудные хребты и солнце"}`}
-            </p>
 
-            <div
-              className="avatar-preset-grid"
-              role="group"
-              aria-label="Готовые варианты аватара"
-            >
+            <div className="grid grid-cols-4 gap-2">
               {AVATAR_PRESETS.map((preset) => {
                 const isActive = avatarId === preset.id;
                 return (
                   <button
                     key={preset.id}
                     type="button"
-                    className={`btn avatar-preset-option ${isActive ? "is-active" : ""}`}
                     aria-pressed={isActive}
                     onClick={() => handleSelectAvatarPreset(preset.id)}
+                    className={cn(
+                      "relative flex flex-col items-center gap-1 rounded-xl border p-2 transition-colors",
+                      isActive
+                        ? "border-primary bg-primary/10"
+                        : "border-border bg-secondary/40 hover:bg-secondary",
+                    )}
                   >
-                    <span className="avatar-preset-thumb">
+                    <div className="h-11 w-11 overflow-hidden rounded-xl [&>svg]:h-full [&>svg]:w-full">
                       <ProfileAvatarGraphic avatarId={preset.id} />
+                    </div>
+                    <span className="truncate text-[10px] font-semibold text-foreground">
+                      {preset.name}
                     </span>
-                    <span className="avatar-preset-label">{preset.name}</span>
                     {isActive && (
-                      <span className="avatar-preset-check" aria-hidden="true">
-                        <Check />
+                      <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
                       </span>
                     )}
                   </button>
@@ -455,100 +670,30 @@ export function ProfilePreview({
               })}
             </div>
 
-            <div className="avatar-upload-row">
+            <div className="mt-4 space-y-2">
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                hidden
                 onChange={handleCustomFileChange}
+                className="sr-only"
               />
               <button
                 type="button"
-                className="btn avatar-upload-btn"
                 onClick={() => fileInputRef.current?.click()}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-secondary/40 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary"
               >
-                <ImagePlus aria-hidden="true" />
-                {customAvatarUrl ? "Загрузить другое фото с устройства" : "Загрузить своё фото с устройства"}
+                <ImagePlus className="h-4 w-4 text-muted-foreground" />
+                <span>Загрузить своё фото</span>
               </button>
               {uploadError && (
-                <span className="avatar-upload-error">{uploadError}</span>
+                <p className="text-xs font-medium text-destructive">
+                  {uploadError}
+                </p>
               )}
             </div>
-
-            <button
-              type="button"
-              className="btn pin-button"
-              onClick={() => setAvatarDialogOpen(false)}
-            >
-              <Check aria-hidden="true" />
-              Готово
-            </button>
           </div>
-        </>
-      )}
-
-      {selected && (
-        <>
-          <div className="achievement-dialog-overlay" onClick={() => setSelected(null)} />
-          <div
-            className="achievement-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="achievement-dialog-title"
-            aria-describedby="achievement-dialog-description"
-          >
-            <button
-              type="button"
-              ref={closeRef}
-              className="btn dialog-close"
-              aria-label="Закрыть"
-              onClick={() => setSelected(null)}
-            >
-              <X aria-hidden="true" />
-            </button>
-            <span className="section-kicker">
-              {selected.category} · {selected.earned ? "НАГРАДА ПОЛУЧЕНА" : "ВПЕРЕДИ"}
-            </span>
-            <AchievementBadge achievement={selected} large />
-            <h2 id="achievement-dialog-title" className="dialog-title">
-              {selected.name}
-            </h2>
-            <p id="achievement-dialog-description" className="dialog-description">
-              {selected.description}
-            </p>
-            {selected.earned ? (
-              <>
-                <p className="dialog-date">
-                  <Check aria-hidden="true" />
-                  Получено{selected.date ? ` ${selected.date}` : ""}
-                </p>
-                <button
-                  type="button"
-                  className="btn pin-button"
-                  disabled={featured?.id === selected.id}
-                  onClick={() => handlePinMedal(selected.id)}
-                >
-                  <Pin aria-hidden="true" />
-                  {featured?.id === selected.id ? "Уже в профиле" : "Поставить в профиль"}
-                </button>
-              </>
-            ) : (
-              <>
-                <div className="dialog-progress">
-                  <span>
-                    {selected.current} / {selected.target} {selected.unit}
-                  </span>
-                  <progress max={selected.target} value={selected.current} />
-                </div>
-                <button type="button" className="btn outline-button" onClick={() => setSelected(null)}>
-                  <ArrowLeft aria-hidden="true" />
-                  К коллекции
-                </button>
-              </>
-            )}
-          </div>
-        </>
+        </div>
       )}
     </div>
   );
