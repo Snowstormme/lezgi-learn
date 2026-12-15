@@ -1,7 +1,7 @@
 {
-  "evaluatedAt": "2026-12-14T20:18:48.485Z",
+  "evaluatedAt": "2026-12-15T12:56:49.510Z",
   "modelVersion": "lezgi-mt-db-1.0",
-  "modelTrainedAt": "2026-12-14",
+  "modelTrainedAt": "2026-12-15",
   "evaluationProtocol": {
     "bleu4": "Case- & punctuation-sensitive corpus BLEU-4 (`tokenizeEvalSurface`) with SacreBLEU exp-equivalent smoothing strictly over observed n-gram orders (never fabricates 1.0 precision when total[n]===0).",
     "chrfPlusPlus": "Case- & punctuation-sensitive Popovic (2017) chrF++ (char 1..6 whitespace=True + word 1..2, beta=2; SacreBLEU `--chrf-word-order 2 --chrf-whitespace` equivalent).",
@@ -10,10 +10,10 @@
   },
   "inSampleWarning": "model.stats.top1Accuracy (94.7%) in the original artifact was computed on the training index itself (in-sample memorization). Use the independent held-out metrics below for true generalization quality.",
   "inSampleArtifactStats": {
-    "top1AccuracyInSample": 91.4,
-    "top3AccuracyInSample": 97.9,
-    "totalPairs": 2650,
-    "dictionaryWords": 1892
+    "top1AccuracyInSample": 89,
+    "top3AccuracyInSample": 97.3,
+    "totalPairs": 3661,
+    "dictionaryWords": 2188
   },
   "leakageAudit": {
     "independentRuToLez": {
@@ -34,10 +34,10 @@
   "documentGroupedHeldOutRetrieval": {
     "splitStrategy": "Train = dictionary + examples + phrasebook; Dev & Test = unseen multi-word lesson sentences strictly disjoint on exact AND bidirectional RU/LEZ near-duplicates (Jaccard < 0.85), evaluated against full (Train + Eval) gallery with production 56-dim architecture.",
     "dev": {
-      "trainSize": 2082,
+      "trainSize": 2497,
       "evalSize": 92,
-      "gallerySize": 2174,
-      "recallAt1Pct": 79.3,
+      "gallerySize": 2589,
+      "recallAt1Pct": 82.6,
       "recallAt3Pct": 88,
       "leakage": {
         "exactSourceMatches": 0,
@@ -48,10 +48,10 @@
       }
     },
     "test": {
-      "trainSize": 2082,
+      "trainSize": 2497,
       "evalSize": 93,
-      "gallerySize": 2175,
-      "recallAt1Pct": 75.3,
+      "gallerySize": 2590,
+      "recallAt1Pct": 79.6,
       "recallAt3Pct": 87.1,
       "leakage": {
         "exactSourceMatches": 0,
@@ -75,9 +75,9 @@
         "exactMatchPct": 92.5,
         "tokenF1": 96.92,
         "oovTokenRatePct": 0.7,
-        "meanConfidence": 83.6,
-        "meanConfidenceExact": 84.6,
-        "meanConfidenceNonExact": 71
+        "meanConfidence": 83.3,
+        "meanConfidenceExact": 84.3,
+        "meanConfidenceNonExact": 70.7
       },
       {
         "direction": "lez_to_ru",
@@ -151,7 +151,7 @@
         "source": "четыре орла",
         "reference": "Кьуд лекь",
         "hypothesis": "Кьуд",
-        "confidence": 92
+        "confidence": 91
       },
       {
         "id": "ru-lez-17",

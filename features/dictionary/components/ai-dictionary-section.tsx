@@ -197,10 +197,16 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
       </div>
 
       {/* Entry cards */}
-      {filteredEntries.length === 0 ? (
+      {entries.length === 0 ? (
         <Card>
           <CardContent className="py-8 text-center text-xs font-semibold text-muted-foreground">
-            В разделе «AI — Новые слова» по вашему запросу ничего не найдено.
+            Все слова из текущей партии проверены и перенесены в основной словарь.
+          </CardContent>
+        </Card>
+      ) : filteredEntries.length === 0 ? (
+        <Card>
+          <CardContent className="py-8 text-center text-xs font-semibold text-muted-foreground">
+            В разделе «Новые слова» по вашему запросу ничего не найдено.
           </CardContent>
         </Card>
       ) : (

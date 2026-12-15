@@ -33,7 +33,7 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
     }
 
     const entries = loadAiDictionaryEntries();
-    expect(entries.length).toBe(292);
+    expect(entries.length).toBe(0);
 
     for (const entry of entries) {
       expect(entry.review_status).toBe('awaiting_review');
@@ -134,29 +134,53 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
   });
 
   it('supports Unicode-safe search by Lezgi, Russian, punctuation, and POS/theme filters', () => {
+    const sampleEntries: AiDictionaryEntry[] = [
+      {
+        id: 'ai-search-1',
+        lemma_lez: 'кӀвачи-кӀвачи',
+        translation_ru: 'пешком',
+        alternative_translations_ru: [],
+        part_of_speech: 'adverb',
+        theme: 'grammar_function',
+        definition_ru: null,
+        examples: [],
+        synonyms: [],
+        dialect: null,
+        original_spelling: 'кӀвачи-кӀвачи',
+        source: {
+          name: 'Test',
+          id: 't1',
+          url: 'https://ru.wiktionary.org/wiki/test',
+          license: 'CC BY-SA 4.0',
+          retrieved_at: '2026-12-15',
+        },
+        review_status: 'awaiting_review',
+      },
+    ];
     const entries = loadAiDictionaryEntries();
-    const sample = entries.find((e) => e.lemma_lez === 'рук') ?? entries[0];
+    const pool = entries.length > 0 ? entries : sampleEntries;
+    const sample = pool[0];
     expect(sample).toBeDefined();
 
     // Case-insensitive, punctuation-tolerant, and NFD-tolerant Lezgi search
-    const byUpper = searchAiDictionaryEntries(entries, {
+    const byUpper = searchAiDictionaryEntries(pool, {
       query: `${sample.lemma_lez.toUpperCase()}!`,
     });
     expect(byUpper.some((e) => e.id === sample.id)).toBe(true);
 
-    const byNfd = searchAiDictionaryEntries(entries, {
+    const byNfd = searchAiDictionaryEntries(pool, {
       query: sample.lemma_lez.normalize('NFD'),
     });
     expect(byNfd.some((e) => e.id === sample.id)).toBe(true);
 
     // Russian search
-    const byRu = searchAiDictionaryEntries(entries, {
+    const byRu = searchAiDictionaryEntries(pool, {
       query: sample.translation_ru,
     });
     expect(byRu.some((e) => e.id === sample.id)).toBe(true);
 
     // Combined theme + POS filter
-    const filtered = searchAiDictionaryEntries(entries, {
+    const filtered = searchAiDictionaryEntries(pool, {
       theme: sample.theme,
       partOfSpeech: sample.part_of_speech,
     });
@@ -172,8 +196,8 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       getAiDictionaryEntries(),
     ]);
 
-    expect(mainWords.length).toBeGreaterThan(1890);
-    expect(aiEntries.length).toBe(292);
+    expect(mainWords.length).toBeGreaterThan(2180);
+    expect(aiEntries.length).toBe(0);
 
     // None of the AI entry IDs appear in the main dictionary slugs
     const mainSlugs = new Set(mainWords.map((w) => w.slug));
@@ -181,13 +205,18 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
       expect(mainSlugs.has(entry.id)).toBe(false);
     }
 
-    // Promoted & deleted entries are absent from AI section, while user edits exist in main dictionary
-    const aiLemmas = new Set(aiEntries.map((e) => normalizeLezgiForSearch(e.lemma_lez)));
-    for (const removed of ['хзан', 'мерез', 'серкер', 'уьгьуь', 'къай', 'рук', 'кӀвачер', 'магнитламишун', 'микьнатӀисламишун']) {
-      expect(aiLemmas.has(normalizeLezgiForSearch(removed))).toBe(false);
-    }
+    // Deleted entries are absent from both AI and main dictionaries, while all user-reviewed words exist in main dictionary
     const mainLemmas = new Set(mainWords.map((w) => normalizeLezgiForSearch(w.lemma_lez)));
-    for (const added of ['еб', 'гам', 'пер', 'серг', 'угьуьяр', 'цьук', 'пепе', 'чарх', 'ттар', 'кӀарас', 'зверин', 'катиз', 'цуру авун', 'хъуьткьуьнун', 'кьиникь', 'чӀав', 'мас']) {
+    for (const deleted of ['абайхь', 'алпан', 'серкер', 'уьгьуь', 'къай', 'рук', 'кӀвачер', 'магнитламишун', 'микьнатӀисламишун']) {
+      expect(mainLemmas.has(normalizeLezgiForSearch(deleted))).toBe(false);
+    }
+    for (const added of [
+      'еб', 'гам', 'пер', 'серг', 'угьуьяр', 'цьук', 'пепе', 'чарх', 'ттар',
+      'кӀарас', 'зверин', 'катиз', 'цуру авун', 'хъуьткьуьнун', 'кьиникь',
+      'чӀав', 'мас', 'корреспондент', 'кӀвачи-кӀвачи', 'гъед', 'къуватлу',
+      'гуьрчег', 'чӀехи', 'чӀулав', 'угь', 'метеорит', 'къарникъуз',
+      'хвешхвеш', 'къвезмай вахт', 'пару', 'кьил',
+    ]) {
       expect(mainLemmas.has(normalizeLezgiForSearch(added))).toBe(true);
     }
   });
@@ -197,13 +226,10 @@ describe('P4.0: AI Dictionary Expansion ("AI — Новые слова")', () =>
     const grouped = groupAiDictionaryEntriesByTheme(entries);
 
     let totalGrouped = 0;
-    let nonEmptyThemes = 0;
     for (const theme of AI_DICTIONARY_THEME_VALUES) {
       expect(Array.isArray(grouped[theme])).toBe(true);
       totalGrouped += grouped[theme].length;
-      if (grouped[theme].length > 0) nonEmptyThemes++;
     }
     expect(totalGrouped).toBe(entries.length);
-    expect(nonEmptyThemes).toBeGreaterThanOrEqual(5);
   });
 });
