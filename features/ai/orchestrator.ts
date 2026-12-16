@@ -189,7 +189,7 @@ export function translateUnified(params: {
   if (!direction) {
     return {
       supported: false,
-      notice: `Направление ${sourceLang.toUpperCase()} → ${targetLang.toUpperCase()} пока не поддерживается baseline-моделью (отсутствует проверенный параллельный корпус; синтетические переводы не подставляются).`,
+      notice: `Направление ${sourceLang.toUpperCase()} — ${targetLang.toUpperCase()} пока не поддерживается (отсутствует проверенный параллельный корпус; синтетические переводы не подставляются).`,
     };
   }
 

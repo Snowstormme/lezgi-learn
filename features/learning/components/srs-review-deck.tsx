@@ -263,7 +263,7 @@ export function SrsReviewDeck({
                   onClick={() => setIsRevealed(false)}
                   className="rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
-                  ↺ Слово
+                  К слову
                 </button>
                 <AudioPlayerButton
                   textLez={currentCard.lemma_lez}

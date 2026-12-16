@@ -602,7 +602,7 @@ export function CoursePathMap({
                         className="duo-node-3d duo-node-completed flex h-11 w-full items-center justify-center rounded-xl border-2 border-[#CBD5E1] bg-[#F8FAFC] pt-[1px] text-xs font-extrabold uppercase tracking-wider text-primary"
                       >
                         {isCompleted
-                          ? `Повторить · ★ ${lesson.best_score ?? 100}%`
+                          ? `Повторить (${lesson.best_score ?? 100}%)`
                           : isExam
                             ? 'Начать экзамен'
                             : 'Начать урок'}

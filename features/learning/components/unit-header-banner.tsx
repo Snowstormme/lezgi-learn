@@ -652,7 +652,7 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
 
                                       <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
                                         {lesson.is_completed
-                                          ? '✓'
+                                          ? 'пройден'
                                           : isExam
                                             ? 'тест'
                                             : `${lWords} сл.`}

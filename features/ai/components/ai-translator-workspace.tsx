@@ -259,7 +259,7 @@ export function AiTranslatorWorkspace({
                           <span className="text-muted-foreground">
                             {item.sourceToken}
                           </span>
-                          <span className="text-muted-foreground/60">→</span>
+                          <span className="text-muted-foreground/50">—</span>
                           <span className="font-bold text-foreground">
                             {item.targetToken ?? '—'}
                           </span>
