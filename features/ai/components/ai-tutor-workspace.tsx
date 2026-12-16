@@ -3,7 +3,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import {
   ArrowUp,
-  ArrowUpRight,
   Check,
   Copy,
   Eye,
@@ -657,7 +656,6 @@ export function AiTutorWorkspace() {
                       className="ml-1 inline-flex h-7 items-center gap-1 rounded-lg px-2 text-xs font-medium transition-colors hover:bg-secondary hover:text-foreground"
                     >
                       <span>Урок: {msg.lessonLink.titleRu}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   )}
                 </div>

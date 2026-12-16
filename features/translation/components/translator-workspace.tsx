@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
-  ArrowUpLeft,
   Check,
   Copy,
   Volume2,
@@ -501,14 +500,11 @@ export function TranslatorWorkspace({
                     {item.target}
                   </span>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {item.meta && (
-                    <span className="text-[11px] text-muted-foreground">
-                      {item.meta}
-                    </span>
-                  )}
-                  <ArrowUpLeft className="h-3.5 w-3.5 text-muted-foreground/70" />
-                </div>
+                {item.meta && (
+                  <span className="shrink-0 text-[11px] text-muted-foreground">
+                    {item.meta}
+                  </span>
+                )}
               </button>
             ))}
           </div>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
 import {
   LEZGI_ALPHABET,
@@ -210,7 +209,6 @@ export function AlphabetSection({
                 className="inline-flex h-8 items-center gap-1 rounded-full bg-secondary px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/80"
               >
                 <span>Слова ({matchingWords.length})</span>
-                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             )}
           </div>

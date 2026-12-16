@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeftRight, ArrowUpLeft, Check, Copy, X } from 'lucide-react';
+import { ArrowLeftRight, Check, Copy, X } from 'lucide-react';
 import { translateWithMlAction } from '@/features/ai/actions';
 import type {
   MlDirection,
@@ -297,9 +297,6 @@ export function AiTranslatorWorkspace({
                       {tgt}
                     </span>
                   </div>
-                  <div className="flex shrink-0 items-center">
-                    <ArrowUpLeft className="h-3.5 w-3.5 text-muted-foreground/70" />
-                  </div>
                 </button>
               );
             })}
@@ -322,7 +319,6 @@ export function AiTranslatorWorkspace({
                 className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-xs font-semibold text-foreground transition-colors hover:bg-secondary/45"
               >
                 <span className="truncate">{sample}</span>
-                <ArrowUpLeft className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
               </button>
             ))}
           </div>
