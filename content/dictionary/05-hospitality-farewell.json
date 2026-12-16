@@ -637,7 +637,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "кьел"
+    "transcription_ru": "кьел",
+    "grammar_notes_ru": "Пищевая приправа для приготовления блюд и символ гостеприимства."
   },
   {
     "slug": "chem",
@@ -658,7 +659,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "вирт"
+    "transcription_ru": "вирт",
+    "grammar_notes_ru": "Сладкий природный продукт, производимый пчёлами."
   },
   {
     "slug": "ich",
@@ -763,7 +765,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "чайда́н"
+    "transcription_ru": "чайда́н",
+    "grammar_notes_ru": "Сосуд для кипячения воды или заваривания чая."
   },
   {
     "slug": "qahve",
@@ -773,7 +776,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "къагьве́"
+    "transcription_ru": "къагьве́",
+    "grammar_notes_ru": "Горячий ароматный напиток из обжаренных кофейных зёрен."
   },
   {
     "slug": "mexer",
@@ -783,7 +787,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "мехъе́р"
+    "transcription_ru": "мехъе́р",
+    "grammar_notes_ru": "Торжество по случаю заключения брака, свадебный обряд."
   },
   {
     "slug": "mezhlis",
@@ -844,7 +849,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "гун"
+    "transcription_ru": "гун",
+    "grammar_notes_ru": "Передавать что-либо в руки или во владение другому человеку."
   },
   {
     "slug": "v-kachun",
@@ -854,7 +860,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "къачу́н"
+    "transcription_ru": "къачу́н",
+    "grammar_notes_ru": "Принимать, брать себе; также покупать."
   },
   {
     "slug": "v-tun",

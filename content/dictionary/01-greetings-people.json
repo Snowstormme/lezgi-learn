@@ -803,7 +803,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "саласа́"
+    "transcription_ru": "саласа́",
+    "grammar_notes_ru": "Второй день недели, следующий за понедельником."
   },
   {
     "slug": "arbe",
@@ -820,7 +821,8 @@
         "status": "pending_review"
       }
     ],
-    "transcription_ru": "арбе́"
+    "transcription_ru": "арбе́",
+    "grammar_notes_ru": "Третий день недели, середина рабочей недели."
   },
   {
     "slug": "xemis",
@@ -830,7 +832,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "хеми́с"
+    "transcription_ru": "хеми́с",
+    "grammar_notes_ru": "Четвёртый день недели, между средой и пятницей."
   },
   {
     "slug": "zhumya",
@@ -847,7 +850,8 @@
         "status": "pending_review"
       }
     ],
-    "transcription_ru": "жуьмя́"
+    "transcription_ru": "жуьмя́",
+    "grammar_notes_ru": "Пятый день недели, традиционно праздничный и молитвенный день."
   },
   {
     "slug": "kish",
@@ -868,7 +872,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "гьяд"
+    "transcription_ru": "гьяд",
+    "grammar_notes_ru": "Седьмой, выходной день недели."
   },
   {
     "slug": "varz",
@@ -900,7 +905,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "ксун"
+    "transcription_ru": "ксун",
+    "grammar_notes_ru": "Находиться в состоянии сна, отдыхать ночью."
   },
   {
     "slug": "v-acukhun",
@@ -910,7 +916,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "ацукьу́н"
+    "transcription_ru": "ацукьу́н",
+    "grammar_notes_ru": "Принимать сидячее положение, садиться."
   },
   {
     "slug": "v-atun",

@@ -626,7 +626,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "алфави́т"
+    "transcription_ru": "алфави́т",
+    "grammar_notes_ru": "Упорядоченный набор букв письменности (в лезгинском языке 45 букв)."
   },
   {
     "slug": "van",
@@ -806,7 +807,8 @@
     "status": "published",
     "verified": true,
     "examples": [],
-    "transcription_ru": "кӀелу́н"
+    "transcription_ru": "кӀелу́н",
+    "grammar_notes_ru": "Воспринимать написанный текст; также учиться, получать образование."
   },
   {
     "slug": "v-lugun",

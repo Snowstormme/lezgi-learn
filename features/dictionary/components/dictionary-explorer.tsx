@@ -28,6 +28,100 @@ const POS_LABELS: Record<string, string> = {
   animal: 'животн.',
 };
 
+const POS_FULL_LABELS: Record<string, string> = {
+  phrase: 'Фраза',
+  noun: 'Существительное',
+  pronoun: 'Местоимение',
+  adverb: 'Наречие',
+  verb: 'Глагол',
+  adjective: 'Прилагательное',
+  particle: 'Частица',
+  numeral: 'Числительное',
+  animal: 'Существительное (животное)',
+};
+
+const BARE_POS_STUB_RE =
+  /^(?:Существительное|Глагол|Прилагательное|Местоимение|Наречие|Частица|Фраза|Числительное|Животное|Союз|Предлог|Междометие)\.?\s*/i;
+
+interface ParsedWordDetails {
+  plural: string | null;
+  synonyms: string[];
+  description: string | null;
+}
+
+function parseWordDetails(
+  lemmaLez: string,
+  grammarNotesRu: string | null | undefined,
+  autoSynonyms: string[]
+): ParsedWordDetails {
+  let text = (grammarNotesRu ?? '').trim();
+  let plural: string | null = null;
+  const synonymSet = new Set<string>();
+  const normalizedSelf = normalizeLezgiForSearch(lemmaLez);
+
+  const addSynonym = (raw: string) => {
+    const cleaned = raw
+      .replace(/[«»"'()[\]]/g, '')
+      .replace(/\.$/, '')
+      .trim();
+    if (!cleaned) return;
+    if (normalizeLezgiForSearch(cleaned) === normalizedSelf) return;
+    synonymSet.add(cleaned);
+  };
+
+  if (text) {
+    // Strip leading bare POS stub if present (e.g. "Существительное. ...")
+    text = text.replace(BARE_POS_STUB_RE, '').trim();
+
+    // Extract "Мн. ч.: ..."
+    text = text
+      .replace(/Мн\.\s*ч\.:\s*([^.;]+?)(?:[.;]|$)/gi, (_m, val: string) => {
+        if (!plural) plural = val.trim();
+        return ' ';
+      })
+      .trim();
+
+    // Extract "Употребляется во мн. ч."
+    if (!plural && /Употребляется\s+во\s+мн\.\s*ч\.?/i.test(text)) {
+      plural = 'только во мн. ч.';
+      text = text.replace(/Употребляется\s+во\s+мн\.\s*ч\.?/gi, ' ').trim();
+    }
+
+    // Extract "(синоним: ...)" or "Синоним(ы): ..."
+    text = text
+      .replace(
+        /\(синоним(?:ы)?:\s*([^)]+)\)/gi,
+        (_m, list: string) => {
+          list.split(/[,;/]+/).forEach(addSynonym);
+          return '';
+        }
+      )
+      .replace(
+        /Синоним(?:ы)?:\s*([^.;]+?)(?:[.;]|$)/gi,
+        (_m, list: string) => {
+          list.split(/[,;/]+/).forEach(addSynonym);
+          return ' ';
+        }
+      )
+      .trim();
+
+    text = text
+      .replace(/\s+/g, ' ')
+      .replace(/^[.,;:\s]+/, '')
+      .trim();
+  }
+
+  for (const s of autoSynonyms) {
+    addSynonym(s);
+  }
+
+  return {
+    plural,
+    synonyms: Array.from(synonymSet).slice(0, 6),
+    description: text.length > 0 ? text : null,
+  };
+}
+
 const PAGE_SIZE = 60;
 
 type AnimalSubFilter = 'all' | 'domestic' | 'wild' | 'birds_nature';
@@ -57,6 +151,50 @@ export function DictionaryExplorer({
     useState<AnimalSubFilter>('all');
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+
+  // Build verified Lezgi synonym map from overlapping primary Russian senses within same POS
+  const autoSynonymsBySlug = useMemo(() => {
+    const senseIndex = new Map<string, Array<{ slug: string; lemma: string }>>();
+    for (const w of words) {
+      if (w.part_of_speech === 'phrase' || w.part_of_speech === 'numeral') {
+        continue;
+      }
+      const senses = w.translation_ru
+        .replace(/\([^)]*\)/g, '')
+        .split(/[,;/]+/)
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => s.length >= 2);
+      for (const s of senses) {
+        const key = `${w.part_of_speech ?? ''}|${s}`;
+        const bucket = senseIndex.get(key);
+        if (bucket) {
+          bucket.push({ slug: w.slug, lemma: w.lemma_lez });
+        } else {
+          senseIndex.set(key, [{ slug: w.slug, lemma: w.lemma_lez }]);
+        }
+      }
+    }
+
+    const result = new Map<string, string[]>();
+    for (const bucket of senseIndex.values()) {
+      if (bucket.length < 2) continue;
+      for (const item of bucket) {
+        const existing = result.get(item.slug) ?? [];
+        for (const other of bucket) {
+          if (
+            other.slug !== item.slug &&
+            !existing.includes(other.lemma)
+          ) {
+            existing.push(other.lemma);
+          }
+        }
+        if (existing.length > 0) {
+          result.set(item.slug, existing);
+        }
+      }
+    }
+    return result;
+  }, [words]);
 
   const filterChips = [
     { key: 'all', label: t('allFilter') },
@@ -409,36 +547,102 @@ export function DictionaryExplorer({
                             </div>
                           </div>
 
-                          {/* Expanded Editorial Details (left accent bar, zero nested boxes) */}
-                          {isExpanded && (
-                            <div className="space-y-3 px-4 pb-4 pt-0.5 text-xs">
-                              {word.grammar_notes_ru && (
-                                <p className="leading-relaxed text-muted-foreground">
-                                  {word.grammar_notes_ru}
-                                </p>
-                              )}
+                          {/* Expanded Editorial Details (structured: POS, plural, synonyms, description, examples) */}
+                          {isExpanded && (() => {
+                            const details = parseWordDetails(
+                              word.lemma_lez,
+                              word.grammar_notes_ru,
+                              autoSynonymsBySlug.get(word.slug) ?? []
+                            );
+                            const fullPos = word.part_of_speech
+                              ? (POS_FULL_LABELS[word.part_of_speech] ??
+                                word.part_of_speech)
+                              : null;
 
-                              {word.examples.length > 0 && (
-                                <div className="space-y-2 border-l-2 border-primary/70 pl-3">
-                                  {word.examples.map((ex) => (
-                                    <div key={ex.slug} className="space-y-0.5">
-                                      <p className="font-semibold text-foreground">
-                                        «{ex.sentence_lez}»
-                                      </p>
-                                      <p className="text-muted-foreground">
-                                        {ex.translation_ru}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
+                            return (
+                              <div className="space-y-2.5 px-4 pb-4 pt-1 text-xs">
+                                <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1.5 border-t border-border/50 pt-2.5">
+                                  {fullPos && (
+                                    <>
+                                      <dt className="text-[11px] font-medium text-muted-foreground">
+                                        Часть речи
+                                      </dt>
+                                      <dd className="font-semibold text-foreground/90">
+                                        {fullPos}
+                                      </dd>
+                                    </>
+                                  )}
 
-                              <ReportMistakeTrigger
-                                entityType="word"
-                                entityId={word.id}
-                              />
-                            </div>
-                          )}
+                                  {details.plural && (
+                                    <>
+                                      <dt className="text-[11px] font-medium text-muted-foreground">
+                                        Мн. ч.
+                                      </dt>
+                                      <dd className="font-semibold text-foreground">
+                                        {details.plural}
+                                      </dd>
+                                    </>
+                                  )}
+
+                                  {details.synonyms.length > 0 && (
+                                    <>
+                                      <dt className="text-[11px] font-medium text-muted-foreground">
+                                        Синонимы
+                                      </dt>
+                                      <dd className="flex flex-wrap gap-1.5">
+                                        {details.synonyms.map((syn) => (
+                                          <button
+                                            key={syn}
+                                            type="button"
+                                            onClick={() => {
+                                              setPosFilter('all');
+                                              setLetterFilter(null);
+                                              setQuery(syn);
+                                              setVisibleCount(PAGE_SIZE);
+                                            }}
+                                            className="rounded-md bg-secondary px-2 py-0.5 text-[11.5px] font-semibold text-foreground transition-colors hover:bg-primary/15 hover:text-primary"
+                                          >
+                                            {syn}
+                                          </button>
+                                        ))}
+                                      </dd>
+                                    </>
+                                  )}
+
+                                  {details.description && (
+                                    <>
+                                      <dt className="text-[11px] font-medium text-muted-foreground">
+                                        Описание
+                                      </dt>
+                                      <dd className="leading-relaxed text-foreground/85">
+                                        {details.description}
+                                      </dd>
+                                    </>
+                                  )}
+                                </dl>
+
+                                {word.examples.length > 0 && (
+                                  <div className="space-y-2 border-l-2 border-primary/70 pl-3 pt-0.5">
+                                    {word.examples.map((ex) => (
+                                      <div key={ex.slug} className="space-y-0.5">
+                                        <p className="font-semibold text-foreground">
+                                          «{ex.sentence_lez}»
+                                        </p>
+                                        <p className="text-muted-foreground">
+                                          {ex.translation_ru}
+                                        </p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+
+                                <ReportMistakeTrigger
+                                  entityType="word"
+                                  entityId={word.id}
+                                />
+                              </div>
+                            );
+                          })()}
                         </div>
                       );
                     })}
