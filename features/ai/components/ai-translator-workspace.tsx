@@ -162,7 +162,7 @@ export function AiTranslatorWorkspace({
             rows={2}
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
-            placeholder="Введите слово или составную фразу"
+            placeholder="Введите слово или фразу"
             className="w-full resize-none bg-transparent text-lg font-bold leading-snug text-foreground placeholder:font-medium placeholder:text-muted-foreground/55 focus:outline-none"
           />
 
@@ -237,7 +237,7 @@ export function AiTranslatorWorkspace({
 
                 {result.unknownTokens.length > 0 && (
                   <p className="text-xs text-muted-foreground">
-                    Нет в базе курса:{' '}
+                    Не найдено:{' '}
                     <span className="font-semibold text-foreground">
                       {result.unknownTokens.join(', ')}
                     </span>
@@ -277,7 +277,7 @@ export function AiTranslatorWorkspace({
         {trimmed.length > 0 && result && result.nearestExamples.length > 0 && (
           <div className="divide-y divide-border/60 border-t border-border">
             <div className="px-4 py-2 text-[11px] font-semibold text-muted-foreground">
-              Ближайшие примеры из базы
+              Похожие фразы
             </div>
             {result.nearestExamples.map((ex) => {
               const src = direction === 'ru_to_lez' ? ex.ru : ex.lez;
@@ -308,7 +308,7 @@ export function AiTranslatorWorkspace({
       {trimmed.length === 0 && (
         <div className="space-y-1.5 pt-1">
           <span className="block px-1 text-[11px] font-semibold text-muted-foreground">
-            Примеры составных фраз
+            Примеры
           </span>
           <div className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border bg-card">
             {SAMPLE_QUERIES[direction].map((sample) => (
@@ -324,11 +324,6 @@ export function AiTranslatorWorkspace({
           </div>
         </div>
       )}
-
-      {/* Compact Factual Info */}
-      <p className="px-1 text-[11px] leading-relaxed text-muted-foreground">
-        Перевод по проверенному словарю и фразам курса.
-      </p>
     </div>
   );
 }

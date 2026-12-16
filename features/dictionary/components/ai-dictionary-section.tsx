@@ -71,16 +71,6 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
 
   return (
     <div className="space-y-4">
-      {/* Compact info strip */}
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-2.5 text-xs">
-        <span className="font-semibold text-foreground">
-          Новые слова ({entries.length})
-        </span>
-        <span className="text-right text-[11px] text-muted-foreground">
-          На проверке носителей языка
-        </span>
-      </div>
-
       {/* Dedicated section search */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -275,13 +265,6 @@ export function AiDictionarySection({ entries }: AiDictionarySectionProps) {
                     ))}
                   </div>
                 )}
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2 text-[11px] text-muted-foreground/80">
-                  <span>Ожидает проверки носителем</span>
-                  <span>
-                    {entry.source.name} · {entry.source.license}
-                  </span>
-                </div>
               </CardContent>
             </Card>
           ))}

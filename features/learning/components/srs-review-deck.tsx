@@ -28,7 +28,6 @@ export function SrsReviewDeck({
   totalLearnedWords,
   nextDueLabel,
   nextLessonSlug,
-  isAuthenticated,
 }: SrsReviewDeckProps) {
   const [queue, setQueue] = useState<SrsReviewCardItem[]>(initialCards);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -109,7 +108,6 @@ export function SrsReviewDeck({
             Пока нет пройденных слов
           </CardTitle>
           <p className="mx-auto max-w-xs text-xs leading-relaxed text-muted-foreground">
-            В повторение попадают слова из уроков, которые вы уже прошли.
             Завершите первый урок, чтобы открыть карточки.
           </p>
         </CardHeader>
@@ -161,12 +159,6 @@ export function SrsReviewDeck({
           )}
         </CardHeader>
         <CardContent className="space-y-3">
-          {!isAuthenticated && (
-            <p className="rounded-lg border border-border bg-secondary/50 p-3 text-xs text-muted-foreground">
-              Прогресс сохранён на этом устройстве. Войдите в аккаунт для
-              синхронизации между устройствами.
-            </p>
-          )}
           <div className="grid grid-cols-2 gap-2.5">
             <Button
               type="button"
