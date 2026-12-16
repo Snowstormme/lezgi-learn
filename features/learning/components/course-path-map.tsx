@@ -6,7 +6,6 @@ import {
   Flag,
   Lock,
   Star,
-  Trophy,
 } from 'lucide-react';
 import {
   buildCoursePathItems,
@@ -36,72 +35,15 @@ function ChestIcon({
   isOpen?: boolean;
 }) {
   return (
-    <svg
-      viewBox="-14 -14 28 28"
-      className={className}
-      fill="none"
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={isOpen ? '/images/units/chest-open.webp' : '/images/units/chest-closed.webp'}
+      alt=""
+      width={44}
+      height={44}
       aria-hidden="true"
-    >
-      {/* Chest Base */}
-      <rect
-        x="-10"
-        y="-1"
-        width="20"
-        height="10.5"
-        rx="2.5"
-        fill="#92400E"
-        stroke="#451A03"
-        strokeWidth="1.5"
-      />
-      {/* Vertical Gold Straps */}
-      <rect x="-6.5" y="-1" width="2.4" height="10.5" fill="#FDE047" />
-      <rect x="4.1" y="-1" width="2.4" height="10.5" fill="#FDE047" />
-
-      {/* Chest Lid (tilted up when opened) */}
-      <path
-        d={
-          isOpen
-            ? 'M-10.5 -3.5 C-10.5 -9.5 10.5 -9.5 10.5 -3.5 Z'
-            : 'M-10.5 -1 C-10.5 -7.5 10.5 -7.5 10.5 -1 Z'
-        }
-        fill="#B45309"
-        stroke="#451A03"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {/* Bright Gold Lid Trim */}
-      <path
-        d={
-          isOpen
-            ? 'M-6.5 -4 V-8 M4.1 -4 V-8'
-            : 'M-6.5 -1.2 V-5.8 M4.1 -1.2 V-5.8'
-        }
-        stroke="#FEF08A"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Open Treasure Glow */}
-      {isOpen && (
-        <ellipse cx="0" cy="-1.5" rx="7" ry="2.2" fill="#FEF9C3" />
-      )}
-      {/* Center Lock Plate */}
-      <rect
-        x="-2.6"
-        y={isOpen ? '-2.2' : '-2.8'}
-        width="5.2"
-        height="5.6"
-        rx="1.2"
-        fill="#FEF08A"
-        stroke="#451A03"
-        strokeWidth="1.3"
-      />
-      <circle
-        cx="0"
-        cy={isOpen ? '0.6' : '0'}
-        r="1"
-        fill="#451A03"
-      />
-    </svg>
+      className={cn('object-contain', className)}
+    />
   );
 }
 
@@ -456,7 +398,20 @@ export function CoursePathMap({
               />
 
               {isExam ? (
-                <Trophy className="relative z-10 h-7 w-7 stroke-[2.4] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]" />
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={`/images/units/unit-${String(
+                    Math.min(11, Math.max(1, unitOrderIndex))
+                  ).padStart(2, '0')}.webp`}
+                  alt=""
+                  width={36}
+                  height={36}
+                  aria-hidden="true"
+                  className={cn(
+                    'relative z-10 h-9 w-9 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)] transition-all',
+                    isLocked && 'grayscale opacity-50'
+                  )}
+                />
               ) : isLocked ? (
                 <Star className="relative z-10 h-7 w-7 fill-current stroke-[1.8] opacity-45" />
               ) : (
@@ -668,7 +623,7 @@ export function CoursePathMap({
                     className="pointer-events-none absolute inset-x-2.5 top-1 h-2.5 rounded-full bg-gradient-to-b from-white/80 to-transparent"
                   />
                   <ChestIcon
-                    className="relative z-10 h-8 w-8 drop-shadow-[0_1px_2px_rgba(69,26,3,0.35)]"
+                    className="relative z-10 h-10 w-10 drop-shadow-[0_2px_4px_rgba(69,26,3,0.4)]"
                     isOpen={isClaimed}
                   />
                   {isClaimed && (
