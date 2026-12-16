@@ -389,13 +389,13 @@ export function AiTutorWorkspace() {
   const composerElement = (
     <div className="w-full space-y-2">
       {showLezgiKeys && (
-        <div className="grid grid-cols-10 gap-1 px-0.5">
+        <div className="grid grid-cols-10 gap-1">
           {LEZGI_KEYS.map((ch) => (
             <button
               key={ch}
               type="button"
               onClick={() => handleInsertChar(ch)}
-              className="flex h-7 items-center justify-center rounded-lg border border-border bg-card text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary active:scale-95"
+              className="flex h-7 min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-border bg-card px-0 text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary active:scale-95"
             >
               {ch}
             </button>

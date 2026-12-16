@@ -908,7 +908,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                             </button>
                           )}
                         </div>
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="grid grid-cols-10 gap-1">
                           {LEZGI_HELPER_KEYS.map((char) => (
                             <button
                               key={char}
@@ -917,7 +917,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
                               onClick={() =>
                                 setTextAnswer((prev) => `${prev}${char}`)
                               }
-                              className="flex h-10 min-w-[42px] items-center justify-center rounded-xl bg-secondary/75 px-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary disabled:opacity-50"
+                              className="flex h-8 min-w-0 items-center justify-center whitespace-nowrap rounded-lg bg-secondary/75 px-0 text-[11px] font-semibold text-foreground transition-colors hover:bg-secondary active:scale-95 disabled:opacity-50"
                             >
                               {char}
                             </button>

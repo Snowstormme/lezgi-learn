@@ -167,13 +167,13 @@ export function AiTranslatorWorkspace({
           />
 
           {direction === 'lez_to_ru' && (
-            <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-2">
+            <div className="mt-2 grid grid-cols-10 gap-1 border-t border-border/60 pt-2">
               {LEZGI_KEYS.map((ch) => (
                 <button
                   key={ch}
                   type="button"
                   onClick={() => handleInsertChar(ch)}
-                  className="h-7 min-w-[2rem] rounded-lg border border-border bg-secondary/60 px-2 text-xs font-bold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary active:scale-95"
+                  className="flex h-7 min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-border bg-secondary/60 px-0 text-[11px] font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary active:scale-95"
                 >
                   {ch}
                 </button>
