@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* Daylight Mountain + Cloud White + Vermillion Light Theme */
     --background: 214 33% 97%;        /* #F5F7FA Crisp Mountain Daylight */
     --foreground: 222 47% 11%;        /* #0F172A Deep Slate Ink */
@@ -26,6 +27,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     /* Obsidian Graphite + Cloud White + Vermillion Dark Theme */
     --background: 240 6% 7%;          /* #111113 Obsidian Graphite */
     --foreground: 240 5% 96%;         /* #F4F4F5 Crisp White */
@@ -36,7 +38,7 @@
     --secondary: 240 6% 15%;          /* #232328 Soft Graphite Surface */
     --secondary-foreground: 240 5% 96%;
     --muted: 240 5% 19%;              /* #2E2E35 Muted Graphite */
-    --muted-foreground: 240 5% 65%;   /* #A1A1AA Balanced Silver */
+    --muted-foreground: 240 5% 72%;   /* #B5B5BD High-Contrast Silver */
     --accent: 240 5% 96%;             /* #F4F4F5 */
     --accent-foreground: 240 6% 7%;   /* #111113 */
     --destructive: 0 84% 58%;         /* #EE3F3F Alert Red */

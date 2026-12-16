@@ -278,7 +278,7 @@ export function MobileShell({
                 prefetch={item.prefetch}
                 onClick={() => handleTabSelect(item.href)}
                 className={cn(
-                  'relative z-10 flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[10px] font-extrabold uppercase tracking-wide transition-all duration-200 active:scale-95',
+                  'relative z-10 flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[11px] font-bold tracking-tight transition-all duration-200 active:scale-95',
                   isActive
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-foreground'
