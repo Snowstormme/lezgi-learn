@@ -44,7 +44,7 @@ function getTimeGreeting(hour: number): string {
 const TUTOR_MODES: ReadonlyArray<{ id: TutorMode; label: string }> = [
   { id: 'tutor', label: 'Учитель' },
   { id: 'dialogue', label: 'Диалог' },
-  { id: 'check', label: 'Проверка' },
+  { id: 'practice', label: 'Тренажёр' },
 ];
 
 interface ChatMessage {
