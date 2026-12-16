@@ -317,12 +317,14 @@ export function UnitHeaderBanner({ unit, allUnits }: UnitHeaderBannerProps) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/profile/medals/first.webp"
+              src={`/images/units/unit-${String(
+                Math.min(11, Math.max(1, unit.order_index))
+              ).padStart(2, '0')}.webp`}
               alt=""
-              width={28}
-              height={28}
+              width={32}
+              height={32}
               aria-hidden="true"
-              className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+              className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.32)]"
             />
           </button>
         </div>
