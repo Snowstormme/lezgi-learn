@@ -214,8 +214,8 @@ export function DictionaryExplorer({
             )}
           </div>
 
-          {/* Single-row scrollable filter pills */}
-          <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Clean wrapped filter pills (all categories immediately visible) */}
+          <div className="flex flex-wrap items-center gap-1.5">
             {filterChips.map((chip) => {
               const isActive = posFilter === chip.key;
               return (
@@ -231,7 +231,7 @@ export function DictionaryExplorer({
                     }
                   }}
                   className={cn(
-                    'inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-xs font-semibold transition-colors',
+                    'inline-flex h-7 items-center rounded-full px-3 text-xs font-semibold transition-colors',
                     isActive
                       ? 'bg-foreground text-background'
                       : 'bg-secondary/65 text-muted-foreground hover:bg-secondary hover:text-foreground'
