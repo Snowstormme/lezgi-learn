@@ -17,7 +17,6 @@ import { chatWithAiTutorAction } from '@/features/ai/actions';
 import type {
   HybridTutorReply,
   TutorChatTurn,
-  TutorMode,
 } from '@/features/ai/tutor-llm';
 import { cn } from '@/lib/utils';
 
@@ -33,24 +32,12 @@ function getTodayDateKey(): string {
 
 const LEZGI_KEYS = ['Ӏ', 'кӀ', 'пӀ', 'тӀ', 'цӀ', 'чӀ', 'гъ', 'къ', 'хъ', 'уь'];
 
-function getTimeGreeting(hour: number): { lez: string; ru: string } {
-  if (hour >= 5 && hour < 12) {
-    return { lez: 'Пакаман хийирар!', ru: 'Доброе утро · Репетитор лезгинского' };
-  }
-  if (hour >= 12 && hour < 18) {
-    return { lez: 'Салам алейкум!', ru: 'Добрый день · Репетитор лезгинского' };
-  }
-  if (hour >= 18 && hour < 23) {
-    return { lez: 'Нянин хийирар!', ru: 'Добрый вечер · Репетитор лезгинского' };
-  }
-  return { lez: 'Салам!', ru: 'Репетитор лезгинского языка' };
+function getTimeGreeting(hour: number): string {
+  if (hour >= 5 && hour < 12) return 'Пакаман хийирар!';
+  if (hour >= 12 && hour < 18) return 'Салам алейкум!';
+  if (hour >= 18 && hour < 23) return 'Нянин хийирар!';
+  return 'Салам!';
 }
-
-const QUICK_STARTERS = [
-  'Как сказать «доброе утро» и «спасибо»?',
-  'Объясни эргатив «за / на» на примерах',
-  'Давай короткий диалог на лезгинском',
-] as const;
 
 interface ChatMessage {
   id: string;
@@ -141,20 +128,10 @@ function EditorialProse({ text }: { text: string }) {
   );
 }
 
-const TUTOR_MODES: ReadonlyArray<{ id: TutorMode; label: string }> = [
-  { id: 'tutor', label: 'Учитель' },
-  { id: 'dialogue', label: 'Диалог' },
-  { id: 'check', label: 'Проверка' },
-];
-
 export function AiTutorWorkspace() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [mode, setMode] = useState<TutorMode>('tutor');
   const [hydrated, setHydrated] = useState(false);
-  const [greeting, setGreeting] = useState<{ lez: string; ru: string }>({
-    lez: 'Салам алейкум!',
-    ru: 'Репетитор лезгинского языка',
-  });
+  const [greeting, setGreeting] = useState<string>('Салам алейкум!');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [usedToday, setUsedToday] = useState(0);
@@ -237,7 +214,7 @@ export function AiTutorWorkspace() {
       const res = await chatWithAiTutorAction({
         message: trimmed,
         history: historyPayload,
-        mode,
+        mode: 'tutor',
       });
 
       if (!res.ok) {
@@ -426,7 +403,7 @@ export function AiTutorWorkspace() {
           placeholder={
             limitReached
               ? 'Лимит 5 сообщений на сегодня исчерпан'
-              : 'Спроси слово, правило или напиши фразу…'
+              : 'Напишите сообщение…'
           }
           aria-label="Сообщение репетитору"
           className="block max-h-36 min-h-[24px] flex-1 resize-none overflow-hidden bg-transparent py-1.5 text-[15px] leading-6 text-foreground placeholder:text-muted-foreground/65 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -453,42 +430,15 @@ export function AiTutorWorkspace() {
           <ArrowUp className="h-[18px] w-[18px] stroke-[2.6]" />
         </button>
       </form>
-
-      {/* Subtle compact mode bar — passes active mode into chatWithAiTutorAction */}
-      <div
-        role="group"
-        aria-label="Режим AI-репетитора"
-        className="flex flex-wrap items-center justify-center gap-1"
-      >
-        {TUTOR_MODES.map((m) => {
-          const active = mode === m.id;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setMode(m.id)}
-              aria-pressed={active}
-              className={cn(
-                'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-                active
-                  ? 'bg-secondary text-foreground'
-                  : 'text-muted-foreground/75 hover:text-foreground'
-              )}
-            >
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 
-  // Empty State: warm Lezgi greeting with 3D medallion, quick starters & centered composer
+  // Empty State: clean minimal greeting & centered composer
   if (isEmpty) {
     return (
       <div className="flex min-h-[calc(100dvh-11rem)] flex-col items-center justify-center px-1 py-6">
-        <div className="w-full max-w-xl space-y-5">
-          <div className="flex flex-col items-center gap-2 text-center">
+        <div className="w-full max-w-xl space-y-6">
+          <div className="flex flex-col items-center gap-3 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/nav/nav-ai.png"
@@ -498,29 +448,11 @@ export function AiTutorWorkspace() {
               className="h-14 w-14 object-contain drop-shadow-[0_6px_12px_rgba(240,78,55,0.28)]"
             />
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              {greeting.lez}
+              {greeting}
             </h1>
-            <p className="text-xs font-medium text-muted-foreground">
-              {greeting.ru}
-            </p>
           </div>
 
           {composerElement}
-
-          {!limitReached && (
-            <div className="flex flex-wrap justify-center gap-1.5 pt-1">
-              {QUICK_STARTERS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => void sendMessage(prompt)}
-                  className="rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-secondary hover:text-foreground"
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     );
