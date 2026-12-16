@@ -213,7 +213,7 @@ export function SrsReviewDeck({
             onClick={() => {
               if (!isRevealed) setIsRevealed(true);
             }}
-            className="review-flip-face flex min-h-[420px] cursor-pointer flex-col justify-between rounded-3xl border-2 border-b-4 border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+            className="review-flip-face flex min-h-[400px] cursor-pointer flex-col justify-between rounded-3xl border border-border/70 bg-card shadow-md transition-shadow hover:shadow-lg"
           >
             <CardHeader className="flex flex-1 flex-col justify-between space-y-4 pb-4">
               <div
@@ -247,7 +247,7 @@ export function SrsReviewDeck({
                   e.stopPropagation();
                   setIsRevealed(true);
                 }}
-                className="duo-card-3d flex h-12 w-full cursor-pointer items-center justify-center rounded-2xl border-2 border-b-4 border-sky-500 border-b-sky-600 bg-sky-50 px-6 text-sm font-bold text-sky-700 transition-colors hover:bg-sky-100 dark:border-sky-400 dark:border-b-sky-500 dark:bg-sky-500/15 dark:text-sky-300"
+                className="flex h-12 w-full cursor-pointer items-center justify-center rounded-2xl bg-secondary px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/80"
               >
                 Показать перевод
               </button>
@@ -255,7 +255,7 @@ export function SrsReviewDeck({
           </Card>
 
           {/* Back Face — Revealed translation, example & grading */}
-          <Card className="review-flip-face review-flip-back flex min-h-[420px] flex-col justify-between rounded-3xl border-2 border-b-4 border-sky-500/50 bg-card shadow-md">
+          <Card className="review-flip-face review-flip-back flex min-h-[400px] flex-col justify-between rounded-3xl border border-primary/30 bg-card shadow-lg">
             <CardHeader className="flex flex-1 flex-col justify-between space-y-3 pb-3">
               <div className="flex items-center justify-between gap-2">
                 <button
@@ -310,13 +310,13 @@ export function SrsReviewDeck({
             </CardHeader>
 
             <CardContent className="pb-6">
-              {/* Tactile Duolingo-style 2-button grading */}
+              {/* Clean 2-button grading */}
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   disabled={isPending}
                   onClick={() => handleGrade(false)}
-                  className="duo-card-3d flex h-12 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 border-primary/45 border-b-primary/70 bg-primary/10 px-3 text-sm font-bold text-primary transition-colors hover:bg-primary/15 disabled:opacity-50"
+                  className="flex h-12 cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-primary/12 px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/20 disabled:opacity-50"
                 >
                   <X className="h-4 w-4 stroke-[2.5]" />
                   <span>Не помню</span>
@@ -326,7 +326,7 @@ export function SrsReviewDeck({
                   type="button"
                   disabled={isPending}
                   onClick={() => handleGrade(true)}
-                  className="duo-card-3d flex h-12 cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-2 border-b-4 border-emerald-500 border-b-emerald-700 bg-emerald-500 px-3 text-sm font-bold text-white transition-all hover:brightness-105 disabled:opacity-50"
+                  className="flex h-12 cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
                   <Check className="h-4 w-4 stroke-[2.5]" />
                   <span>Помню</span>

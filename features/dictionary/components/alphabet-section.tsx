@@ -9,7 +9,6 @@ import {
   wordStartsWithAlphabetKey,
   type LezgiAlphabetLetter,
 } from '@/features/dictionary/lezgi-alphabet';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { cn } from '@/lib/utils';
 
@@ -31,7 +30,7 @@ function shortIpa(ipa: string): string {
   return ipa.split('~')[0]?.replace(/\//g, '').trim() ?? ipa;
 }
 
-function LetterTile3D({
+function LetterTile({
   letter,
   isSelected,
   showExample,
@@ -48,20 +47,20 @@ function LetterTile3D({
       onClick={onSelect}
       aria-pressed={isSelected}
       className={cn(
-        'duo-card-3d relative flex flex-col items-center justify-center rounded-xl border-2 border-b-[4px] px-1.5 py-2 transition-all active:translate-y-[2px] active:border-b-2',
+        'flex flex-col items-center justify-center rounded-xl border px-1.5 py-2.5 transition-all active:scale-95',
         isSelected
-          ? 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
+          ? 'border-primary bg-primary text-[#F8FAFC] shadow-sm'
           : letter.isLezgiSpecial
-            ? 'border-primary/40 bg-card text-foreground hover:border-primary/70 hover:bg-primary/5'
-            : 'border-border bg-card text-foreground hover:bg-secondary/60'
+            ? 'border-primary/25 bg-card text-foreground hover:border-primary/60 hover:bg-primary/5'
+            : 'border-border/70 bg-card text-foreground hover:bg-secondary/70'
       )}
     >
-      <span className="text-base font-extrabold leading-none tracking-tight">
+      <span className="text-[15px] font-bold leading-none tracking-tight">
         {letter.upper}
       </span>
       <span
         className={cn(
-          'mt-1 text-[11px] font-semibold leading-none',
+          'mt-1 text-[10.5px] font-medium leading-none',
           isSelected
             ? 'text-[#F8FAFC]/85'
             : letter.isLezgiSpecial
@@ -74,8 +73,8 @@ function LetterTile3D({
       {showExample && letter.exampleLez && (
         <span
           className={cn(
-            'mt-1 max-w-full truncate text-[10px] font-medium leading-none',
-            isSelected ? 'text-[#F8FAFC]/90' : 'text-muted-foreground'
+            'mt-1 max-w-full truncate text-[10px] leading-none',
+            isSelected ? 'text-[#F8FAFC]/85' : 'text-muted-foreground'
           )}
         >
           {letter.exampleLez}
@@ -98,14 +97,19 @@ export function AlphabetSection({
     return LEZGI_ALPHABET.filter((letter) => {
       if (subFilter === 'special' && !letter.isLezgiSpecial) return false;
       if (subFilter === 'vowel' && letter.category !== 'vowel') return false;
-      if (subFilter === 'consonant' && letter.category !== 'consonant') return false;
+      if (subFilter === 'consonant' && letter.category !== 'consonant')
+        return false;
       if (!q) return true;
       return (
         letter.key.includes(q) ||
         letter.ipa.toLowerCase().includes(q) ||
         letter.soundHintRu.toLowerCase().includes(q) ||
-        (letter.exampleLez ? normalizeLezgiLower(letter.exampleLez).includes(q) : false) ||
-        (letter.exampleRu ? letter.exampleRu.toLowerCase().includes(q) : false)
+        (letter.exampleLez
+          ? normalizeLezgiLower(letter.exampleLez).includes(q)
+          : false) ||
+        (letter.exampleRu
+          ? letter.exampleRu.toLowerCase().includes(q)
+          : false)
       );
     });
   }, [subFilter, searchQuery]);
@@ -138,15 +142,15 @@ export function AlphabetSection({
   }, [words, activeLetter]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Sub-filter pills */}
       <div className="flex flex-wrap items-center gap-1.5">
         {(
           [
-            { key: 'all', label: 'Все буквы (45)' },
-            { key: 'special', label: 'Особые звуки (12)' },
-            { key: 'vowel', label: 'Гласные (10)' },
-            { key: 'consonant', label: 'Согласные (33)' },
+            { key: 'all', label: 'Все буквы · 45' },
+            { key: 'special', label: 'Особые · 12' },
+            { key: 'vowel', label: 'Гласные · 10' },
+            { key: 'consonant', label: 'Согласные · 33' },
           ] as const
         ).map((sub) => {
           const isSubActive = subFilter === sub.key;
@@ -156,10 +160,10 @@ export function AlphabetSection({
               type="button"
               onClick={() => setSubFilter(sub.key)}
               className={cn(
-                'inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors',
+                'inline-flex h-7 items-center rounded-full px-3 text-xs font-medium transition-colors',
                 isSubActive
-                  ? 'border-primary/60 bg-primary/15 text-primary'
-                  : 'border-border/80 bg-secondary/40 text-muted-foreground hover:text-foreground'
+                  ? 'bg-primary/15 text-primary'
+                  : 'bg-secondary/55 text-muted-foreground hover:text-foreground'
               )}
             >
               {sub.label}
@@ -168,28 +172,95 @@ export function AlphabetSection({
         })}
       </div>
 
-      {visibleLetters.length === 0 ? (
-        <Card>
-          <CardContent className="py-8 text-center text-xs font-semibold text-muted-foreground">
-            По этому запросу букв не найдено.
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-4">
-          {/* Group 1: 12 Special Lezgi Digraphs */}
-          {specialLetters.length > 0 && (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between px-0.5">
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-primary">
-                  Особые звуки лезгинского ({specialLetters.length})
-                </h2>
-                <span className="text-[11px] font-medium text-muted-foreground">
-                  Нажмите на букву для разбора
-                </span>
+      {/* Selected letter editorial card on top for instant reading */}
+      {activeLetter && (
+        <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-14 min-w-[3.5rem] items-center justify-center rounded-2xl bg-primary/12 px-3 text-2xl font-extrabold text-primary">
+                {activeLetter.upper} {activeLetter.lower}
               </div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-foreground">
+                    {CATEGORY_LABEL[activeLetter.category]}
+                  </span>
+                  {activeLetter.isLezgiSpecial && (
+                    <span className="rounded-full bg-primary/12 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                      Особый звук
+                    </span>
+                  )}
+                  <span className="text-muted-foreground">{activeLetter.ipa}</span>
+                </div>
+                {activeLetter.exampleLez && activeLetter.exampleRu && (
+                  <p className="text-xs text-muted-foreground">
+                    <span className="font-semibold text-foreground">
+                      {activeLetter.exampleLez}
+                    </span>{' '}
+                    — {activeLetter.exampleRu}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {matchingWords.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onSelectLetterForDictionary(activeLetter.key)}
+                className="inline-flex h-8 items-center gap-1 rounded-full bg-secondary px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/80"
+              >
+                <span>Слова ({matchingWords.length})</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="border-t border-border/60 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+            {activeLetter.soundHintRu}
+          </div>
+
+          {matchingWords.length > 0 && (
+            <div className="divide-y divide-border/50 border-t border-border/60">
+              {matchingWords.slice(0, 5).map((w) => (
+                <div
+                  key={w.slug}
+                  className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs"
+                >
+                  <div className="flex min-w-0 items-baseline gap-2">
+                    <span className="font-bold text-foreground">
+                      {w.lemma_lez}
+                    </span>
+                    <span className="truncate text-muted-foreground">
+                      — {w.translation_ru}
+                    </span>
+                  </div>
+                  <AudioPlayerButton
+                    textLez={w.lemma_lez}
+                    transcriptionRu={w.transcription_ru}
+                    audioPath={w.audio_path}
+                    audioStatus={w.audio_status}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {visibleLetters.length === 0 ? (
+        <div className="rounded-2xl bg-card py-10 text-center text-sm text-muted-foreground">
+          По этому запросу букв не найдено.
+        </div>
+      ) : (
+        <div className="space-y-5">
+          {specialLetters.length > 0 && (
+            <div className="space-y-2.5">
+              <h2 className="px-0.5 text-xs font-bold uppercase tracking-wider text-primary">
+                Особые звуки лезгинского ({specialLetters.length})
+              </h2>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
                 {specialLetters.map((letter) => (
-                  <LetterTile3D
+                  <LetterTile
                     key={letter.key}
                     letter={letter}
                     isSelected={activeLetter?.key === letter.key}
@@ -201,15 +272,14 @@ export function AlphabetSection({
             </div>
           )}
 
-          {/* Group 2: Remaining 33 Base Cyrillic Letters */}
           {baseLetters.length > 0 && (
-            <div className="space-y-2">
-              <h2 className="px-0.5 text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+            <div className="space-y-2.5">
+              <h2 className="px-0.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Базовый алфавит ({baseLetters.length})
               </h2>
               <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-9">
                 {baseLetters.map((letter) => (
-                  <LetterTile3D
+                  <LetterTile
                     key={letter.key}
                     letter={letter}
                     isSelected={activeLetter?.key === letter.key}
@@ -220,93 +290,6 @@ export function AlphabetSection({
             </div>
           )}
         </div>
-      )}
-
-      {/* Selected letter detail card */}
-      {activeLetter && (
-        <Card>
-          <CardHeader className="pb-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="flex h-14 min-w-[3.5rem] items-center justify-center rounded-xl border-2 border-b-4 border-[#B92B1C] bg-primary px-2.5 text-2xl font-black text-[#F8FAFC]">
-                  {activeLetter.upper} {activeLetter.lower}
-                </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-border bg-secondary/60 px-2 py-0.5 text-[11px] font-semibold text-foreground">
-                      {CATEGORY_LABEL[activeLetter.category]}
-                    </span>
-                    {activeLetter.isLezgiSpecial && (
-                      <span className="rounded-md border border-primary/35 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                        Особая буква
-                      </span>
-                    )}
-                    <span className="font-mono text-xs font-semibold text-muted-foreground">
-                      {activeLetter.ipa}
-                    </span>
-                  </div>
-                  {activeLetter.exampleLez && activeLetter.exampleRu && (
-                    <p className="text-xs font-semibold text-foreground">
-                      Пример:{' '}
-                      <span className="text-primary">{activeLetter.exampleLez}</span>{' '}
-                      <span className="text-muted-foreground">
-                        — {activeLetter.exampleRu}
-                      </span>
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {matchingWords.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onSelectLetterForDictionary(activeLetter.key)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-secondary/60 px-3 text-xs font-semibold text-foreground transition-colors hover:bg-secondary"
-                >
-                  <span>Слова на «{activeLetter.upper}» ({matchingWords.length})</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          </CardHeader>
-
-          <CardContent className="space-y-3 text-xs text-muted-foreground">
-            <p className="leading-relaxed text-foreground/90">
-              {activeLetter.soundHintRu}
-            </p>
-
-            {matchingWords.length > 0 && (
-              <div className="space-y-2 border-t border-border/70 pt-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Слова из словаря на «{activeLetter.upper}»
-                </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {matchingWords.slice(0, 6).map((w) => (
-                    <div
-                      key={w.slug}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/60 px-3 py-2"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-bold text-primary">
-                          {w.lemma_lez}
-                        </p>
-                        <p className="truncate text-[11px] text-foreground">
-                          {w.translation_ru}
-                        </p>
-                      </div>
-                      <AudioPlayerButton
-                        textLez={w.lemma_lez}
-                        transcriptionRu={w.transcription_ru}
-                        audioPath={w.audio_path}
-                        audioStatus={w.audio_status}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
       )}
     </div>
   );

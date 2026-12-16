@@ -17,18 +17,14 @@ export function LessonProgressBar({
   return (
     <div
       className={cn(
-        'h-3.5 w-full overflow-hidden rounded-full bg-secondary',
+        'h-2 w-full overflow-hidden rounded-full bg-secondary',
         className
       )}
     >
       <div
-        className="relative h-full rounded-full bg-primary transition-all duration-500 ease-out"
+        className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
         style={{ width: `${ratio}%` }}
-      >
-        {ratio > 6 && (
-          <div className="mx-2 mt-[3px] h-[3px] rounded-full bg-white/30" />
-        )}
-      </div>
+      />
     </div>
   );
 }

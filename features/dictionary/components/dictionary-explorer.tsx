@@ -1,12 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BookOpen, Layers, Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { DictionaryWordItem } from '@/features/dictionary/queries';
 import type { AiDictionaryEntry } from '@/content/ai-dictionary/schema';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ReportMistakeTrigger } from '@/features/shared/components/report-mistake-trigger';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { AlphabetSection } from '@/features/dictionary/components/alphabet-section';
@@ -19,16 +17,18 @@ import {
 import { cn } from '@/lib/utils';
 
 const POS_LABELS: Record<string, string> = {
-  phrase: 'Фраза',
-  noun: 'Сущ.',
-  pronoun: 'Мест.',
-  adverb: 'Наречие',
-  verb: 'Глагол',
-  adjective: 'Прил.',
-  particle: 'Частица',
-  numeral: 'Числ.',
-  animal: 'Животн.',
+  phrase: 'фраза',
+  noun: 'сущ.',
+  pronoun: 'мест.',
+  adverb: 'нареч.',
+  verb: 'глагол',
+  adjective: 'прил.',
+  particle: 'частица',
+  numeral: 'числ.',
+  animal: 'животн.',
 };
+
+const PAGE_SIZE = 60;
 
 type AnimalSubFilter = 'all' | 'domestic' | 'wild' | 'birds_nature';
 
@@ -55,6 +55,8 @@ export function DictionaryExplorer({
   const [letterFilter, setLetterFilter] = useState<string | null>(null);
   const [animalSubFilter, setAnimalSubFilter] =
     useState<AnimalSubFilter>('all');
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const filterChips = [
     { key: 'all', label: t('allFilter') },
@@ -73,7 +75,9 @@ export function DictionaryExplorer({
   const filteredWords = useMemo(() => {
     const trimmedQuery = query.trim();
     const lezgiQuery = trimmedQuery ? normalizeLezgiForSearch(trimmedQuery) : '';
-    const russianQuery = trimmedQuery ? normalizeRussianForLookup(trimmedQuery) : '';
+    const russianQuery = trimmedQuery
+      ? normalizeRussianForLookup(trimmedQuery)
+      : '';
 
     const list = words.filter((word) => {
       if (posFilter === 'alphabet') {
@@ -84,7 +88,10 @@ export function DictionaryExplorer({
         return false;
       }
 
-      if (letterFilter && !wordStartsWithAlphabetKey(word.lemma_lez, letterFilter)) {
+      if (
+        letterFilter &&
+        !wordStartsWithAlphabetKey(word.lemma_lez, letterFilter)
+      ) {
         return false;
       }
 
@@ -127,35 +134,51 @@ export function DictionaryExplorer({
     return list;
   }, [words, query, posFilter, letterFilter, animalSubFilter]);
 
+  const visibleWords = useMemo(
+    () => filteredWords.slice(0, visibleCount),
+    [filteredWords, visibleCount]
+  );
+
   return (
     <div className="space-y-4">
-      {/* Top-level section switcher: Main Dictionary vs AI — Новые слова */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-card/70 p-1">
+      {/* Clean Editorial Underline Tabs (Apple / Reverso style) */}
+      <div className="flex items-center gap-6 border-b border-border/80 px-1">
         <button
           type="button"
           onClick={() => setActiveSection('main')}
           className={cn(
-            'inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-bold transition-colors',
+            'relative pb-2.5 text-sm font-semibold transition-colors',
             activeSection === 'main'
-              ? 'bg-foreground text-background shadow-sm'
+              ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
-          <BookOpen className="h-3.5 w-3.5" />
-          <span>Основной словарь ({words.length})</span>
+          <span>Основной словарь</span>
+          <span className="ml-1.5 text-xs font-medium tabular-nums text-muted-foreground">
+            {words.length}
+          </span>
+          {activeSection === 'main' && (
+            <span className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-primary" />
+          )}
         </button>
+
         <button
           type="button"
           onClick={() => setActiveSection('ai')}
           className={cn(
-            'inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-xs font-bold transition-colors',
+            'relative pb-2.5 text-sm font-semibold transition-colors',
             activeSection === 'ai'
-              ? 'bg-primary text-primary-foreground shadow-sm'
+              ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
-          <Layers className="h-3.5 w-3.5" />
-          <span>Новые слова ({aiEntries.length})</span>
+          <span>Новые слова</span>
+          <span className="ml-1.5 text-xs font-medium tabular-nums text-muted-foreground">
+            {aiEntries.length}
+          </span>
+          {activeSection === 'ai' && (
+            <span className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-primary" />
+          )}
         </button>
       </div>
 
@@ -163,195 +186,279 @@ export function DictionaryExplorer({
         <AiDictionarySection entries={aiEntries} />
       ) : (
         <>
-          {/* Search bar */}
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('searchPlaceholder')}
-          className="h-12 pl-10 pr-10 text-sm"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery('')}
-            aria-label="Очистить поиск"
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
-      </div>
-
-      {/* Part of speech filter chips */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {filterChips.map((chip) => {
-          const isActive = posFilter === chip.key;
-          return (
-            <button
-              key={chip.key}
-              type="button"
-              onClick={() => {
-                setPosFilter(chip.key);
-                setLetterFilter(null);
-                if (chip.key !== 'animal') {
-                  setAnimalSubFilter('all');
-                }
+          {/* Smooth Capsule Search Bar */}
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisibleCount(PAGE_SIZE);
               }}
-              className={cn(
-                'inline-flex h-8 items-center rounded-lg border px-3 text-xs font-semibold transition-colors',
-                isActive
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border bg-card text-muted-foreground hover:text-foreground'
-              )}
-            >
-              <span>{chip.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Sub-filter inside Animals */}
-      {posFilter === 'animal' && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(
-            [
-              { key: 'all', label: 'Все животные' },
-              { key: 'domestic', label: 'Домашние' },
-              { key: 'wild', label: 'Дикие' },
-              { key: 'birds_nature', label: 'Птицы и природа' },
-            ] as const
-          ).map((sub) => {
-            const isSubActive = animalSubFilter === sub.key;
-            return (
-              <button
-                key={sub.key}
-                type="button"
-                onClick={() => setAnimalSubFilter(sub.key)}
-                className={cn(
-                  'inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-medium transition-colors',
-                  isSubActive
-                    ? 'border-primary/60 bg-primary/15 text-primary'
-                    : 'border-border/80 bg-secondary/40 text-muted-foreground hover:text-foreground'
-                )}
-              >
-                {sub.label}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {posFilter === 'alphabet' ? (
-        <AlphabetSection
-          words={words}
-          searchQuery={query}
-          onSelectLetterForDictionary={(key) => {
-            setLetterFilter(key);
-            setPosFilter('all');
-            setQuery('');
-          }}
-        />
-      ) : (
-        <>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
-            <span>{t('foundCount', { count: filteredWords.length })}</span>
-            {letterFilter && (
+              placeholder={t('searchPlaceholder')}
+              className="h-11 w-full rounded-full border border-border/70 bg-secondary/65 pl-10 pr-10 text-sm font-medium text-foreground transition-colors placeholder:font-normal placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:outline-none"
+            />
+            {query && (
               <button
                 type="button"
-                onClick={() => setLetterFilter(null)}
-                className="inline-flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary hover:bg-primary/15"
+                onClick={() => {
+                  setQuery('');
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                aria-label="Очистить поиск"
+                className="absolute right-3.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
-                <span>На букву «{letterFilter.toUpperCase().replace(/ӏ/g, 'Ӏ')}»</span>
-                <X className="h-3 w-3" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          {/* Word cards */}
-      {filteredWords.length === 0 ? (
-        <Card>
-          <CardContent className="py-8 text-center text-xs font-semibold text-muted-foreground">
-            {t('emptyResults')}
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-3.5">
-          {filteredWords.map((word) => (
-            <Card key={word.slug} className="overflow-hidden">
-              <CardHeader className="pb-2.5">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    {word.image_path && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={word.image_path}
-                        alt={word.translation_ru}
-                        loading="lazy"
-                        className="h-14 w-14 shrink-0 rounded-xl border border-border/80 bg-[#131D33] object-cover"
-                      />
+          {/* Single-row scrollable filter pills */}
+          <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {filterChips.map((chip) => {
+              const isActive = posFilter === chip.key;
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={() => {
+                    setPosFilter(chip.key);
+                    setLetterFilter(null);
+                    setVisibleCount(PAGE_SIZE);
+                    if (chip.key !== 'animal') {
+                      setAnimalSubFilter('all');
+                    }
+                  }}
+                  className={cn(
+                    'inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-xs font-semibold transition-colors',
+                    isActive
+                      ? 'bg-foreground text-background'
+                      : 'bg-secondary/65 text-muted-foreground hover:bg-secondary hover:text-foreground'
+                  )}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Sub-filter inside Animals */}
+          {posFilter === 'animal' && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { key: 'all', label: 'Все животные' },
+                  { key: 'domestic', label: 'Домашние' },
+                  { key: 'wild', label: 'Дикие' },
+                  { key: 'birds_nature', label: 'Птицы и природа' },
+                ] as const
+              ).map((sub) => {
+                const isSubActive = animalSubFilter === sub.key;
+                return (
+                  <button
+                    key={sub.key}
+                    type="button"
+                    onClick={() => {
+                      setAnimalSubFilter(sub.key);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className={cn(
+                      'inline-flex h-7 items-center rounded-full px-3 text-xs font-medium transition-colors',
+                      isSubActive
+                        ? 'bg-primary/15 text-primary'
+                        : 'bg-secondary/50 text-muted-foreground hover:text-foreground'
                     )}
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <CardTitle className="text-xl font-extrabold text-primary">
-                          {word.lemma_lez}
-                        </CardTitle>
-                        {word.transcription_ru && (
-                          <span className="text-xs font-medium text-muted-foreground">
-                            [{word.transcription_ru}]
-                          </span>
-                        )}
-                        {word.part_of_speech && (
-                          <span className="text-xs font-medium text-muted-foreground">
-                            · {POS_LABELS[word.part_of_speech] ?? word.part_of_speech}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-bold text-foreground">
-                        {word.translation_ru}
-                      </p>
-                    </div>
-                  </div>
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-                  <AudioPlayerButton
-                    textLez={word.lemma_lez}
-                    transcriptionRu={word.transcription_ru}
-                    audioPath={word.audio_path}
-                    audioStatus={word.audio_status}
-                  />
+          {posFilter === 'alphabet' ? (
+            <AlphabetSection
+              words={words}
+              searchQuery={query}
+              onSelectLetterForDictionary={(key) => {
+                setLetterFilter(key);
+                setPosFilter('all');
+                setQuery('');
+                setVisibleCount(PAGE_SIZE);
+              }}
+            />
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium text-muted-foreground">
+                <span>{t('foundCount', { count: filteredWords.length })}</span>
+                {letterFilter && (
+                  <button
+                    type="button"
+                    onClick={() => setLetterFilter(null)}
+                    className="inline-flex items-center gap-1 rounded-full bg-primary/12 px-2.5 py-0.5 text-xs font-semibold text-primary hover:bg-primary/20"
+                  >
+                    <span>
+                      На букву «{letterFilter.toUpperCase().replace(/ӏ/g, 'Ӏ')}»
+                    </span>
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+
+              {/* Clean Editorial Dictionary List (zero thick boxes) */}
+              {filteredWords.length === 0 ? (
+                <div className="rounded-2xl bg-card py-12 text-center text-sm text-muted-foreground">
+                  {t('emptyResults')}
                 </div>
-              </CardHeader>
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+                  <div className="divide-y divide-border/60">
+                    {visibleWords.map((word) => {
+                      const isExpanded = expandedSlug === word.slug;
+                      const hasDetails =
+                        Boolean(word.grammar_notes_ru) ||
+                        word.examples.length > 0 ||
+                        Boolean(word.id);
 
-              <CardContent className="space-y-3 text-xs text-muted-foreground">
-                {word.grammar_notes_ru && (
-                  <p className="leading-relaxed">{word.grammar_notes_ru}</p>
-                )}
+                      return (
+                        <div
+                          key={word.slug}
+                          className={cn(
+                            'transition-colors',
+                            isExpanded ? 'bg-secondary/25' : 'hover:bg-secondary/20'
+                          )}
+                        >
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setExpandedSlug(isExpanded ? null : word.slug)
+                            }
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setExpandedSlug(isExpanded ? null : word.slug);
+                              }
+                            }}
+                            className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5"
+                          >
+                            <div className="flex min-w-0 items-center gap-3">
+                              {word.image_path && (
+                                /* eslint-disable-next-line @next/next/no-img-element */
+                                <img
+                                  src={word.image_path}
+                                  alt={word.translation_ru}
+                                  loading="lazy"
+                                  className="h-11 w-11 shrink-0 rounded-xl bg-[#131D33] object-cover"
+                                />
+                              )}
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                  <span className="text-[16px] font-bold tracking-tight text-foreground">
+                                    {word.lemma_lez}
+                                  </span>
+                                  {word.transcription_ru && (
+                                    <span className="text-xs text-muted-foreground">
+                                      [{word.transcription_ru}]
+                                    </span>
+                                  )}
+                                  {word.part_of_speech && (
+                                    <span className="text-[11px] italic text-primary/90">
+                                      {POS_LABELS[word.part_of_speech] ??
+                                        word.part_of_speech}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-0.5 text-[13.5px] font-medium text-foreground/80">
+                                  {word.translation_ru}
+                                </p>
+                              </div>
+                            </div>
 
-                {word.examples.length > 0 && (
-                  <div className="space-y-1.5 rounded-lg border border-border/70 bg-background/60 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      {t('examplesTitle')}
-                    </p>
-                    {word.examples.map((ex) => (
-                      <div key={ex.slug} className="space-y-0.5">
-                        <p className="font-semibold text-foreground">
-                          «{ex.sentence_lez}»
-                        </p>
-                        <p>{ex.translation_ru}</p>
-                      </div>
-                    ))}
+                            <div
+                              className="flex shrink-0 items-center gap-1.5"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <AudioPlayerButton
+                                textLez={word.lemma_lez}
+                                transcriptionRu={word.transcription_ru}
+                                audioPath={word.audio_path}
+                                audioStatus={word.audio_status}
+                              />
+                              {hasDetails && (
+                                <button
+                                  type="button"
+                                  aria-label={
+                                    isExpanded ? 'Свернуть' : 'Подробнее'
+                                  }
+                                  onClick={() =>
+                                    setExpandedSlug(isExpanded ? null : word.slug)
+                                  }
+                                  className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground/70 transition-colors hover:bg-secondary hover:text-foreground"
+                                >
+                                  <ChevronDown
+                                    className={cn(
+                                      'h-4 w-4 transition-transform duration-200',
+                                      isExpanded && 'rotate-180'
+                                    )}
+                                  />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Expanded Editorial Details (left accent bar, zero nested boxes) */}
+                          {isExpanded && (
+                            <div className="space-y-3 px-4 pb-4 pt-0.5 text-xs">
+                              {word.grammar_notes_ru && (
+                                <p className="leading-relaxed text-muted-foreground">
+                                  {word.grammar_notes_ru}
+                                </p>
+                              )}
+
+                              {word.examples.length > 0 && (
+                                <div className="space-y-2 border-l-2 border-primary/70 pl-3">
+                                  {word.examples.map((ex) => (
+                                    <div key={ex.slug} className="space-y-0.5">
+                                      <p className="font-semibold text-foreground">
+                                        «{ex.sentence_lez}»
+                                      </p>
+                                      <p className="text-muted-foreground">
+                                        {ex.translation_ru}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+
+                              <ReportMistakeTrigger
+                                entityType="word"
+                                entityId={word.id}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
 
-                <ReportMistakeTrigger entityType="word" entityId={word.id} />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-        </>
-      )}
+                  {filteredWords.length > visibleCount && (
+                    <div className="border-t border-border/60 p-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                        className="inline-flex h-9 items-center justify-center rounded-full bg-secondary px-5 text-xs font-semibold text-foreground transition-colors hover:bg-secondary/80"
+                      >
+                        Показать ещё ({filteredWords.length - visibleCount})
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
         </>
       )}
     </div>
