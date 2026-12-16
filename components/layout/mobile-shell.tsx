@@ -102,7 +102,7 @@ export function MobileShell({
     { href: '/review', label: tNav('review'), iconSrc: '/images/nav/nav-review.png', prefetch: true },
     { href: '/dictionary', label: tNav('dictionary'), iconSrc: '/images/nav/nav-dictionary.png', prefetch: true },
     { href: '/translate', label: tNav('translate'), iconSrc: '/images/nav/nav-translate.png', prefetch: true },
-    { href: '/ai', label: tNav('ai'), iconSrc: '/images/nav/nav-ai.png', prefetch: true },
+    { href: '/ai', label: tNav('ai'), iconSrc: '/images/nav/nav-tutor-eagle.webp', prefetch: true },
   ];
 
   if (isFullWidthStandalone) {

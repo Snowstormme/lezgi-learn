@@ -532,11 +532,11 @@ export function AiTutorWorkspace() {
           <div className="flex flex-col items-center gap-3 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/nav/nav-ai.png"
+              src="/images/nav/nav-tutor-eagle.webp"
               alt=""
-              width={56}
-              height={56}
-              className="h-14 w-14 object-contain drop-shadow-[0_6px_12px_rgba(240,78,55,0.28)]"
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.28)]"
             />
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               {greeting}
