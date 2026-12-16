@@ -9,6 +9,7 @@ import {
   type LezgiAlphabetLetter,
 } from '@/features/dictionary/lezgi-alphabet';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
+import { AlphabetTrainer } from '@/features/dictionary/components/alphabet-trainer';
 import { cn } from '@/lib/utils';
 
 type AlphabetSubFilter = 'all' | 'special' | 'vowel' | 'consonant';
@@ -90,6 +91,7 @@ export function AlphabetSection({
 }: AlphabetSectionProps) {
   const [subFilter, setSubFilter] = useState<AlphabetSubFilter>('all');
   const [selectedKey, setSelectedKey] = useState<string>('кӀ');
+  const [isTraining, setIsTraining] = useState(false);
 
   const visibleLetters = useMemo(() => {
     const q = normalizeLezgiLower(searchQuery.trim());
@@ -140,35 +142,49 @@ export function AlphabetSection({
     );
   }, [words, activeLetter]);
 
+  if (isTraining) {
+    return <AlphabetTrainer onExit={() => setIsTraining(false)} />;
+  }
+
   return (
     <div className="space-y-5">
-      {/* Sub-filter pills */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {(
-          [
-            { key: 'all', label: 'Все буквы · 45' },
-            { key: 'special', label: 'Особые · 12' },
-            { key: 'vowel', label: 'Гласные · 10' },
-            { key: 'consonant', label: 'Согласные · 33' },
-          ] as const
-        ).map((sub) => {
-          const isSubActive = subFilter === sub.key;
-          return (
-            <button
-              key={sub.key}
-              type="button"
-              onClick={() => setSubFilter(sub.key)}
-              className={cn(
-                'inline-flex h-7 items-center rounded-full px-3 text-xs font-medium transition-colors',
-                isSubActive
-                  ? 'bg-primary/15 text-primary'
-                  : 'bg-secondary/55 text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {sub.label}
-            </button>
-          );
-        })}
+      {/* Sub-filter pills + Special Sounds Trainer trigger */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { key: 'all', label: 'Все буквы (45)' },
+              { key: 'special', label: 'Особые (12)' },
+              { key: 'vowel', label: 'Гласные (10)' },
+              { key: 'consonant', label: 'Согласные (33)' },
+            ] as const
+          ).map((sub) => {
+            const isSubActive = subFilter === sub.key;
+            return (
+              <button
+                key={sub.key}
+                type="button"
+                onClick={() => setSubFilter(sub.key)}
+                className={cn(
+                  'inline-flex h-7 items-center rounded-full px-3 text-xs font-medium transition-colors',
+                  isSubActive
+                    ? 'bg-primary/15 text-primary'
+                    : 'bg-secondary/55 text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {sub.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsTraining(true)}
+          className="inline-flex h-7 items-center rounded-full bg-primary px-3.5 text-xs font-semibold text-[#F8FAFC] transition-opacity hover:opacity-90"
+        >
+          Тренировать звуки
+        </button>
       </div>
 
       {/* Selected letter editorial card on top for instant reading */}
