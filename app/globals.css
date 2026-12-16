@@ -26,23 +26,23 @@
   }
 
   .dark {
-    /* Midnight Navy + Cloud White + Vermillion Dark Theme */
-    --background: 225 59% 11%;        /* #0B132B Midnight Navy */
-    --foreground: 210 40% 98%;        /* #F8FAFC Cloud White */
-    --card: 223 48% 16%;              /* #16213E Deep Navy Surface */
-    --card-foreground: 210 40% 98%;   /* #F8FAFC Cloud White */
+    /* Obsidian Graphite + Cloud White + Vermillion Dark Theme */
+    --background: 240 6% 7%;          /* #111113 Obsidian Graphite */
+    --foreground: 240 5% 96%;         /* #F4F4F5 Crisp White */
+    --card: 240 6% 10%;               /* #18181B Elevated Graphite */
+    --card-foreground: 240 5% 96%;    /* #F4F4F5 */
     --primary: 6 86% 57%;             /* #F04E37 Vermillion */
     --primary-foreground: 210 40% 98%;/* #F8FAFC Cloud White */
-    --secondary: 221 44% 19%;         /* #1B2845 Elevated Navy */
-    --secondary-foreground: 210 40% 98%;
-    --muted: 223 39% 25%;             /* #273659 Muted Navy */
-    --muted-foreground: 214 32% 82%;  /* #C1D0E4 High-Contrast Slate */
-    --accent: 210 40% 98%;            /* #F8FAFC Cloud White Accent */
-    --accent-foreground: 225 59% 11%; /* #0B132B Midnight Navy */
+    --secondary: 240 6% 15%;          /* #232328 Soft Graphite Surface */
+    --secondary-foreground: 240 5% 96%;
+    --muted: 240 5% 19%;              /* #2E2E35 Muted Graphite */
+    --muted-foreground: 240 5% 65%;   /* #A1A1AA Balanced Silver */
+    --accent: 240 5% 96%;             /* #F4F4F5 */
+    --accent-foreground: 240 6% 7%;   /* #111113 */
     --destructive: 0 84% 58%;         /* #EE3F3F Alert Red */
     --destructive-foreground: 210 40% 98%;
-    --border: 223 39% 28%;            /* #2B3B63 Navy Border */
-    --input: 223 39% 28%;
+    --border: 240 6% 20%;             /* #2E2E35 Subtle Graphite Line */
+    --input: 240 6% 20%;
     --ring: 6 86% 57%;
     --radius: 1rem;
   }

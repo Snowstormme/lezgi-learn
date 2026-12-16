@@ -509,7 +509,7 @@ export function LessonRunner({ lesson }: LessonRunnerProps) {
             {/* Prompt Header + Theory Toggle */}
             <div className="space-y-3 pt-2">
               {isUnitExam && !isMistakeReviewPass && (
-                <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#FFC800] bg-amber-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:bg-[#16213E] dark:text-[#FFC800]">
+                <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#FFC800] bg-amber-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:bg-[#18181B] dark:text-[#FFC800]">
                   <Trophy className="h-3.5 w-3.5 stroke-[2.5]" />
                   <span>Экзамен раздела</span>
                 </div>

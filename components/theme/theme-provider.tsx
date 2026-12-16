@@ -34,7 +34,7 @@ function applyThemeToDom(theme: SiteTheme) {
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'dark' ? '#0B132B' : '#F5F7FA');
+    meta.setAttribute('content', theme === 'dark' ? '#111113' : '#F5F7FA');
   }
 }
 

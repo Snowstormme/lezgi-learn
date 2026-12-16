@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       'Единая платформа лезгинского языка: 11 модулей, 88 уроков, словарь на 2 188 слов, ML-переводчик и AI-репетитор.',
     start_url: '/learn',
     display: 'standalone',
-    background_color: '#0B132B',
+    background_color: '#111113',
     theme_color: '#F04E37',
     lang: 'ru',
     icons: [

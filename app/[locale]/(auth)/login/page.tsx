@@ -27,7 +27,7 @@ export default async function LoginPage() {
       {/* Light/Dark adaptive frosted scrim so artwork glows softly while keeping high contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/88 via-[#F5F7FA]/80 to-[#F1F5F9]/94 dark:from-[#080E22]/86 dark:via-[#0B132B]/78 dark:to-[#080E22]/94"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/88 via-[#F5F7FA]/80 to-[#F1F5F9]/94 dark:from-[#111113]/88 dark:via-[#111113]/78 dark:to-[#111113]/95"
       />
 
       <ThemeToggleButton className="absolute right-4 top-4 z-20" />

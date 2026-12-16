@@ -559,7 +559,7 @@ export function CoursePathMap({
                     className={cn(
                       'space-y-3 rounded-2xl border-2 border-b-[6px] p-4 shadow-2xl',
                       isLocked
-                        ? 'border-border bg-card text-foreground dark:border-[#263859] dark:bg-[#16213E] dark:text-[#F8FAFC]'
+                        ? 'border-border bg-card text-foreground dark:border-[#2E2E35] dark:bg-[#18181B] dark:text-[#F4F4F5]'
                         : 'border-[#B92B1C] bg-primary text-[#F8FAFC]'
                     )}
                   >
@@ -704,8 +704,8 @@ export function CoursePathMap({
                     className={cn(
                       'space-y-3 rounded-2xl border-2 border-b-[6px] p-4 shadow-2xl',
                       item.reached
-                        ? 'border-[#FFC800] bg-card text-foreground dark:bg-[#16213E] dark:text-[#F8FAFC]'
-                        : 'border-border bg-card text-foreground dark:border-[#263859] dark:bg-[#16213E] dark:text-[#F8FAFC]'
+                        ? 'border-[#FFC800] bg-card text-foreground dark:bg-[#18181B] dark:text-[#F4F4F5]'
+                        : 'border-border bg-card text-foreground dark:border-[#2E2E35] dark:bg-[#18181B] dark:text-[#F4F4F5]'
                     )}
                   >
                     <div className="space-y-1">
@@ -771,7 +771,7 @@ export function CoursePathMap({
             >
               <div
                 className={cn(
-                  'duo-node-3d duo-node-locked flex h-[48px] w-[56px] items-center justify-center rounded-2xl border-2 bg-secondary dark:bg-[#16213E]',
+                  'duo-node-3d duo-node-locked flex h-[48px] w-[56px] items-center justify-center rounded-2xl border-2 bg-secondary dark:bg-[#18181B]',
                   item.reached
                     ? 'border-border text-primary dark:border-[#263859]'
                     : 'border-border text-muted-foreground dark:border-[#1D2B4D] dark:text-[#64748B]'
