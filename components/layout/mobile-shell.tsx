@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, usePathname, useRouter } from '@/lib/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
-import { ThemeToggleButton } from '@/components/theme/theme-provider';
+import { ThemeToggleButton, useTheme } from '@/components/theme/theme-provider';
 import { ProgressStatDialogs } from '@/components/progress/ProgressExperience';
 import { buildRealLearningProgress } from '@/components/progress/progress';
 import { TZ_OFFSET_COOKIE } from '@/lib/daily-activity';
@@ -44,6 +44,8 @@ export function MobileShell({
   const pathname = usePathname();
   const router = useRouter();
   const tNav = useTranslations('nav');
+  const { uiStyle } = useTheme();
+  const isLiquidGlass = uiStyle === 'liquid-glass';
   const [optimisticHref, setOptimisticHref] = useState<string | null>(null);
   const [transitionDir, setTransitionDir] = useState<'left' | 'right' | 'fade'>(
     'fade'
@@ -255,10 +257,10 @@ export function MobileShell({
           <ThemeToggleButton />
 
           <Link
-            href={isAuthenticated ? '/profile' : '/login'}
+            href="/profile"
             prefetch
-            aria-label={isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
-            title={isAuthenticated ? (displayName ?? 'Профиль') : 'Войти'}
+            aria-label={isAuthenticated ? (displayName ?? 'Профиль и настройки') : 'Профиль и настройки'}
+            title={isAuthenticated ? (displayName ?? 'Профиль и настройки') : 'Профиль и настройки'}
             className="duo-card-3d flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-[3px] border-border bg-card transition-colors hover:border-primary/60"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -291,7 +293,10 @@ export function MobileShell({
       </header>
 
       <main
-        className="flex-1 overflow-x-hidden px-4 py-6 pb-28"
+        className={cn(
+          'flex-1 overflow-x-hidden px-4 py-6',
+          isLiquidGlass ? 'pb-28' : 'pb-24'
+        )}
         onClick={() => {
           if (activeHeaderCard) setActiveHeaderCard(null);
         }}
@@ -308,45 +313,67 @@ export function MobileShell({
         </div>
       </main>
 
-      {/* Bottom Tab Bar — floating Liquid Glass capsule with a gliding glass droplet */}
-      <nav className="liquid-glass-bar fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-20 flex h-[68px] w-[calc(100%-24px)] max-w-[calc(28rem-24px)] -translate-x-1/2 items-center px-1.5">
+      {/* Bottom Tab Bar — switches cleanly between Classic and floating Liquid Glass */}
+      <nav
+        className={cn(
+          isLiquidGlass
+            ? 'liquid-glass-bar fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-20 flex h-[68px] w-[calc(100%-24px)] max-w-[calc(28rem-24px)] -translate-x-1/2 items-center px-1.5'
+            : 'fixed bottom-0 left-1/2 z-20 flex h-20 w-full max-w-md -translate-x-1/2 items-center border-x-2 border-t-2 border-border bg-background/95 px-1.5 backdrop-blur'
+        )}
+      >
         <div
-          className="relative grid h-14 w-full touch-none select-none grid-cols-5 items-center"
-          onPointerDown={handleBarPointerDown}
-          onPointerMove={handleBarPointerMove}
-          onPointerUp={handleBarPointerEnd}
-          onPointerCancel={handleBarPointerEnd}
-          onClickCapture={(e) => {
-            // a finished drag must not also fire the tap on the tab under the finger
-            if (dragRef.current?.suppressClick) {
-              e.preventDefault();
-              e.stopPropagation();
-            }
-            dragRef.current = null;
-          }}
+          className={cn(
+            'relative grid h-14 w-full grid-cols-5 items-center',
+            isLiquidGlass && 'touch-none select-none'
+          )}
+          onPointerDown={isLiquidGlass ? handleBarPointerDown : undefined}
+          onPointerMove={isLiquidGlass ? handleBarPointerMove : undefined}
+          onPointerUp={isLiquidGlass ? handleBarPointerEnd : undefined}
+          onPointerCancel={isLiquidGlass ? handleBarPointerEnd : undefined}
+          onClickCapture={
+            isLiquidGlass
+              ? (e) => {
+                  // a finished drag must not also fire the tap on the tab under the finger
+                  if (dragRef.current?.suppressClick) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }
+                  dragRef.current = null;
+                }
+              : undefined
+          }
         >
-          {(activeTabIdx !== -1 || dragPos !== null) && (
+          {(activeTabIdx !== -1 || (isLiquidGlass && dragPos !== null)) && (
             <span
               aria-hidden="true"
               className={cn(
                 'pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] will-change-transform motion-reduce:transition-none',
-                dragPos === null &&
-                  'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+                isLiquidGlass
+                  ? dragPos === null &&
+                      'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+                  : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
               )}
               style={{
-                transform: `translate3d(${(dragPos ?? activeTabIdx) * 100}%, 0, 0)`,
+                transform: `translate3d(${((isLiquidGlass ? dragPos : null) ?? activeTabIdx) * 100}%, 0, 0)`,
               }}
             >
-              <span
-                key={activeTabIdx}
-                className={cn('liquid-glass-pill', dragPos !== null && 'is-dragging')}
-              />
+              {isLiquidGlass ? (
+                <span
+                  key={activeTabIdx}
+                  className={cn(
+                    'liquid-glass-pill',
+                    dragPos !== null && 'is-dragging'
+                  )}
+                />
+              ) : (
+                <span className="block h-full w-full rounded-2xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_6px_16px_-6px_rgba(240,78,55,0.42)]" />
+              )}
             </span>
           )}
 
           {navItems.map((item, idx) => {
             const isActive =
-              dragPos !== null
+              isLiquidGlass && dragPos !== null
                 ? Math.round(dragPos) === idx
                 : activePath === item.href || activePath.startsWith(`${item.href}/`);
             return (

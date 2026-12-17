@@ -98,7 +98,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('lezgi-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('lezgi-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}var s=localStorage.getItem('lezgi-ui-style');if(s==='liquid-glass'){document.documentElement.classList.add('liquid-glass');}else{document.documentElement.classList.remove('liquid-glass');}}catch(e){}})();`;
 
 export default async function LocaleLayout({
   children,

@@ -10,19 +10,27 @@ import {
 import { cn } from '@/lib/utils';
 
 export type SiteTheme = 'light' | 'dark';
+export type UiStyle = 'classic' | 'liquid-glass';
 
 export const THEME_STORAGE_KEY = 'lezgi-theme';
+export const UI_STYLE_STORAGE_KEY = 'lezgi-ui-style';
 
 interface ThemeContextValue {
   theme: SiteTheme;
   setTheme: (theme: SiteTheme) => void;
   toggleTheme: () => void;
+  uiStyle: UiStyle;
+  setUiStyle: (style: UiStyle) => void;
+  toggleUiStyle: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
   setTheme: () => {},
   toggleTheme: () => {},
+  uiStyle: 'classic',
+  setUiStyle: () => {},
+  toggleUiStyle: () => {},
 });
 
 function applyThemeToDom(theme: SiteTheme) {
@@ -38,23 +46,43 @@ function applyThemeToDom(theme: SiteTheme) {
   }
 }
 
+function applyUiStyleToDom(style: UiStyle) {
+  const root = document.documentElement;
+  if (style === 'liquid-glass') {
+    root.classList.add('liquid-glass');
+  } else {
+    root.classList.remove('liquid-glass');
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<SiteTheme>('light');
+  const [uiStyle, setUiStyleState] = useState<UiStyle>('classic');
 
   useEffect(() => {
-    let initial: SiteTheme = 'light';
+    let initialTheme: SiteTheme = 'light';
+    let initialStyle: UiStyle = 'classic';
     try {
-      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'dark' || saved === 'light') {
-        initial = saved;
+      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        initialTheme = savedTheme;
       } else if (document.documentElement.classList.contains('dark')) {
-        initial = 'dark';
+        initialTheme = 'dark';
+      }
+
+      const savedStyle = window.localStorage.getItem(UI_STYLE_STORAGE_KEY);
+      if (savedStyle === 'liquid-glass' || savedStyle === 'classic') {
+        initialStyle = savedStyle;
+      } else if (document.documentElement.classList.contains('liquid-glass')) {
+        initialStyle = 'liquid-glass';
       }
     } catch {
       // Ignore storage errors (private mode / blocked storage)
     }
-    setThemeState(initial);
-    applyThemeToDom(initial);
+    setThemeState(initialTheme);
+    applyThemeToDom(initialTheme);
+    setUiStyleState(initialStyle);
+    applyUiStyleToDom(initialStyle);
   }, []);
 
   const setTheme = useCallback((next: SiteTheme) => {
@@ -80,8 +108,33 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const setUiStyle = useCallback((next: UiStyle) => {
+    setUiStyleState(next);
+    applyUiStyleToDom(next);
+    try {
+      window.localStorage.setItem(UI_STYLE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const toggleUiStyle = useCallback(() => {
+    setUiStyleState((current) => {
+      const next: UiStyle = current === 'liquid-glass' ? 'classic' : 'liquid-glass';
+      applyUiStyleToDom(next);
+      try {
+        window.localStorage.setItem(UI_STYLE_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, setTheme, toggleTheme, uiStyle, setUiStyle, toggleUiStyle }}
+    >
       {children}
     </ThemeContext.Provider>
   );

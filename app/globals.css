@@ -664,3 +664,163 @@
 @media (prefers-reduced-motion: reduce) {
   .liquid-glass-pill { animation: none; }
 }
+
+/* ───────────── Full-App Liquid Glass Theme (html.liquid-glass) ───────────── */
+html.liquid-glass body {
+  background-color: #ecf1f8;
+  background-image:
+    radial-gradient(62% 44% at 14% 8%, rgba(240, 78, 55, 0.14) 0%, transparent 65%),
+    radial-gradient(58% 46% at 88% 16%, rgba(56, 189, 248, 0.18) 0%, transparent 65%),
+    radial-gradient(65% 50% at 50% 92%, rgba(99, 102, 241, 0.14) 0%, transparent 70%);
+  background-attachment: fixed;
+}
+
+html.liquid-glass.dark body {
+  background-color: #0d0e12;
+  background-image:
+    radial-gradient(58% 42% at 15% 10%, rgba(240, 78, 55, 0.17) 0%, transparent 65%),
+    radial-gradient(54% 46% at 88% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 65%),
+    radial-gradient(65% 50% at 50% 90%, rgba(129, 140, 248, 0.11) 0%, transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Let ambient mesh shine through the main app column */
+html.liquid-glass body > div,
+html.liquid-glass .min-h-dvh.bg-background {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+html.liquid-glass.dark body > div,
+html.liquid-glass.dark .min-h-dvh.bg-background {
+  background-color: rgba(17, 17, 21, 0.34);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Top sticky header as frosted glass */
+html.liquid-glass header {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.5) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border-bottom-width: 1px !important;
+  border-bottom-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px -10px rgba(15, 23, 42, 0.18);
+}
+
+html.liquid-glass.dark header {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 32, 38, 0.72) 0%,
+    rgba(20, 20, 24, 0.56) 100%
+  ) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 24px -10px rgba(0, 0, 0, 0.65);
+}
+
+/* Glass cards, list containers, modals & 3D header controls */
+html.liquid-glass .bg-card,
+html.liquid-glass [role="dialog"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.5) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 26px -12px rgba(15, 23, 42, 0.16),
+    0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+html.liquid-glass.dark .bg-card,
+html.liquid-glass.dark [role="dialog"] {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 36, 44, 0.64) 0%,
+    rgba(22, 22, 28, 0.5) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 28px -10px rgba(0, 0, 0, 0.65),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Keep tactile glass feel on header 3D buttons without chunky opaque borders */
+html.liquid-glass .duo-card-3d {
+  border-width: 1px !important;
+  border-bottom-width: 1px !important;
+}
+
+/* Translucent glass secondary pills, tabs, chips */
+html.liquid-glass .bg-secondary,
+html.liquid-glass .bg-secondary\/70,
+html.liquid-glass .bg-secondary\/50 {
+  background-color: rgba(255, 255, 255, 0.44);
+  border-color: rgba(255, 255, 255, 0.62);
+}
+
+html.liquid-glass.dark .bg-secondary,
+html.liquid-glass.dark .bg-secondary\/70,
+html.liquid-glass.dark .bg-secondary\/50 {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+/* Frosted glass inputs & textareas */
+html.liquid-glass input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.liquid-glass textarea {
+  background-color: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html.liquid-glass.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.liquid-glass.dark textarea {
+  background-color: rgba(24, 24, 30, 0.58);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Glossy translucent ruby-vermillion sheen on primary unit banners */
+html.liquid-glass .bg-primary {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 26px -8px rgba(240, 78, 55, 0.48);
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.liquid-glass header,
+  html.liquid-glass .bg-card,
+  html.liquid-glass [role="dialog"] {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+  html.liquid-glass.dark header,
+  html.liquid-glass.dark .bg-card,
+  html.liquid-glass.dark [role="dialog"] {
+    background: rgba(24, 24, 28, 0.95) !important;
+  }
+}

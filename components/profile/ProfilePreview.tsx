@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@/lib/i18n/routing";
-import { ThemeToggleButton } from "@/components/theme/theme-provider";
+import { ThemeToggleButton, useTheme } from "@/components/theme/theme-provider";
 import { LezgiBrandIcon } from "@/components/ui/lezgi-brand-icon";
 import {
   pinProfileMedalAction,
@@ -189,6 +189,7 @@ export function ProfilePreview({
     }
   }
 
+  const { theme, setTheme, uiStyle, setUiStyle } = useTheme();
   const activePreset = AVATAR_PRESETS.find((preset) => preset.id === avatarId);
 
   return (
@@ -308,6 +309,112 @@ export function ProfilePreview({
                 <ChevronRight className="h-4 w-4 shrink-0" />
               </Link>
             )}
+          </div>
+        </section>
+
+        {/* Appearance Settings (Theme + Interface Style: Classic vs Liquid Glass) */}
+        <section
+          aria-label="Настройки оформления"
+          className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Настройки оформления
+            </h2>
+          </div>
+
+          <div className="space-y-2.5">
+            {/* Interface Style Switcher */}
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-foreground">Стиль интерфейса</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {uiStyle === "liquid-glass"
+                    ? "Полупрозрачное стекло по всему сайту"
+                    : "Чёткий классический стиль"}
+                </p>
+              </div>
+              <div
+                role="radiogroup"
+                aria-label="Стиль интерфейса"
+                className="inline-flex shrink-0 rounded-xl border border-border bg-secondary/70 p-0.5"
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={uiStyle === "classic"}
+                  onClick={() => setUiStyle("classic")}
+                  className={cn(
+                    "rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold transition-all",
+                    uiStyle === "classic"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Классика
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={uiStyle === "liquid-glass"}
+                  onClick={() => setUiStyle("liquid-glass")}
+                  className={cn(
+                    "rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold transition-all",
+                    uiStyle === "liquid-glass"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Liquid Glass
+                </button>
+              </div>
+            </div>
+
+            <div className="h-px bg-border/60" />
+
+            {/* Light / Dark Theme Switcher */}
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-foreground">Цветовая тема</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {theme === "dark" ? "Тёмный Обсидиан" : "Светлый рассвет"}
+                </p>
+              </div>
+              <div
+                role="radiogroup"
+                aria-label="Цветовая тема"
+                className="inline-flex shrink-0 rounded-xl border border-border bg-secondary/70 p-0.5"
+              >
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === "light"}
+                  onClick={() => setTheme("light")}
+                  className={cn(
+                    "rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold transition-all",
+                    theme === "light"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Светлая
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === "dark"}
+                  onClick={() => setTheme("dark")}
+                  className={cn(
+                    "rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold transition-all",
+                    theme === "dark"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Тёмная
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
