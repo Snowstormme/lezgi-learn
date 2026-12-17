@@ -496,3 +496,171 @@
     transition: none;
   }
 }
+
+/* ───────────── Liquid Glass bottom tab bar ───────────── */
+.liquid-glass-bar {
+  /* position comes from Tailwind `fixed` on the element */
+  isolation: isolate;
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 18px rgba(255, 255, 255, 0.28),
+    0 10px 30px -8px rgba(15, 23, 42, 0.28),
+    0 2px 6px -2px rgba(15, 23, 42, 0.12);
+}
+
+/* glossy top highlight */
+.liquid-glass-bar::before {
+  content: '';
+  position: absolute;
+  inset: 1px 10px auto 10px;
+  height: 45%;
+  border-radius: 28px 28px 50% 50% / 28px 28px 14px 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* subtle refractive rim */
+.liquid-glass-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0.6)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .liquid-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 40, 46, 0.62) 0%,
+    rgba(22, 22, 26, 0.48) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    0 12px 32px -8px rgba(0, 0, 0, 0.7),
+    0 2px 6px -2px rgba(0, 0, 0, 0.5);
+}
+
+.dark .liquid-glass-bar::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dark .liquid-glass-bar::after {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.02) 60%,
+    rgba(255, 255, 255, 0.2)
+  );
+}
+
+/* the glass "droplet" behind the active tab */
+.liquid-glass-pill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.25) 55%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(240, 78, 55, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -6px 12px -6px rgba(240, 78, 55, 0.25),
+    0 6px 16px -6px rgba(240, 78, 55, 0.35),
+    0 1px 3px rgba(15, 23, 42, 0.1);
+  animation: liquid-glass-squish 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark .liquid-glass-pill {
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 60%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    rgba(240, 78, 55, 0.14);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 -6px 12px -6px rgba(240, 78, 55, 0.35),
+    0 6px 18px -6px rgba(240, 78, 55, 0.45);
+}
+
+/* droplet "lifts" and swells while the finger drags it along the bar */
+.liquid-glass-pill {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.liquid-glass-pill.is-dragging {
+  transform: scale(1.12, 1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -6px 12px -6px rgba(240, 78, 55, 0.3),
+    0 10px 24px -8px rgba(240, 78, 55, 0.5),
+    0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.dark .liquid-glass-pill.is-dragging {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 12px -6px rgba(240, 78, 55, 0.4),
+    0 10px 26px -8px rgba(240, 78, 55, 0.6);
+}
+
+/* jelly stretch while the droplet slides between tabs */
+@keyframes liquid-glass-squish {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.18, 0.86); }
+  60% { transform: scale(0.95, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+
+/* fallback when the browser can't blur what's behind */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-bar { background: rgba(255, 255, 255, 0.94); }
+  .dark .liquid-glass-bar { background: rgba(24, 24, 27, 0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-pill { animation: none; }
+}
