@@ -52,6 +52,14 @@ export function MobileShell({
   const [activeHeaderCard, setActiveHeaderCard] = useState<'streak' | null>(
     null
   );
+  // Liquid Glass drag: continuous tab position (0..4) while the finger slides along the bar
+  const [dragPos, setDragPos] = useState<number | null>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    dragging: boolean;
+    suppressClick: boolean;
+  } | null>(null);
 
   useEffect(() => {
     const nextIdx = getTabIndex(pathname);
@@ -135,6 +143,51 @@ export function MobileShell({
       : transitionDir === 'left'
         ? 'animate-tab-enter-left'
         : 'animate-tab-enter';
+
+  function posFromPointer(el: HTMLElement, clientX: number) {
+    const rect = el.getBoundingClientRect();
+    const cell = rect.width / TAB_ORDER.length;
+    const raw = (clientX - rect.left) / cell - 0.5;
+    return Math.min(TAB_ORDER.length - 1, Math.max(0, raw));
+  }
+
+  function handleBarPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      dragging: false,
+      suppressClick: false,
+    };
+  }
+
+  function handleBarPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    if (!d.dragging) {
+      if (Math.abs(e.clientX - d.startX) < 8) return;
+      d.dragging = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    setDragPos(posFromPointer(e.currentTarget, e.clientX));
+  }
+
+  function handleBarPointerEnd(e: React.PointerEvent<HTMLDivElement>) {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    if (d.dragging) {
+      d.suppressClick = true;
+      const idx = Math.round(posFromPointer(e.currentTarget, e.clientX));
+      const href = TAB_ORDER[idx];
+      setDragPos(null);
+      if (e.type !== 'pointercancel' && href !== pathname) {
+        handleTabSelect(href);
+        router.push(href);
+      }
+    } else {
+      dragRef.current = null;
+    }
+  }
 
   function handleTabSelect(targetHref: string) {
     if (targetHref === pathname) return;
@@ -255,27 +308,53 @@ export function MobileShell({
         </div>
       </main>
 
-      {/* Bottom Tab Bar (5 equal-width tactile tabs with smooth gliding active slider) */}
-      <nav className="fixed bottom-0 left-1/2 z-20 flex h-20 w-full max-w-md -translate-x-1/2 items-center border-x-2 border-t-2 border-border bg-background/95 px-1.5 backdrop-blur">
-        <div className="relative grid h-14 w-full grid-cols-5 items-center">
-          {activeTabIdx !== -1 && (
+      {/* Bottom Tab Bar — floating Liquid Glass capsule with a gliding glass droplet */}
+      <nav className="liquid-glass-bar fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-20 flex h-[68px] w-[calc(100%-24px)] max-w-[calc(28rem-24px)] -translate-x-1/2 items-center px-1.5">
+        <div
+          className="relative grid h-14 w-full touch-none select-none grid-cols-5 items-center"
+          onPointerDown={handleBarPointerDown}
+          onPointerMove={handleBarPointerMove}
+          onPointerUp={handleBarPointerEnd}
+          onPointerCancel={handleBarPointerEnd}
+          onClickCapture={(e) => {
+            // a finished drag must not also fire the tap on the tab under the finger
+            if (dragRef.current?.suppressClick) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            dragRef.current = null;
+          }}
+        >
+          {(activeTabIdx !== -1 || dragPos !== null) && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none"
-              style={{ transform: `translate3d(${activeTabIdx * 100}%, 0, 0)` }}
+              className={cn(
+                'pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] will-change-transform motion-reduce:transition-none',
+                dragPos === null &&
+                  'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+              )}
+              style={{
+                transform: `translate3d(${(dragPos ?? activeTabIdx) * 100}%, 0, 0)`,
+              }}
             >
-              <span className="block h-full w-full rounded-2xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_6px_16px_-6px_rgba(240,78,55,0.42)]" />
+              <span
+                key={activeTabIdx}
+                className={cn('liquid-glass-pill', dragPos !== null && 'is-dragging')}
+              />
             </span>
           )}
 
-          {navItems.map((item) => {
+          {navItems.map((item, idx) => {
             const isActive =
-              activePath === item.href || activePath.startsWith(`${item.href}/`);
+              dragPos !== null
+                ? Math.round(dragPos) === idx
+                : activePath === item.href || activePath.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={item.prefetch}
+                draggable={false}
                 onClick={() => handleTabSelect(item.href)}
                 className={cn(
                   'relative z-10 flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[11px] font-bold tracking-tight transition-all duration-200 active:scale-95',
@@ -291,6 +370,7 @@ export function MobileShell({
                   width={26}
                   height={26}
                   aria-hidden="true"
+                  draggable={false}
                   className={cn(
                     'h-[26px] w-[26px] shrink-0 object-contain transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
                     isActive
