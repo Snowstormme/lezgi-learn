@@ -25,7 +25,6 @@ import { Link, useRouter } from '@/lib/i18n/routing';
 import { cn } from '@/lib/utils';
 
 const POPOVER_WIDTH = 272;
-const POPOVER_LEFT = (MAP_WIDTH - POPOVER_WIDTH) / 2;
 
 function ChestIcon({
   className,
@@ -344,9 +343,16 @@ export function CoursePathMap({
       {items.map((item) => {
         const isSelected = selectedKey === item.key;
         const showPopoverAbove = item.index >= items.length - 1;
+        const popoverLeft = Math.max(
+          8,
+          Math.min(
+            MAP_WIDTH - POPOVER_WIDTH - 8,
+            Math.round(item.cx - POPOVER_WIDTH / 2)
+          )
+        );
         const arrowOffsetLeft = Math.max(
           22,
-          Math.min(POPOVER_WIDTH - 22, item.cx - POPOVER_LEFT)
+          Math.min(POPOVER_WIDTH - 22, item.cx - popoverLeft)
         );
 
         if (item.kind === 'lesson' && item.lessonIdx !== null) {
@@ -493,7 +499,7 @@ export function CoursePathMap({
               {isSelected && (
                 <div
                   style={{
-                    left: POPOVER_LEFT,
+                    left: popoverLeft,
                     width: POPOVER_WIDTH,
                     top: showPopoverAbove ? item.cy - 178 : item.cy + 54,
                   }}
@@ -638,7 +644,7 @@ export function CoursePathMap({
               {isSelected && (
                 <div
                   style={{
-                    left: POPOVER_LEFT,
+                    left: popoverLeft,
                     width: POPOVER_WIDTH,
                     top: item.cy + 48,
                   }}

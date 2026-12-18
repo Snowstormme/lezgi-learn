@@ -121,7 +121,7 @@ export function MobileShell({
 
   if (isInsideLessonRunner) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background px-4 py-4 md:max-w-2xl md:border-x-0 md:px-6 md:py-8">
+      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background px-4 py-4 md:max-w-2xl md:border-x-0 md:px-6 md:py-4">
         {children}
       </div>
     );

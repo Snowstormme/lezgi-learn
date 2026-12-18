@@ -91,8 +91,8 @@ export default function StartScreenPage() {
       </div>
 
       {/* Ecosystem Pillars & Bottom Action Buttons */}
-      <div className="relative z-10 w-full max-w-xs space-y-5 md:max-w-sm">
-        <div className="flex flex-wrap justify-center gap-1.5">
+      <div className="relative z-10 w-full max-w-xs space-y-5 md:max-w-xl">
+        <div className="flex flex-wrap justify-center gap-1.5 md:gap-2">
           {ECOSYSTEM_PILLARS.map((pillar) => (
             <span
               key={pillar}
@@ -103,7 +103,7 @@ export default function StartScreenPage() {
           ))}
         </div>
 
-        <div className="space-y-3">
+        <div className="mx-auto w-full max-w-xs space-y-3">
           <Link
             href="/learn"
             className="flex min-h-[54px] w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#B92B1C] bg-primary px-6 py-3 text-sm font-black uppercase tracking-wider text-[#F8FAFC] shadow-[0_10px_24px_rgba(240,78,55,0.35)] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2"

@@ -136,7 +136,7 @@ export function AiTranslatorWorkspace({
       {/* Main ML Input / Output Card (stacked on mobile, 2-column side-by-side on desktop) */}
       <div className="overflow-hidden rounded-2xl border border-border bg-card md:grid md:grid-cols-2 md:divide-x md:divide-border">
         <div className="flex flex-col p-4 md:p-5">
-          <div className="mb-1.5 flex items-center justify-between">
+          <div className="mb-2 flex h-7 items-center justify-between">
             <span className="text-[11px] font-semibold text-primary">
               {sourceLabel}
             </span>
@@ -191,16 +191,18 @@ export function AiTranslatorWorkspace({
         >
           {trimmed.length === 0 ? (
             <div className="space-y-2">
-              <span className="text-[11px] font-semibold text-primary">
-                {targetLabel}
-              </span>
+              <div className="mb-2 flex h-7 items-center justify-between">
+                <span className="text-[11px] font-semibold text-primary">
+                  {targetLabel}
+                </span>
+              </div>
               <p className="text-lg font-medium text-muted-foreground/50">
                 Перевод появится здесь
               </p>
             </div>
           ) : (
           <>
-            <div className="mb-1.5 flex items-center justify-between gap-2">
+            <div className="mb-2 flex h-7 items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-semibold text-primary">
                   {targetLabel}

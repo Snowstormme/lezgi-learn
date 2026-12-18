@@ -24,10 +24,10 @@ export default async function LoginPage() {
           backgroundImage: "url('/images/brand/lezgica-hero.jpg')",
         }}
       />
-      {/* Light/Dark adaptive frosted scrim so artwork glows softly while keeping high contrast */}
+      {/* Light/Dark adaptive high-contrast scrim so heading & subtitle stay legible over mountain peaks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/88 via-[#F5F7FA]/80 to-[#F1F5F9]/94 dark:from-[#111113]/88 dark:via-[#111113]/78 dark:to-[#111113]/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/94 via-[#F5F7FA]/88 to-[#F1F5F9]/96 dark:from-[#0D0E12]/92 dark:via-[#111113]/86 dark:to-[#111113]/96"
       />
 
       <ThemeToggleButton className="absolute right-4 top-4 z-20" />
@@ -52,7 +52,7 @@ export default async function LoginPage() {
           <h1 className="text-2xl font-black tracking-tight text-foreground">
             {tAuth('title')}
           </h1>
-          <p className="max-w-xs text-sm font-medium text-muted-foreground">
+          <p className="max-w-xs text-sm font-medium text-foreground/80">
             {tAuth('subtitle')}
           </p>
         </div>

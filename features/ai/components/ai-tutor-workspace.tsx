@@ -477,7 +477,12 @@ export function AiTutorWorkspace() {
           {modeMenuOpen && (
             <div
               role="menu"
-              className="animate-duo-popover absolute bottom-full right-0 z-30 mb-2 w-36 overflow-hidden rounded-2xl border border-border bg-card p-1 shadow-xl"
+              className={cn(
+                'animate-duo-popover absolute right-0 z-30 w-36 overflow-hidden rounded-2xl border border-border bg-card p-1 shadow-xl',
+                messages.length === 0
+                  ? 'top-full mt-2'
+                  : 'bottom-full mb-2'
+              )}
             >
               {TUTOR_MODES.map((m) => {
                 const active = mode === m.id;
