@@ -270,50 +270,49 @@ function DioramaLiveOverlay({ kind, night }: { kind: string; night: boolean }) {
   const steamCol = night ? "#E2E8F0" : "#FFFFFF";
 
   switch (kind) {
-    /* 1. CAMPFIRE: live flames, pulsing firelight halo, rising sparks & smoke */
+    /* 1. CAMPFIRE: realistic pulsing firelight glow, rising glowing embers & gentle smoke over 3D fire */
     case "campfire":
       return (
         <>
           <defs>
             <radialGradient id={`${u}-fg`}>
-              <stop offset="0" stopColor="#FFC857" stopOpacity={night ? 0.78 : 0.42} />
-              <stop offset="0.5" stopColor="#F04E37" stopOpacity={night ? 0.34 : 0.14} />
+              <stop offset="0" stopColor="#FFE08A" stopOpacity={night ? 0.62 : 0.34} />
+              <stop offset="0.45" stopColor="#FF7A1A" stopOpacity={night ? 0.32 : 0.14} />
               <stop offset="1" stopColor="#F04E37" stopOpacity="0" />
             </radialGradient>
-            <linearGradient id={`${u}-fo`} x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#FF922B" />
-              <stop offset="0.6" stopColor="#F04E37" />
-              <stop offset="1" stopColor="#C92A2A" stopOpacity="0.85" />
-            </linearGradient>
-            <linearGradient id={`${u}-fc`} x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#FFFFFF" />
-              <stop offset="0.55" stopColor="#FFE066" />
-              <stop offset="1" stopColor="#FF922B" />
-            </linearGradient>
+            <radialGradient id={`${u}-core`}>
+              <stop offset="0" stopColor="#FFF7D6" stopOpacity={night ? 0.55 : 0.35} />
+              <stop offset="0.55" stopColor="#FFA94D" stopOpacity={night ? 0.28 : 0.15} />
+              <stop offset="1" stopColor="#FF6B2B" stopOpacity="0" />
+            </radialGradient>
           </defs>
-          <circle cx="0" cy="-11" r="20" fill={`url(#${u}-fg)`} className="ld-halo" />
-          {/* Live flame tongues emerging seamlessly from the 3D fire pit (0, -10) */}
-          <path
-            d="M0 -25 C2.5 -19 7 -15 7 -9.5 C7 -5.5 4 -3 0 -3 C-4 -3 -7 -5.5 -7 -9.5 C-7 -14.5 -3.5 -18 -2 -22 C-1 -19 0 -19 0 -25 Z"
-            fill={`url(#${u}-fo)`}
-            opacity="0.86"
-            className="ld-flame-outer"
+          {/* Warm volumetric firelight aura pulsing organically over the real 3D flames */}
+          <circle
+            cx="0"
+            cy="-11"
+            r="22"
+            fill={`url(#${u}-fg)`}
+            style={{ mixBlendMode: "screen" }}
+            className="ld-halo"
           />
-          <path
-            d="M0 -19.5 C1.8 -15.5 4.6 -13 4.6 -9 C4.6 -6 2.6 -4 0 -4 C-2.6 -4 -4.6 -6 -4.6 -9 C-4.6 -12.5 -2.2 -15 0 -19.5 Z"
-            fill={`url(#${u}-fc)`}
-            opacity="0.92"
-            className="ld-flame-core"
+          <ellipse
+            cx="0"
+            cy="-11"
+            rx="8.5"
+            ry="11"
+            fill={`url(#${u}-core)`}
+            style={{ mixBlendMode: "screen" }}
+            className="ld-flicker"
           />
           {/* Rising glowing embers & sparks */}
-          <circle cx="-2.5" cy="-18" r="1.05" fill="#FFE066" className="ld-spark-1" />
-          <circle cx="3.2" cy="-19" r="0.9" fill="#FFF9DB" className="ld-spark-2" />
-          <circle cx="0.4" cy="-22" r="0.85" fill="#FF922B" className="ld-spark-3" />
-          <circle cx="-4.8" cy="-15" r="0.75" fill="#FFD43B" className="ld-spark-4" />
-          <circle cx="4.6" cy="-16" r="0.95" fill="#FFA94D" className="ld-spark-5" />
-          {/* Rising campfire smoke wisps */}
-          <circle cx="0" cy="-27" r="2.6" fill={smokeCol} opacity="0.35" className="ld-smoke-1" />
-          <circle cx="1.5" cy="-28" r="2.3" fill={smokeCol} opacity="0.3" className="ld-smoke-2" />
+          <circle cx="-2.8" cy="-17" r="0.95" fill="#FFE066" className="ld-spark-1" />
+          <circle cx="3.1" cy="-18" r="0.8" fill="#FFF9DB" className="ld-spark-2" />
+          <circle cx="0.3" cy="-21" r="0.75" fill="#FF922B" className="ld-spark-3" />
+          <circle cx="-4.6" cy="-14" r="0.7" fill="#FFD43B" className="ld-spark-4" />
+          <circle cx="4.4" cy="-15" r="0.85" fill="#FFA94D" className="ld-spark-5" />
+          {/* Subtle campfire smoke wisps */}
+          <circle cx="0" cy="-26" r="2.6" fill={smokeCol} opacity="0.28" className="ld-smoke-1" />
+          <circle cx="1.6" cy="-27" r="2.2" fill={smokeCol} opacity="0.22" className="ld-smoke-2" />
         </>
       );
 
@@ -359,35 +358,23 @@ function DioramaLiveOverlay({ kind, night }: { kind: string; night: boolean }) {
         </>
       );
 
-    /* 3. BRIDGE: animated rushing creek currents, waterfall spray, glints & butterfly/fireflies */
+    /* 3. BRIDGE: soft waterfall mist, delicate water-surface specular glints & butterfly/fireflies */
     case "bridge":
       return (
         <>
-          {/* Flowing water streams curving down the waterfall cascade */}
-          <path
-            d="M0 1 Q9 7 15.5 13 Q19.5 17.5 21.5 24.5"
-            stroke="#E0F2FE"
-            strokeWidth="1.45"
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray="4 7"
-            opacity="0.82"
-            className="ld-flow-1"
-          />
-          <path
-            d="M-4 4.5 Q6 10.5 12.5 16 Q16.5 20.5 18 26.5"
-            stroke="#BAE6FD"
-            strokeWidth="1.15"
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray="3 8"
-            opacity="0.75"
-            className="ld-flow-2"
-          />
-          {/* Pulsing waterfall mist & splash at cascade base */}
-          <ellipse cx="19.5" cy="24.5" rx="7.5" ry="3.2" fill="#F0F9FF" opacity="0.45" className="ld-foam" />
-          <ellipse cx="14" cy="12" rx="1.6" ry="0.55" fill="#FFFFFF" className="ld-glint-1" />
-          <ellipse cx="19" cy="19" rx="1.5" ry="0.5" fill="#FFFFFF" className="ld-glint-2" />
+          <defs>
+            <radialGradient id={`${u}-mist`}>
+              <stop offset="0" stopColor="#F0F9FF" stopOpacity={night ? 0.34 : 0.52} />
+              <stop offset="0.6" stopColor="#BAE6FD" stopOpacity={night ? 0.14 : 0.22} />
+              <stop offset="1" stopColor="#BAE6FD" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Soft breathing waterfall mist at cascade base (zero hard stripes) */}
+          <ellipse cx="19.5" cy="24.5" rx="9.5" ry="4.5" fill={`url(#${u}-mist)`} className="ld-foam" />
+          {/* Delicate sunlight/moonlight shimmer glints on moving water */}
+          <ellipse cx="8" cy="7.5" rx="1.5" ry="0.45" fill="#FFFFFF" opacity="0.75" className="ld-glint-1" />
+          <ellipse cx="15" cy="14" rx="1.4" ry="0.45" fill="#FFFFFF" opacity="0.7" className="ld-glint-2" />
+          <ellipse cx="19.5" cy="21" rx="1.2" ry="0.4" fill="#E0F2FE" opacity="0.7" className="ld-glint-1" />
           {night ? (
             <>
               <circle cx="-6" cy="-16" r="0.95" fill="#FDE047" className="ld-firefly-1" />
@@ -450,29 +437,31 @@ function DioramaLiveOverlay({ kind, night }: { kind: string; night: boolean }) {
         </>
       );
 
-    /* 6. CRADLE & HEARTH: live cauldron hearth fire, warm arch glow, pot steam & lullaby sparkles */
+    /* 6. CRADLE & HEARTH: warm flickering hearth glow, tiny embers, pot steam & lullaby sparkles */
     case "cradle_hearth":
       return (
         <>
           <defs>
             <radialGradient id={`${u}-hg`}>
-              <stop offset="0" stopColor="#FFA94D" stopOpacity={night ? 0.82 : 0.45} />
+              <stop offset="0" stopColor="#FFE08A" stopOpacity={night ? 0.68 : 0.36} />
+              <stop offset="0.55" stopColor="#FF7A1A" stopOpacity={night ? 0.28 : 0.12} />
               <stop offset="1" stopColor="#F04E37" stopOpacity="0" />
             </radialGradient>
           </defs>
-          {/* Stone hearth firelight & dancing flame under cauldron (13.9, -8.1) */}
-          <circle cx="13.9" cy="-7.5" r="13" fill={`url(#${u}-hg)`} className="ld-halo" />
-          <path
-            d="M13.9 -12.2 C15.2 -10 16.5 -8.5 16.5 -6.5 C16.5 -4.8 15.3 -3.8 13.9 -3.8 C12.5 -3.8 11.3 -4.8 11.3 -6.5 C11.3 -8.5 12.6 -10 13.9 -12.2 Z"
-            fill="#FFE066"
-            opacity="0.88"
-            className="ld-flame-core"
+          {/* Warm flickering stone hearth firelight under cauldron (13.9, -8.1) */}
+          <circle
+            cx="13.9"
+            cy="-7.5"
+            r="13.5"
+            fill={`url(#${u}-hg)`}
+            style={{ mixBlendMode: "screen" }}
+            className="ld-flicker"
           />
-          <circle cx="12.5" cy="-10" r="0.7" fill="#FFD43B" className="ld-spark-1" />
-          <circle cx="15.4" cy="-10.5" r="0.65" fill="#FFA94D" className="ld-spark-2" />
+          <circle cx="12.6" cy="-9.8" r="0.65" fill="#FFD43B" className="ld-spark-1" />
+          <circle cx="15.2" cy="-10.2" r="0.6" fill="#FFA94D" className="ld-spark-2" />
           {/* Simmering cauldron steam */}
           <g transform="translate(13.6 -13.5) scale(0.62)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.25" strokeLinecap="round" fill="none" className="ld-steam-1" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.15" strokeLinecap="round" fill="none" opacity="0.7" className="ld-steam-1" />
           </g>
           {/* Gentle golden lullaby stars floating above carved cradle кьеб (-9, -3) */}
           <g transform="translate(-10 -8.5) scale(0.5)">
@@ -484,37 +473,39 @@ function DioramaLiveOverlay({ kind, night }: { kind: string; night: boolean }) {
         </>
       );
 
-    /* 7. TANDOOR BREAD OVEN: glowing oven fire, dome smoke & warm steam off fresh хьаран фу */
+    /* 7. TANDOOR BREAD OVEN: flickering oven ember glow, dome smoke & warm steam off fresh хьаран фу */
     case "tandoor_bread":
       return (
         <>
           <defs>
             <radialGradient id={`${u}-tg`}>
-              <stop offset="0" stopColor="#FF7A1A" stopOpacity={night ? 0.8 : 0.45} />
+              <stop offset="0" stopColor="#FFD46B" stopOpacity={night ? 0.65 : 0.36} />
+              <stop offset="0.55" stopColor="#FF7A1A" stopOpacity={night ? 0.28 : 0.14} />
               <stop offset="1" stopColor="#E03131" stopOpacity="0" />
             </radialGradient>
           </defs>
-          {/* Glowing tandoor arch fire (0.5, -11.9) */}
-          <circle cx="0.8" cy="-11.5" r="11" fill={`url(#${u}-tg)`} className="ld-halo" />
-          <path
-            d="M1 -16.2 C2.3 -14 3.5 -12.4 3.5 -10.5 C3.5 -8.8 2.3 -7.8 0.9 -7.8 C-0.5 -7.8 -1.6 -8.8 -1.6 -10.5 C-1.6 -12.4 -0.3 -14 1 -16.2 Z"
-            fill="#FFD43B"
-            opacity="0.85"
-            className="ld-flame-mid"
+          {/* Soft flickering tandoor arch firelight (0.8, -11.5) */}
+          <circle
+            cx="0.8"
+            cy="-11.5"
+            r="11.5"
+            fill={`url(#${u}-tg)`}
+            style={{ mixBlendMode: "screen" }}
+            className="ld-flicker"
           />
-          <circle cx="0.2" cy="-14" r="0.7" fill="#FFE066" className="ld-spark-1" />
+          <circle cx="0.2" cy="-13.8" r="0.65" fill="#FFE066" className="ld-spark-1" />
           {/* Wood-oven smoke puffs from top clay vent (-4, -27.5) */}
-          <circle cx="-4.2" cy="-27.8" r="2.2" fill={smokeCol} className="ld-chimney-1" />
-          <circle cx="-3.4" cy="-28.4" r="1.9" fill={smokeCol} className="ld-chimney-2" />
+          <circle cx="-4.2" cy="-27.8" r="2.2" fill={smokeCol} opacity="0.3" className="ld-chimney-1" />
+          <circle cx="-3.4" cy="-28.4" r="1.9" fill={smokeCol} opacity="0.25" className="ld-chimney-2" />
           {/* Aromatic steam curling off freshly baked golden flatbreads (-9.6, 8.1) & (19, 4) */}
           <g transform="translate(-9.5 4.5) scale(0.68)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.25" strokeLinecap="round" fill="none" className="ld-steam-1" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.15" strokeLinecap="round" fill="none" opacity="0.7" className="ld-steam-1" />
           </g>
           <g transform="translate(-5.5 5.2) scale(0.58)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.2" strokeLinecap="round" fill="none" className="ld-steam-2" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.65" className="ld-steam-2" />
           </g>
           <g transform="translate(19.5 1.5) scale(0.55)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.2" strokeLinecap="round" fill="none" className="ld-steam-3" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.65" className="ld-steam-3" />
           </g>
         </>
       );
@@ -574,50 +565,44 @@ function DioramaLiveOverlay({ kind, night }: { kind: string; night: boolean }) {
         </>
       );
 
-    /* 10. HOT SPRING: pouring feeder cascade, expanding turquoise pool ripples & warm mineral steam */
+    /* 10. HOT SPRING: gentle turquoise pool shimmer, soft concentric ripples & warm mineral steam */
     case "hot_spring":
       return (
         <>
-          {/* Mini feeder waterfall stream (-14, -17 -> -12.5, -9) */}
-          <path
-            d="M-14.2 -17.5 Q-13.2 -13.5 -12.5 -9.2"
-            stroke="#E0F2FE"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray="3 5"
-            className="ld-flow-1"
-          />
-          {/* Expanding concentric ripples on turquoise thermal pool (0.7, -6.0) */}
+          {/* Soft concentric ripples on turquoise thermal pool (0.7, -6.0) */}
           <ellipse
             cx="0.7"
             cy="-5.8"
-            rx="13.5"
-            ry="5.8"
+            rx="12.5"
+            ry="5.2"
             fill="none"
             stroke="#BAE6FD"
-            strokeWidth="0.85"
+            strokeWidth="0.65"
+            opacity="0.55"
             className="ld-pool-ripple-1"
           />
           <ellipse
             cx="-1.5"
             cy="-6.5"
-            rx="11"
-            ry="4.6"
+            rx="10"
+            ry="4.2"
             fill="none"
             stroke="#E0F2FE"
-            strokeWidth="0.75"
+            strokeWidth="0.55"
+            opacity="0.5"
             className="ld-pool-ripple-2"
           />
+          <ellipse cx="-12.5" cy="-9.5" rx="1.6" ry="0.6" fill="#FFFFFF" opacity="0.65" className="ld-glint-1" />
+          <ellipse cx="4" cy="-5" rx="1.4" ry="0.5" fill="#E0F2FE" opacity="0.6" className="ld-glint-2" />
           {/* Warm rising mineral steam wisps */}
           <g transform="translate(-6 -11)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.35" strokeLinecap="round" fill="none" className="ld-steam-1" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.15" strokeLinecap="round" fill="none" opacity="0.7" className="ld-steam-1" />
           </g>
           <g transform="translate(3 -9.5)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.25" strokeLinecap="round" fill="none" className="ld-steam-2" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.65" className="ld-steam-2" />
           </g>
           <g transform="translate(10 -11.5) scale(0.85)">
-            <path d={WISP} stroke={steamCol} strokeWidth="1.2" strokeLinecap="round" fill="none" className="ld-steam-3" />
+            <path d={WISP} stroke={steamCol} strokeWidth="1.05" strokeLinecap="round" fill="none" opacity="0.6" className="ld-steam-3" />
           </g>
         </>
       );
