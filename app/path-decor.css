@@ -478,3 +478,22 @@
   65% { transform: translate(8px, -4px) scale(1); }
   100% { opacity: 0; transform: translate(20px, -2px) scale(0.6); }
 }
+
+/* Desktop: spread 3D dioramas outward into open mountain space & scale up */
+@media (min-width: 768px) {
+  .ld-desktop-left {
+    transform: translate(-88px, 0px) scale(1.36);
+  }
+  .ld-desktop-right {
+    transform: translate(88px, 0px) scale(1.36);
+  }
+}
+
+@media (min-width: 1100px) {
+  .ld-desktop-left {
+    transform: translate(-122px, 0px) scale(1.48);
+  }
+  .ld-desktop-right {
+    transform: translate(122px, 0px) scale(1.48);
+  }
+}

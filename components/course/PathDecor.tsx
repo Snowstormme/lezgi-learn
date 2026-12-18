@@ -81,6 +81,7 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
   const { kind, x, y } = decor;
   const phase = Math.abs(Math.round(x + y)) % 4;
   const phaseCls = phase > 0 ? ` ld-phase-${phase}` : "";
+  const desktopSideCls = x < 168 ? "ld-desktop-left" : "ld-desktop-right";
 
   if (!DIORAMA_ASSETS.has(kind)) {
     return (
@@ -90,7 +91,9 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
         data-time={night ? "night" : "day"}
         aria-hidden="true"
       >
-        <ShalbuzdagVector night={night} />
+        <g className={desktopSideCls}>
+          <ShalbuzdagVector night={night} />
+        </g>
       </g>
     );
   }
@@ -102,27 +105,29 @@ export function PathDecor({ decor, time }: { decor: PathDecorItem; time?: TimeOf
       data-time={night ? "night" : "day"}
       aria-hidden="true"
     >
-      {/* Ambient ground contact shadow breathing beneath the floating 3D island */}
-      <ellipse
-        cx="0"
-        cy="42"
-        rx="27"
-        ry="4.8"
-        fill="#020617"
-        opacity={night ? 0.48 : 0.2}
-        className={`ld-island-shadow${phaseCls}`}
-      />
-
-      <g className={`ld-island-float${phaseCls}`}>
-        <image
-          href={`/images/dioramas/${kind}.webp`}
-          x={-46}
-          y={-46}
-          width={92}
-          height={92}
-          className={night ? "ld-diorama-img-night" : "ld-diorama-img-day"}
+      <g className={desktopSideCls}>
+        {/* Ambient ground contact shadow breathing beneath the floating 3D island */}
+        <ellipse
+          cx="0"
+          cy="42"
+          rx="27"
+          ry="4.8"
+          fill="#020617"
+          opacity={night ? 0.48 : 0.2}
+          className={`ld-island-shadow${phaseCls}`}
         />
-        <DioramaLiveOverlay kind={kind} night={night} />
+
+        <g className={`ld-island-float${phaseCls}`}>
+          <image
+            href={`/images/dioramas/${kind}.webp`}
+            x={-46}
+            y={-46}
+            width={92}
+            height={92}
+            className={night ? "ld-diorama-img-night" : "ld-diorama-img-day"}
+          />
+          <DioramaLiveOverlay kind={kind} night={night} />
+        </g>
       </g>
     </g>
   );
