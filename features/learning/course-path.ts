@@ -1,8 +1,8 @@
 export const MAP_WIDTH = 336;
 export const MAP_CENTER = 168;
-export const ROW_HEIGHT = 136;
-export const MAP_TOP = 78;
-export const MAP_BOTTOM_PAD = 70;
+export const ROW_HEIGHT = 120;
+export const MAP_TOP = 64;
+export const MAP_BOTTOM_PAD = 56;
 export const CHEST_EVERY = 5;
 export const CANONICAL_MILESTONE_KEY_RE = /^chest-u([1-9]\d*)-after-([1-9]\d*)$/;
 

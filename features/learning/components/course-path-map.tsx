@@ -115,7 +115,7 @@ export function CoursePathMap({
 
   return (
     <div
-      className="relative mx-auto select-none md:[zoom:1.38]"
+      className="relative mx-auto select-none md:[zoom:1.06]"
       style={{ width: MAP_WIDTH, height }}
       onClick={() => setSelectedKey(null)}
     >

@@ -46,14 +46,14 @@ export default async function UnitMapPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
       <LearnTwilightBackdrop />
-      <div className="relative z-10 space-y-10">
+      <div className="relative z-10 space-y-10 md:space-y-6">
         {units.map((unit) => (
           <section
             id={`unit-${unit.order_index}`}
             key={unit.slug}
             className="relative scroll-mt-20"
           >
-            <div className="relative z-10 mx-auto w-full max-w-xl space-y-6 md:max-w-[580px]">
+            <div className="relative z-10 mx-auto w-full max-w-xl space-y-6 md:max-w-[560px] md:space-y-3">
               <UnitHeaderBanner unit={unit} allUnits={units} />
 
               <CoursePathMap
