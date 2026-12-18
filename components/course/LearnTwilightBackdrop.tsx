@@ -19,7 +19,7 @@ export function LearnTwilightBackdrop(_props: LearnTwilightBackdropProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-16 bottom-20 left-1/2 z-0 w-full max-w-[calc(28rem-4px)] -translate-x-1/2 overflow-hidden bg-[#C7DDF0] dark:bg-[#0B122A] md:bottom-0 md:max-w-[680px] md:border-x md:border-border/40 md:shadow-[0_0_50px_-15px_rgba(15,23,42,0.28)]"
+      className="pointer-events-none fixed top-16 bottom-20 left-1/2 z-0 w-full max-w-[calc(28rem-4px)] -translate-x-1/2 overflow-hidden bg-[#C7DDF0] dark:bg-[#0B122A] md:inset-x-0 md:bottom-0 md:left-0 md:max-w-none md:translate-x-0"
     >
       {/* Light theme: Alpine Dawn over Shalbuzdag */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
