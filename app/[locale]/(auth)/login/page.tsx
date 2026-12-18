@@ -15,7 +15,7 @@ export default async function LoginPage() {
   const tAuth = await getTranslations('auth');
 
   return (
-    <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center overflow-hidden border-x-2 border-border bg-background px-5 py-12">
+    <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center overflow-hidden border-x-2 border-border bg-background px-5 py-12 md:max-w-none md:items-center md:border-x-0">
       {/* Full-bleed Lezgica mountain artwork backdrop */}
       <div
         aria-hidden="true"
@@ -32,7 +32,7 @@ export default async function LoginPage() {
 
       <ThemeToggleButton className="absolute right-4 top-4 z-20" />
 
-      <div className="relative z-10">
+      <div className="relative z-10 w-full max-w-md">
         <div className="mb-6 flex flex-col items-center space-y-2.5 text-center">
           <div className="relative flex h-[76px] w-[76px] items-center justify-center">
             <span

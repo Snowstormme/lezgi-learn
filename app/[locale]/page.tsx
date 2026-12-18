@@ -37,7 +37,7 @@ export default function StartScreenPage() {
   };
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-between overflow-hidden border-x-2 border-border bg-[#0B132B] px-6 pt-14 pb-10 select-none dark:border-[#16213E]">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col items-center justify-between overflow-hidden border-x-2 border-border bg-[#0B132B] px-6 pt-14 pb-10 select-none dark:border-[#16213E] md:max-w-none md:justify-center md:gap-10 md:border-x-0 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -91,7 +91,7 @@ export default function StartScreenPage() {
       </div>
 
       {/* Ecosystem Pillars & Bottom Action Buttons */}
-      <div className="relative z-10 w-full max-w-xs space-y-5">
+      <div className="relative z-10 w-full max-w-xs space-y-5 md:max-w-sm">
         <div className="flex flex-wrap justify-center gap-1.5">
           {ECOSYSTEM_PILLARS.map((pillar) => (
             <span

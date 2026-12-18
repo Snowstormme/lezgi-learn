@@ -111,7 +111,7 @@ export function AiTranslatorWorkspace({
   const targetLabel = direction === 'ru_to_lez' ? 'Лезгинский' : 'Русский';
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       {/* Language Direction Bar */}
       <div className="grid h-11 grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-border bg-card px-2">
         <span className="text-center text-xs font-bold tracking-wide text-primary">
@@ -133,9 +133,9 @@ export function AiTranslatorWorkspace({
         </span>
       </div>
 
-      {/* Main ML Input / Output Card */}
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
-        <div className="p-4">
+      {/* Main ML Input / Output Card (stacked on mobile, 2-column side-by-side on desktop) */}
+      <div className="overflow-hidden rounded-2xl border border-border bg-card md:grid md:grid-cols-2 md:divide-x md:divide-border">
+        <div className="flex flex-col p-4 md:p-5">
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-[11px] font-semibold text-primary">
               {sourceLabel}
@@ -183,8 +183,23 @@ export function AiTranslatorWorkspace({
         </div>
 
         {/* ML Output Zone */}
-        {trimmed.length > 0 && (
-          <div className="border-t border-border bg-secondary/25 p-4">
+        <div
+          className={cn(
+            'border-t border-border bg-secondary/25 p-4 md:border-t-0 md:p-5',
+            trimmed.length === 0 && 'hidden md:flex md:flex-col md:justify-between'
+          )}
+        >
+          {trimmed.length === 0 ? (
+            <div className="space-y-2">
+              <span className="text-[11px] font-semibold text-primary">
+                {targetLabel}
+              </span>
+              <p className="text-lg font-medium text-muted-foreground/50">
+                Перевод появится здесь
+              </p>
+            </div>
+          ) : (
+          <>
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-semibold text-primary">
@@ -270,12 +285,13 @@ export function AiTranslatorWorkspace({
                 )}
               </div>
             ) : null}
-          </div>
-        )}
+          </>
+          )}
+        </div>
 
         {/* Nearest corpus examples in 56-dim embedding space */}
         {trimmed.length > 0 && result && result.nearestExamples.length > 0 && (
-          <div className="divide-y divide-border/60 border-t border-border">
+          <div className="divide-y divide-border/60 border-t border-border md:col-span-2">
             <div className="px-4 py-2 text-[11px] font-semibold text-muted-foreground">
               Похожие фразы
             </div>

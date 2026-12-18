@@ -87,7 +87,7 @@ export function SrsReviewDeck({
   // 1. No completed lessons yet -> strict "only what you've learned" empty state
   if (totalLearnedWords === 0) {
     return (
-      <Card className="border border-border bg-card">
+      <Card className="mx-auto w-full max-w-xl border border-border bg-card">
         <CardHeader className="space-y-2.5 pt-8 text-center">
           <div className="relative mx-auto mb-1 flex h-24 w-24 items-center justify-center">
             <span
@@ -128,7 +128,7 @@ export function SrsReviewDeck({
     const justFinished = hasCompletedSession && rememberedCount + missedCount > 0;
 
     return (
-      <Card className="relative overflow-visible border border-border bg-card">
+      <Card className="relative mx-auto w-full max-w-xl overflow-visible border border-border bg-card">
         {justFinished && <ConfettiBurst />}
         <CardHeader className="space-y-2.5 pt-8 text-center">
           <div className="relative mx-auto mb-1 flex h-24 w-24 items-center justify-center">
@@ -183,7 +183,7 @@ export function SrsReviewDeck({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-xl space-y-4">
       {/* Daily queue progress & stats header */}
       <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
         <span>Пройдено слов: {totalLearnedWords}</span>

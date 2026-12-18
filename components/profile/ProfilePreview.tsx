@@ -193,33 +193,37 @@ export function ProfilePreview({
   const activePreset = AVATAR_PRESETS.find((preset) => preset.id === avatarId);
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background text-foreground">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background text-foreground md:max-w-none md:border-x-0">
       {/* Clean Sticky Header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b-2 border-border bg-background/95 px-3 backdrop-blur">
-        <Link
-          href={homeHref}
-          className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 text-sm font-bold text-foreground transition-colors hover:bg-secondary active:scale-95"
-          aria-label="Вернуться к курсу"
-        >
-          <ArrowLeft className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-          <LezgiBrandIcon size="sm" className="h-7 w-7" />
-          <span className="text-sm font-extrabold tracking-tight">Профиль</span>
-        </Link>
+      <header className="sticky top-0 z-30 w-full border-b-2 border-border bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-2 px-3 md:px-6">
+          <Link
+            href={homeHref}
+            className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 text-sm font-bold text-foreground transition-colors hover:bg-secondary active:scale-95"
+            aria-label="Вернуться к курсу"
+          >
+            <ArrowLeft className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <LezgiBrandIcon size="sm" className="h-7 w-7" />
+            <span className="text-sm font-extrabold tracking-tight md:text-base">Профиль</span>
+          </Link>
 
-        <ThemeToggleButton />
+          <ThemeToggleButton />
+        </div>
       </header>
 
-      <main className="flex-1 space-y-5 px-4 py-5 pb-12">
+      <main className="mx-auto w-full max-w-4xl flex-1 space-y-5 px-4 py-5 pb-12 md:space-y-6 md:px-6 md:py-8">
         {sampleLabel && (
           <div className="inline-flex rounded-full border border-border bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
             {sampleLabel}
           </div>
         )}
 
+        {/* Top Desktop 2-Column Grid: Identity + Appearance Settings */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:items-start">
         {/* Hero Identity Card */}
         <section
           aria-label="Профиль ученика"
-          className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+          className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm md:col-span-7"
         >
           {/* Subtle Shalbuzdag Cover Strip */}
           <div className="relative h-24 w-full overflow-hidden bg-[#0B132B]">
@@ -315,7 +319,7 @@ export function ProfilePreview({
         {/* Appearance Settings (Theme + Interface Style: Classic vs Liquid Glass) */}
         <section
           aria-label="Настройки оформления"
-          className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+          className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm md:col-span-5"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -417,6 +421,7 @@ export function ProfilePreview({
             </div>
           </div>
         </section>
+        </div>
 
         {/* Clean 3-Column Bento Stats with 3D Nano Banana Emblems */}
         <section
@@ -561,7 +566,7 @@ export function ProfilePreview({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-3.5">
               {filtered.map((item) => {
                 const pct =
                   item.target > 0

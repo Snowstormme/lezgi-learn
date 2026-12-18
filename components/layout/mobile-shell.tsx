@@ -121,7 +121,7 @@ export function MobileShell({
 
   if (isInsideLessonRunner) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background px-4 py-4">
+      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background px-4 py-4 md:max-w-2xl md:border-x-0 md:px-6 md:py-8">
         {children}
       </div>
     );
@@ -204,9 +204,10 @@ export function MobileShell({
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background">
-      {/* Top Stat Bar */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-1.5 border-b-2 border-border bg-background/95 px-3 backdrop-blur">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col border-x-2 border-border bg-background md:max-w-none md:border-x-0">
+      {/* Top Stat Bar (Mobile: Brand + Actions | Desktop: Brand + Centered Horizontal Nav + Actions) */}
+      <header className="sticky top-0 z-30 w-full border-b-2 border-border bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-2 px-3 md:px-6">
         <Link
           href="/learn"
           prefetch
@@ -214,10 +215,56 @@ export function MobileShell({
           className="flex shrink-0 items-center gap-2 rounded-xl py-1 transition-transform duration-75 active:scale-95"
         >
           <LezgiBrandIcon size="sm" />
-          <span className="text-sm font-extrabold uppercase tracking-wider text-foreground">
+          <span className="text-sm font-extrabold uppercase tracking-wider text-foreground md:text-base">
             Lezgica
           </span>
         </Link>
+
+        {/* Desktop Top Navigation (hidden on mobile, zero sidebar) */}
+        <nav
+          aria-label="Основная навигация"
+          className={cn(
+            'hidden items-center gap-1 md:flex',
+            isLiquidGlass
+              ? 'rounded-2xl border border-white/50 bg-white/35 p-1 shadow-sm dark:border-white/12 dark:bg-white/[0.06]'
+              : 'rounded-2xl border border-border/70 bg-secondary/50 p-1'
+          )}
+        >
+          {navItems.map((item) => {
+            const isActive =
+              activePath === item.href || activePath.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={item.prefetch}
+                onClick={() => handleTabSelect(item.href)}
+                className={cn(
+                  'flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-all duration-200',
+                  isActive
+                    ? isLiquidGlass
+                      ? 'bg-white/80 text-primary shadow-sm dark:bg-white/15 dark:text-primary'
+                      : 'bg-card text-primary shadow-sm'
+                    : 'text-muted-foreground hover:bg-card/50 hover:text-foreground'
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.iconSrc}
+                  alt=""
+                  width={20}
+                  height={20}
+                  aria-hidden="true"
+                  className={cn(
+                    'h-5 w-5 shrink-0 object-contain transition-transform',
+                    isActive ? 'scale-105 opacity-100' : 'opacity-80'
+                  )}
+                />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button
@@ -281,6 +328,7 @@ export function MobileShell({
           onClose={() => setActiveHeaderCard(null)}
           progress={realProgress}
         />
+        </div>
 
         {isPendingNavigation && (
           <div
@@ -294,7 +342,7 @@ export function MobileShell({
 
       <main
         className={cn(
-          'flex-1 overflow-x-hidden px-4 py-6',
+          'mx-auto w-full max-w-5xl flex-1 overflow-x-hidden px-4 py-6 md:px-6 md:py-8 md:pb-12',
           isLiquidGlass ? 'pb-28' : 'pb-24'
         )}
         onClick={() => {
@@ -313,9 +361,10 @@ export function MobileShell({
         </div>
       </main>
 
-      {/* Bottom Tab Bar — switches cleanly between Classic and floating Liquid Glass */}
+      {/* Mobile Bottom Tab Bar — hidden on desktop (md:hidden) where top nav is shown */}
       <nav
         className={cn(
+          'md:hidden',
           isLiquidGlass
             ? 'liquid-glass-bar fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-20 flex h-[68px] w-[calc(100%-24px)] max-w-[calc(28rem-24px)] -translate-x-1/2 items-center px-1.5'
             : 'fixed bottom-0 left-1/2 z-20 flex h-20 w-full max-w-md -translate-x-1/2 items-center border-x-2 border-t-2 border-border bg-background/95 px-1.5 backdrop-blur'

@@ -53,7 +53,7 @@ export default async function UnitMapPage() {
             key={unit.slug}
             className="relative scroll-mt-20"
           >
-            <div className="relative z-10 space-y-6">
+            <div className="relative z-10 mx-auto w-full max-w-xl space-y-6">
               <UnitHeaderBanner unit={unit} allUnits={units} />
 
               <CoursePathMap

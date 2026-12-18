@@ -550,7 +550,7 @@ export function AiTutorWorkspace() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-10.5rem)] w-full max-w-2xl flex-col">
+    <div className="mx-auto flex min-h-[calc(100dvh-10.5rem)] w-full max-w-2xl flex-col md:min-h-[calc(100dvh-8rem)]">
       <header className="sticky top-0 z-10 flex items-center justify-between bg-background/90 pb-3 pt-0.5 backdrop-blur">
         <div className="flex items-center gap-2">
           <LezgiBrandIcon className="h-5 w-5" />

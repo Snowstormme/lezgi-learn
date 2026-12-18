@@ -278,7 +278,7 @@ export function DictionaryExplorer({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-4xl space-y-4">
       {/* Clean Editorial Underline Tabs (Apple / Reverso style) */}
       <div className="flex items-center gap-6 border-b border-border/80 px-1">
         <button
