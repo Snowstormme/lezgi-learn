@@ -220,50 +220,104 @@ export function MobileShell({
           </span>
         </Link>
 
-        {/* Desktop Top Navigation (hidden on mobile, zero sidebar) */}
+        {/* Desktop Top Navigation (5 equal-width tabs with mobile-style gliding slider & larger 3D icons) */}
         <nav
           aria-label="Основная навигация"
           className={cn(
-            'hidden items-center gap-1 md:flex',
+            'hidden p-1 md:block',
             isLiquidGlass
-              ? 'liquid-glass-bar relative !rounded-2xl p-1'
-              : 'rounded-2xl border border-border/70 bg-secondary/50 p-1'
+              ? 'liquid-glass-bar relative !rounded-2xl'
+              : 'rounded-2xl border border-border/70 bg-secondary/50'
           )}
         >
-          {navItems.map((item) => {
-            const isActive =
-              activePath === item.href || activePath.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={item.prefetch}
-                onClick={() => handleTabSelect(item.href)}
+          <div
+            className={cn(
+              'relative grid h-11 w-[460px] grid-cols-5 items-center lg:w-[520px]',
+              isLiquidGlass && 'touch-none select-none'
+            )}
+            onPointerDown={isLiquidGlass ? handleBarPointerDown : undefined}
+            onPointerMove={isLiquidGlass ? handleBarPointerMove : undefined}
+            onPointerUp={isLiquidGlass ? handleBarPointerEnd : undefined}
+            onPointerCancel={isLiquidGlass ? handleBarPointerEnd : undefined}
+            onClickCapture={
+              isLiquidGlass
+                ? (e) => {
+                    if (dragRef.current?.suppressClick) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }
+                    dragRef.current = null;
+                  }
+                : undefined
+            }
+          >
+            {(activeTabIdx !== -1 || (isLiquidGlass && dragPos !== null)) && (
+              <span
+                aria-hidden="true"
                 className={cn(
-                  'flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold transition-all duration-200',
-                  isActive
-                    ? isLiquidGlass
-                      ? 'bg-white/80 text-primary shadow-sm dark:bg-white/15 dark:text-primary'
-                      : 'bg-card text-primary shadow-sm'
-                    : 'text-muted-foreground hover:bg-card/50 hover:text-foreground'
+                  'pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] will-change-transform motion-reduce:transition-none',
+                  isLiquidGlass
+                    ? dragPos === null &&
+                        'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+                    : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
                 )}
+                style={{
+                  transform: `translate3d(${((isLiquidGlass ? dragPos : null) ?? activeTabIdx) * 100}%, 0, 0)`,
+                }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.iconSrc}
-                  alt=""
-                  width={20}
-                  height={20}
-                  aria-hidden="true"
+                {isLiquidGlass ? (
+                  <span
+                    key={activeTabIdx}
+                    className={cn(
+                      'liquid-glass-pill !rounded-xl',
+                      dragPos !== null && 'is-dragging'
+                    )}
+                  />
+                ) : (
+                  <span className="block h-full w-full rounded-xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_4px_12px_-4px_rgba(240,78,55,0.42)]" />
+                )}
+              </span>
+            )}
+
+            {navItems.map((item, idx) => {
+              const isActive =
+                isLiquidGlass && dragPos !== null
+                  ? Math.round(dragPos) === idx
+                  : activePath === item.href || activePath.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  prefetch={item.prefetch}
+                  draggable={false}
+                  onClick={() => handleTabSelect(item.href)}
                   className={cn(
-                    'h-5 w-5 shrink-0 object-contain transition-transform',
-                    isActive ? 'scale-105 opacity-100' : 'opacity-80'
+                    'relative z-10 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold transition-colors duration-200 active:scale-95',
+                    isActive
+                      ? 'text-primary'
+                      : 'text-muted-foreground hover:text-foreground'
                   )}
-                />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.iconSrc}
+                    alt=""
+                    width={26}
+                    height={26}
+                    aria-hidden="true"
+                    draggable={false}
+                    className={cn(
+                      'h-[26px] w-[26px] shrink-0 object-contain transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                      isActive
+                        ? '-translate-y-[0.5px] scale-110 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.26)]'
+                        : 'opacity-85 hover:opacity-100'
+                    )}
+                  />
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5">
