@@ -117,16 +117,9 @@ export function AiTranslatorWorkspace({
         {/* Integrated Language Header Bar (zero duplicate labels) */}
         <div className="relative grid grid-cols-[1fr_auto_1fr] items-center border-b border-border/70 bg-secondary/20 px-3 py-2 md:px-5 md:py-2.5">
           <div className="flex items-center justify-between pr-2">
-            <button
-              type="button"
-              onClick={() => {
-                if (direction !== 'ru_to_lez') handleSwapDirection();
-              }}
-              className="inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-bold tracking-tight text-foreground transition-colors hover:bg-secondary/70"
-            >
-              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-              <span>{sourceLabel}</span>
-            </button>
+            <span className="px-2.5 py-1.5 text-sm font-bold tracking-tight text-foreground">
+              {sourceLabel}
+            </span>
 
             {queryText.length > 0 && (
               <button
@@ -208,31 +201,30 @@ export function AiTranslatorWorkspace({
               className="w-full flex-1 resize-none bg-transparent text-lg font-semibold leading-relaxed text-foreground placeholder:font-medium placeholder:text-muted-foreground/45 focus:outline-none md:min-h-[130px] md:text-[22px]"
             />
 
-            <div className="mt-3 space-y-2.5">
-              {direction === 'lez_to_ru' && (
-                <div className="grid grid-cols-10 gap-1 border-t border-border/50 pt-2.5">
-                  {LEZGI_KEYS.map((ch) => (
-                    <button
-                      key={ch}
-                      type="button"
-                      onClick={() => handleInsertChar(ch)}
-                      className="flex h-8 min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-border/80 bg-secondary/55 px-0 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary active:scale-95"
-                    >
-                      {ch}
-                    </button>
-                  ))}
-                </div>
-              )}
+            {(direction === 'lez_to_ru' || queryText.length > 0) && (
+              <div className="mt-3 space-y-2.5">
+                {direction === 'lez_to_ru' && (
+                  <div className="grid grid-cols-10 gap-1 border-t border-border/50 pt-2.5">
+                    {LEZGI_KEYS.map((ch) => (
+                      <button
+                        key={ch}
+                        type="button"
+                        onClick={() => handleInsertChar(ch)}
+                        className="flex h-8 min-w-0 items-center justify-center whitespace-nowrap rounded-lg border border-border/80 bg-secondary/55 px-0 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary active:scale-95"
+                      >
+                        {ch}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground/70">
-                <span>
-                  {direction === 'lez_to_ru'
-                    ? 'Лезгинская клавиатура: палочка Ӏ и диграфы'
-                    : 'Поддерживаются слова, фразы и числа 1–1000'}
-                </span>
-                <span className="tabular-nums">{queryText.length}</span>
+                {queryText.length > 0 && (
+                  <div className="flex justify-end text-[11px] font-medium text-muted-foreground/70">
+                    <span className="tabular-nums">{queryText.length}</span>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
           </div>
 
           {/* Target Output Pane */}
