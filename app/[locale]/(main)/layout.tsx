@@ -12,6 +12,7 @@ export default async function MainAppLayout({
     <MobileShell
       isAuthenticated={session.isAuthenticated}
       displayName={session.displayName}
+      avatarId={session.avatarId}
       xp={session.xp}
       todayXp={session.todayXp}
       streakDays={session.streakDays}

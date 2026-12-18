@@ -158,6 +158,12 @@ export function ProfilePreview({
   function handleSelectAvatarPreset(nextId: string) {
     setUploadError(null);
     setAvatarId(nextId);
+    try {
+      window.localStorage.setItem("lezgi_profile_avatar_id_v1", nextId);
+      window.dispatchEvent(new Event("lezgi-avatar-changed"));
+    } catch {
+      // Ignore storage errors
+    }
     void updateProfileAvatarAction(nextId);
   }
 
@@ -178,6 +184,8 @@ export function ProfilePreview({
       const resizedDataUrl = await resizeImageFileToDataUrl(file, 160);
       try {
         window.localStorage.setItem(CUSTOM_AVATAR_STORAGE_KEY, resizedDataUrl);
+        window.localStorage.setItem("lezgi_profile_avatar_id_v1", "custom");
+        window.dispatchEvent(new Event("lezgi-avatar-changed"));
       } catch {
         // Ignore quota errors
       }

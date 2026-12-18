@@ -7,6 +7,12 @@ import { LezgiBrandIcon } from '@/components/ui/lezgi-brand-icon';
 import { ThemeToggleButton, useTheme } from '@/components/theme/theme-provider';
 import { ProgressStatDialogs } from '@/components/progress/ProgressExperience';
 import { buildRealLearningProgress } from '@/components/progress/progress';
+import {
+  CUSTOM_AVATAR_STORAGE_KEY,
+  DEFAULT_AVATAR_ID,
+  isAvatarPresetId,
+  ProfileAvatarGraphic,
+} from '@/components/profile/avatars';
 import { TZ_OFFSET_COOKIE } from '@/lib/daily-activity';
 import { cn } from '@/lib/utils';
 
@@ -22,6 +28,7 @@ interface MobileShellProps {
   children: React.ReactNode;
   isAuthenticated: boolean;
   displayName: string | null;
+  avatarId?: string | null;
   xp?: number;
   todayXp?: number;
   streakDays?: number;
@@ -34,6 +41,7 @@ export function MobileShell({
   children,
   isAuthenticated,
   displayName,
+  avatarId = null,
   xp = 0,
   todayXp,
   streakDays = 0,
@@ -54,7 +62,42 @@ export function MobileShell({
   const [activeHeaderCard, setActiveHeaderCard] = useState<'streak' | null>(
     null
   );
-  // Liquid Glass drag: continuous tab position (0..4) while the finger slides along the bar
+  const [resolvedAvatarId, setResolvedAvatarId] = useState<string>(
+    avatarId && (isAvatarPresetId(avatarId) || avatarId === 'custom')
+      ? avatarId
+      : DEFAULT_AVATAR_ID
+  );
+  const [customAvatarUrl, setCustomAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncAvatarFromStorage = () => {
+      try {
+        const storedCustom = window.localStorage.getItem(CUSTOM_AVATAR_STORAGE_KEY);
+        setCustomAvatarUrl(storedCustom);
+        const storedId = window.localStorage.getItem('lezgi_profile_avatar_id_v1');
+        if (storedId === 'custom' && storedCustom) {
+          setResolvedAvatarId('custom');
+        } else if (storedId && isAvatarPresetId(storedId)) {
+          setResolvedAvatarId(storedId);
+        } else if (avatarId && (isAvatarPresetId(avatarId) || (avatarId === 'custom' && storedCustom))) {
+          setResolvedAvatarId(avatarId);
+        } else {
+          setResolvedAvatarId(DEFAULT_AVATAR_ID);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+    syncAvatarFromStorage();
+    window.addEventListener('lezgi-avatar-changed', syncAvatarFromStorage);
+    window.addEventListener('storage', syncAvatarFromStorage);
+    return () => {
+      window.removeEventListener('lezgi-avatar-changed', syncAvatarFromStorage);
+      window.removeEventListener('storage', syncAvatarFromStorage);
+    };
+  }, [avatarId]);
+
+  // Continuous drag position (0..4) while sliding along the bar (Classic & Liquid Glass)
   const [dragPos, setDragPos] = useState<number | null>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -231,38 +274,31 @@ export function MobileShell({
           )}
         >
           <div
-            className={cn(
-              'relative grid h-11 w-[460px] grid-cols-5 items-center lg:w-[520px]',
-              isLiquidGlass && 'touch-none select-none'
-            )}
-            onPointerDown={isLiquidGlass ? handleBarPointerDown : undefined}
-            onPointerMove={isLiquidGlass ? handleBarPointerMove : undefined}
-            onPointerUp={isLiquidGlass ? handleBarPointerEnd : undefined}
-            onPointerCancel={isLiquidGlass ? handleBarPointerEnd : undefined}
-            onClickCapture={
-              isLiquidGlass
-                ? (e) => {
-                    if (dragRef.current?.suppressClick) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                    }
-                    dragRef.current = null;
-                  }
-                : undefined
-            }
+            className="relative grid h-11 w-[460px] touch-none select-none grid-cols-5 items-center lg:w-[520px]"
+            onPointerDown={handleBarPointerDown}
+            onPointerMove={handleBarPointerMove}
+            onPointerUp={handleBarPointerEnd}
+            onPointerCancel={handleBarPointerEnd}
+            onClickCapture={(e) => {
+              if (dragRef.current?.suppressClick) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+              dragRef.current = null;
+            }}
           >
-            {(activeTabIdx !== -1 || (isLiquidGlass && dragPos !== null)) && (
+            {(activeTabIdx !== -1 || dragPos !== null) && (
               <span
                 aria-hidden="true"
                 className={cn(
                   'pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] will-change-transform motion-reduce:transition-none',
-                  isLiquidGlass
-                    ? dragPos === null &&
-                        'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
-                    : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                  dragPos === null &&
+                    (isLiquidGlass
+                      ? 'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+                      : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]')
                 )}
                 style={{
-                  transform: `translate3d(${((isLiquidGlass ? dragPos : null) ?? activeTabIdx) * 100}%, 0, 0)`,
+                  transform: `translate3d(${(dragPos ?? activeTabIdx) * 100}%, 0, 0)`,
                 }}
               >
                 {isLiquidGlass ? (
@@ -274,14 +310,19 @@ export function MobileShell({
                     )}
                   />
                 ) : (
-                  <span className="block h-full w-full rounded-xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_4px_12px_-4px_rgba(240,78,55,0.42)]" />
+                  <span
+                    className={cn(
+                      'block h-full w-full rounded-xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_4px_12px_-4px_rgba(240,78,55,0.42)] transition-transform duration-150',
+                      dragPos !== null && 'scale-[1.04]'
+                    )}
+                  />
                 )}
               </span>
             )}
 
             {navItems.map((item, idx) => {
               const isActive =
-                isLiquidGlass && dragPos !== null
+                dragPos !== null
                   ? Math.round(dragPos) === idx
                   : activePath === item.href || activePath.startsWith(`${item.href}/`);
               return (
@@ -362,17 +403,14 @@ export function MobileShell({
             prefetch
             aria-label={isAuthenticated ? (displayName ?? 'Профиль и настройки') : 'Профиль и настройки'}
             title={isAuthenticated ? (displayName ?? 'Профиль и настройки') : 'Профиль и настройки'}
-            className="duo-card-3d flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-b-[3px] border-border bg-card transition-colors hover:border-primary/60"
+            className="duo-card-3d flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-b-[3px] border-border bg-card transition-colors hover:border-primary/60"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/profile/avatars/peaks.webp"
-              alt=""
-              width={24}
-              height={24}
-              aria-hidden="true"
-              className="h-6 w-6 shrink-0 rounded-lg object-cover shadow-sm"
-            />
+            <div className="h-6 w-6 shrink-0 overflow-hidden rounded-lg shadow-sm [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>svg]:h-full [&>svg]:w-full">
+              <ProfileAvatarGraphic
+                avatarId={resolvedAvatarId}
+                customDataUrl={customAvatarUrl}
+              />
+            </div>
           </Link>
         </div>
 
@@ -425,39 +463,32 @@ export function MobileShell({
         )}
       >
         <div
-          className={cn(
-            'relative grid h-14 w-full grid-cols-5 items-center',
-            isLiquidGlass && 'touch-none select-none'
-          )}
-          onPointerDown={isLiquidGlass ? handleBarPointerDown : undefined}
-          onPointerMove={isLiquidGlass ? handleBarPointerMove : undefined}
-          onPointerUp={isLiquidGlass ? handleBarPointerEnd : undefined}
-          onPointerCancel={isLiquidGlass ? handleBarPointerEnd : undefined}
-          onClickCapture={
-            isLiquidGlass
-              ? (e) => {
-                  // a finished drag must not also fire the tap on the tab under the finger
-                  if (dragRef.current?.suppressClick) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                  }
-                  dragRef.current = null;
-                }
-              : undefined
-          }
+          className="relative grid h-14 w-full touch-none select-none grid-cols-5 items-center"
+          onPointerDown={handleBarPointerDown}
+          onPointerMove={handleBarPointerMove}
+          onPointerUp={handleBarPointerEnd}
+          onPointerCancel={handleBarPointerEnd}
+          onClickCapture={(e) => {
+            // a finished drag must not also fire the tap on the tab under the finger
+            if (dragRef.current?.suppressClick) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            dragRef.current = null;
+          }}
         >
-          {(activeTabIdx !== -1 || (isLiquidGlass && dragPos !== null)) && (
+          {(activeTabIdx !== -1 || dragPos !== null) && (
             <span
               aria-hidden="true"
               className={cn(
                 'pointer-events-none absolute inset-y-0 left-0 z-0 w-1/5 px-[2px] will-change-transform motion-reduce:transition-none',
-                isLiquidGlass
-                  ? dragPos === null &&
-                      'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
-                  : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                dragPos === null &&
+                  (isLiquidGlass
+                    ? 'transition-transform duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]'
+                    : 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]')
               )}
               style={{
-                transform: `translate3d(${((isLiquidGlass ? dragPos : null) ?? activeTabIdx) * 100}%, 0, 0)`,
+                transform: `translate3d(${(dragPos ?? activeTabIdx) * 100}%, 0, 0)`,
               }}
             >
               {isLiquidGlass ? (
@@ -469,14 +500,19 @@ export function MobileShell({
                   )}
                 />
               ) : (
-                <span className="block h-full w-full rounded-2xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_6px_16px_-6px_rgba(240,78,55,0.42)]" />
+                <span
+                  className={cn(
+                    'block h-full w-full rounded-2xl border-2 border-b-[3px] border-primary bg-primary/15 shadow-[0_6px_16px_-6px_rgba(240,78,55,0.42)] transition-transform duration-150',
+                    dragPos !== null && 'scale-[1.04]'
+                  )}
+                />
               )}
             </span>
           )}
 
           {navItems.map((item, idx) => {
             const isActive =
-              isLiquidGlass && dragPos !== null
+              dragPos !== null
                 ? Math.round(dragPos) === idx
                 : activePath === item.href || activePath.startsWith(`${item.href}/`);
             return (
