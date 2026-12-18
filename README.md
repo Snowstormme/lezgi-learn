@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://lezgi-learn.notsnowstorm.workers.dev"><img src="https://img.shields.io/badge/Live_App-Lezgica-f04e37?style=flat-square" alt="Live App — Lezgica"></a>
   <a href="https://github.com/Snowstormme/lezgica"><img src="https://img.shields.io/badge/GitHub-Repository-111827?style=flat-square&logo=github&logoColor=white" alt="GitHub Repository"></a>
-  <img src="https://img.shields.io/badge/version-0.4.0-f04e37?style=flat-square" alt="Version 0.4.0">
+  <img src="https://img.shields.io/badge/version-0.5.0-f04e37?style=flat-square" alt="Version 0.5.0">
   <img src="https://img.shields.io/badge/dictionary-2%2C188_words-2563eb?style=flat-square" alt="2,188 Words">
   <img src="https://img.shields.io/badge/course-11_units_%C2%B7_88_lessons-10b981?style=flat-square" alt="11 Units 88 Lessons">
   <img src="https://img.shields.io/badge/license-All_Rights_Reserved-64748b?style=flat-square" alt="All Rights Reserved">
@@ -51,7 +51,7 @@
 - **2 188 опубликованных слов и фраз:** с транскрипциями, грамматическими пометами, примерами употребления, 61 иллюстрированным животным и интерактивным 45-буквенным алфавитом.
 - **Собственная ML-модель перевода (`lezgi-mt-db-1.0`):** обучена на 3 661 параллельной паре словаря и курса с пословным разбором и честной zero-leakage оценкой (`BLEU-4`, `chrF++`).
 - **AI-репетитор (RAG):** отвечает с опорой на актуальный словарь, морфологический анализатор и прогресс ученика в трёх режимах (*Учитель*, *Диалог*, *Тренажёр*) с лезгинскими приветствиями по времени суток.
-- **Две полноценные темы оформления:** *Горный рассвет* (светлая) и *Обсидиан* (графитовая тёмная) с 16 живыми 3D-диорамами кавказской культуры.
+- **Адаптивная мобильная и десктоп-версия + два стиля оформления:** светлая (*Горный рассвет*) и тёмная (*Обсидиан*) темы, переключатель **Классика / Liquid Glass** в настройках профиля, верхняя навигация на ПК (без sidebar) и 16 живых 3D-диорам кавказской культуры.
 
 ---
 
