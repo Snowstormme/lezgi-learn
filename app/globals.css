@@ -491,9 +491,73 @@
   transform: rotateY(180deg);
 }
 
+@keyframes review-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes review-exit-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110px) rotate(8deg) scale(0.94);
+  }
+}
+
+@keyframes review-exit-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-110px) rotate(-8deg) scale(0.94);
+  }
+}
+
+@keyframes review-float-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.review-card-enter {
+  animation: review-card-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.review-exit-right {
+  animation: review-exit-right 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.review-exit-left {
+  animation: review-exit-left 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.review-float-bob {
+  animation: review-float-bob 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .review-flip-card {
     transition: none;
+  }
+  .review-card-enter,
+  .review-exit-right,
+  .review-exit-left,
+  .review-float-bob {
+    animation: none;
   }
 }
 

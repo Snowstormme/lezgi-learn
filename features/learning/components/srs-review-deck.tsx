@@ -9,6 +9,7 @@ import { reviewWordCardAction } from '@/features/learning/srs-actions';
 import { AudioPlayerButton } from '@/features/shared/components/audio-player-button';
 import { ConfettiBurst } from '@/components/course/ConfettiBurst';
 import { LessonProgressBar } from '@/components/ui/progress-bar';
+import { cn } from '@/lib/utils';
 
 interface SrsReviewDeckProps {
   initialCards: SrsReviewCardItem[];
@@ -24,13 +25,13 @@ export function SrsReviewDeck({
   initialCards,
   allLearnedCards,
   totalLearnedWords,
-  completedLessonsCount,
   nextDueLabel,
   nextLessonSlug,
 }: SrsReviewDeckProps) {
   const [queue, setQueue] = useState<SrsReviewCardItem[]>(initialCards);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isRevealed, setIsRevealed] = useState(false);
+  const [exitDir, setExitDir] = useState<'left' | 'right' | null>(null);
   const [rememberedCount, setRememberedCount] = useState(0);
   const [missedCount, setMissedCount] = useState(0);
   const [hasCompletedSession, setHasCompletedSession] = useState(false);
@@ -41,43 +42,49 @@ export function SrsReviewDeck({
 
   const handleGrade = useCallback(
     (remembered: boolean) => {
-      if (!currentCard || isPending) return;
+      if (!currentCard || isPending || exitDir) return;
       const grade: SrsRatingGrade = remembered ? 3 : 1;
+      setExitDir(remembered ? 'right' : 'left');
 
-      startTransition(async () => {
-        const res = await reviewWordCardAction({
-          wordId: currentCard.wordId,
-          slug: currentCard.slug,
-          grade,
-          currentState: currentCard.cardState,
-        });
-
-        const updatedState = res.ok ? res.data.nextState : currentCard.cardState;
-
-        if (!remembered) {
-          setQueue((prev) => [
-            ...prev,
-            { ...currentCard, cardState: updatedState },
-          ]);
-          setMissedCount((c) => c + 1);
-        } else {
-          setRememberedCount((c) => c + 1);
-        }
-
-        const nextIndex = currentIndex + 1;
-        const nextQueueLen = remembered ? queue.length : queue.length + 1;
-        if (nextIndex >= nextQueueLen) {
-          setHasCompletedSession(true);
-        }
-
-        setIsRevealed(false);
-        setCurrentIndex(nextIndex);
+      // Fire persistence in parallel with smooth 220ms swipe-out animation
+      const actionPromise = reviewWordCardAction({
+        wordId: currentCard.wordId,
+        slug: currentCard.slug,
+        grade,
+        currentState: currentCard.cardState,
       });
+
+      window.setTimeout(() => {
+        startTransition(async () => {
+          const res = await actionPromise;
+          const updatedState = res.ok ? res.data.nextState : currentCard.cardState;
+
+          if (!remembered) {
+            setQueue((prev) => [
+              ...prev,
+              { ...currentCard, cardState: updatedState },
+            ]);
+            setMissedCount((c) => c + 1);
+          } else {
+            setRememberedCount((c) => c + 1);
+          }
+
+          const nextIndex = currentIndex + 1;
+          const nextQueueLen = remembered ? queue.length : queue.length + 1;
+          if (nextIndex >= nextQueueLen) {
+            setHasCompletedSession(true);
+          }
+
+          setIsRevealed(false);
+          setExitDir(null);
+          setCurrentIndex(nextIndex);
+        });
+      }, 210);
     },
-    [currentCard, currentIndex, isPending, queue.length]
+    [currentCard, currentIndex, exitDir, isPending, queue.length]
   );
 
-  // Desktop keyboard shortcuts: Space/Enter to flip, 1/Left = Не помню, 2/Right = Помню
+  // Silent keyboard support on desktop (Space/Enter to flip, 1/Left = Ещё раз, 2/Right = Помню)
   useEffect(() => {
     if (!currentCard) return;
     function onKeyDown(e: KeyboardEvent) {
@@ -109,224 +116,150 @@ export function SrsReviewDeck({
     setMissedCount(0);
     setHasCompletedSession(false);
     setIsRevealed(false);
+    setExitDir(null);
   }
 
-  // 1. No completed lessons yet -> atmospheric hero empty state
+  // 1. Clean open-canvas empty state (Duolingo-style, zero boxed clutter)
   if (totalLearnedWords === 0) {
     return (
-      <div className="mx-auto w-full max-w-xl">
-        <div className="overflow-hidden rounded-[28px] border border-border/80 bg-card shadow-[0_14px_38px_-16px_rgba(15,23,42,0.2)] dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.6)]">
-          {/* Subtle Shalbuzdag atmospheric header band */}
-          <div className="relative flex h-44 flex-col items-center justify-center overflow-hidden bg-[#0B132B]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center opacity-55"
-              style={{ backgroundImage: "url('/images/brand/lezgica-hero.jpg')" }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#080E22]/35 via-[#080E22]/45 to-card"
-            />
-            <div className="relative z-10 flex h-28 w-28 items-center justify-center">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2 rounded-full bg-primary/30 blur-2xl"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/ui/review-cards.webp"
-                alt=""
-                width={108}
-                height={108}
-                aria-hidden="true"
-                className="relative z-10 h-[108px] w-[108px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)]"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-5 px-6 pb-7 pt-2 text-center md:px-8">
-            <div className="space-y-1.5">
-              <h1 className="text-xl font-extrabold tracking-tight text-foreground md:text-2xl">
-                Пока нет пройденных слов
-              </h1>
-              <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Пройдите первый урок курса — все изученные слова автоматически появятся здесь для повторения.
-              </p>
-            </div>
-
-            <Link
-              href={`/lesson/${nextLessonSlug}`}
-              className="mx-auto flex h-12 w-full max-w-xs items-center justify-center rounded-2xl border-2 border-b-4 border-[#B92B1C] bg-primary px-6 text-sm font-extrabold uppercase tracking-wider text-[#F8FAFC] shadow-[0_8px_20px_-6px_rgba(240,78,55,0.45)] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2"
-            >
-              Пройти 1-й урок
-            </Link>
-          </div>
+      <div className="mx-auto flex min-h-[calc(100dvh-13rem)] w-full max-w-md flex-col items-center justify-center px-4 text-center">
+        <div className="review-float-bob mb-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ui/review-cards.webp"
+            alt=""
+            width={132}
+            height={132}
+            aria-hidden="true"
+            className="h-[132px] w-[132px] object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.22)]"
+          />
         </div>
+
+        <h1 className="text-2xl font-black tracking-tight text-foreground">
+          Пока нет слов для повтора
+        </h1>
+        <p className="mt-2 max-w-xs text-sm font-medium leading-relaxed text-muted-foreground">
+          Пройдите первый урок — изученные слова появятся здесь автоматически.
+        </p>
+
+        <Link
+          href={`/lesson/${nextLessonSlug}`}
+          className="mt-8 flex h-[52px] w-full max-w-xs items-center justify-center rounded-2xl border-2 border-b-[5px] border-[#B92B1C] bg-primary px-6 text-sm font-black uppercase tracking-wider text-[#F8FAFC] transition-all hover:brightness-105 active:translate-y-[3px] active:border-b-2"
+        >
+          Начать 1-й урок
+        </Link>
       </div>
     );
   }
 
-  // 2. Daily queue finished (celebration or all caught up)
+  // 2. Clean joyful celebration / all caught up state (open canvas, Duolingo energy)
   if (!currentCard) {
     const justFinished = hasCompletedSession && rememberedCount + missedCount > 0;
 
     return (
-      <div className="mx-auto w-full max-w-xl">
-        <div className="relative overflow-hidden rounded-[28px] border border-border/80 bg-card shadow-[0_14px_38px_-16px_rgba(15,23,42,0.2)] dark:shadow-[0_18px_42px_-16px_rgba(0,0,0,0.6)]">
-          {justFinished && <ConfettiBurst />}
+      <div className="relative mx-auto flex min-h-[calc(100dvh-13rem)] w-full max-w-md flex-col items-center justify-center px-4 text-center">
+        {justFinished && <ConfettiBurst />}
 
-          {/* Atmospheric celebration header */}
-          <div className="relative flex h-44 flex-col items-center justify-center overflow-hidden bg-[#0B132B]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center opacity-50"
-              style={{ backgroundImage: "url('/images/brand/lezgica-hero.jpg')" }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-emerald-950/35 via-[#080E22]/50 to-card"
-            />
-            <div className="relative z-10 flex h-28 w-28 items-center justify-center">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-1 rounded-full bg-emerald-500/35 blur-2xl"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/ui/review-done-shield.webp"
-                alt=""
-                width={108}
-                height={108}
-                aria-hidden="true"
-                className="animate-duo-pop relative z-10 h-[108px] w-[108px] object-contain drop-shadow-[0_14px_24px_rgba(16,185,129,0.35)]"
-              />
-            </div>
-          </div>
+        <div className="review-float-bob mb-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ui/review-done-shield.webp"
+            alt=""
+            width={136}
+            height={136}
+            aria-hidden="true"
+            className="animate-duo-pop h-[136px] w-[136px] object-contain drop-shadow-[0_18px_30px_rgba(16,185,129,0.28)]"
+          />
+        </div>
 
-          <div className="space-y-5 px-6 pb-7 pt-2 text-center md:px-8">
-            <div className="space-y-2">
-              <h1 className="text-xl font-extrabold tracking-tight text-foreground md:text-2xl">
-                {justFinished
-                  ? 'Повторение на сегодня завершено'
-                  : 'На сегодня всё повторено'}
-              </h1>
+        <h1 className="text-2xl font-black tracking-tight text-foreground">
+          {justFinished ? 'Отличная тренировка!' : 'На сегодня всё повторено'}
+        </h1>
 
-              {nextDueLabel && !justFinished && (
-                <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-secondary/70 px-3 py-1 text-xs font-semibold text-muted-foreground">
-                  <Clock className="h-3.5 w-3.5 text-primary" />
-                  <span>Следующее повторение {nextDueLabel}</span>
-                </div>
-              )}
-            </div>
+        {justFinished ? (
+          <p className="mt-2 text-sm font-semibold text-muted-foreground">
+            Вспомнили{' '}
+            <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
+              {rememberedCount}
+            </span>
+            {missedCount > 0 && (
+              <>
+                {' '}· повторили ещё раз{' '}
+                <span className="font-extrabold text-primary">{missedCount}</span>
+              </>
+            )}
+          </p>
+        ) : nextDueLabel ? (
+          <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+            <Clock className="h-4 w-4 text-primary" />
+            <span>Следующий повтор {nextDueLabel}</span>
+          </p>
+        ) : null}
 
-            {/* Clean 3-column summary stats */}
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl border border-border/70 bg-secondary/35 px-3 py-3">
-                <p className="text-lg font-extrabold tabular-nums text-foreground">
-                  {totalLearnedWords}
-                </p>
-                <p className="text-[11px] font-medium text-muted-foreground">
-                  слов в базе
-                </p>
-              </div>
-              <div className="rounded-2xl border border-border/70 bg-secondary/35 px-3 py-3">
-                <p className="text-lg font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
-                  {justFinished ? rememberedCount : completedLessonsCount}
-                </p>
-                <p className="text-[11px] font-medium text-muted-foreground">
-                  {justFinished ? 'вспомнили' : 'уроков пройдено'}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-border/70 bg-secondary/35 px-3 py-3">
-                <p className="text-lg font-extrabold tabular-nums text-primary">
-                  {justFinished ? missedCount : allLearnedCards.length}
-                </p>
-                <p className="text-[11px] font-medium text-muted-foreground">
-                  {justFinished ? 'на повтор' : 'доступно сейчас'}
-                </p>
-              </div>
-            </div>
+        <div className="mt-8 grid w-full max-w-sm grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={handleStartEarlyPractice}
+            className="flex h-[52px] items-center justify-center gap-2 rounded-2xl border-2 border-b-[5px] border-border bg-card px-4 text-sm font-extrabold text-foreground transition-all hover:bg-secondary/60 active:translate-y-[3px] active:border-b-2"
+          >
+            <RotateCcw className="h-4 w-4 stroke-[2.4]" />
+            <span>Ещё раз</span>
+          </button>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleStartEarlyPractice}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-secondary/70 px-4 text-sm font-bold text-foreground transition-colors hover:bg-secondary active:scale-[0.98]"
-              >
-                <RotateCcw className="h-4 w-4" />
-                <span>Повторить ещё</span>
-              </button>
-              <Link
-                href="/learn"
-                className="flex h-12 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-[#B92B1C] bg-primary px-4 text-sm font-extrabold text-[#F8FAFC] shadow-[0_8px_18px_-6px_rgba(240,78,55,0.45)] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2"
-              >
-                К урокам
-              </Link>
-            </div>
-          </div>
+          <Link
+            href="/learn"
+            className="flex h-[52px] items-center justify-center rounded-2xl border-2 border-b-[5px] border-[#B92B1C] bg-primary px-4 text-sm font-black uppercase tracking-wide text-[#F8FAFC] transition-all hover:brightness-105 active:translate-y-[3px] active:border-b-2"
+          >
+            К курсу
+          </Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-5">
-      {/* Clean Studio Top Stats Bar */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1 text-xs font-bold tabular-nums text-foreground shadow-xs">
-              <span>{currentIndex + 1}</span>
-              <span className="text-muted-foreground/60">/</span>
-              <span className="text-muted-foreground">{queue.length}</span>
-            </span>
-            <span className="text-xs font-medium text-muted-foreground">
-              В базе: {totalLearnedWords}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {rememberedCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/14 px-2.5 py-1 text-[11px] font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                <Check className="h-3 w-3 stroke-[2.8]" />
-                {rememberedCount}
-              </span>
-            )}
-            {missedCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/14 px-2.5 py-1 text-[11px] font-bold tabular-nums text-primary">
-                <RotateCcw className="h-3 w-3 stroke-[2.5]" />
-                {missedCount}
-              </span>
-            )}
-          </div>
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-6 pt-1 md:pt-3">
+      {/* Minimal Duolingo-style Top Progress Bar */}
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
+          <LessonProgressBar current={currentIndex} total={queue.length} />
         </div>
-
-        <LessonProgressBar current={currentIndex} total={queue.length} />
+        <span className="shrink-0 text-xs font-extrabold tabular-nums text-muted-foreground">
+          {currentIndex + 1} / {queue.length}
+        </span>
       </div>
 
-      {/* Physical Stacked 3D Flip Deck */}
-      <div className="relative pb-4">
-        {/* Background stacked cards for depth */}
+      {/* Physical Stacked 3D Flashcard Stage */}
+      <div className="relative pb-3">
+        {/* Stacked cards underneath that rise into place */}
         {remainingCount > 2 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-7 bottom-0 top-5 rounded-[28px] border border-border/50 bg-card/55 shadow-sm"
+            className="pointer-events-none absolute inset-x-7 -bottom-0.5 top-5 rounded-[28px] border-2 border-border/50 bg-card/60"
           />
         )}
         {remainingCount > 1 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-3.5 bottom-2 top-2.5 rounded-[28px] border border-border/70 bg-card/80 shadow-sm"
+            className="pointer-events-none absolute inset-x-3.5 bottom-1.5 top-2.5 rounded-[28px] border-2 border-border/75 bg-card/85 transition-transform duration-300"
           />
         )}
 
-        {/* Active 3D Flip Flashcard */}
-        <div className="review-flip-scene relative z-10">
+        <div
+          key={`${currentCard.slug}-${currentIndex}`}
+          className={cn(
+            'review-flip-scene relative z-10',
+            exitDir === 'right'
+              ? 'review-exit-right'
+              : exitDir === 'left'
+                ? 'review-exit-left'
+                : 'review-card-enter'
+          )}
+        >
           <div
-            key={`${currentCard.slug}-${currentIndex}`}
-            className={`review-flip-card ${isRevealed ? 'is-flipped' : ''}`}
+            className={cn('review-flip-card', isRevealed && 'is-flipped')}
           >
-            {/* Front Face — Lezgi prompt */}
+            {/* Front Face — Pure Sculptural Word Card */}
             <div
               role="button"
               tabIndex={0}
@@ -339,66 +272,53 @@ export function SrsReviewDeck({
                   setIsRevealed(true);
                 }
               }}
-              className="review-flip-face flex min-h-[400px] cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border border-border/80 bg-gradient-to-b from-card via-card to-secondary/20 shadow-[0_14px_38px_-16px_rgba(15,23,42,0.22)] transition-shadow hover:shadow-[0_18px_44px_-14px_rgba(15,23,42,0.28)] dark:shadow-[0_18px_44px_-14px_rgba(0,0,0,0.65)] md:min-h-[420px]"
+              className="review-flip-face flex min-h-[340px] cursor-pointer flex-col justify-between rounded-[28px] border-2 border-b-[6px] border-border bg-card p-6 transition-colors hover:border-primary/40 md:min-h-[370px] md:p-8"
             >
-              {/* Top Card Bar */}
-              <div className="flex items-center justify-between px-5 pt-5">
-                <span className="rounded-full bg-secondary/75 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Лезгинский
-                </span>
-                <div onClick={(e) => e.stopPropagation()}>
-                  <AudioPlayerButton
-                    textLez={currentCard.lemma_lez}
-                    transcriptionRu={currentCard.transcription_ru}
-                    audioPath={currentCard.audio_path}
-                    audioStatus={currentCard.audio_status}
-                  />
-                </div>
+              <div
+                className="flex items-center justify-end"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <AudioPlayerButton
+                  textLez={currentCard.lemma_lez}
+                  transcriptionRu={currentCard.transcription_ru}
+                  audioPath={currentCard.audio_path}
+                  audioStatus={currentCard.audio_status}
+                />
               </div>
 
-              {/* Sculptural Center Word */}
-              <div className="my-auto px-6 py-8 text-center">
-                <p className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+              <div className="my-auto py-6 text-center">
+                <p className="text-4xl font-black tracking-tight text-foreground md:text-5xl">
                   {currentCard.lemma_lez}
                 </p>
                 {currentCard.transcription_ru && (
-                  <p className="mt-3.5 inline-block rounded-full bg-secondary/70 px-3.5 py-1 text-sm font-medium text-muted-foreground">
+                  <p className="mt-3 text-base font-medium text-muted-foreground">
                     [{currentCard.transcription_ru}]
                   </p>
                 )}
               </div>
 
-              {/* Flip Action Footer */}
-              <div className="px-5 pb-5">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsRevealed(true);
-                  }}
-                  className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-secondary/85 px-6 text-sm font-bold text-foreground transition-all hover:bg-secondary active:scale-[0.99]"
-                >
-                  <span>Показать перевод</span>
-                  <kbd className="hidden rounded-md border border-border/80 bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold text-muted-foreground md:inline-block">
-                    Space
-                  </kbd>
-                </button>
-              </div>
+              <div className="h-6" aria-hidden="true" />
             </div>
 
-            {/* Back Face — Revealed translation, example & grading */}
-            <div className="review-flip-face review-flip-back flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[28px] border border-primary/35 bg-gradient-to-b from-card via-card to-primary/[0.04] shadow-[0_16px_42px_-14px_rgba(240,78,55,0.22)] dark:shadow-[0_18px_44px_-14px_rgba(0,0,0,0.7)] md:min-h-[420px]">
-              {/* Top Crimson Accent Line */}
-              <div className="h-1 w-full bg-gradient-to-r from-primary/60 via-primary to-amber-400/70" />
-
-              <div className="flex items-center justify-between gap-2 px-5 pt-4">
+            {/* Back Face — Clean Translation & Context */}
+            <div
+              className={cn(
+                'review-flip-face review-flip-back flex min-h-[340px] flex-col justify-between rounded-[28px] border-2 border-b-[6px] bg-card p-6 transition-colors md:min-h-[370px] md:p-8',
+                exitDir === 'right'
+                  ? 'border-emerald-500'
+                  : exitDir === 'left'
+                    ? 'border-primary'
+                    : 'border-primary/45'
+              )}
+            >
+              <div className="flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setIsRevealed(false)}
-                  className="inline-flex items-center gap-1 rounded-full bg-secondary/75 px-3 py-1 text-xs font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
-                  <RotateCcw className="h-3 w-3" />
-                  <span>К слову</span>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Слово</span>
                 </button>
                 <AudioPlayerButton
                   textLez={currentCard.lemma_lez}
@@ -408,38 +328,35 @@ export function SrsReviewDeck({
                 />
               </div>
 
-              <div className="my-auto space-y-4 px-6 py-4 text-center">
+              <div className="my-auto space-y-5 py-3 text-center">
                 {currentCard.image_path && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={currentCard.image_path}
                     alt={currentCard.translation_ru}
-                    width={88}
-                    height={88}
+                    width={92}
+                    height={92}
                     loading="lazy"
-                    className="mx-auto h-[88px] w-[88px] rounded-2xl border border-border/80 bg-[#131D33] object-cover shadow-md"
+                    className="mx-auto h-[92px] w-[92px] rounded-2xl border-2 border-border bg-[#131D33] object-cover"
                   />
                 )}
 
                 <div>
                   <p className="text-sm font-semibold text-muted-foreground">
                     {currentCard.lemma_lez}
-                    {currentCard.transcription_ru
-                      ? ` · [${currentCard.transcription_ru}]`
-                      : ''}
                   </p>
-                  <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-primary md:text-3xl">
+                  <p className="mt-1.5 text-3xl font-black tracking-tight text-primary md:text-4xl">
                     {currentCard.translation_ru}
                   </p>
                 </div>
 
                 {currentCard.example_lez && (
                   <div className="mx-auto max-w-sm border-l-2 border-primary/70 py-0.5 pl-3.5 text-left">
-                    <p className="text-sm font-semibold leading-snug text-foreground">
+                    <p className="text-sm font-bold leading-snug text-foreground">
                       «{currentCard.example_lez}»
                     </p>
                     {currentCard.example_ru && (
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-0.5 text-xs font-medium text-muted-foreground">
                         {currentCard.example_ru}
                       </p>
                     )}
@@ -447,37 +364,45 @@ export function SrsReviewDeck({
                 )}
               </div>
 
-              {/* Tactile 2-Button Grading */}
-              <div className="grid grid-cols-2 gap-3 px-5 pb-5">
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => handleGrade(false)}
-                  className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-primary/25 bg-primary/10 px-3 text-sm font-bold text-primary transition-all hover:bg-primary/18 active:scale-[0.98] disabled:opacity-50"
-                >
-                  <X className="h-4 w-4 stroke-[2.6]" />
-                  <span>Не помню</span>
-                  <kbd className="hidden rounded-md bg-primary/15 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-primary md:inline-block">
-                    1
-                  </kbd>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => handleGrade(true)}
-                  className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-b-4 border-emerald-700 bg-emerald-600 px-3 text-sm font-bold text-white shadow-[0_8px_18px_-6px_rgba(16,185,129,0.45)] transition-all hover:brightness-105 active:translate-y-[2px] active:border-b-2 disabled:opacity-50"
-                >
-                  <Check className="h-4 w-4 stroke-[2.8]" />
-                  <span>Помню</span>
-                  <kbd className="hidden rounded-md bg-white/20 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-white md:inline-block">
-                    2
-                  </kbd>
-                </button>
-              </div>
+              <div className="h-2" aria-hidden="true" />
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Tactile Duolingo 3D Action Dock (below the card, zero clutter) */}
+      <div className="pt-1">
+        {!isRevealed ? (
+          <button
+            type="button"
+            onClick={() => setIsRevealed(true)}
+            className="flex h-[54px] w-full cursor-pointer items-center justify-center rounded-2xl border-2 border-b-[5px] border-border bg-card px-6 text-sm font-black uppercase tracking-wider text-foreground transition-all hover:border-primary/50 hover:text-primary active:translate-y-[3px] active:border-b-2"
+          >
+            Показать ответ
+          </button>
+        ) : (
+          <div className="grid grid-cols-2 gap-3.5">
+            <button
+              type="button"
+              disabled={isPending || exitDir !== null}
+              onClick={() => handleGrade(false)}
+              className="flex h-[54px] cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-b-[5px] border-[#B92B1C] bg-primary px-4 text-sm font-black uppercase tracking-wide text-[#F8FAFC] transition-all hover:brightness-105 active:translate-y-[3px] active:border-b-2 disabled:opacity-50"
+            >
+              <X className="h-4 w-4 stroke-[3]" />
+              <span>Ещё раз</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isPending || exitDir !== null}
+              onClick={() => handleGrade(true)}
+              className="flex h-[54px] cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-b-[5px] border-[#15803D] bg-[#22C55E] px-4 text-sm font-black uppercase tracking-wide text-white transition-all hover:brightness-105 active:translate-y-[3px] active:border-b-2 disabled:opacity-50"
+            >
+              <Check className="h-4 w-4 stroke-[3]" />
+              <span>Помню</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
