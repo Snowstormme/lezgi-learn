@@ -17,13 +17,6 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-const ECOSYSTEM_PILLARS = [
-  'Курс · 88 уроков',
-  'Словарь · 2 188 слов',
-  'Переводчик',
-  'AI-Репетитор',
-] as const;
-
 export default function StartScreenPage() {
   const siteUrl = getSiteUrl();
   const websiteJsonLd = {
@@ -90,19 +83,8 @@ export default function StartScreenPage() {
         </div>
       </div>
 
-      {/* Ecosystem Pillars & Bottom Action Buttons */}
-      <div className="relative z-10 w-full max-w-xs space-y-5 md:max-w-xl">
-        <div className="flex flex-wrap justify-center gap-1.5 md:gap-2">
-          {ECOSYSTEM_PILLARS.map((pillar) => (
-            <span
-              key={pillar}
-              className="rounded-full border border-white/20 bg-[#0B132B]/70 px-3 py-1 text-[11px] font-semibold text-slate-100 backdrop-blur-md"
-            >
-              {pillar}
-            </span>
-          ))}
-        </div>
-
+      {/* Bottom Action Buttons */}
+      <div className="relative z-10 w-full max-w-xs space-y-5">
         <div className="mx-auto w-full max-w-xs space-y-3">
           <Link
             href="/learn"

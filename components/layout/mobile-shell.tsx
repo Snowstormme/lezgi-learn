@@ -226,7 +226,7 @@ export function MobileShell({
           className={cn(
             'hidden items-center gap-1 md:flex',
             isLiquidGlass
-              ? 'rounded-2xl border border-white/50 bg-white/35 p-1 shadow-sm dark:border-white/12 dark:bg-white/[0.06]'
+              ? 'liquid-glass-bar relative !rounded-2xl p-1'
               : 'rounded-2xl border border-border/70 bg-secondary/50 p-1'
           )}
         >

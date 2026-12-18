@@ -334,7 +334,7 @@ export function ProfilePreview({
                 <p className="text-xs font-bold text-foreground">Стиль интерфейса</p>
                 <p className="text-[11px] text-muted-foreground">
                   {uiStyle === "liquid-glass"
-                    ? "Полупрозрачное стекло по всему сайту"
+                    ? "Стеклянная панель навигации"
                     : "Чёткий классический стиль"}
                 </p>
               </div>
