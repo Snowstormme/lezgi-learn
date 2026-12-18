@@ -40,7 +40,7 @@ export default async function UnitMapPage() {
   };
 
   return (
-    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] px-4 pt-2 pb-28">
+    <div className="relative -mx-4 -mt-6 -mb-28 min-h-[calc(100dvh-4rem)] px-4 pt-2 pb-28 md:mx-0 md:-mt-8 md:-mb-12 md:px-0 md:pt-6 md:pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
@@ -53,7 +53,7 @@ export default async function UnitMapPage() {
             key={unit.slug}
             className="relative scroll-mt-20"
           >
-            <div className="relative z-10 mx-auto w-full max-w-xl space-y-6">
+            <div className="relative z-10 mx-auto w-full max-w-xl space-y-6 md:max-w-[540px]">
               <UnitHeaderBanner unit={unit} allUnits={units} />
 
               <CoursePathMap
